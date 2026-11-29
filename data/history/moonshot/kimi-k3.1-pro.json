@@ -163,6 +163,13 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-11-23"
+      },
+      {
+        "input": 0.253,
+        "output": 8.8,
+        "cacheRead": 0.18,
+        "cacheWrite": null,
+        "effectiveDate": "2026-11-29"
       }
     ],
     "parasail:moonshot/kimi-k3.1-pro": [
