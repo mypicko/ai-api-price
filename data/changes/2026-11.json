@@ -16627,6 +16627,168 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-11-29T03:47:43Z"
+    },
+    {
+      "id": "2026-11-30-official:x-ai/grok-code-fast-1",
+      "type": "removed",
+      "offeringId": "official:x-ai/grok-code-fast",
+      "vendor": "x-ai",
+      "modelSlug": "x-ai/grok-code-fast",
+      "displayName": "grok-code-fast",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-official:x-ai/grok-code-fast-1-0825-1",
+      "type": "removed",
+      "offeringId": "official:x-ai/grok-code-fast-1-0825",
+      "vendor": "x-ai",
+      "modelSlug": "x-ai/grok-code-fast-1-0825",
+      "displayName": "grok-code-fast-1-0825",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:alibaba/qwen3-235b-a22b-thinking-2507-1",
+      "type": "removed",
+      "offeringId": "openrouter:alibaba/qwen3-235b-a22b-thinking-2507",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3-235b-a22b-thinking-2507",
+      "displayName": "Qwen3 235B A22B Thinking 2507",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:deepseek/deepseek-v4-pro-1",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.89,
+          "new": 0.888188,
+          "pct": -0.002036
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:inclusionai/ling-3.2-flash-free-1",
+      "type": "removed",
+      "offeringId": "openrouter:inclusionai/ling-3.2-flash-free",
+      "vendor": "inclusionai",
+      "modelSlug": "inclusionai/ling-3.2-flash-free",
+      "displayName": "Ling 3.2 Flash (free)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:nvidia/nemotron-3.5-lightning-1",
+      "type": "price_up",
+      "offeringId": "openrouter:nvidia/nemotron-3.5-lightning",
+      "vendor": "nvidia",
+      "modelSlug": "nvidia/nemotron-3.5-lightning",
+      "displayName": "Nemotron 3.5 Lightning",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.05,
+          "new": 0.07,
+          "pct": 0.4
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01,
+          "new": 0.04,
+          "pct": 3
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:zhipu/glm-4.7-1",
+      "type": "price_down",
+      "offeringId": "openrouter:zhipu/glm-4.7",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-4.7",
+      "displayName": "GLM 4.7",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.6,
+          "new": 0.4,
+          "pct": -0.3333
+        },
+        {
+          "field": "output",
+          "old": 2.2,
+          "new": 1.75,
+          "pct": -0.2045
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.11,
+          "new": 0.08,
+          "pct": -0.2727
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
+    },
+    {
+      "id": "2026-11-30-openrouter:zhipu/glm-5.3-flash-1",
+      "type": "price_down",
+      "offeringId": "openrouter:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.15,
+          "new": 0.105,
+          "pct": -0.3
+        },
+        {
+          "field": "output",
+          "old": 0.5,
+          "new": 0.34,
+          "pct": -0.32
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03,
+          "new": 0.02,
+          "pct": -0.3333
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-11-30T04:18:19Z"
     }
   ]
 }
