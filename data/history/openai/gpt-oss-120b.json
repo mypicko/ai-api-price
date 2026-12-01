@@ -123,6 +123,13 @@
         "cacheRead": 0.075,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.33,
+        "output": 0.71,
+        "cacheRead": 0.17,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "nebius:openai/gpt-oss-120b": [

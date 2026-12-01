@@ -95,6 +95,13 @@
         "cacheRead": 0.02,
         "cacheWrite": null,
         "effectiveDate": "2026-11-28"
+      },
+      {
+        "input": 0.15,
+        "output": 0.47,
+        "cacheRead": 0.02,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "together:nvidia/nemotron-3.5-super-vl": [

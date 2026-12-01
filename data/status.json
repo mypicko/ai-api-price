@@ -1,9 +1,9 @@
 {
   "run": {
-    "id": "46352321210",
-    "startedAt": "2026-11-30T04:18:19Z",
-    "finishedAt": "2026-11-30T04:19:26Z",
-    "durationMs": 66821,
+    "id": "46640940531",
+    "startedAt": "2026-12-01T11:55:25Z",
+    "finishedAt": "2026-12-01T11:57:29Z",
+    "durationMs": 123835,
     "result": "success"
   },
   "sources": [
@@ -12,10 +12,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 64,
-      "durationMs": 1380,
+      "durationMs": 1838,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -23,10 +23,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 68,
-      "durationMs": 2722,
+      "durationMs": 2474,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -34,10 +34,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 81,
-      "durationMs": 402,
+      "durationMs": 405,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -45,10 +45,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 2,
-      "durationMs": 600,
+      "durationMs": 395,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -56,33 +56,33 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 9,
-      "durationMs": 3424,
+      "durationMs": 3168,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "litellm",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 259,
+      "offeringCount": 250,
       "mediaOfferingCount": 72,
-      "durationMs": 3726,
+      "durationMs": 2724,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "litellm-resellers",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 1284,
-      "durationMs": 4789,
+      "offeringCount": 1285,
+      "durationMs": 3696,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -90,10 +90,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 0,
-      "durationMs": 147,
+      "durationMs": 83,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -101,10 +101,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 27,
-      "durationMs": 134,
+      "durationMs": 88,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -112,32 +112,32 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 2,
-      "durationMs": 4209,
+      "durationMs": 3968,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "modelsdev-cn",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 11,
-      "durationMs": 3889,
+      "offeringCount": 12,
+      "durationMs": 3222,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "modelsdev-siliconflow-cn",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 37,
-      "durationMs": 3890,
+      "offeringCount": 31,
+      "durationMs": 3221,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -145,10 +145,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 6,
-      "durationMs": 2433,
+      "durationMs": 1844,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -156,44 +156,44 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 6,
-      "durationMs": 3049,
+      "durationMs": 4029,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "novita",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 32,
-      "durationMs": 460,
+      "offeringCount": 31,
+      "durationMs": 410,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "openrouter",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 370,
+      "offeringCount": 369,
       "mediaOfferingCount": 28,
-      "durationMs": 3811,
+      "durationMs": 3234,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "openrouter-endpoints",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 336,
-      "durationMs": 65608,
+      "offeringCount": 333,
+      "durationMs": 62482,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -201,10 +201,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 3,
-      "durationMs": 3534,
+      "durationMs": 5002,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -212,10 +212,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 59,
-      "durationMs": 2960,
+      "durationMs": 2308,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -223,21 +223,21 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 26,
-      "durationMs": 6265,
+      "durationMs": 5703,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
       "id": "stepfun-cn",
       "kind": "html",
       "status": "ok",
-      "offeringCount": 5,
-      "durationMs": 8312,
+      "offeringCount": 6,
+      "durationMs": 4495,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -245,10 +245,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 8,
-      "durationMs": 7089,
+      "durationMs": 6212,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     },
     {
@@ -256,10 +256,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 33,
-      "durationMs": 1869,
+      "durationMs": 1542,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-11-30T04:18:19Z",
+      "lastSuccessAt": "2026-12-01T11:55:25Z",
       "consecutiveFailures": 0
     }
   ],
@@ -269,7 +269,7 @@
       "code": "W2003",
       "sourceId": "litellm",
       "offeringId": null,
-      "message": "厂商无法识别，已跳过：mistral 转售的 deepseek-v4.1-flash-1017, mistral 转售的 glm-5.2, mistral 转售的 zai-glm-5, mistral 转售的 zai-glm-5.3, mistral 转售的 zai-glm-5.3-flash, mistral 转售的 zai-glm-latest"
+      "message": "厂商无法识别，已跳过：mistral 转售的 deepseek-v4.1-flash-1017, mistral 转售的 zai-glm-5, mistral 转售的 zai-glm-5.3, mistral 转售的 zai-glm-5.3-flash, mistral 转售的 zai-glm-latest"
     },
     {
       "code": "W2003",
@@ -364,6 +364,18 @@
     {
       "code": "W3007",
       "sourceId": null,
+      "offeringId": "official:google/gemini-4-argon",
+      "message": "官方价与 OpenRouter 价差过大：input 50%，output 50%"
+    },
+    {
+      "code": "W3007",
+      "sourceId": null,
+      "offeringId": "official:google/gemini-4-carbon",
+      "message": "官方价与 OpenRouter 价差过大：input 50%，output 50%"
+    },
+    {
+      "code": "W3007",
+      "sourceId": null,
       "offeringId": "official:moonshot/kimi-k2.6",
       "message": "官方价与 OpenRouter 价差过大：input 32%"
     },
@@ -371,7 +383,7 @@
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:moonshot/kimi-k2.7-code",
-      "message": "官方价与 OpenRouter 价差过大：input 37%"
+      "message": "官方价与 OpenRouter 价差过大：input 34%"
     },
     {
       "code": "W3007",
@@ -384,6 +396,12 @@
       "sourceId": null,
       "offeringId": "official:moonshot/kimi-k3.1-pro",
       "message": "官方价与 OpenRouter 价差过大：input 87%"
+    },
+    {
+      "code": "W3007",
+      "sourceId": null,
+      "offeringId": "official:openai/gpt-5.6-sol",
+      "message": "官方价与 OpenRouter 价差过大：output 33%"
     },
     {
       "code": "W3007",
@@ -431,7 +449,7 @@
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:zhipu/glm-5.2",
-      "message": "官方价与 OpenRouter 价差过大：input 99%，output 62%"
+      "message": "官方价与 OpenRouter 价差过大：input 99%，output 38%"
     },
     {
       "code": "W3007",
@@ -442,8 +460,26 @@
     {
       "code": "W3007",
       "sourceId": null,
+      "offeringId": "official:zhipu/glm-5.3-flash",
+      "message": "官方价与 OpenRouter 价差过大：input 70%，output 81%"
+    },
+    {
+      "code": "W3007",
+      "sourceId": null,
       "offeringId": "official:zhipu/glm-5v-turbo",
       "message": "官方价与 OpenRouter 价差过大：input 60%"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "litellm",
+      "offeringId": "official:google/gemini-4-argon",
+      "message": "接口复核一致，突变价格已直接发布：gemini-4-argon"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "litellm",
+      "offeringId": "official:google/gemini-4-carbon",
+      "message": "接口复核一致，突变价格已直接发布：gemini-4-carbon"
     },
     {
       "code": "W3008",
@@ -489,9 +525,75 @@
     },
     {
       "code": "W3008",
+      "sourceId": "litellm-resellers",
+      "offeringId": "vertex:google/gemini-4-argon",
+      "message": "接口复核一致，突变价格已直接发布：gemini-4-argon"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "litellm-resellers",
+      "offeringId": "vertex:google/gemini-4-carbon",
+      "message": "接口复核一致，突变价格已直接发布：gemini-4-carbon"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "novita",
+      "offeringId": "novita:tencent/hy4-flash",
+      "message": "接口复核一致，突变价格已直接发布：Hy4 Flash"
+    },
+    {
+      "code": "W3008",
       "sourceId": "openrouter",
-      "offeringId": "openrouter:nvidia/nemotron-3.5-lightning",
-      "message": "接口复核一致，突变价格已直接发布：Nemotron 3.5 Lightning"
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "message": "接口复核一致，突变价格已直接发布：DeepSeek V4.1 Flash 1017"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter",
+      "offeringId": "openrouter:google/gemma-3-27b-it",
+      "message": "接口复核一致，突变价格已直接发布：Gemma 3 27B"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter",
+      "offeringId": "openrouter:google/gemma-3-4b-it",
+      "message": "接口复核一致，突变价格已直接发布：Gemma 3 4B"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter",
+      "offeringId": "openrouter:openai/gpt-oss-20b",
+      "message": "接口复核一致，突变价格已直接发布：gpt-oss-20b"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter",
+      "offeringId": "openrouter:openai/gpt-oss-safeguard-20b",
+      "message": "接口复核一致，突变价格已直接发布：gpt-oss-safeguard-20b"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter",
+      "offeringId": "openrouter:tencent/hy4-flash",
+      "message": "接口复核一致，突变价格已直接发布：Hy4 flash"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter-endpoints",
+      "offeringId": "groq:openai/gpt-oss-120b",
+      "message": "接口复核一致，突变价格已直接发布：gpt-oss-120b"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter-endpoints",
+      "offeringId": "groq:openai/gpt-oss-20b",
+      "message": "接口复核一致，突变价格已直接发布：gpt-oss-20b"
+    },
+    {
+      "code": "W3008",
+      "sourceId": "openrouter-endpoints",
+      "offeringId": "groq:openai/gpt-oss-safeguard-20b",
+      "message": "接口复核一致，突变价格已直接发布：gpt-oss-safeguard-20b"
     },
     {
       "code": "W3009",
@@ -510,6 +612,12 @@
       "sourceId": null,
       "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
       "message": "OpenRouter 价比其它平台中位数低 3 倍以上：input"
+    },
+    {
+      "code": "W3009",
+      "sourceId": null,
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "message": "OpenRouter 价比其它平台中位数低 3 倍以上：input，output"
     },
     {
       "code": "W3009",
@@ -533,6 +641,12 @@
       "code": "W3009",
       "sourceId": null,
       "offeringId": "openrouter:zhipu/glm-5.3",
+      "message": "OpenRouter 价比其它平台中位数低 3 倍以上：input，output"
+    },
+    {
+      "code": "W3009",
+      "sourceId": null,
+      "offeringId": "openrouter:zhipu/glm-5.3-flash",
       "message": "OpenRouter 价比其它平台中位数低 3 倍以上：input，output"
     }
   ]

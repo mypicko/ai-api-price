@@ -33,6 +33,13 @@
         "cacheRead": 0.0015,
         "cacheWrite": null,
         "effectiveDate": "2026-11-19"
+      },
+      {
+        "input": 0.07,
+        "output": 0.281,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "official-cn:tencent/hy4-flash": [
@@ -51,6 +58,13 @@
         "cacheRead": 0.0015,
         "cacheWrite": null,
         "effectiveDate": "2026-11-17"
+      },
+      {
+        "input": 0.07,
+        "output": 0.281,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ]
   }

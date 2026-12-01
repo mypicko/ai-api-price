@@ -78,6 +78,13 @@
         "cacheRead": 0.0375,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.17,
+        "output": 0.36,
+        "cacheRead": 0.09,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "novita:openai/gpt-oss-20b": [
@@ -168,6 +175,13 @@
         "cacheRead": 0.0375,
         "cacheWrite": null,
         "effectiveDate": "2026-11-29"
+      },
+      {
+        "input": 0.17,
+        "output": 0.36,
+        "cacheRead": 0.09,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "parasail:openai/gpt-oss-20b": [

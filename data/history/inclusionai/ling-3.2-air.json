@@ -1,0 +1,14 @@
+{
+  "modelSlug": "inclusionai/ling-3.2-air",
+  "series": {
+    "openrouter:inclusionai/ling-3.2-air": [
+      {
+        "input": 0.5,
+        "output": 1,
+        "cacheRead": 0.05,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
+      }
+    ]
+  }
+}

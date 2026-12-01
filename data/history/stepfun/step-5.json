@@ -1,0 +1,23 @@
+{
+  "modelSlug": "stepfun/step-5",
+  "series": {
+    "official-cn:stepfun/step-5": [
+      {
+        "input": 7,
+        "output": 20,
+        "cacheRead": 0.7,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
+      }
+    ],
+    "openrouter:stepfun/step-5": [
+      {
+        "input": 1,
+        "output": 2.7,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
+      }
+    ]
+  }
+}

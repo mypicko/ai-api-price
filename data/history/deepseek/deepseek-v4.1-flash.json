@@ -203,6 +203,13 @@
         "cacheRead": 0.008,
         "cacheWrite": null,
         "effectiveDate": "2026-11-24"
+      },
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.01,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-01"
       }
     ],
     "novita:deepseek/deepseek-v4.1-flash": [
