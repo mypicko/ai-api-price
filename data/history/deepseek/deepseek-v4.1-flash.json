@@ -79,6 +79,13 @@
         "cacheRead": 0.00455,
         "cacheWrite": null,
         "effectiveDate": "2026-11-24"
+      },
+      {
+        "input": 0.2117,
+        "output": 0.876,
+        "cacheRead": 0.00511,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "databricks:deepseek/deepseek-v4.1-flash": [
@@ -375,6 +382,13 @@
         "cacheRead": 0.018,
         "cacheWrite": null,
         "effectiveDate": "2026-11-28"
+      },
+      {
+        "input": 0.051,
+        "output": 0.48,
+        "cacheRead": 0.018,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash": [

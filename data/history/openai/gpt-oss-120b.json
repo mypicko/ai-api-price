@@ -208,6 +208,13 @@
         "cacheRead": 0.05,
         "cacheWrite": null,
         "effectiveDate": "2026-11-23"
+      },
+      {
+        "input": 0.03,
+        "output": 0.187,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "parasail:openai/gpt-oss-120b": [

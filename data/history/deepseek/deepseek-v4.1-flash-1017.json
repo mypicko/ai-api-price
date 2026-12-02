@@ -72,6 +72,13 @@
         "cacheRead": 0.00455,
         "cacheWrite": null,
         "effectiveDate": "2026-11-24"
+      },
+      {
+        "input": 0.2117,
+        "output": 0.876,
+        "cacheRead": 0.00511,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "databricks:deepseek/deepseek-v4.1-flash-1017": [
@@ -402,6 +409,15 @@
         "cacheRead": 0.006,
         "cacheWrite": null,
         "effectiveDate": "2026-10-20"
+      }
+    ],
+    "vertex:deepseek/deepseek-v4.1-flash-1017": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "wandb:deepseek/deepseek-v4.1-flash-1017": [

@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/gpt-6-cyber",
   "series": {
+    "bedrock:openai/gpt-6-cyber": [
+      {
+        "input": 22,
+        "output": 110,
+        "cacheRead": 2.2,
+        "cacheWrite": 27.5,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
     "official:openai/gpt-6-cyber": [
       {
         "input": 20,

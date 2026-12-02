@@ -8,6 +8,13 @@
         "cacheRead": 0.12502,
         "cacheWrite": 2.49998,
         "effectiveDate": "2026-10-29"
+      },
+      {
+        "input": 5.00003,
+        "output": 25,
+        "cacheRead": 0.24997,
+        "cacheWrite": 5.00003,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "gmi:google/gemini-4-argon": [
@@ -42,6 +49,13 @@
         "cacheRead": 0.1,
         "cacheWrite": 0.1875,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 0.375,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "vertex:google/gemini-4-argon": [

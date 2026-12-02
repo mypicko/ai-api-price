@@ -1,0 +1,23 @@
+{
+  "modelSlug": "amazon/ergo-1.0",
+  "series": {
+    "bedrock:amazon/ergo-1.0": [
+      {
+        "input": 1,
+        "output": 3,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
+    "openrouter:amazon/ergo-1.0": [
+      {
+        "input": 1,
+        "output": 3,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ]
+  }
+}

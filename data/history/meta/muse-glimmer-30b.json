@@ -31,6 +31,13 @@
         "cacheRead": 0.04,
         "cacheWrite": null,
         "effectiveDate": "2026-11-27"
+      },
+      {
+        "input": 0.25,
+        "output": 1.1,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "together:meta/muse-glimmer-30b": [

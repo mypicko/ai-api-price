@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-daybreak-blue-6-luna",
+  "series": {
+    "bedrock:openai/gpt-daybreak-blue-6-luna": [
+      {
+        "input": 0.11,
+        "output": 0.55,
+        "cacheRead": 0.011,
+        "cacheWrite": 0.1375,
+        "effectiveDate": "2026-12-03"
+      }
+    ]
+  }
+}

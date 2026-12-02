@@ -8,6 +8,13 @@
         "cacheRead": 0.4,
         "cacheWrite": 5,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 5,
+        "output": 30,
+        "cacheRead": 0.5,
+        "cacheWrite": 6.25,
+        "effectiveDate": "2026-12-03"
       }
     ],
     "openrouter:openai/gpt-5.6-sol-pro": [
@@ -17,6 +24,13 @@
         "cacheRead": 0.4,
         "cacheWrite": 5,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 5,
+        "output": 30,
+        "cacheRead": 0.5,
+        "cacheWrite": 6.25,
+        "effectiveDate": "2026-12-03"
       }
     ]
   }

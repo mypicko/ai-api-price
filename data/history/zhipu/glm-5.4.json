@@ -1,0 +1,41 @@
+{
+  "modelSlug": "zhipu/glm-5.4",
+  "series": {
+    "baseten:zhipu/glm-5.4": [
+      {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.14,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
+    "crusoe:zhipu/glm-5.4": [
+      {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
+    "official:zhipu/glm-5.4": [
+      {
+        "input": 8,
+        "output": 28,
+        "cacheRead": 2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
+    "openrouter:zhipu/glm-5.4": [
+      {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ]
+  }
+}

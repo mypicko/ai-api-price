@@ -19,6 +19,15 @@
         "effectiveDate": "2026-11-25"
       }
     ],
+    "gmi:tencent/hy4-flash": [
+      {
+        "input": 0.07,
+        "output": 0.281,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-03"
+      }
+    ],
     "novita:tencent/hy4-flash": [
       {
         "input": 0.07,
