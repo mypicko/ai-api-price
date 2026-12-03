@@ -8,6 +8,13 @@
         "cacheRead": 0.00875,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.035,
+        "output": 0.14,
+        "cacheRead": 0.00875,
+        "cacheWrite": 0,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "vercel:amazon/nova-micro": [

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-5.3-flash-tee",
+  "series": {
+    "openrouter:zhipu/glm-5.3-flash-tee": [
+      {
+        "input": 0.08,
+        "output": 0.5,
+        "cacheRead": 0.012,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ]
+  }
+}

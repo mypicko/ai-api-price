@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-1017-tee",
+  "series": {
+    "openrouter:deepseek/deepseek-v4.1-flash-1017-tee": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ]
+  }
+}

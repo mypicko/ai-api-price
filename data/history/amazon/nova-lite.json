@@ -8,6 +8,13 @@
         "cacheRead": 0.015,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.06,
+        "output": 0.24,
+        "cacheRead": 0.015,
+        "cacheWrite": 0,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "vercel:amazon/nova-lite": [

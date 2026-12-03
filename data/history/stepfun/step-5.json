@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-01"
       }
+    ],
+    "together:stepfun/step-5": [
+      {
+        "input": 1,
+        "output": 2.7,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
     ]
   }
 }

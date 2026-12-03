@@ -19,6 +19,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chutes:deepseek/deepseek-v4.1-flash-1017": [
+      {
+        "input": 0.25,
+        "output": 1.07,
+        "cacheRead": 0.025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ],
     "cloudflare:deepseek/deepseek-v4.1-flash-1017": [
       {
         "input": 0.1,

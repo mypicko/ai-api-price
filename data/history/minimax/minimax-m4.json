@@ -1,0 +1,23 @@
+{
+  "modelSlug": "minimax/minimax-m4",
+  "series": {
+    "official-cn:minimax/minimax-m4": [
+      {
+        "input": 5,
+        "output": 20,
+        "cacheRead": 0.3,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ],
+    "openrouter:minimax/minimax-m4": [
+      {
+        "input": 0.8,
+        "output": 3.1,
+        "cacheRead": 0.05,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ]
+  }
+}

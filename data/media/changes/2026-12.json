@@ -1,0 +1,25 @@
+{
+  "month": "2026-12",
+  "events": [
+    {
+      "id": "2026-12-04-openrouter:google/gemini-omni-1.1-flash-1",
+      "type": "price_down",
+      "offeringId": "openrouter:google/gemini-omni-1.1-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-omni-1.1-flash",
+      "displayName": "Gemini Omni 1.1 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "output",
+          "old": 0.0337925,
+          "new": 0.023172,
+          "pct": -0.3143
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-03T22:09:31Z"
+    }
+  ]
+}

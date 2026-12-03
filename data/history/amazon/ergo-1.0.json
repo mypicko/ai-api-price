@@ -10,6 +10,15 @@
         "effectiveDate": "2026-12-03"
       }
     ],
+    "chutes:amazon/ergo-1.0": [
+      {
+        "input": 0.85,
+        "output": 2.65,
+        "cacheRead": 0.085,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
+      }
+    ],
     "openrouter:amazon/ergo-1.0": [
       {
         "input": 1,

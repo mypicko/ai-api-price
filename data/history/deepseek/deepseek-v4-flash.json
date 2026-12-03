@@ -147,6 +147,13 @@
         "cacheRead": 0.024,
         "cacheWrite": null,
         "effectiveDate": "2026-12-03"
+      },
+      {
+        "input": 0.09,
+        "output": 0.18,
+        "cacheRead": 0.018,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "parasail:deepseek/deepseek-v4-flash": [

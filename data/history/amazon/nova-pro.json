@@ -8,6 +8,13 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.8,
+        "output": 3.2,
+        "cacheRead": 0.2,
+        "cacheWrite": 0,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "vercel:amazon/nova-pro": [
