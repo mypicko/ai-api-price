@@ -173,9 +173,17 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           rm -rf "$SRC" && mkdir -p "$SRC"
-          curl -fsSL --retry 3 --max-time 120 \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/tarball/main" | tar -xz --strip-components=1 -C "$SRC"
+          # 腾讯云到 GitHub 的下载偶尔中途断（curl | tar 时 curl 的 --retry 不生效），先下到文件、校验完整再解压，最多试 5 次
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 \
+                 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                 -o "$RUNNER_TEMP/src.tar.gz" "https://api.github.com/repos/$REPO/tarball/main" \
+               && gzip -t "$RUNNER_TEMP/src.tar.gz"; then ok=1; break; fi
+            echo "第 $i 次下载代码失败，20 秒后重试"; sleep 20
+          done
+          [ "$ok" = 1 ] || { echo "::error::下载代码失败（已重试 5 次）"; exit 1; }
+          tar -xzf "$RUNNER_TEMP/src.tar.gz" --strip-components=1 -C "$SRC" && rm -f "$RUNNER_TEMP/src.tar.gz"
 
       # Node.js 24 预装在服务器上（DEV_DOCUMENT §8.9）；pnpm 由 corepack 按 package.json 的 packageManager 从 npm 下载。
       # 根目录脚本内部还会调用 pnpm，所以把 corepack 的 pnpm 放进本任务的 PATH（不需要服务器 root 权限）
@@ -240,9 +248,17 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           rm -rf "$SRC" && mkdir -p "$SRC"
-          curl -fsSL --retry 3 --max-time 120 \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/tarball/main" | tar -xz --strip-components=1 -C "$SRC"
+          # 腾讯云到 GitHub 的下载偶尔中途断（curl | tar 时 curl 的 --retry 不生效），先下到文件、校验完整再解压，最多试 5 次
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 \
+                 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                 -o "$RUNNER_TEMP/src.tar.gz" "https://api.github.com/repos/$REPO/tarball/main" \
+               && gzip -t "$RUNNER_TEMP/src.tar.gz"; then ok=1; break; fi
+            echo "第 $i 次下载代码失败，20 秒后重试"; sleep 20
+          done
+          [ "$ok" = 1 ] || { echo "::error::下载代码失败（已重试 5 次）"; exit 1; }
+          tar -xzf "$RUNNER_TEMP/src.tar.gz" --strip-components=1 -C "$SRC" && rm -f "$RUNNER_TEMP/src.tar.gz"
 
       - name: 准备 pnpm
         run: |
