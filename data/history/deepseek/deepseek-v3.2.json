@@ -94,6 +94,13 @@
         "cacheRead": 0.13,
         "cacheWrite": null,
         "effectiveDate": "2026-10-31"
+      },
+      {
+        "input": 0.259,
+        "output": 0.8,
+        "cacheRead": 0.14,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "sambanova:deepseek/deepseek-v3.2": [

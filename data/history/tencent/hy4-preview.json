@@ -65,6 +65,13 @@
         "cacheRead": 0.0378,
         "cacheWrite": null,
         "effectiveDate": "2026-12-03"
+      },
+      {
+        "input": 0.834,
+        "output": 2.501,
+        "cacheRead": 0.042,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-04"
       }
     ],
     "siliconflow-cn:tencent/hy4-preview": [
