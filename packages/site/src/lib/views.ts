@@ -5,6 +5,7 @@ import type { ChangeEvent, ChangeField, MediaUnit } from "@aipb/shared";
 import type { CalcOffering } from "./calculator";
 import type { ChartOffering } from "./chart";
 import { t } from "./i18n";
+import { mediaKindOfUnit, mediaSearchHref } from "./media";
 import { formatMediaPrice, formatPct } from "./shared-client";
 import type { Locale } from "./locale";
 import { platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
@@ -29,6 +30,10 @@ export interface EventView {
   readonly detectedAt: string;
   readonly confirmedFromQuarantine: boolean;
   readonly current: { readonly input: number | null; readonly output: number | null } | null;
+  /** 视频/图像事件：计价单位（价格按秒 / 按张显示） */
+  readonly unit?: MediaUnit;
+  /** 视频/图像没有详情页，链接到价格榜对应标签并带上关键字 */
+  readonly href?: string;
 }
 
 /** 「按 1 USD = 7.10 CNY 换算（2026-10-18）」 */
@@ -90,6 +95,26 @@ export function toEventView(model: SiteModel, event: ChangeEvent, locale: Locale
       event.type === "new_model" && offering
         ? { input: offering.input, output: offering.output }
         : null,
+  };
+}
+
+/** 视频/图像事件 → EventView（首页今日变动用） */
+export function toMediaEventView(
+  model: SiteModel,
+  event: ChangeEvent,
+  locale: Locale,
+  base: string,
+): EventView {
+  const unit = model.media.units.get(event.offeringId) ?? "per_second";
+  const offering = model.media.offerings.find((o) => o.id === event.offeringId);
+  return {
+    ...toEventView(model, event, locale),
+    current:
+      event.type === "new_model" && offering
+        ? { input: offering.input, output: offering.output }
+        : null,
+    unit,
+    href: mediaSearchHref(base, locale, event.displayName, mediaKindOfUnit(unit)),
   };
 }
 
