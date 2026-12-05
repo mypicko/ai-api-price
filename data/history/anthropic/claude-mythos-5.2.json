@@ -28,6 +28,15 @@
         "effectiveDate": "2026-11-11"
       }
     ],
+    "openrouter:anthropic/claude-mythos-5.2": [
+      {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.2,
+        "cacheWrite": 10,
+        "effectiveDate": "2026-12-05"
+      }
+    ],
     "vertex:anthropic/claude-mythos-5.2": [
       {
         "input": 8,

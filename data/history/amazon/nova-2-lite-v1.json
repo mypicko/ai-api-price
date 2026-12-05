@@ -8,6 +8,13 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.33,
+        "output": 2.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-05"
       }
     ],
     "openrouter:amazon/nova-2-lite-v1": [
@@ -17,6 +24,13 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 0.33,
+        "output": 2.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-05"
       }
     ]
   }
