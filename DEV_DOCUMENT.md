@@ -1403,3 +1403,17 @@ curl -s ifconfig.me
 - **接口**：`/api/v1/cn-vs-intl.json`（`cnIntlPayload`），价格换算成人民币；结构定义在 `shared/src/cn-intl.ts`（`CnIntlPayloadSchema`），网站和 pipeline 共用。
 - **公众号专题**：`pnpm pipeline wechat:topic cn-intl [--preview] [--from <文件>]`（`notify/wechat-topic.ts`）读线上国内站的接口（`--from` 改读本地 `packages/site/dist/api/v1/cn-vs-intl.json`）生成文章：概览统计 → 国内买更便宜（前 8）→ 国内反而更贵（前 5）→ 官方价国内外基本一致；阅读原文指向 `/cn-vs-intl/`。存草稿要在腾讯云运行器上：手动运行 `wechat-topic` 工作流（`gh workflow run wechat-topic`），不进每日任务。
 - **测试**：`site/tests/cn-intl.test.ts`、`theme-script.test.ts`（sitemap）、e2e「国内外对比页」和 `cn-vs-intl.json` 校验；`pipeline/tests/notify/wechat-topic.test.ts`、`workflows.test.ts`。
+
+### 3.33 场景榜单（1.5）
+
+- **页面**：入口 `/best/`（每个场景显示前 3 名），场景页 `/best/chinese/`（国产大模型）、`/best/long-context/`（百万上下文）、`/best/vision/`（能看图）、`/best/coding/`（编程专用）、`/best/free/`（免费可用），英文版在 `/en/best/…`。导航「榜单」，全部加入 sitemap（百度推送的轮换会自动带上）。`views/BestHubView.astro`、`views/BestView.astro`，构建时渲染，不增加前端 JS；页面底部互相链接。
+- **目的**：接住「最便宜的编程大模型」「免费大模型 API」「国产大模型价格」这类长尾搜索，也可作公众号专题素材。
+- **口径**（`lib/scenarios.ts`）：
+  - 场景条件：国产 = 厂商 `region: cn`；百万上下文 = 上下文 ≥ 1,000,000；能看图 = modalities 含 image；编程 = 模型名含 coder / codex / codestral / devstral / `-code`（数据里没有能力标签，只能按名称）；免费 = 至少一个在售平台免费。
+  - 只收有官方报价（official / official-cn）的模型；排除 LoRA、base、OCR、翻译（含混元 mt）、分析、向量、重排、语音、音乐 / 图像生成（lyria、imagen）、审核和 3B 及以下模型。
+  - 每个模型取各平台中最便宜的在售报价（混合价 3:1、USD 比较），不含免费、过期（stale）和相对同模型其它平台异常低的价格（V9 的 `lowOutlierFields`）；同价时官方优先。
+  - 日期快照版、`-latest` / `-preview` 与主版本合并（`baseSlug`），只留最便宜的一个；每榜最多 20 条（`SCENARIO_LIMIT`）。
+  - 免费榜排序：官方免费在前 → 免费平台数多 → 上下文长。
+- **新增场景**：在 `SCENARIOS` 加一项（`id`、`path`、`msg`、`match`），并在 zh.json / en.json 加 `best.<msg>.title|short|lead`（测试会检查文案齐全）。
+- **2026-12-05 实测**：国产 20、百万上下文 20、能看图 20、编程 11、免费 17 条；「推理模型」场景因名称识别不准暂不做。
+- **测试**：`site/tests/scenarios.test.ts`、`theme-script.test.ts`（sitemap）、e2e「场景榜单」。

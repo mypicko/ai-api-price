@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import BestView from "../../../views/BestView.astro";
+import { SCENARIOS, type Scenario } from "../../../lib/scenarios";
+
+export const getStaticPaths = (() => SCENARIOS.map((scenario) => ({ params: { scenario: scenario.id }, props: { scenario } }))) satisfies GetStaticPaths;
+
+interface Props {
+  scenario: Scenario;
+}
+
+const { scenario } = Astro.props;
+---
+
+<BestView locale="en" scenario={scenario} />

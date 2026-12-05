@@ -1,0 +1,98 @@
+---
+/**
+ * 场景榜单（DEV §3.33）：/best/<场景>/。构建时渲染的静态表格，不增加前端 JS；
+ * 价格按当前选择的币种显示（GapPrices，USD/CNY 各渲染一份）。
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GapPrices from "../components/GapPrices.astro";
+import { t, type MessageKey } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { SCENARIOS, scenarioRows, type Scenario } from "../lib/scenarios";
+import { formatTokens } from "../lib/shared-client";
+import { getSiteModel } from "../lib/site-data";
+import { platformName, vendorName } from "../lib/site-model";
+import { modelPath, pageHref } from "../lib/url";
+import { fxNote } from "../lib/views";
+
+interface Props {
+  locale: Locale;
+  scenario: Scenario;
+}
+
+const { locale, scenario } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const rows = scenarioRows(model, scenario.id);
+const note = fxNote(model, locale);
+const isFree = scenario.id === "free";
+const key = (suffix: string) => `best.${scenario.msg}.${suffix}` as MessageKey;
+const title = t(locale, key("title"));
+const lead = t(locale, key("lead"));
+const others = SCENARIOS.filter((s) => s.id !== scenario.id);
+---
+
+<BaseLayout locale={locale} path={scenario.path} title={title} description={lead}>
+  <div class="flex flex-col gap-6" data-testid="best" data-scenario={scenario.id}>
+    <header class="flex flex-col gap-2">
+      <a class="text-small text-text-muted hover:text-accent hover:underline" href={pageHref(base, locale, "best/")}>{t(locale, "best.hubTitle")}</a>
+      <h1 class="text-h1">{title}</h1>
+      <p class="max-w-2xl text-text-muted">{lead}</p>
+      <p class="text-small text-text-muted tabular">{t(locale, "best.updated", { date: model.dataDate })}</p>
+    </header>
+
+    {
+      rows.length === 0 ? (
+        <p class="text-text-muted">{t(locale, "best.empty")}</p>
+      ) : (
+        <div class="overflow-x-auto rounded-lg border border-border">
+          <table class="w-full border-collapse text-table" data-testid="best-table">
+            <caption class="sr-only">{title}</caption>
+            <thead class="bg-surface text-small text-text-muted">
+              <tr>
+                <th scope="col" class="w-12 px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "best.colRank")}</th>
+                <th scope="col" class="px-3 py-2 text-left font-semibold">{t(locale, "best.colModel")}</th>
+                <th scope="col" class="px-3 py-2 text-left font-semibold whitespace-nowrap">{t(locale, "best.colPlatform")}</th>
+                <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "best.colPrice")}</th>
+                <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "best.colContext")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr class="border-t border-border" data-testid="best-row">
+                  <td class={`px-3 py-2 text-right font-bold tabular ${i < 3 ? "text-accent" : "text-text-muted"}`}>{i + 1}</td>
+                  <td class="min-w-40 px-3 py-2">
+                    <a class="font-medium hover:text-accent hover:underline" href={pageHref(base, locale, modelPath(r.info.slug))}>
+                      {r.info.displayName}
+                    </a>
+                    <div class="text-micro text-text-muted">
+                      {vendorName(model, r.info.vendor, locale)} · {t(locale, "best.platforms", { count: r.platformCount })}
+                    </div>
+                  </td>
+                  <td class="px-3 py-2 whitespace-nowrap">{platformName(model, r.best.platform, locale)}</td>
+                  <td class="px-3 py-2 text-right whitespace-nowrap">
+                    {isFree ? <span class="font-medium text-free">{t(locale, "best.freePrice")}</span> : <GapPrices locale={locale} offering={r.best} fxNote={note} />}
+                  </td>
+                  <td class="px-3 py-2 text-right whitespace-nowrap tabular">{r.info.contextWindow !== null ? formatTokens(r.info.contextWindow) : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <p class="text-small text-text-muted">{t(locale, isFree ? "best.freeBasis" : "best.basis")} {isFree ? "" : note}</p>
+
+    <nav aria-label={t(locale, "best.others")} class="flex flex-col gap-2">
+      <h2 class="text-h3">{t(locale, "best.others")}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {others.map((s) => (
+          <li>
+            <a class="inline-block rounded-md border border-border px-3 py-1.5 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, s.path)}>
+              {t(locale, `best.${s.msg}.short` as MessageKey)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>

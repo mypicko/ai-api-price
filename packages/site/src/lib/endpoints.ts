@@ -7,6 +7,7 @@ import { buildRss } from "./rss";
 import { getSiteModel } from "./site-data";
 import { t } from "./i18n";
 import { platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
+import { SCENARIOS } from "./scenarios";
 import { buildSitemap } from "./sitemap";
 import { absoluteUrl, joinBase, modelPath, normalizeBase, pageHref } from "./url";
 
@@ -70,7 +71,15 @@ export function rssResponse(locale: Locale, site: URL | undefined): Response {
 }
 
 /** media/ 已并入首页价格榜标签，只保留跳转页，不进 sitemap */
-export const STATIC_PAGES = ["", "calculator/", "changes/", "cn-vs-intl/", "about/"] as const;
+export const STATIC_PAGES = [
+  "",
+  "calculator/",
+  "changes/",
+  "cn-vs-intl/",
+  "best/",
+  ...SCENARIOS.map((s) => s.path),
+  "about/",
+] as const;
 
 export function sitemapPaths(model: SiteModel): readonly string[] {
   return [...STATIC_PAGES, ...model.models.map((m) => modelPath(m.slug))];

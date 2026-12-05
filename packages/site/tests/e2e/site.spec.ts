@@ -395,6 +395,30 @@ test.describe("其他页面", () => {
     await expect(page.locator("h1")).toContainText("China vs. overseas");
   });
 
+  test("场景榜单：导航进入入口页，进入国产榜按价格排序，免费榜显示免费，有英文版", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .getByRole("navigation", { name: "主导航" })
+      .getByRole("link", { name: "榜单" })
+      .click();
+    await expect(page).toHaveURL(/\/best\/$/);
+    await expect(page.getByTestId("best-card")).toHaveCount(5);
+    await page.getByRole("link", { name: "国产大模型", exact: true }).click();
+    await expect(page).toHaveURL(/\/best\/chinese\/$/);
+    await expect(page.locator("h1")).toContainText("国产大模型");
+    const rows = page.getByTestId("best-row");
+    expect(await rows.count()).toBeGreaterThan(3);
+    await expect(rows.first()).toContainText("1");
+    await rows.first().getByRole("link").click();
+    await expect(page).toHaveURL(/\/models\/[^/]+\/[^/]+\/$/);
+    await page.goto("/best/free/");
+    await expect(page.getByTestId("best-row").first()).toContainText("免费");
+    await page.goto("/en/best/long-context/");
+    await expect(page.locator("h1")).toContainText("million-token");
+  });
+
   test("单个模型的 RSS：详情页有订阅入口，订阅源只含该模型的变动", async ({ page, request }) => {
     await page.goto("/models/alibaba/qwen3-max/");
     const link = page.getByTestId("model-rss");

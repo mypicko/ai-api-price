@@ -1,0 +1,60 @@
+---
+/** 场景榜单入口（DEV §3.33）：/best/，每个场景显示前 3 名（输入 / 输出价跟随币种切换）和链接 */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GapPrices from "../components/GapPrices.astro";
+import { t, type MessageKey } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { SCENARIOS, scenarioRows } from "../lib/scenarios";
+import { getSiteModel } from "../lib/site-data";
+import { vendorName } from "../lib/site-model";
+import { modelPath, pageHref } from "../lib/url";
+import { fxNote } from "../lib/views";
+
+interface Props {
+  locale: Locale;
+}
+
+const PREVIEW = 3;
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const note = fxNote(model, locale);
+const cards = SCENARIOS.map((s) => ({ scenario: s, top: scenarioRows(model, s.id, PREVIEW) }));
+---
+
+<BaseLayout locale={locale} path="best/" title={t(locale, "best.hubTitle")} description={t(locale, "best.hubLead")}>
+  <div class="flex flex-col gap-6" data-testid="best-hub">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-h1">{t(locale, "best.hubTitle")}</h1>
+      <p class="max-w-2xl text-text-muted">{t(locale, "best.hubLead")}</p>
+    </header>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        cards.map(({ scenario, top }) => (
+          <section class="flex flex-col gap-3 rounded-lg border border-border p-4" data-testid="best-card">
+            <h2 class="text-h3">
+              <a class="hover:text-accent hover:underline" href={pageHref(base, locale, scenario.path)}>
+                {t(locale, `best.${scenario.msg}.short` as MessageKey)}
+              </a>
+            </h2>
+            <ol class="flex flex-col gap-1.5 text-small">
+              {top.map((r, i) => (
+                <li class="flex items-baseline justify-between gap-3">
+                  <a class="min-w-0 truncate hover:text-accent hover:underline" href={pageHref(base, locale, modelPath(r.info.slug))}>
+                    <span class="mr-1 font-bold text-text-muted tabular">{i + 1}</span>
+                    {r.info.displayName}
+                    <span class="text-text-muted"> · {vendorName(model, r.info.vendor, locale)}</span>
+                  </a>
+                  <span class="shrink-0 tabular text-text-muted">
+                    {scenario.id === "free" ? t(locale, "best.freePrice") : <GapPrices locale={locale} offering={r.best} fxNote={note} />}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <a class="mt-auto text-small text-accent hover:underline" href={pageHref(base, locale, scenario.path)}>{t(locale, "best.viewList")}</a>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
