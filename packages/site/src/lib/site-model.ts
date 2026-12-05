@@ -197,6 +197,18 @@ export function historyFor(model: SiteModel, slug: string): HistoryFile["series"
   return model.data.histories.get(slug)?.series ?? {};
 }
 
+/** 首页「今日变动」：文本和视频/图像事件合并，按时间倒序；isMedia 按对象判断来自哪条线 */
+export function homeEvents(model: SiteModel): {
+  readonly events: readonly ChangeEvent[];
+  readonly isMedia: (event: ChangeEvent) => boolean;
+} {
+  const media = new Set(model.media.events);
+  return {
+    events: sortEvents([...model.events, ...model.media.events]),
+    isMedia: (event) => media.has(event),
+  };
+}
+
 /** 最近 N 小时内的事件（不含只记录不推送的 context_change） */
 export function recentEvents(
   events: readonly ChangeEvent[],

@@ -3,9 +3,9 @@ import { EventItem } from "./EventItem";
 import { t } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
 import { getSiteModel } from "../lib/site-data";
-import { recentEvents } from "../lib/site-model";
+import { homeEvents, recentEvents } from "../lib/site-model";
 import { pageHref } from "../lib/url";
-import { toEventView } from "../lib/views";
+import { toEventView, toMediaEventView } from "../lib/views";
 
 interface Props {
   locale: Locale;
@@ -14,7 +14,10 @@ interface Props {
 const { locale } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const model = getSiteModel();
-const { items, total } = recentEvents(model.events, model.generatedAt);
+const home = homeEvents(model);
+const { items, total } = recentEvents(home.events, model.generatedAt);
+const view = (e: (typeof items)[number]) =>
+  home.isMedia(e) ? toMediaEventView(model, e, locale, base) : toEventView(model, e, locale);
 ---
 
 <section aria-labelledby="today-changes" class="flex flex-col gap-3" data-testid="today-changes">
@@ -33,7 +36,7 @@ const { items, total } = recentEvents(model.events, model.generatedAt);
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((event) => (
           <li>
-            <EventItem event={toEventView(model, event, locale)} locale={locale} base={base} variant="card" />
+            <EventItem event={view(event)} locale={locale} base={base} variant="card" />
           </li>
         ))}
       </ul>

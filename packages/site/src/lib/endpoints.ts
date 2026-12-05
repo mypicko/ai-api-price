@@ -6,7 +6,8 @@ import type { TableRow } from "./table";
 import { buildRss } from "./rss";
 import { getSiteModel } from "./site-data";
 import { t } from "./i18n";
-import { platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
+import { mediaKindOfUnit, mediaSearchHref } from "./media";
+import { homeEvents, platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
 import { SCENARIOS } from "./scenarios";
 import { buildSitemap } from "./sitemap";
 import { absoluteUrl, joinBase, modelPath, normalizeBase, pageHref } from "./url";
@@ -21,14 +22,23 @@ function currentBase(): string {
   return normalizeBase(import.meta.env?.BASE_URL ?? process.env["BASE_PATH"]);
 }
 
+/** 总订阅源：文本和视频/图像事件合并 */
 export function rssXml(model: SiteModel, locale: Locale, site: string, base: string): string {
-  return buildRss(model.events, {
+  const home = homeEvents(model);
+  const mediaById = new Map(model.media.offerings.map((o) => [o.id, o] as const));
+  return buildRss(home.events, {
     locale,
     site,
     base,
     generatedAt: model.generatedAt,
     platformName: (id) => platformName(model, id, locale),
-    currentPrices: (id) => model.offeringsById.get(id) ?? null,
+    currentPrices: (id) => model.offeringsById.get(id) ?? mediaById.get(id) ?? null,
+    media: (event) => {
+      if (!home.isMedia(event)) return null;
+      const unit = model.media.units.get(event.offeringId) ?? "per_second";
+      const path = mediaSearchHref(base, locale, event.displayName, mediaKindOfUnit(unit));
+      return { unit, path };
+    },
   });
 }
 

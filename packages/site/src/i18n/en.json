@@ -203,6 +203,7 @@
   "rss.description": "Daily-updated AI model API price changes",
   "rss.perMillion": "Per 1M tokens: {body}",
   "rss.new": "New: {name} ({platform}) input {input} / output {output}",
+  "rss.newMedia": "New: {name} ({platform}) {price}",
   "rss.removed": "Removed: {name} ({platform})",
   "rss.restored": "Restored: {name} ({platform})",
   "rss.price": "{name} ({platform}) {fields}",

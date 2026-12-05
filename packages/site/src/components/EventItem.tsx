@@ -13,7 +13,7 @@ import {
   t,
   type MessageKey,
 } from "../lib/i18n";
-import { formatPct, formatPrice, formatTokens } from "../lib/shared-client";
+import { formatMediaPrice, formatPct, formatPrice, formatTokens } from "../lib/shared-client";
 import { modelPath, pageHref } from "../lib/url";
 import { PctBadge, TypeBadge } from "./ChangeBadge";
 
@@ -25,10 +25,20 @@ function fieldText(
   event: EventView,
   locale: Locale,
 ): string {
-  return field.field === "contextWindow"
-    ? formatTokens(value)
-    : formatPrice(value, event.currency, { locale });
+  if (field.field === "contextWindow") return formatTokens(value);
+  if (!event.unit) return formatPrice(value, event.currency, { locale });
+  // 视频/图像：输入参考图总是按张计价
+  const unit = field.field === "input" ? "per_image" : event.unit;
+  return formatMediaPrice(value, event.currency, unit, { locale });
 }
+
+function fieldLabel(field: ChangeField["field"], event: EventView): MessageKey {
+  if (event.unit && (field === "input" || field === "output")) return `media.field.${field}`;
+  return `change.field.${field}` as MessageKey;
+}
+
+const INPUT: ChangeField = { field: "input", old: null, new: null, pct: null };
+const OUTPUT: ChangeField = { field: "output", old: null, new: null, pct: null };
 
 export function EventDetail({
   event,
@@ -40,10 +50,21 @@ export function EventDetail({
   if (event.type === "new_model" && event.current) {
     return (
       <span className="tabular text-text-muted">
-        {t(locale, "change.field.input")}{" "}
-        {formatPrice(event.current.input, event.currency, { locale })} ·{" "}
-        {t(locale, "change.field.output")}{" "}
-        {formatPrice(event.current.output, event.currency, { locale })}
+        {event.unit ? (
+          <>
+            {t(locale, fieldLabel("output", event))}{" "}
+            {fieldText(OUTPUT, event.current.output, event, locale)}
+            {event.current.input !== null &&
+              ` · ${t(locale, fieldLabel("input", event))} ${fieldText(INPUT, event.current.input, event, locale)}`}
+          </>
+        ) : (
+          <>
+            {t(locale, "change.field.input")}{" "}
+            {formatPrice(event.current.input, event.currency, { locale })} ·{" "}
+            {t(locale, "change.field.output")}{" "}
+            {formatPrice(event.current.output, event.currency, { locale })}
+          </>
+        )}
       </span>
     );
   }
@@ -52,9 +73,7 @@ export function EventDetail({
     <ul className="flex flex-col gap-1">
       {event.fields.map((f) => (
         <li key={f.field} className="flex flex-wrap items-center gap-x-2 gap-y-1 tabular">
-          <span className="text-text-muted">
-            {t(locale, `change.field.${f.field}` as MessageKey)}
-          </span>
+          <span className="text-text-muted">{t(locale, fieldLabel(f.field, event))}</span>
           <span>
             <span className="text-text-muted line-through decoration-text-faint">
               {fieldText(f, f.old, event, locale)}
@@ -92,7 +111,7 @@ export function EventItem({
   variant = "row",
   showDate = false,
 }: EventItemProps) {
-  const href = pageHref(base, locale, modelPath(event.modelSlug));
+  const href = event.href ?? pageHref(base, locale, modelPath(event.modelSlug));
   const time =
     variant === "card"
       ? formatShortDateTime(event.detectedAt, locale)
