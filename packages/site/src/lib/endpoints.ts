@@ -6,7 +6,7 @@ import type { TableRow } from "./table";
 import { buildRss } from "./rss";
 import { getSiteModel } from "./site-data";
 import { t } from "./i18n";
-import { mediaKindOfUnit, mediaSearchHref } from "./media";
+import { mediaEventHref } from "./media";
 import { homeEvents, platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
 import { SCENARIOS } from "./scenarios";
 import { buildSitemap } from "./sitemap";
@@ -36,8 +36,7 @@ export function rssXml(model: SiteModel, locale: Locale, site: string, base: str
     media: (event) => {
       if (!home.isMedia(event)) return null;
       const unit = model.media.units.get(event.offeringId) ?? "per_second";
-      const path = mediaSearchHref(base, locale, event.displayName, mediaKindOfUnit(unit));
-      return { unit, path };
+      return { unit, path: mediaEventHref(base, locale, event, unit) };
     },
   });
 }

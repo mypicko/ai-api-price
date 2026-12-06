@@ -1,6 +1,7 @@
 import type { ChangeEvent } from "@aipb/shared";
 import { describe, expect, it } from "vitest";
 import { rssXml } from "../src/lib/endpoints";
+import { mediaEventHref } from "../src/lib/media";
 import { rssDescription, rssTitle, type RssContext } from "../src/lib/rss";
 import { homeEvents, recentEvents } from "../src/lib/site-model";
 import { toEventView, toMediaEventView } from "../src/lib/views";
@@ -88,5 +89,27 @@ describe("RSS 包含视频/图像", () => {
     expect(xml).toContain("https://a.io/x/?kind=video&amp;q=MiniMax-H3");
     expect(xml).toContain("/秒");
     expect(xml).toContain("https://a.io/x/models/");
+  });
+});
+
+describe("已下架的视频/图像不在价格榜上", () => {
+  const removed: ChangeEvent = { ...mediaEvent, type: "removed", fields: [] };
+
+  it("链接到变动日志而不是空的搜索结果", () => {
+    expect(mediaEventHref("/x/", "zh", removed, "per_second")).toBe("/x/changes/");
+    expect(mediaEventHref("/x/", "en", removed, "per_image")).toBe("/x/en/changes/");
+    expect(mediaEventHref("/x/", "zh", mediaEvent, "per_second")).toBe(
+      "/x/?kind=video&q=MiniMax-H3",
+    );
+  });
+
+  it("首页卡片和 RSS 都用这个链接", () => {
+    const withRemoved = {
+      ...model,
+      media: { ...model.media, events: [...model.media.events, removed] },
+    };
+    expect(toMediaEventView(withRemoved, removed, "zh", "/x/").href).toBe("/x/changes/");
+    const xml = rssXml(withRemoved, "zh", "https://a.io", "/x/");
+    expect(xml).toContain("<link>https://a.io/x/changes/</link>");
   });
 });

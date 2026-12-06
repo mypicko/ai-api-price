@@ -4,6 +4,7 @@
  * 客户端组件也会用到排序/筛选，所以这里不能引入 zod。
  */
 import type {
+  ChangeEvent,
   Currency,
   HistoryFile,
   MediaKind,
@@ -321,4 +322,18 @@ export function mediaSearchHref(
   const params = new URLSearchParams({ kind });
   if (query.trim() !== "") params.set("q", query.trim());
   return `${pageHref(base, locale, "")}?${params.toString()}`;
+}
+
+/**
+ * 视频/图像变动事件的链接：已下架的报价不在价格榜上（搜索会是空结果），
+ * 所以链接到变动日志；其余链接到价格榜对应标签并带上展示名。
+ */
+export function mediaEventHref(
+  base: string,
+  locale: Locale,
+  event: { readonly type: ChangeEvent["type"]; readonly displayName: string },
+  unit: MediaUnit,
+): string {
+  if (event.type === "removed") return pageHref(base, locale, "changes/");
+  return mediaSearchHref(base, locale, event.displayName, mediaKindOfUnit(unit));
 }

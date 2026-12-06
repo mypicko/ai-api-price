@@ -592,7 +592,7 @@ curl -s https://alice.github.io/ai-api-price/api/v1/changes/2026-11.json
 
 - 格式：RSS 2.0
 - 内容：最近 100 条变动事件（不包括 `context_change`）
-- 视频/图像的变动也在里面（1.1）：价格带单位（`$0.08/秒`、`$0.04/张`），描述里不写「每百万 token」，`<link>` 指向价格榜对应标签并带上模型名（`?kind=video&q=…`）。单个模型的订阅源（`models/…/rss.xml`）只含文本模型
+- 视频/图像的变动也在里面（1.1）：价格带单位（`$0.08/秒`、`$0.04/张`），描述里不写「每百万 token」，`<link>` 指向价格榜对应标签并带上模型名（`?kind=video&q=…`）；已下架的报价不在价格榜上，`<link>` 改为指向变动日志 `changes/`。单个模型的订阅源（`models/…/rss.xml`）只含文本模型
 - 每条 `<item>` 对应一个 ChangeEvent
 
 ```xml
