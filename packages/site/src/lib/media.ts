@@ -306,6 +306,11 @@ export function searchMedia(
     );
 }
 
+/** per_second → video，per_image → image */
+export function mediaKindOfUnit(unit: MediaUnit): MediaKind {
+  return unit === "per_image" ? "image" : "video";
+}
+
 /** 价格榜上视频/图像标签的链接，带上关键字（价格榜默认是文本标签，所以 kind 总要写） */
 export function mediaSearchHref(
   base: string,

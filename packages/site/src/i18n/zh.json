@@ -203,6 +203,7 @@
   "rss.description": "每日自动更新的 AI 模型 API 价格变动",
   "rss.perMillion": "每百万 token：{body}",
   "rss.new": "新模型：{name}（{platform}）输入 {input} / 输出 {output}",
+  "rss.newMedia": "新模型：{name}（{platform}）{price}",
   "rss.removed": "已下架：{name}（{platform}）",
   "rss.restored": "重新上架：{name}（{platform}）",
   "rss.price": "{name}（{platform}）{fields}",
