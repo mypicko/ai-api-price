@@ -9,8 +9,8 @@
   "dependencies": {
     "@aipb/shared": "workspace:*",
     "cheerio": "^1.2.0",
-    "nodemailer": "^10.5.0",
-    "playwright": "^1.65.0",
+    "nodemailer": "^10.6.3",
+    "playwright": "^1.65.2",
     "yaml": "^2.8.0",
     "zod": "^4.6.0"
   },
