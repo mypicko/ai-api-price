@@ -115,6 +115,66 @@ describe("source/litellm 视频/图像", () => {
     );
   });
 
+  it("gpt-image-2.x 只有 token 价：按官方计算器换算成每张价，质量×尺寸作为档位", () => {
+    const tokenOnly = {
+      litellm_provider: "openai",
+      mode: "image_generation",
+      input_cost_per_token: 5e-6,
+      input_cost_per_image_token: 8e-6,
+      output_cost_per_image_token: 3e-5,
+      source: "https://developers.openai.com/api/docs/pricing",
+    };
+    const list = parseLitellmMedia(
+      {
+        "gpt-image-2.6-sunburst": tokenOnly,
+        "gpt-image-2-2026-04-21": { ...tokenOnly, deprecation_date: "2027-02-10" },
+        "gpt-image-1-mini": { ...tokenOnly, output_cost_per_image_token: 8e-6 }, // 旧型号不换算
+        "gpt-image-2.7-flare": tokenOnly, // 未知型号：公式可能不同，不猜
+        "gpt-image-2.5-flare": { ...tokenOnly, deprecation_date: "2026-01-01" }, // 已停用
+      },
+      options,
+    );
+    expect(list.map((o) => o.modelName)).toEqual([
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2-2026-04-21",
+    ]);
+    const sunburst = find(list, "openai", "gpt-image-2.6-sunburst");
+    expect(sunburst).toMatchObject({
+      media: { kind: "image", unit: "per_image" },
+      output: 0.01992,
+      input: null,
+      sourceUrl: "https://openai.example/pricing",
+    });
+    expect(sunburst?.tiers).toHaveLength(15);
+    expect(sunburst?.tiers).toContainEqual({ label: "medium 1024x1024", output: 0.04347 });
+    expect(sunburst?.notes).toMatch(/token/);
+    expect(RawMediaOfferingSchema.safeParse(sunburst).success).toBe(true);
+    const dated = find(list, "openai", "gpt-image-2-2026-04-21");
+    expect(dated?.tiers).toHaveLength(9);
+    expect(dated?.output).toBe(0.00474);
+  });
+
+  it("gpt-image-2.x 已有按张价时不再换算", () => {
+    const list = parseLitellmMedia(
+      {
+        "gpt-image-2": {
+          litellm_provider: "openai",
+          mode: "image_generation",
+          output_cost_per_image_token: 3e-5,
+        },
+        "low/1024-x-1024/gpt-image-2": {
+          litellm_provider: "openai",
+          mode: "image_generation",
+          input_cost_per_image: 0.006,
+        },
+      },
+      options,
+    );
+    expect(list).toHaveLength(1);
+    expect(list[0]?.output).toBe(0.006);
+    expect(list[0]?.notes).toBeUndefined();
+  });
+
   it("跳过不合法的条目", () => {
     const list = parseLitellmMedia(
       {
