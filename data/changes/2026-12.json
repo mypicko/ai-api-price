@@ -4506,6 +4506,38 @@
       "detectedAt": "2026-12-06T01:40:53Z"
     },
     {
+      "id": "2026-12-06-openrouter:alibaba/qwen3.5-9b-2",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.5-9b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-9b",
+      "displayName": "Qwen3.5-9B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.085,
+          "new": 0.083,
+          "pct": -0.02353
+        },
+        {
+          "field": "output",
+          "old": 0.125,
+          "new": 0.122,
+          "pct": -0.024
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0765,
+          "new": 0.075,
+          "pct": -0.01961
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-06T02:27:04Z"
+    },
+    {
       "id": "2026-12-06-openrouter:alibaba/qwen3.6-35b-a3b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
@@ -4536,6 +4568,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-06T01:40:53Z"
+    },
+    {
+      "id": "2026-12-06-openrouter:alibaba/qwen3.6-35b-a3b-2",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-35b-a3b",
+      "displayName": "Qwen3.6 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.116,
+          "new": 0.107,
+          "pct": -0.07759
+        },
+        {
+          "field": "output",
+          "old": 0.867,
+          "new": 0.805,
+          "pct": -0.07151
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.104,
+          "new": 0.097,
+          "pct": -0.06731
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-06T02:27:04Z"
     },
     {
       "id": "2026-12-06-openrouter:deepseek/deepseek-chat-1",
