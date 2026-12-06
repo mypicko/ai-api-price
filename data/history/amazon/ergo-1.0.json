@@ -17,6 +17,13 @@
         "cacheRead": 0.085,
         "cacheWrite": null,
         "effectiveDate": "2026-12-04"
+      },
+      {
+        "input": 0.595,
+        "output": 1.855,
+        "cacheRead": 0.0299999,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-06"
       }
     ],
     "openrouter:amazon/ergo-1.0": [

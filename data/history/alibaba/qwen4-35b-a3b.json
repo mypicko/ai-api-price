@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen4-35b-a3b",
   "series": {
+    "chutes:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.04,
+        "output": 0.25,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-06"
+      }
+    ],
     "official-cn:alibaba/qwen4-35b-a3b": [
       {
         "input": 0.4,

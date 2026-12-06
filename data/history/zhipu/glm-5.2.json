@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chutes:zhipu/glm-5.2": [
+      {
+        "input": 1.05,
+        "output": 3.35,
+        "cacheRead": 0.105,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-06"
+      }
+    ],
     "cloudflare:zhipu/glm-5.2": [
       {
         "input": 0.19,
