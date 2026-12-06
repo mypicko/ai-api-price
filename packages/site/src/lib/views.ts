@@ -5,7 +5,7 @@ import type { ChangeEvent, ChangeField, MediaUnit } from "@aipb/shared";
 import type { CalcOffering } from "./calculator";
 import type { ChartOffering } from "./chart";
 import { t } from "./i18n";
-import { mediaKindOfUnit, mediaSearchHref } from "./media";
+import { mediaEventHref } from "./media";
 import { formatMediaPrice, formatPct } from "./shared-client";
 import type { Locale } from "./locale";
 import { platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
@@ -114,7 +114,7 @@ export function toMediaEventView(
         ? { input: offering.input, output: offering.output }
         : null,
     unit,
-    href: mediaSearchHref(base, locale, event.displayName, mediaKindOfUnit(unit)),
+    href: mediaEventHref(base, locale, event, unit),
   };
 }
 
