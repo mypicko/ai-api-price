@@ -52,7 +52,7 @@
 - 用户注册登录、评论、收藏（纯静态站，没有后端）
 - 模型能力评测/跑分（只做价格，最多附上下文长度等基础参数）
 - 图片/语音/视频模型的复杂计费（第一版只做**文本 LLM 的 token 计费**；Embedding 作为 P2）
-  - **1.1 起**：视频（按秒）和图像（按张）生成模型单独收录，见 §3.13。仍然不做：语音、按 token 计价的图像输出、按分辨率 × 时长的组合计费、OpenRouter 的视频报价
+  - **1.1 起**：视频（按秒）和图像（按张）生成模型单独收录，见 §3.13。仍然不做：语音、按分辨率 × 时长的组合计费；按 token 计价的图像输出只换算 OpenAI 官方给出公式的 gpt-image-2.x（§3.13）
 - 实时价格（每天更新一次）
 
 ### 1.4 用户画像
@@ -525,7 +525,14 @@ alibaba/qwen-plus: [qwen-plus-latest, "通义千问-Plus"]
 | `image_generation` | `output_cost_per_image`；OpenAI/xAI 把单张生成价写在 `input_cost_per_image`                                        | `output_cost_per_image_<尺寸>`；OpenAI 的 `<quality>/<W>-x-<H>/<model>` 键合并成同一模型的档位 |
 
 - 只收厂商直连（`MEDIA_PROVIDERS`）：openai、gemini、xai、minimax、dashscope（阿里，北京价）、volcengine（字节）、black_forest_labs、stability、recraft、runwayml。排除 fal_ai / azure / bedrock / vertex 等转售方；Runway 只收自研的 `gen*` / `aleph*`
-- 只按 token 计价的图像模型（如 gpt-image-1 的基础条目）没有按张价格，不收；qwencloud / qwen_ai_platform 与 dashscope 重复，不收
+- 只按 token 计价的图像模型：**gpt-image-2 / 2.5（Flare、Sunburst）/ 2.6（Flare、Sunburst）**（含带日期的快照）在 LiteLLM 里只有 `output_cost_per_image_token`，按 OpenAI 官方「图像生成」指南里计算器的公式换算成每张价（`sources/openai-image-tokens.ts`，2026-12-06 从 developers.openai.com 的 `GptImageTokenCalculator` 组件取得公式；官方定价页只给每百万 token 单价）：
+  - 长边档数 `o` 按质量取：2.5/2.6 为 low 16、medium 24、high 48、xhigh 64、max 96；gpt-image-2 只有 low 16、medium 48、high 96
+  - 短边档数 `l = o / 宽高比`，四舍五入、正好 x.5 时取偶数；`tokens = ceil(o × l × (2e6 + 宽 × 高) / 4e6)`；gpt-image-2.6 再乘质量系数（low 4.2、medium 3.3，其余 1）并向上取整
+  - 每张价 = tokens × `output_cost_per_image_token`；档位 = 质量 × 指南推荐的三个尺寸（`1024x1024`、`1024x1536`、`1536x1024`），2.5/2.6 各 15 档、gpt-image-2 9 档；默认价同样取最低档
+  - 核对：官方页面默认显示 gpt-image-2.6 low 1024×1024 = 824 tokens（$0.02472），与实现一致；2026-12-06 实测各型号最高档 $0.21/张
+  - `notes` 注明「按官方计算器换算，不含文本和参考图输入 token」；`input` 为 null（参考图按 token 计费，不是按张）
+  - 合并后已有按张价格（基础条目或 `<quality>/<W>-x-<H>/` 变体）的不换算；公式只覆盖计算器列出的三个系列，其他按 token 计价的型号（gpt-image-1-mini、chatgpt-image-latest、将来的 2.7 等）仍不收，新系列上线后需对照计算器补进 `QUALITY_BASE`
+- qwencloud / qwen_ai_platform 与 dashscope 重复，不收
 - 证据链接：条目自带的 `source`（官方定价页）在厂商白名单内时优先使用，否则用 providers.yaml 的 `pricingUrl`，再否则用 LiteLLM 的 raw URL
 - 默认价 `output`：来源的默认档；只有质量/尺寸变体（没有默认档）时取最低档
 

@@ -5,7 +5,8 @@
  *   个别条目用 output_cost_per_video_per_second；input_cost_per_image = 每张输入参考图
  * - 图像：output_cost_per_image（+ output_cost_per_image_<尺寸>）；OpenAI / xAI 的条目把单张生成价
  *   写在 input_cost_per_image，并用 "<quality>/<W>-x-<H>/<model>" 的键表示不同质量和尺寸
- * - 只按 token 计价的图像模型（gpt-image-1 等）没有按张价格，跳过
+ * - 只按 token 计价的图像模型：gpt-image-2 / 2.5 / 2.6 按官方计算器公式把 output_cost_per_image_token
+ *   换算成「质量 × 尺寸」的每张价（openai-image-tokens.ts）；其余（gpt-image-1-mini 等）没有按张价格，跳过
  * - 只收厂商直连；Runway 只收自研的 gen* / aleph*（其余是转售的第三方模型）
  */
 import {
@@ -17,6 +18,7 @@ import {
 } from "@aipb/shared";
 import { z } from "zod";
 import { LITELLM_URL, isDeprecated, type LitellmParseOptions } from "./litellm-shared";
+import { GPT_IMAGE_TOKEN_NOTE, gptImageFamily, gptImageTiers } from "./openai-image-tokens";
 
 /** litellm_provider → vendorHint（与 providers.yaml 的 matchers 对应） */
 export const MEDIA_PROVIDERS: Readonly<Record<string, string>> = {
@@ -54,6 +56,7 @@ const EntrySchema = z
     output_cost_per_video_per_second: Cost.optional(),
     output_cost_per_image: Cost.optional(),
     input_cost_per_image: Cost.optional(),
+    output_cost_per_image_token: Cost.optional(),
     supported_modalities: z.array(z.string()).optional(),
     deprecation_date: z.string().optional(),
     source: z.string().optional(),
@@ -121,6 +124,9 @@ interface Group {
   readonly base: { output: number; input: number | null } | null;
   readonly tiers: readonly MediaTier[];
   readonly entry: Entry;
+  /** 只按 token 计价时的图像输出 token 单价（变体条目没有） */
+  readonly imageTokenCost: number | null;
+  readonly notes?: string;
 }
 
 function sortTiers(tiers: readonly MediaTier[]): MediaTier[] {
@@ -150,6 +156,7 @@ function toRaw(group: Group, options: LitellmMediaOptions): RawMediaOffering | n
     output: roundSig(output),
     modalities: group.entry.supported_modalities ?? ["text"],
     sourceUrl: evidenceUrl(group, options),
+    ...(group.notes === undefined ? {} : { notes: group.notes }),
   };
   // 只有一档且等于默认价时没有意义，不输出
   const meaningful = tiers.length > 1 || (tiers[0] !== undefined && tiers[0].output !== raw.output);
@@ -169,7 +176,10 @@ function accept(key: string, value: unknown, options: LitellmMediaOptions): Grou
   const base = basePrices(entry, mode.kind);
   const tiers = entryTiers(entry, mode.kind);
   if (variant === null) {
-    return { vendorHint, provider: entry.litellm_provider, modelName, mode, base, tiers, entry };
+    const imageTokenCost =
+      mode.kind === "image" ? (entry.output_cost_per_image_token ?? null) : null;
+    const common = { vendorHint, provider: entry.litellm_provider, modelName, mode };
+    return { ...common, base, tiers, entry, imageTokenCost };
   }
   const variantTiers = base ? [{ label: variant, output: roundSig(base.output) }] : [];
   return {
@@ -180,13 +190,30 @@ function accept(key: string, value: unknown, options: LitellmMediaOptions): Grou
     base: null,
     tiers: variantTiers,
     entry,
+    imageTokenCost: null,
   };
 }
 
 /** 同一模型的基础条目和质量/尺寸变体合并成一条；基础条目优先提供默认价 */
 function mergeGroups(a: Group, b: Group): Group {
   const primary = a.base ? a : b.base ? b : a;
-  return { ...primary, tiers: [...a.tiers, ...b.tiers] };
+  return {
+    ...primary,
+    tiers: [...a.tiers, ...b.tiers],
+    imageTokenCost: a.imageTokenCost ?? b.imageTokenCost,
+  };
+}
+
+/** 合并后仍没有按张价格的 gpt-image-2.x：按官方计算器公式从 token 单价换算出档位 */
+function withTokenTiers(group: Group): Group {
+  if (group.base !== null || group.tiers.length > 0 || group.imageTokenCost === null) return group;
+  const family = gptImageFamily(group.modelName);
+  if (family === null) return group;
+  return {
+    ...group,
+    tiers: gptImageTiers(family, group.imageTokenCost),
+    notes: GPT_IMAGE_TOKEN_NOTE,
+  };
 }
 
 export function parseLitellmMedia(
@@ -202,7 +229,7 @@ export function parseLitellmMedia(
     groups.set(id, existing ? mergeGroups(existing, group) : group);
   }
   return [...groups.values()].flatMap((g) => {
-    const raw = toRaw(g, options);
+    const raw = toRaw(withTokenTiers(g), options);
     return raw ? [raw] : [];
   });
 }
