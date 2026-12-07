@@ -1,5 +1,7 @@
 /**
- * 公众号日报的「看点」：从当天变动里挑出最值得说的几件事，用来写标题、摘要、开头的「今日看点」和封面。
+ * 公众号日报的「看点」：从当天变动里挑出最值得说的几件事，用来写标题、摘要、开头导语和封面。
+ * - 文案按人说话的口气写（「OpenAI 一口气上了 8 款图像模型，最便宜的档位 3.2 分一张」），
+ *   不用「生成价低至」「官方降价 50%：输出 ¥8.00 → ¥4.00」这类模板腔，正文不加粗
  * - 打分：官方视频/图像新模型 > 官方文本新模型 > 官方降价 > 官方视频/图像变价 > 官方涨价 > 官方下架
  *   > 第三方平台比官方便宜（只在降幅 ≥ 10% 且确实低于官方价时才算）
  * - 第三方平台的变动一律写明平台（「GLM 5.2 在 Chutes 降价 71%」），不让读者误以为是官方调价
@@ -50,7 +52,10 @@ export interface Highlight {
 }
 
 const KIND_LABEL: Readonly<Record<MediaKind, string>> = { image: "图像", video: "视频" };
-const strong = (text: string): string => `<strong>${escapeHtml(text)}</strong>`;
+const plain = escapeHtml;
+/** 正好一半时说「一半」，读起来更像人话 */
+const amountText = (e: ChangeEvent): string =>
+  Math.abs(maxPct(e) - 0.5) < 0.005 ? "一半" : ` ${pctText(e)}`;
 const pctText = (e: ChangeEvent): string => formatPct(maxPct(e)).replace(/^[+-]/, "");
 
 /** 名字里已经带厂商名（或其中一个词）时不再重复写：「DeepSeek V4」「月之暗面 Kimi」+「Kimi K3」 */
@@ -58,6 +63,12 @@ export function withVendor(vendor: string, name: string): string {
   const lower = name.toLowerCase();
   const words = vendor.split(/\s+/).filter((w) => w.length >= 2);
   return words.some((w) => lower.includes(w.toLowerCase())) ? name : `${vendor} ${name}`;
+}
+
+/** 中英文之间留空格、中文之间不留：「比智谱 GLM 官方」「比 DeepSeek 官方」 */
+export function cjkSpaced(word: string): string {
+  const latin = (ch: string | undefined): boolean => ch !== undefined && /[\x21-\x7e]/.test(ch);
+  return `${latin(word[0]) ? " " : ""}${word}${latin(word.at(-1)) ? " " : ""}`;
 }
 
 const unique = (list: readonly string[]): readonly string[] => [...new Set(list)];
@@ -83,19 +94,25 @@ function mediaNewHighlights(ev: DailyEvents, ctx: ArticleContext): readonly High
     const kind = KIND_LABEL[cheapest?.p.kind ?? "image"];
     const vendor = ctx.vendorName(first.vendor);
     const n = list.length;
-    const what = n > 1 ? `上线 ${n} 款${kind}模型` : `${first.displayName} 上线`;
-    const head = n > 1 ? `${vendor} ${what}` : withVendor(vendor, what);
-    const low = price ? `，低至 ${price}` : "";
+    const head =
+      n > 1
+        ? `${vendor} 一口气上了 ${n} 款${kind}模型`
+        : `${withVendor(vendor, first.displayName)} 上线`;
+    const low = price ? `，最便宜 ${price}` : "";
     const names = list.slice(0, 2).map((e) => e.displayName);
+    const line =
+      n > 1
+        ? `${plain(vendor)} 一口气上了 ${n} 款${kind}模型（${plain(names.join("、"))}${n > 2 ? " 这些" : ""}）${price ? `，最便宜的档位 ${price}` : ""}。`
+        : `${plain(vendor)} 上了新的${kind}模型 ${plain(first.displayName)}${price ? `，最便宜 ${price}` : ""}。`;
     return {
       score: 100 + n,
       titles: unique([
         `${head}${low}`,
         head,
-        n > 1 ? `${n} 款${kind}新模型上线` : `${first.displayName} 上线`,
-        `${kind}新模型上线`,
+        n > 1 ? `${vendor} 上了 ${n} 款${kind}模型` : `${first.displayName} 上线`,
+        n > 1 ? `${n} 款${kind}新模型上线` : `${kind}新模型上线`,
       ]),
-      line: `${strong(vendor)} 上线 ${n > 1 ? `${n} 款${kind}模型（${escapeHtml(names.join("、"))}${n > 2 ? " 等" : ""}）` : `${kind}模型 ${strong(first.displayName)}`}${price ? `，生成价低至 ${strong(price)}` : ""}。`,
+      line,
       short: `${head}${low}`,
     };
   });
@@ -107,8 +124,11 @@ function textNewHighlights(ev: DailyEvents, ctx: ArticleContext): readonly Highl
     const name = g.first.displayName;
     const price = ctx.priceOf(g.first.offeringId);
     const priceLine = price
-      ? `，官方价输入 ${strong(money(price.input, price.currency, ctx.usdCny))} / 输出 ${strong(money(price.output, price.currency, ctx.usdCny))}（每百万 tokens）`
+      ? `，官方价每百万 tokens 输入 ${money(price.input, price.currency, ctx.usdCny)}、输出 ${money(price.output, price.currency, ctx.usdCny)}`
       : "";
+    const full = withVendor(vendor, name);
+    const opening =
+      full === name ? `${plain(name)} 上线了` : `${plain(vendor)} 上了新模型 ${plain(name)}`;
     return {
       score: 95,
       titles: unique([
@@ -117,13 +137,13 @@ function textNewHighlights(ev: DailyEvents, ctx: ArticleContext): readonly Highl
         `${vendor} 新模型上线`,
         "新模型上线",
       ]),
-      line: `${strong(withVendor(vendor, name))} 上线${priceLine}。`,
+      line: `${opening}${priceLine}。`,
       short: `${withVendor(vendor, name)} 上线`,
     };
   });
 }
 
-/** 涨跌幅最大的那个价格字段，写成「输出 ¥8.00 → ¥4.00」 */
+/** 涨跌幅最大的那个价格字段，写成「输出从 8 元降到 4 元」 */
 function biggestField(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): string {
   const f = e.fields
     .filter((x) => x.field !== "contextWindow")
@@ -136,7 +156,8 @@ function biggestField(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): st
     unit
       ? mediaMoney(v, e.currency, f.field === "input" ? "per_image" : unit, ctx.usdCny)
       : money(v, e.currency, ctx.usdCny);
-  return `${label} ${fmt(f.old)} → ${strong(fmt(f.new))}`;
+  const verb = (f.pct ?? 0) < 0 ? "降到" : "涨到";
+  return `${label}从${cjkSpaced(fmt(f.old))}${verb}${cjkSpaced(fmt(f.new)).trimEnd()}`;
 }
 
 function officialChange(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): Highlight {
@@ -156,8 +177,8 @@ function officialChange(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): 
       `${vendor} ${act}`,
       `模型${act}`,
     ]),
-    line: `${strong(full)} 官方${act} ${pct}：${biggestField(e, ctx, unit)}。`,
-    short: `${full} 官方${act} ${pct}`,
+    line: `${plain(full)} 官方${act}${amountText(e)}，${biggestField(e, ctx, unit)}。`,
+    short: `${full} 官方${act}${amountText(e)}`,
   };
 }
 
@@ -177,7 +198,7 @@ function removedHighlight(ev: DailyEvents, ctx: ArticleContext): readonly Highli
     {
       score: 25,
       titles: unique([head, `${list.length} 个官方模型下架`]),
-      line: `官方下架 ${list.length} 个模型：${escapeHtml(names)}${list.length > 3 ? " 等" : ""}，还在用的记得换。`,
+      line: `官方下架了 ${plain(names)}${list.length > 3 ? ` 等 ${list.length} 个模型` : ""}，还在用的得换了。`,
       short: head,
     },
   ];
@@ -201,7 +222,7 @@ function cheaperThanOfficial(e: ChangeEvent, ctx: ArticleContext): Highlight | n
       `${e.displayName} 在 ${platform} 降价 ${pctText(e)}`,
       `${e.displayName} 第三方降价 ${pctText(e)}`,
     ]),
-    line: `${strong(e.displayName)} 在 ${escapeHtml(platform)} 降价 ${pctText(e)}，现在输入 ${strong(money(now.input, now.currency, ctx.usdCny))} / 输出 ${strong(money(now.output, now.currency, ctx.usdCny))}，比 ${escapeHtml(vendor)} 官方价便宜约 ${strong(`${saving}%`)}。`,
+    line: `${plain(e.displayName)} 在 ${plain(platform)} 降了 ${pctText(e)}，现在输入 ${money(now.input, now.currency, ctx.usdCny)}、输出 ${money(now.output, now.currency, ctx.usdCny)}，比${cjkSpaced(plain(vendor))}官方还便宜 ${saving}%。`,
     short: `${e.displayName} 在 ${platform} 比官方便宜 ${saving}%`,
   };
 }
@@ -230,12 +251,10 @@ export function buildTitle(date: string, top: Highlight | undefined): string {
   return truncate(titles.at(-1) ?? "", MAX_TITLE_LENGTH);
 }
 
-/** 摘要：前两条看点；放不下第二条时只写第一条，后面补上变动统计 */
-export function buildDigest(highlights: readonly Highlight[], counts: string): string {
+/** 摘要：前两条看点各一句；放不下第二条时只写第一条（不再堆「降价 3 · 涨价 3」这类统计） */
+export function buildDigest(highlights: readonly Highlight[]): string {
   const [a, b] = highlights;
-  if (!a) return truncate(counts, MAX_DIGEST_LENGTH);
-  const two = b ? `${a.short}；${b.short}` : a.short;
-  const text = two.length <= MAX_DIGEST_LENGTH ? two : a.short;
-  const withCounts = `${text}。${counts}`;
-  return truncate(withCounts.length <= MAX_DIGEST_LENGTH ? withCounts : text, MAX_DIGEST_LENGTH);
+  if (!a) return "今天的 AI 模型价格变动";
+  const two = b ? `${a.short}。${b.short}。` : `${a.short}。`;
+  return truncate(two.length <= MAX_DIGEST_LENGTH ? two : `${a.short}。`, MAX_DIGEST_LENGTH);
 }

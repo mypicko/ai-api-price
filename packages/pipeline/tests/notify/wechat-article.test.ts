@@ -75,10 +75,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
     // 名字里已经有厂商名中的「Kimi」，不再写成「月之暗面 Kimi Kimi K3.1 Pro」
     expect(article?.title).toBe("Kimi K3.1 Pro 上线｜AI 价格日报 10/31");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    // 放得下时后面补上各类数量
-    expect(article?.digest).toBe(
-      "Kimi K3.1 Pro 上线；DeepSeek V3 官方降价 50%。官方新模型 1 · 官方降价 1",
-    );
+    // 每件事一句话，不堆统计数字；正好一半时说「一半」
+    expect(article?.digest).toBe("Kimi K3.1 Pro 上线。DeepSeek V3 官方降价一半。");
     expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
   });
 
@@ -117,9 +115,9 @@ describe("buildWechatArticle：公众号日报文章", () => {
   it("正文：新模型补上当天价格，价格变动写出新旧价和涨跌幅，阅读原文指向网站", () => {
     const article = buildWechatArticle(report([event(), newKimi]), ctx);
     expect(article?.html).toContain("Kimi K3.1 Pro");
-    expect(article?.html).toContain("¥14.00");
-    expect(article?.html).toContain("¥8.00");
-    expect(article?.html).toContain("¥4.00");
+    expect(article?.html).toContain("14 元");
+    expect(article?.html).toContain("8 元");
+    expect(article?.html).toContain("4 元");
     expect(article?.html).toContain("-50%");
     // 公众号专用落地页：内容同 /changes/，路径单独统计公众号带来的访问
     expect(article?.contentSourceUrl).toBe("https://example.com/ai-api-price/changes/wechat/");
@@ -143,8 +141,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
     )?.html;
     if (!html) throw new Error("article");
     const biggest = `第三方${MAX_OTHER_ROWS + 1}号`;
-    expect(html.indexOf("官方降价")).toBeLessThan(html.indexOf("其他平台"));
-    expect(html.indexOf("其他平台")).toBeLessThan(html.indexOf(biggest));
+    expect(html.indexOf("官方降价")).toBeLessThan(html.indexOf(">第三方平台<"));
+    expect(html.indexOf(">第三方平台<")).toBeLessThan(html.indexOf(biggest));
     expect(html.indexOf(biggest)).toBeLessThan(html.indexOf(`第三方${MAX_OTHER_ROWS}号`));
     expect(html).toContain("Together AI");
     expect(html).not.toContain("第三方0号");
@@ -174,8 +172,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
     });
     const intro = article?.html.slice(0, article.html.indexOf("价格单位")) ?? "";
     // 混合价 (3×2+6)/4 = 3，官方 (3×4+16)/4 = 7，便宜 57%
-    expect(intro).toContain("在 Together AI 降价 71%");
-    expect(intro).toContain("官方价便宜约 <strong>57%</strong>");
+    expect(intro).toContain("在 Together AI 降了 71%");
+    expect(intro).toContain("比 zhipu 官方还便宜 57%");
     // 标题仍然用官方变动
     expect(article?.title).toContain("DeepSeek V3");
   });
@@ -202,10 +200,10 @@ describe("buildWechatArticle：公众号日报文章", () => {
       priceOf: () => ({ input: 2, output: 10, currency: "USD" }),
     });
     const html = article?.html ?? "";
-    const section = html.slice(html.indexOf("官方新模型"));
+    const section = html.slice(html.indexOf(">新模型<"));
     expect(section.match(/Kimi K3\.1 Pro/g)).toHaveLength(1);
     expect(section).toContain("官方、official-cn");
-    expect(section.match(/¥70\.00/g)).toHaveLength(1);
+    expect(section.match(/70 元/g)).toHaveLength(1);
   });
 
   it("同一个新模型各平台价格不同时，按价格分行并注明平台", () => {
@@ -223,12 +221,12 @@ describe("buildWechatArticle：公众号日报文章", () => {
             ? { input: 3, output: 12, currency: "USD" }
             : { input: 2, output: 10, currency: "USD" },
       })?.html ?? "";
-    const section = html.slice(html.indexOf("官方新模型"));
-    expect(section.indexOf("官方")).toBeLessThan(section.indexOf("¥70.00"));
-    expect(section.indexOf("official-cn")).toBeLessThan(section.indexOf("¥84.00"));
+    const section = html.slice(html.indexOf(">新模型<"));
+    expect(section.indexOf("官方")).toBeLessThan(section.indexOf("70 元"));
+    expect(section.indexOf("official-cn")).toBeLessThan(section.indexOf("84 元"));
   });
 
-  it("开头是「今日看点」：最多 3 条，下面列各类变动的数量", () => {
+  it("开头是两三句话的导语：后面几句用「另外」「还有」接上，不放编号、统计数字和加粗", () => {
     const drops = ["A", "B", "C", "D"].map((n, i) =>
       event({
         id: n,
@@ -238,19 +236,20 @@ describe("buildWechatArticle：公众号日报文章", () => {
       }),
     );
     const html = buildWechatArticle(report([...drops, newKimi]), ctx)?.html ?? "";
-    const intro = html.slice(0, html.indexOf("价格单位"));
+    const intro = html.slice(0, html.indexOf("文本模型的价格"));
     expect(intro).toContain("10 月 31 日");
-    expect(intro).toContain("今日看点");
-    expect(intro.match(/官方降价 \d+%/g)).toHaveLength(2);
-    expect(intro).toContain("Kimi K3.1 Pro");
-    expect(intro).toContain("官方新模型 1 · 官方降价 4");
+    expect(intro).not.toContain("今日看点");
+    expect(intro).toContain("Kimi K3.1 Pro 上线了，官方价每百万 tokens 输入 14 元、输出 70 元。");
+    expect(intro).toContain("另外，DeepSeek 模型D 官方降价 40%，输出从 10 元降到 6 元。");
+    expect(intro).toContain("还有，DeepSeek 模型C 官方降价 30%");
+    expect(intro).not.toMatch(/<strong>|官方降价 \d+ ·/);
   });
 
   it("价格一律按人民币显示：美元价按汇率换算，开头注明汇率", () => {
     const html = buildWechatArticle(report([event(), newKimi]), ctx)?.html ?? "";
     expect(html).not.toContain("$");
-    expect(html).toContain("¥14.00");
-    expect(html).toContain("¥70.00");
+    expect(html).toContain("14 元");
+    expect(html).toContain("70 元");
     expect(html).toContain("1 美元 ≈ 7.00 元");
   });
 
@@ -260,8 +259,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
       fields: [{ field: "input", old: 1, new: 0.5, pct: -0.5 }],
     });
     const html = buildWechatArticle(report([usd]), ctx)?.html ?? "";
-    expect(html).toContain("¥7.00");
-    expect(html).toContain("¥3.50");
+    expect(html).toContain("7 元");
+    expect(html).toContain("3.5 元");
     expect(html).toContain("-50%");
   });
 

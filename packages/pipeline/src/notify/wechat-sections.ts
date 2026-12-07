@@ -22,42 +22,38 @@ import {
 
 export const MAX_OTHER_ROWS = 10;
 export const MAX_MEDIA_CARDS = 6;
-const KIND_LABEL = { image: "图像", video: "视频" } as const;
-
-export interface Stat {
-  readonly label: string;
-  readonly count: number;
-}
 
 const chip = (text: string, color: string, bg: string): string =>
   `<span style="display:inline-block;margin:0 6px 6px 0;padding:2px 8px;border-radius:4px;font-size:13px;line-height:1.6;color:${color};background:${bg};">${escapeHtml(text)}</span>`;
 
+/** 后面几句看点前面加的连接词，读起来像一段话，而不是编号清单 */
+const CONNECTORS = ["", "另外，", "还有，"] as const;
+
+/** 开头导语：日期一行 + 两三句话说今天最值得知道的事；不用「今日看点」框、编号和统计数字 */
 export function intro(
   date: string,
   highlights: readonly Highlight[],
-  stats: readonly Stat[],
   usdCny: number | null,
 ): string {
   const [, month = "", day = ""] = date.split("-");
   const lines = highlights
     .map(
       (h, i) =>
-        `<p style="margin:${i === 0 ? 0 : 10}px 0 0;font-size:15px;line-height:1.7;color:${COLOR.text};"><span style="display:inline-block;width:20px;height:20px;margin-right:6px;border-radius:10px;background:${COLOR.new};color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700;">${i + 1}</span>${h.line}</p>`,
+        `<p style="margin:${i === 0 ? 10 : 8}px 0 0;font-size:16px;line-height:1.8;color:${COLOR.text};">${CONNECTORS[i] ?? ""}${h.line}</p>`,
     )
     .join("");
-  const counts = stats
-    .filter((s) => s.count > 0)
-    .map((s) => `${s.label} ${s.count}`)
-    .join(" · ");
-  return `<section style="background:linear-gradient(135deg,#eef4ff 0%,#f8faff 100%);border-radius:12px;padding:16px;"><p style="margin:0;font-size:12px;letter-spacing:1px;color:${COLOR.new};font-weight:600;">AI 模型 API 价格日报 · ${Number(month)} 月 ${Number(day)} 日</p><p style="margin:4px 0 12px;font-size:20px;font-weight:700;color:${COLOR.text};">今日看点</p>${lines}<p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${escapeHtml(counts)}</p></section><p style="margin:10px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(usdCny)}</p>`;
+  return `<p style="margin:0;font-size:13px;color:${COLOR.muted};">${Number(month)} 月 ${Number(day)} 日 · AI 模型 API 价格日报</p>${lines}<p style="margin:10px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(usdCny)}</p>`;
 }
 
 function mediaPriceLine(p: MediaPrice | null, usdCny: number | null): string {
   if (!p) return muted("价格见网站");
-  const main = `${muted("生成")} <strong>${mediaMoney(p.output, p.currency, p.unit, usdCny)}</strong>`;
+  const main = `${muted("默认")} ${mediaMoney(p.output, p.currency, p.unit, usdCny)}`;
   if (!p.range) return main;
   const [lo, hi] = p.range;
-  return `${main}&nbsp;&nbsp;${muted(`按画质 / 尺寸 ${mediaMoney(lo, p.currency, p.unit, usdCny)} ~ ${mediaMoney(hi, p.currency, p.unit, usdCny)}`)}`;
+  const top = `，画质越高、尺寸越大越贵，最贵 ${mediaMoney(hi, p.currency, p.unit, usdCny)}`;
+  // 默认档就是最低档时不再重复写最低价
+  const bottom = lo === p.output ? "" : `，最便宜 ${mediaMoney(lo, p.currency, p.unit, usdCny)}`;
+  return `${main}${muted(`${bottom}${top}`)}`;
 }
 
 /** 同一厂商、同价的视频/图像新模型合成一张卡（一个系列常常一次上好几个） */
@@ -74,8 +70,7 @@ function mediaNewCards(events: readonly ChangeEvent[], ctx: ArticleContext): rea
     const meta = `${ctx.vendorName(first.vendor)} · ${ctx.platformName(first.platform)}`;
     if (list.length === 1)
       return card(first.displayName, meta, [mediaPriceLine(price, ctx.usdCny)]);
-    const kind = KIND_LABEL[price?.kind ?? "image"];
-    return card(`${list.length} 款${kind}模型，同价`, meta, [
+    return card(`${first.displayName} 等 ${list.length} 款`, meta, [
       mediaPriceLine(price, ctx.usdCny),
       list.map((e) => chip(e.displayName, COLOR.text, "#fff")).join(""),
     ]);
@@ -147,5 +142,5 @@ export function othersSection(events: readonly ChangeEvent[], ctx: ArticleContex
       );
     });
   const rows = [...changed, ...added];
-  return `<p style="margin:0 0 4px;font-size:12px;line-height:1.6;color:${COLOR.muted};">第三方转售平台的报价，和厂商官方价无关；价格为变动后的现价。</p><section>${rows.slice(0, MAX_OTHER_ROWS).join("")}</section>${moreNote(rows.length - MAX_OTHER_ROWS, "条")}`;
+  return `<p style="margin:0 0 4px;font-size:12px;line-height:1.6;color:${COLOR.muted};">这些是转售平台自己的价格，不是厂商官方调价。</p><section>${rows.slice(0, MAX_OTHER_ROWS).join("")}</section>${moreNote(rows.length - MAX_OTHER_ROWS, "条")}`;
 }
