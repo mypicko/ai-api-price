@@ -91,7 +91,7 @@ describe("公众号推送渠道（只存草稿）", () => {
     expect(uploaded).toEqual(["UPLOADED-THUMB"]);
     expect(drafts).toEqual([
       expect.objectContaining({
-        title: "AI 价格日报 10/31｜DeepSeek V3 降价 50%",
+        title: "DeepSeek V3 降价 50%｜AI 价格日报 10/31",
         author: "AI序言",
         thumbMediaId: "UPLOADED-THUMB",
         contentSourceUrl: "https://example.com/board/changes/wechat/",
@@ -110,6 +110,44 @@ describe("公众号推送渠道（只存草稿）", () => {
       },
     });
     await notifier.send(report([drop]));
+    expect(uploads).toEqual([]);
+    expect(drafts[0]?.thumbMediaId).toBe("FIXED");
+  });
+
+  it("日报按看点生成当天封面并上传，优先于固定封面", async () => {
+    const { api, drafts, uploads } = fakeApi();
+    const covers: string[] = [];
+    const notifier = createWechatNotifier({
+      config: { ...config, thumbMediaId: "FIXED" },
+      api,
+      loadContext: async () => ctx,
+      fetchCover: async () => new Uint8Array([1]),
+      renderCover: async (cover) => {
+        covers.push(cover.headline);
+        return new Uint8Array([9]);
+      },
+    });
+    await notifier.send(report([drop]));
+    expect(covers).toEqual(["DeepSeek V3 官方降价 50%"]);
+    expect(uploads).toEqual(["cover-daily.png"]);
+    expect(drafts[0]?.thumbMediaId).toBe("UPLOADED-THUMB");
+  });
+
+  it("当天封面生成失败时提示并退回固定封面，草稿照常保存", async () => {
+    const { api, drafts, uploads } = fakeApi();
+    const failures: unknown[] = [];
+    const notifier = createWechatNotifier({
+      config: { ...config, thumbMediaId: "FIXED" },
+      api,
+      loadContext: async () => ctx,
+      fetchCover: async () => new Uint8Array([1]),
+      renderCover: async () => {
+        throw new Error("字体缺失");
+      },
+      onCoverFailed: (e) => failures.push(e),
+    });
+    await notifier.send(report([drop]));
+    expect(failures).toHaveLength(1);
     expect(uploads).toEqual([]);
     expect(drafts[0]?.thumbMediaId).toBe("FIXED");
   });

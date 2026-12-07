@@ -8,9 +8,11 @@
   },
   "dependencies": {
     "@aipb/shared": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
     "cheerio": "^1.2.0",
     "nodemailer": "^10.5.0",
     "playwright": "^1.65.0",
+    "satori": "^0.63.2",
     "yaml": "^2.8.0",
     "zod": "^4.6.0"
   },

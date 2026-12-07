@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildWechatArticle,
   MAX_DIGEST_LENGTH,
-  MAX_ROWS_PER_SECTION,
   MAX_TITLE_LENGTH,
   type ArticleContext,
 } from "../../src/notify/wechat-article";
 import type { DailyReport } from "../../src/notify/types";
+import { MAX_OTHER_ROWS } from "../../src/notify/wechat-sections";
 import { NOW_ISO } from "../helpers";
 
 function event(overrides: Partial<ChangeEvent> = {}): ChangeEvent {
@@ -70,47 +70,47 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(buildWechatArticle(report(noise), ctx)).toBeNull();
   });
 
-  it("标题优先用官方新模型，不超过长度上限；摘要带变动统计", () => {
+  it("标题看点在前、日期在后，优先用官方新模型；摘要写看点", () => {
     const article = buildWechatArticle(report([event(), newKimi]), ctx);
-    expect(article?.title).toBe("AI 价格日报 10/31｜Kimi K3.1 Pro 上线");
+    // 名字里已经有厂商名中的「Kimi」，不再写成「月之暗面 Kimi Kimi K3.1 Pro」
+    expect(article?.title).toBe("Kimi K3.1 Pro 上线｜AI 价格日报 10/31");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    expect(article?.digest).toContain("降价 1");
-    expect(article?.digest).toContain("新模型 1");
+    // 放得下时后面补上各类数量
+    expect(article?.digest).toBe(
+      "Kimi K3.1 Pro 上线；DeepSeek V3 官方降价 50%。官方新模型 1 · 官方降价 1",
+    );
     expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
   });
 
   it("没有新模型时标题用降幅最大的官方降价", () => {
     const article = buildWechatArticle(report([event()]), ctx);
-    expect(article?.title).toBe("AI 价格日报 10/31｜DeepSeek V3 降价 50%");
+    expect(article?.title).toBe("DeepSeek V3 降价 50%｜AI 价格日报 10/31");
   });
 
-  it("标题太长时先去掉涨跌幅，不在数字中间截断", () => {
-    // 前缀 15 字 + 名字 13 字 + 「 降价 50%」7 字 = 35 > 32；去掉涨跌幅后 31 字放得下
-    const long = event({ displayName: "GPT-5.6 Lunas" });
+  it("标题放不下时先缩短、去掉日期后缀，再去掉涨跌幅，不把名字截成半截", () => {
+    // 带厂商名的写法 35 字放不下，换成不带厂商名的，日期后缀也放不下就去掉
+    const mid = event({ displayName: "GPT-5.6 Lunas Ultra" });
+    expect(buildWechatArticle(report([mid]), ctx)?.title).toBe("GPT-5.6 Lunas Ultra 降价 50%");
+    const long = event({ displayName: "deepseek-reasoner-ultra-2026" });
     const title = buildWechatArticle(report([long]), ctx)?.title ?? "";
-    expect(title).toBe("AI 价格日报 10/31｜GPT-5.6 Lunas 降价");
+    expect(title).toBe("deepseek-reasoner-ultra-2026 降价");
     expect(title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
   });
 
-  it("名字怎么都放不下时改用厂商名，不把名字截成半截", () => {
-    const longNew = { ...newKimi, displayName: "north-mini-code-1.0", vendor: "deepseek" };
-    expect(buildWechatArticle(report([longNew]), ctx)?.title).toBe(
-      "AI 价格日报 10/31｜DeepSeek 新模型上线",
-    );
-    const longDrop = event({ displayName: "deepseek-reasoner-ultra-2026" });
+  it("名字怎么都放不下时改用厂商名", () => {
+    const longDrop = event({ displayName: "deepseek-reasoner-ultra-max-2026-12-01" });
     expect(buildWechatArticle(report([longDrop]), ctx)?.title).toBe(
-      "AI 价格日报 10/31｜DeepSeek 降价 50%",
+      "DeepSeek 降价 50%｜AI 价格日报 10/31",
     );
   });
 
   it("厂商名也放不下时用通用说法", () => {
-    const longVendor = {
-      ...newKimi,
-      displayName: "north-mini-code-1.0",
-      vendor: "a-very-long-vendor-name-inc",
-    };
+    const longVendor = event({
+      displayName: "north-mini-code-1.0-ultra-max-2026",
+      vendor: "a-very-long-vendor-name-incorporated",
+    });
     const title = buildWechatArticle(report([longVendor]), ctx)?.title ?? "";
-    expect(title).toBe("AI 价格日报 10/31｜新模型上线");
+    expect(title).toBe("模型降价｜AI 价格日报 10/31");
     expect(title).not.toContain("…");
   });
 
@@ -127,8 +127,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(article?.html).not.toMatch(/<script|<a\s/i);
   });
 
-  it("官方排在第三方前面，同类按涨跌幅绝对值降序，超出上限的写「另有 N 条」", () => {
-    const many = Array.from({ length: MAX_ROWS_PER_SECTION + 2 }, (_, i) =>
+  it("第三方平台的变动放在「其他平台」里一行一条，按幅度排序，超出上限的写「另有 N 条」", () => {
+    const many = Array.from({ length: MAX_OTHER_ROWS + 2 }, (_, i) =>
       event({
         id: `e${i}`,
         offeringId: `together:x/m${i}`,
@@ -142,12 +142,42 @@ describe("buildWechatArticle：公众号日报文章", () => {
       ctx,
     )?.html;
     if (!html) throw new Error("article");
-    const biggest = `第三方${MAX_ROWS_PER_SECTION + 1}号`;
-    expect(html.indexOf("官方模型")).toBeLessThan(html.indexOf(biggest));
-    expect(html.indexOf(biggest)).toBeLessThan(html.indexOf(`第三方${MAX_ROWS_PER_SECTION}号`));
-    // 1 条官方 + 10 条第三方，只显示前 MAX_ROWS_PER_SECTION 条，降幅最小的 3 条省略
+    const biggest = `第三方${MAX_OTHER_ROWS + 1}号`;
+    expect(html.indexOf("官方降价")).toBeLessThan(html.indexOf("其他平台"));
+    expect(html.indexOf("其他平台")).toBeLessThan(html.indexOf(biggest));
+    expect(html.indexOf(biggest)).toBeLessThan(html.indexOf(`第三方${MAX_OTHER_ROWS}号`));
+    expect(html).toContain("Together AI");
     expect(html).not.toContain("第三方0号");
-    expect(html).toContain("另有 3 条");
+    expect(html).toContain("另有 2 条");
+  });
+
+  it("只有第三方平台的变动时不发（留给周报）", () => {
+    const other = event({ platform: "together", offeringId: "together:x/y" });
+    const added = { ...newKimi, platform: "together", offeringId: "together:moonshot/kimi" };
+    expect(buildWechatArticle(report([other, added]), ctx)).toBeNull();
+  });
+
+  it("第三方降价后比官方价还便宜时进看点，写明平台和便宜多少", () => {
+    const glm = event({
+      offeringId: "together:zhipu/glm-5.2",
+      modelSlug: "zhipu/glm-5.2",
+      vendor: "zhipu",
+      displayName: "GLM 5.2",
+      platform: "together",
+      fields: [{ field: "input", old: 7, new: 2, pct: -0.71 }],
+    });
+    const article = buildWechatArticle(report([event(), glm]), {
+      ...ctx,
+      priceOf: (id) => (id === glm.offeringId ? { input: 2, output: 6, currency: "CNY" } : null),
+      officialPriceOf: (slug) =>
+        slug === "zhipu/glm-5.2" ? { input: 4, output: 16, currency: "CNY" } : null,
+    });
+    const intro = article?.html.slice(0, article.html.indexOf("价格单位")) ?? "";
+    // 混合价 (3×2+6)/4 = 3，官方 (3×4+16)/4 = 7，便宜 57%
+    expect(intro).toContain("在 Together AI 降价 71%");
+    expect(intro).toContain("官方价便宜约 <strong>57%</strong>");
+    // 标题仍然用官方变动
+    expect(article?.title).toContain("DeepSeek V3");
   });
 
   it("不收录 OpenRouter 聚合价（取最便宜服务商、天天波动），只有它时返回 null", () => {
@@ -160,50 +190,60 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(buildWechatArticle(report([or, event()]), ctx)?.html).not.toContain("GLM 5.3");
   });
 
-  it("同一个新模型在多个平台上线只写一张卡，列出所有平台；价格相同只写一行", () => {
-    const on = (platform: string) => ({
+  it("同一个新模型在国内站、国际站同时上线只写一张卡；价格相同只写一行", () => {
+    const cn = {
       ...newKimi,
-      id: `${platform}-kimi`,
-      platform,
-      offeringId: `${platform}:moonshot/kimi-k3.1-pro`,
-    });
-    const article = buildWechatArticle(report([newKimi, on("together"), on("azure")]), {
+      id: "cn-kimi",
+      platform: "official-cn",
+      offeringId: "official-cn:moonshot/kimi-k3.1-pro",
+    };
+    const article = buildWechatArticle(report([newKimi, cn]), {
       ...ctx,
       priceOf: () => ({ input: 2, output: 10, currency: "USD" }),
     });
     const html = article?.html ?? "";
-    expect(html.match(/Kimi K3\.1 Pro/g)).toHaveLength(1);
-    expect(html).toContain("官方、Together AI、azure");
-    expect(html.match(/¥70\.00/g)).toHaveLength(1);
-    // 摘要按模型数计：3 个平台上线的是同 1 个新模型
-    expect(article?.digest).toContain("新模型 1");
+    const section = html.slice(html.indexOf("官方新模型"));
+    expect(section.match(/Kimi K3\.1 Pro/g)).toHaveLength(1);
+    expect(section).toContain("官方、official-cn");
+    expect(section.match(/¥70\.00/g)).toHaveLength(1);
   });
 
   it("同一个新模型各平台价格不同时，按价格分行并注明平台", () => {
-    const together = {
+    const cn = {
       ...newKimi,
-      id: "together-kimi",
-      platform: "together",
-      offeringId: "together:moonshot/kimi-k3.1-pro",
+      id: "cn-kimi",
+      platform: "official-cn",
+      offeringId: "official-cn:moonshot/kimi-k3.1-pro",
     };
     const html =
-      buildWechatArticle(report([newKimi, together]), {
+      buildWechatArticle(report([newKimi, cn]), {
         ...ctx,
         priceOf: (id) =>
-          id.startsWith("together")
+          id.startsWith("official-cn")
             ? { input: 3, output: 12, currency: "USD" }
             : { input: 2, output: 10, currency: "USD" },
       })?.html ?? "";
-    expect(html.indexOf("官方")).toBeLessThan(html.indexOf("¥70.00"));
-    expect(html.indexOf("Together AI")).toBeLessThan(html.indexOf("¥84.00"));
+    const section = html.slice(html.indexOf("官方新模型"));
+    expect(section.indexOf("官方")).toBeLessThan(section.indexOf("¥70.00"));
+    expect(section.indexOf("official-cn")).toBeLessThan(section.indexOf("¥84.00"));
   });
 
-  it("开头有概览卡：各类变动的数量", () => {
-    const html = buildWechatArticle(report([event(), newKimi]), ctx)?.html ?? "";
-    const overview = html.slice(0, html.indexOf("Kimi K3.1 Pro"));
-    expect(overview).toContain("10 月 31 日");
-    expect(overview).toMatch(/>1<\/p><p[^>]*>新模型/);
-    expect(overview).toMatch(/>1<\/p><p[^>]*>降价/);
+  it("开头是「今日看点」：最多 3 条，下面列各类变动的数量", () => {
+    const drops = ["A", "B", "C", "D"].map((n, i) =>
+      event({
+        id: n,
+        offeringId: `official:x/${n}`,
+        displayName: `模型${n}`,
+        fields: [{ field: "output", old: 10, new: 9 - i, pct: -(i + 1) / 10 }],
+      }),
+    );
+    const html = buildWechatArticle(report([...drops, newKimi]), ctx)?.html ?? "";
+    const intro = html.slice(0, html.indexOf("价格单位"));
+    expect(intro).toContain("10 月 31 日");
+    expect(intro).toContain("今日看点");
+    expect(intro.match(/官方降价 \d+%/g)).toHaveLength(2);
+    expect(intro).toContain("Kimi K3.1 Pro");
+    expect(intro).toContain("官方新模型 1 · 官方降价 4");
   });
 
   it("价格一律按人民币显示：美元价按汇率换算，开头注明汇率", () => {
