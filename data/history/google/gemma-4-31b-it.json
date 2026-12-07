@@ -15,6 +15,13 @@
         "cacheRead": 0.0072,
         "cacheWrite": null,
         "effectiveDate": "2026-12-06"
+      },
+      {
+        "input": 0.096,
+        "output": 0.296,
+        "cacheRead": 0.0096,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "coreweave:google/gemma-4-31b-it": [

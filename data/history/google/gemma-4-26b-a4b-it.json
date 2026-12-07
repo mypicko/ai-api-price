@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemma-4-26b-a4b-it",
   "series": {
+    "chutes:google/gemma-4-26b-a4b-it": [
+      {
+        "input": 0.04,
+        "output": 0.15,
+        "cacheRead": 0.004,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
+      }
+    ],
     "cloudflare:google/gemma-4-26b-a4b-it": [
       {
         "input": 0.1,

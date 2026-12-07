@@ -15,6 +15,13 @@
         "cacheRead": 0.09,
         "cacheWrite": null,
         "effectiveDate": "2026-10-27"
+      },
+      {
+        "input": 0.85,
+        "output": 2.75,
+        "cacheRead": 0.085,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "deepinfra:zhipu/glm-5.1": [

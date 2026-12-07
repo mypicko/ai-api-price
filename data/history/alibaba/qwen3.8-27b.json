@@ -24,6 +24,13 @@
         "cacheRead": 0.00234,
         "cacheWrite": null,
         "effectiveDate": "2026-12-06"
+      },
+      {
+        "input": 0.039,
+        "output": 1.25,
+        "cacheRead": 0.0039,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "cloudflare:alibaba/qwen3.8-27b": [

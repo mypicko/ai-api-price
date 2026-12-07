@@ -17,6 +17,13 @@
         "cacheRead": 0.105,
         "cacheWrite": null,
         "effectiveDate": "2026-12-06"
+      },
+      {
+        "input": 0.3,
+        "output": 1,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "cloudflare:zhipu/glm-5.2": [
