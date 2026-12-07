@@ -1,9 +1,9 @@
 /**
- * 公众号日报的几个版块：开头「今日看点」、图像/视频、其他平台（第三方，压成一行一条）、官方下架。
+ * 公众号日报的几个版块：图像和视频、第三方平台（压成一行一条）、官方下架。
  */
 import { formatPct, type ChangeEvent, type MediaUnit } from "@aipb/shared";
 import { escapeHtml } from "./format";
-import type { Highlight } from "./wechat-highlights";
+import { officialSaving } from "./wechat-highlights";
 import {
   type ArticleContext,
   card,
@@ -17,7 +17,6 @@ import {
   muted,
   pill,
   priceText,
-  unitNote,
 } from "./wechat-ui";
 
 export const MAX_OTHER_ROWS = 10;
@@ -25,25 +24,6 @@ export const MAX_MEDIA_CARDS = 6;
 
 const chip = (text: string, color: string, bg: string): string =>
   `<span style="display:inline-block;margin:0 6px 6px 0;padding:2px 8px;border-radius:4px;font-size:13px;line-height:1.6;color:${color};background:${bg};">${escapeHtml(text)}</span>`;
-
-/** 后面几句看点前面加的连接词，读起来像一段话，而不是编号清单 */
-const CONNECTORS = ["", "另外，", "还有，"] as const;
-
-/** 开头导语：日期一行 + 两三句话说今天最值得知道的事；不用「今日看点」框、编号和统计数字 */
-export function intro(
-  date: string,
-  highlights: readonly Highlight[],
-  usdCny: number | null,
-): string {
-  const [, month = "", day = ""] = date.split("-");
-  const lines = highlights
-    .map(
-      (h, i) =>
-        `<p style="margin:${i === 0 ? 10 : 8}px 0 0;font-size:16px;line-height:1.8;color:${COLOR.text};">${CONNECTORS[i] ?? ""}${h.line}</p>`,
-    )
-    .join("");
-  return `<p style="margin:0;font-size:13px;color:${COLOR.muted};">${Number(month)} 月 ${Number(day)} 日 · AI 模型 API 价格日报</p>${lines}<p style="margin:10px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(usdCny)}</p>`;
-}
 
 function mediaPriceLine(p: MediaPrice | null, usdCny: number | null): string {
   if (!p) return muted("价格见网站");
@@ -134,10 +114,12 @@ export function othersSection(events: readonly ChangeEvent[], ctx: ArticleContex
     .map((e) => {
       const down = e.type === "price_down";
       const pct = formatPct(down ? -maxPct(e) : maxPct(e));
+      const saving = officialSaving(e, ctx);
       return otherRow(
         e.displayName,
         ctx.platformName(e.platform),
-        pill(pct, down ? COLOR.down : COLOR.up, down ? COLOR.downBg : COLOR.upBg),
+        pill(pct, down ? COLOR.down : COLOR.up, down ? COLOR.downBg : COLOR.upBg) +
+          (saving === null ? "" : pill(`比官方便宜 ${saving}%`, COLOR.new, COLOR.newBg)),
         priceText(ctx.priceOf(e.offeringId), ctx.usdCny),
       );
     });

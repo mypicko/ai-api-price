@@ -111,7 +111,12 @@ describe("公众号日报：图像 / 视频", () => {
     expect(section).toContain("默认</span> 3.5 分一张");
     expect(section).toContain("最贵 1.4 元一张");
     expect(section).toContain("gpt-image-2b");
-    expect(article?.cover?.headline).toBe("OpenAI 一口气上了 2 款图像模型，最便宜 3.5 分一张");
+    // 封面只放品牌和日期，不重复标题
+    expect(article?.cover).toEqual({
+      kicker: "AI 模型 API 价格日报",
+      headline: "12 月 7 日",
+      sub: "每天更新的模型价格",
+    });
   });
 
   it("视频/图像变价带单位；OpenRouter 的视频/图像变动不收录", () => {
@@ -144,8 +149,8 @@ describe("公众号日报：图像 / 视频", () => {
 describe("看点：标题和摘要", () => {
   const h = (short: string, titles: readonly string[]): Highlight => ({
     score: 1,
+    section: "new",
     titles,
-    line: short,
     short,
   });
 
@@ -158,14 +163,17 @@ describe("看点：标题和摘要", () => {
     expect(buildTitle("2026-12-07", undefined)).toBe("今日 AI 模型价格变动｜AI 价格日报 12/7");
   });
 
-  it("摘要：每件事一句话，两条放不下时只写第一条，不加统计", () => {
-    expect(buildDigest([h("一".repeat(40), []), h("第二条", [])])).toBe(
-      `${"一".repeat(40)}。第二条。`,
+  it("摘要：写第二、三件事；放不下就少写一件，不够两件时补 fallback", () => {
+    expect(buildDigest([h("一".repeat(30), []), h("第二条", [])], "兜底。")).toBe(
+      `${"一".repeat(30)}。第二条。`,
     );
-    // 50 + 「。第二条。」放不下，只写第一条
-    expect(buildDigest([h("一".repeat(50), []), h("第二条", [])])).toBe(`${"一".repeat(50)}。`);
-    expect(buildDigest([h("一".repeat(60), [])])).toHaveLength(54);
-    expect(buildDigest([])).toBe("今天的 AI 模型价格变动");
+    // 50 + 「第二条。」放不下，只写第一条
+    expect(buildDigest([h("一".repeat(50), []), h("第二条", [])], "兜底。")).toBe(
+      `${"一".repeat(50)}。`,
+    );
+    expect(buildDigest([h("第二件", [])], "兜底。")).toBe("第二件。兜底。");
+    expect(buildDigest([h("一".repeat(60), [])], "兜底。")).toHaveLength(54);
+    expect(buildDigest([], "兜底。")).toBe("兜底。");
   });
 });
 
