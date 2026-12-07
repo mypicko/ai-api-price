@@ -9,6 +9,7 @@ import { t } from "./i18n";
 import { mediaEventHref } from "./media";
 import { homeEvents, platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
 import { SCENARIOS } from "./scenarios";
+import { siteVersus } from "./versus";
 import { buildSitemap } from "./sitemap";
 import { absoluteUrl, joinBase, modelPath, normalizeBase, pageHref } from "./url";
 
@@ -87,11 +88,17 @@ export const STATIC_PAGES = [
   "cn-vs-intl/",
   "best/",
   ...SCENARIOS.map((s) => s.path),
+  "vs/",
+  "alerts/",
   "about/",
 ] as const;
 
 export function sitemapPaths(model: SiteModel): readonly string[] {
-  return [...STATIC_PAGES, ...model.models.map((m) => modelPath(m.slug))];
+  return [
+    ...STATIC_PAGES,
+    ...model.models.map((m) => modelPath(m.slug)),
+    ...siteVersus(model).pairs.map((p) => p.path),
+  ];
 }
 
 export function sitemapResponse(site: URL | undefined): Response {

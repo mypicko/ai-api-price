@@ -419,6 +419,65 @@ test.describe("其他页面", () => {
     await expect(page.locator("h1")).toContainText("million-token");
   });
 
+  test("模型两两对比：入口页进入对比页，有结论、参数表、月成本、去哪买和常见问题；模型页有入口；有英文版", async ({
+    page,
+  }) => {
+    await page.goto("/vs/");
+    await expect(page.locator("h1")).toContainText("两两对比");
+    const popular = page.getByTestId("vs-popular");
+    expect(await popular.count()).toBeGreaterThan(3);
+    await popular.first().click();
+    await expect(page).toHaveURL(/\/vs\/[a-z0-9.-]+-vs-[a-z0-9.-]+\/$/);
+    await expect(page.locator("h1")).toContainText(" vs ");
+    await expect(page.getByTestId("vs-verdict")).toContainText("按各平台最低价算");
+    await expect(page.getByTestId("vs-cost").locator("tbody tr")).toHaveCount(3);
+    await expect(page.getByTestId("vs-where")).toHaveCount(2);
+    await expect(page.getByTestId("vs-faq").locator("dt")).toHaveCount(4);
+    await page.getByTestId("vs-compare-tool").click();
+    await expect(page).toHaveURL(/\/compare\/\?m=/);
+    await page.goto("/models/openai/gpt-5/");
+    const nav = page.getByTestId("model-vs");
+    await expect(nav).toBeVisible();
+    await nav.getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/vs\/.*gpt-5.*\/$/);
+    await page.goto("/en/vs/");
+    await expect(page.locator("h1")).toContainText("Head to Head");
+  });
+
+  test("价格提醒：收藏模型的价格和快照不同时页面顶部提示，点知道了后不再提示；提醒页能添加模型并下载 OPML", async ({
+    page,
+  }) => {
+    await page.goto("/alerts/");
+    await expect(page.getByTestId("alerts-empty")).toBeVisible();
+    await page.getByTestId("alerts-search").fill("gpt-5");
+    await page.getByTestId("alerts-suggestion").first().click();
+    await expect(page.getByTestId("alerts-list").locator("li")).toHaveCount(1);
+    await expect(page.getByTestId("alerts-list")).toContainText("/rss.xml");
+    const download = page.waitForEvent("download");
+    await page.getByTestId("alerts-opml").click();
+    expect((await download).suggestedFilename()).toBe("ai-api-price-alerts.opml");
+
+    const slug = await page.evaluate(
+      () => (JSON.parse(localStorage.getItem("aipb.favorites") ?? "[]") as string[])[0],
+    );
+    // 伪造一份旧快照：价格比现在高很多
+    await page.evaluate((s) => {
+      localStorage.setItem(
+        "aipb.alerts",
+        JSON.stringify({ prices: { [s as string]: 999 }, at: "2026-01-01T00:00:00Z" }),
+      );
+    }, slug);
+    await page.goto("/");
+    const banner = page.getByTestId("price-alert");
+    await expect(banner).toContainText("价格有变动");
+    await expect(banner).toContainText("↓");
+    await page.getByTestId("price-alert-dismiss").click();
+    await expect(banner).toHaveCount(0);
+    await page.reload();
+    await page.waitForTimeout(1500);
+    await expect(page.getByTestId("price-alert")).toHaveCount(0);
+  });
+
   test("单个模型的 RSS：详情页有订阅入口，订阅源只含该模型的变动", async ({ page, request }) => {
     await page.goto("/models/alibaba/qwen3-max/");
     const link = page.getByTestId("model-rss");

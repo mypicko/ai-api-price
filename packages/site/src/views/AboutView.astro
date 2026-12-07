@@ -7,6 +7,7 @@ import { formatPrice } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { platformName } from "../lib/site-model";
 import { joinBase, pageHref } from "../lib/url";
+import { goTargets } from "../lib/go";
 
 interface Props {
   locale: Locale;
@@ -17,6 +18,7 @@ const base = import.meta.env.BASE_URL;
 const model = getSiteModel();
 const status = model.data.status;
 const quarantine = model.data.quarantine.entries;
+const sponsored = goTargets(model).filter((g) => g.sponsored);
 const fx = model.data.fx.latest;
 const raw = new Map((model.data.latest?.offerings ?? []).map((o) => [o.id, o]));
 const statusTone = { ok: "text-down", failed: "text-up", rejected: "text-warn" } as const;
@@ -211,6 +213,30 @@ const fieldLabel = (f: string): string => t(locale, `change.field.${f}` as Messa
         }
         <li><a class="link" href={pageHref(base, locale, "rss.xml")}>{pageHref(base, locale, "rss.xml")}</a></li>
       </ul>
+    </section>
+
+    <section aria-labelledby="mcp" class="flex flex-col gap-3" data-testid="about-mcp">
+      <h2 id="mcp" class="text-h2">{t(locale, "about.mcp")}</h2>
+      <p class="text-text-muted">{t(locale, "about.mcp.body")}</p>
+      <pre class="overflow-x-auto rounded-md bg-surface p-3 font-mono text-small"><code>claude mcp add ai-api-price -- npx -y ai-api-price-mcp</code></pre>
+      <p class="text-small">
+        <a class="link" href="https://github.com/mypicko/ai-api-price/tree/main/packages/mcp#readme" target="_blank" rel="noopener noreferrer">{t(locale, "about.mcp.more")} →</a>
+      </p>
+      <p class="text-text-muted">{t(locale, "about.badge")}</p>
+    </section>
+
+    <section aria-labelledby="affiliates" class="flex flex-col gap-3" data-testid="about-aff">
+      <h2 id="affiliates" class="text-h2">{t(locale, "about.aff")}</h2>
+      <p class="text-text-muted">{t(locale, "about.aff.body")}</p>
+      {
+        sponsored.length === 0 ? (
+          <p class="text-small text-text-muted">{t(locale, "about.aff.none")}</p>
+        ) : (
+          <p class="text-small text-text-muted">
+            {t(locale, "about.aff.list")} {sponsored.map((g) => `${locale === "zh" ? g.nameZh : g.nameEn} (${g.program})`).join("、")}
+          </p>
+        )
+      }
     </section>
 
     <section aria-labelledby="disclaimer" class="flex flex-col gap-3">

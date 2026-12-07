@@ -5,7 +5,7 @@
 每天自动抓取全球主流 AI 模型 API 的最新价格，发布成一个免费托管、中英双语的比价网站。
 
 - **覆盖**：OpenAI、Anthropic、Google、xAI、Mistral、DeepSeek、阿里通义、智谱、Kimi、豆包等 19 家厂商的官方价，加上 OpenRouter、硅基流动等聚合平台，以及 Azure、Bedrock、Vertex 等云平台和 Together、Fireworks、DeepInfra、Groq 等推理服务商的转售价（共 30 个平台、2,000 多条报价）
-- **功能**：价格对比表（排序、筛选、搜索）、模型详情和价格走势、成本计算器、视频/图像生成模型价格（按秒 / 按张）、变动日志、RSS 订阅、开放 JSON 接口、美元/人民币切换、暗色模式
+- **功能**：价格对比表（排序、筛选、搜索）、模型详情和价格走势、成本计算器、视频/图像生成模型价格（按秒 / 按张）、变动日志、RSS 订阅、开放 JSON 接口、模型两两对比页、可嵌入 README 的价格徽章、MCP 服务（让 AI 助手直接查价格，见 [packages/mcp](packages/mcp/README.md)）、美元/人民币切换、暗色模式
 - **运行**：GitHub Actions 每天北京时间 07:17 左右自动更新，GitHub Pages 免费托管，不需要服务器
 - **提醒**：价格有变动或抓取失败时，推送到飞书群
 
@@ -14,6 +14,16 @@
 | [DEV_DOCUMENT.md](DEV_DOCUMENT.md)               | 架构、数据模型、校验规则、错误码、开发节点记录 |
 | [AI_API_价格榜_API.md](AI_API_价格榜_API.md)     | 开放 JSON 接口、RSS、CLI、配置文件格式         |
 | [AI_API_价格榜_STYLE.md](AI_API_价格榜_STYLE.md) | 代码规范、色彩、组件、文案规范                 |
+
+---
+
+## 💰 接入推广（返佣）链接
+
+1. 在想推广的平台申请推广 / 邀请计划，拿到自己的专属链接
+2. 打开 [config/affiliates.yaml](config/affiliates.yaml)，按里面的示例填上 `key`、`url`、`program`
+3. 提交并推送，下一次构建生效：对应平台的「官网」链接会改跳你的推广链接，并标上「推广」
+
+价格和排序不受推广影响；构建时会校验链接域名，配错会直接报错。详见 DEV_DOCUMENT §3.36。
 
 ---
 

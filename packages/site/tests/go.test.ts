@@ -1,7 +1,20 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { robotsResponse } from "../src/lib/endpoints";
-import { goHref, goKey, goTargets } from "../src/lib/go";
-import { fixtureModel } from "./helpers";
+import {
+  AffiliateConfigError,
+  baseDomain,
+  goHref,
+  goKey,
+  goRel,
+  goTarget,
+  goTargets,
+} from "../src/lib/go";
+import { loadAffiliates, type SiteData } from "../src/lib/load-data";
+import { buildSiteModel } from "../src/lib/site-model";
+import { fixtureData, fixtureModel, NOW, REPO_ROOT } from "./helpers";
 
 const model = fixtureModel();
 
@@ -37,5 +50,95 @@ describe("站外跳转页 /go/<key>/（点击统计）", () => {
 
   it("robots.txt 不让搜索引擎抓取跳转页", async () => {
     expect(await robotsResponse(new URL("https://a.github.io")).text()).toContain("Disallow: /go/");
+  });
+});
+
+describe("推广链接（DEV §3.36）", () => {
+  const withAffiliates = (affiliates: SiteData["affiliates"]) =>
+    buildSiteModel({ ...fixtureData(), affiliates }, NOW);
+
+  it("主域名：两段式后缀取三段", () => {
+    expect(baseDomain("cloud.siliconflow.cn")).toBe("siliconflow.cn");
+    expect(baseDomain("www.example.com.cn")).toBe("example.com.cn");
+    expect(baseDomain("OpenRouter.ai.")).toBe("openrouter.ai");
+  });
+
+  it("配置了推广链接的改跳推广地址并标记 sponsored，rel 加 sponsored；其它不变", () => {
+    const m = withAffiliates([
+      { key: "p-siliconflow", url: "https://cloud.siliconflow.cn/i/abc", program: "SF 邀请" },
+    ]);
+    const sf = goTargets(m).find((t) => t.key === "p-siliconflow");
+    expect(sf).toMatchObject({
+      url: "https://cloud.siliconflow.cn/i/abc",
+      sponsored: true,
+      program: "SF 邀请",
+    });
+    const or = goTarget(m, { platform: "openrouter", vendor: "x" });
+    expect(or?.sponsored).toBe(false);
+    expect(goRel(sf ?? null)).toBe("noopener nofollow sponsored");
+    expect(goRel(or)).toBe("noopener nofollow");
+    expect(goRel(null)).toBe("noopener nofollow");
+    expect(goTargets(model).every((t) => !t.sponsored)).toBe(true);
+  });
+
+  it("域名和官网对不上时构建失败；在 hosts 里显式允许就可以", () => {
+    const bad = withAffiliates([
+      { key: "p-openrouter", url: "https://evil.example/ref", program: "x" },
+    ]);
+    expect(() => goTargets(bad)).toThrow(AffiliateConfigError);
+    expect(() => goTargets(bad)).toThrow(/evil\.example/);
+    const ok = withAffiliates([
+      {
+        key: "p-openrouter",
+        url: "https://track.partner.io/r?x=1",
+        program: "x",
+        hosts: ["track.partner.io"],
+      },
+    ]);
+    expect(goTarget(ok, { platform: "openrouter", vendor: "x" })?.url).toBe(
+      "https://track.partner.io/r?x=1",
+    );
+  });
+
+  it("key 不存在或重复时构建失败", () => {
+    expect(() =>
+      goTargets(withAffiliates([{ key: "p-nope", url: "https://nope.com", program: "x" }])),
+    ).toThrow(/p-nope/);
+    const dup = { key: "p-openrouter", url: "https://openrouter.ai/?ref=a", program: "x" };
+    expect(() => goTargets(withAffiliates([dup, dup]))).toThrow(/重复/);
+  });
+
+  it("配置文件：不存在为空；空列表 / null 为空；格式不对报错（只收 https）", () => {
+    const dir = mkdtempSync(join(tmpdir(), "aff-"));
+    expect(loadAffiliates(join(dir, "none.yaml"))).toEqual([]);
+    expect(loadAffiliates(undefined)).toEqual([]);
+    const file = join(dir, "a.yaml");
+    writeFileSync(file, "affiliates: []\n");
+    expect(loadAffiliates(file)).toEqual([]);
+    writeFileSync(file, "affiliates:\n");
+    expect(loadAffiliates(file)).toEqual([]);
+    writeFileSync(file, "");
+    expect(loadAffiliates(file)).toEqual([]);
+    writeFileSync(
+      file,
+      "affiliates:\n  - key: p-openrouter\n    url: http://openrouter.ai\n    program: x\n",
+    );
+    expect(() => loadAffiliates(file)).toThrow(/https/);
+    writeFileSync(
+      file,
+      "affiliates:\n  - key: openrouter\n    url: https://openrouter.ai\n    program: x\n",
+    );
+    expect(() => loadAffiliates(file)).toThrow();
+  });
+
+  it("仓库里的 config/affiliates.yaml 能通过校验", () => {
+    const m = buildSiteModel(
+      {
+        ...fixtureData(),
+        affiliates: loadAffiliates(join(REPO_ROOT, "config", "affiliates.yaml")),
+      },
+      NOW,
+    );
+    expect(() => goTargets(m)).not.toThrow();
   });
 });

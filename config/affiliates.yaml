@@ -1,0 +1,22 @@
+# 推广（返佣）链接（DEV §3.36）
+#
+# 用法：在各平台申请推广 / 邀请计划，拿到自己的专属链接后填在下面。
+# - key：v-<厂商 ID>（对应官方报价，例如 v-deepseek）或 p-<平台 ID>（第三方平台，例如 p-siliconflow），
+#   ID 见 config/providers.yaml
+# - url：你的专属推广链接，必须 https，域名要和该厂商 / 平台官网同一个主域名
+# - program：推广计划名称，会在「关于」页公开列出
+# - hosts（可选）：推广链接如果走第三方跟踪域名，在这里列出完整主机名
+#
+# 规则：推广链接只替换「官网」跳转地址，页面上标「推广」、加 rel="sponsored"，不影响任何价格和排序。
+# 构建时会校验：key 不存在、域名对不上、重复 key 都会让构建失败。
+#
+# 示例（把 xxxx 换成自己的邀请码后去掉注释）：
+# affiliates:
+#   - key: p-siliconflow
+#     url: https://cloud.siliconflow.cn/i/xxxx
+#     program: 硅基流动邀请计划
+#   - key: p-openrouter
+#     url: https://openrouter.ai/?ref=xxxx
+#     program: OpenRouter referral
+
+affiliates: []

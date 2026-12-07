@@ -35,7 +35,16 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     <main class="flex flex-col items-center gap-3 text-center">
       <p class="text-h3">正在前往 {target.nameZh} 官网…</p>
       <p class="text-small text-text-muted">Going to {target.nameEn}…</p>
-      <a class="link text-small" href={target.url} rel="noopener noreferrer nofollow">{target.url}</a>
+      <a class="link text-small" href={target.url} rel={`noopener noreferrer nofollow${target.sponsored ? " sponsored" : ""}`}>{target.url}</a>
+      {
+        target.sponsored && (
+          <p class="max-w-md text-micro text-text-muted" data-testid="go-sponsored">
+            这是推广链接：通过它注册或购买，本站可能获得返佣，价格和排序不受影响。
+            <br />
+            Referral link: we may earn a commission. Prices and rankings are not affected.
+          </p>
+        )
+      }
     </main>
   </body>
 </html>

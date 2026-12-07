@@ -1,0 +1,39 @@
+{
+  "name": "ai-api-price-mcp",
+  "version": "0.1.0",
+  "description": "MCP server: query daily-updated AI model API prices (30 platforms, 2000+ offerings) from AI API Price Board",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ai-api-price-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "pricing",
+    "ai-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mypicko/ai-api-price.git",
+    "directory": "packages/mcp"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.0"
+  }
+}

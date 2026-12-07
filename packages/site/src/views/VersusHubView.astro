@@ -1,0 +1,71 @@
+---
+/** 模型对比入口（DEV §3.34）：/vs/，顶部热门对比，下面按模型列出它参与的全部对比 */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { getSiteModel } from "../lib/site-data";
+import { vendorName } from "../lib/site-model";
+import { pageHref } from "../lib/url";
+import { pairsFor, popularPairs, siteVersus, type VersusPair } from "../lib/versus";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const { pool, pairs } = siteVersus(model);
+const popular = popularPairs(pairs);
+const label = (p: VersusPair): string => `${p.a.info.displayName} vs ${p.b.info.displayName}`;
+---
+
+<BaseLayout locale={locale} path="vs/" title={t(locale, "vs.hubTitle")} description={t(locale, "vs.hubLead")}>
+  <div class="flex flex-col gap-8" data-testid="vs-hub">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-h1">{t(locale, "vs.hubTitle")}</h1>
+      <p class="max-w-2xl text-text-muted">{t(locale, "vs.hubLead")}</p>
+      <p class="text-small text-text-muted">{t(locale, "vs.count", { count: pairs.length })}</p>
+    </header>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.popular")}</h2>
+      <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          popular.map((p) => (
+            <li>
+              <a class="block rounded-md border border-border px-3 py-2 hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)} data-testid="vs-popular">
+                {label(p)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.byModel")}</h2>
+      <div class="flex flex-col gap-2">
+        {
+          pool.map((m) => (
+            <details class="rounded-md border border-border px-3 py-2">
+              <summary class="cursor-pointer font-medium">
+                {m.info.displayName}
+                <span class="text-small text-text-muted"> · {vendorName(model, m.info.vendor, locale)}</span>
+              </summary>
+              <ul class="mt-2 flex flex-wrap gap-2">
+                {pairsFor(pairs, m.info.slug, pairs.length).map((p) => (
+                  <li>
+                    <a class="inline-block rounded-md border border-border px-2 py-1 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)}>
+                      {label(p)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

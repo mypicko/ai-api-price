@@ -27,6 +27,7 @@ const cards = SCENARIOS.map((s) => ({ scenario: s, top: scenarioRows(model, s.id
     <header class="flex flex-col gap-2">
       <h1 class="text-h1">{t(locale, "best.hubTitle")}</h1>
       <p class="max-w-2xl text-text-muted">{t(locale, "best.hubLead")}</p>
+      <a class="self-start text-small text-accent hover:underline" href={pageHref(base, locale, "vs/")}>{t(locale, "vs.hubTitle")} →</a>
     </header>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {

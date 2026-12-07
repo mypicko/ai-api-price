@@ -12,7 +12,7 @@ import { byBlendedUsd, fxNote } from "../lib/views";
 import { correctionUrl, repoFromEnv } from "../lib/feedback";
 import { formatPrice } from "../lib/shared-client";
 import { absoluteUrl, modelPath, pageHref } from "../lib/url";
-import { goHref } from "../lib/go";
+import { goHref, goRel, goTarget } from "../lib/go";
 
 interface Props {
   locale: Locale;
@@ -83,7 +83,7 @@ const labels = {
                   <a
                     class="link"
                     href={goHref(model, base, o)}
-                    rel="noopener nofollow"
+                    rel={goRel(goTarget(model, o))}
                     target="_blank"
                     title={t(locale, "model.visitPlatform", { name: platformName(model, o.platform, locale) })}
                     data-testid="visit-platform"
@@ -92,6 +92,11 @@ const labels = {
                   </a>
                 ) : (
                   platformName(model, o.platform, locale)
+                )}
+                {goTarget(model, o)?.sponsored && (
+                  <span class="rounded border border-border px-1 text-micro text-text-muted" title={t(locale, "aff.tagTitle")} data-testid="aff-tag">
+                    {t(locale, "aff.tag")}
+                  </span>
                 )}
                 {o.status !== "active" && <StatusBadge kind={o.status === "removed" ? "removed" : "missing"} locale={locale} />}
               </span>

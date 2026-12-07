@@ -8,6 +8,7 @@ import {
 } from "../src/lib/endpoints";
 import { resetSiteModel } from "../src/lib/site-data";
 import { THEME_SCRIPT } from "../src/lib/theme-script";
+import { siteVersus } from "../src/lib/versus";
 import { FIXTURE_DIR, fixtureModel } from "./helpers";
 
 interface FakeEnv {
@@ -112,7 +113,9 @@ describe("endpoints", () => {
       "Sitemap: https://a.github.io/sitemap.xml",
     );
     const model = fixtureModel();
-    expect(sitemapPaths(model)).toHaveLength(11 + model.models.length);
+    expect(sitemapPaths(model)).toHaveLength(
+      13 + model.models.length + siteVersus(model).pairs.length,
+    );
     expect(sitemapPaths(model)).toContain("cn-vs-intl/");
     expect(sitemapPaths(model)).toEqual(
       expect.arrayContaining(["best/", "best/chinese/", "best/free/"]),

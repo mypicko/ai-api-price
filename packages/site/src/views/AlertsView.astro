@@ -1,0 +1,50 @@
+---
+/** 价格变动提醒页（DEV §3.37）：/alerts/。说明三种提醒方式，交互部分是 AlertsTool 岛组件 */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { AlertsTool } from "../components/AlertsTool";
+import { ALERT_PRICES_PATH } from "../lib/alerts";
+import { t } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { canonicalSite } from "../lib/seo";
+import { absoluteUrl, joinBase, pageHref } from "../lib/url";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
+// 订阅地址要能在站外使用，用主站绝对地址
+const canonical = canonicalSite(process.env, { origin: site, base });
+const feedBase = absoluteUrl(canonical.origin, joinBase(canonical.base, ""));
+const siteFeed = absoluteUrl(canonical.origin, pageHref(canonical.base, locale, "rss.xml"));
+---
+
+<BaseLayout locale={locale} path="alerts/" title={t(locale, "alerts.title")} description={t(locale, "alerts.lead")}>
+  <div class="flex max-w-3xl flex-col gap-8" data-testid="alerts">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-h1">{t(locale, "alerts.title")}</h1>
+      <p class="text-text-muted">{t(locale, "alerts.lead")}</p>
+    </header>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "alerts.yourModels")}</h2>
+      <AlertsTool client:load locale={locale} pricesUrl={joinBase(base, ALERT_PRICES_PATH)} feedBase={feedBase} />
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h2 class="text-h3">{t(locale, "alerts.way1")}</h2>
+      <p class="text-text-muted">{t(locale, "alerts.way1.body")}</p>
+    </section>
+    <section class="flex flex-col gap-2">
+      <h2 class="text-h3">{t(locale, "alerts.way2")}</h2>
+      <p class="text-text-muted">{t(locale, "alerts.way2.body")}</p>
+    </section>
+    <section class="flex flex-col gap-2">
+      <h2 class="text-h3">{t(locale, "alerts.way3")}</h2>
+      <p class="text-text-muted">{t(locale, "alerts.way3.body")}</p>
+      <code class="font-mono text-small break-all">{siteFeed}</code>
+    </section>
+  </div>
+</BaseLayout>

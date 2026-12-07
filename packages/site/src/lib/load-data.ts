@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
+  AffiliatesConfigSchema,
   ChangesMonthFileSchema,
   FxFileSchema,
   HistoryFileSchema,
@@ -15,6 +16,7 @@ import {
   ProvidersConfigSchema,
   QuarantineFileSchema,
   StatusFileSchema,
+  type Affiliate,
   type ChangesMonthFile,
   type FxFile,
   type HistoryFile,
@@ -50,6 +52,8 @@ export interface SiteData {
   readonly media: MediaData;
   /** config/plans/*.yaml：编程套餐，按文件名排序 */
   readonly plans: readonly PlanFile[];
+  /** config/affiliates.yaml：推广链接（没有文件时为空） */
+  readonly affiliates: readonly Affiliate[];
 }
 
 export interface LoadOptions {
@@ -57,6 +61,8 @@ export interface LoadOptions {
   readonly providersFile: string;
   /** 编程套餐配置目录；不存在时视为没有套餐 */
   readonly plansDir?: string;
+  /** 推广链接配置；不存在时视为没有推广链接 */
+  readonly affiliatesFile?: string;
   /** 没有 fx.json 时使用的汇率（与 pipeline 的 FX_FALLBACK_RATE 一致） */
   readonly fallbackRate?: number;
   /** 没有 fx.json 时 fallback 汇率的日期 */
@@ -94,6 +100,9 @@ export function resolveLoadOptions(
       ? resolve(cwd, env["PROVIDERS_FILE"])
       : join(root, "config", "providers.yaml"),
     plansDir: env["PLANS_DIR"] ? resolve(cwd, env["PLANS_DIR"]) : join(root, "config", "plans"),
+    affiliatesFile: env["AFFILIATES_FILE"]
+      ? resolve(cwd, env["AFFILIATES_FILE"])
+      : join(root, "config", "affiliates.yaml"),
     fallbackRate: Number.isFinite(rate) && rate > 0 ? rate : DEFAULT_FALLBACK_RATE,
   };
 }
@@ -180,6 +189,14 @@ export function loadPlans(dir: string | undefined): readonly PlanFile[] {
     .map((file) => parseWith(PlanFileSchema, parseYaml(readFileSync(file, "utf8")), file));
 }
 
+export function loadAffiliates(file: string | undefined): readonly Affiliate[] {
+  if (!file || !existsSync(file)) return [];
+  return (
+    parseWith(AffiliatesConfigSchema, parseYaml(readFileSync(file, "utf8")) ?? {}, file)
+      .affiliates ?? []
+  );
+}
+
 export function loadSiteData(options: LoadOptions): SiteData {
   const { dataDir } = options;
   const latest = readOptional(LatestFileSchema, join(dataDir, "latest.json"));
@@ -201,5 +218,6 @@ export function loadSiteData(options: LoadOptions): SiteData {
     providers: loadProviders(options.providersFile),
     media: loadMediaData(dataDir),
     plans: loadPlans(options.plansDir),
+    affiliates: loadAffiliates(options.affiliatesFile),
   };
 }

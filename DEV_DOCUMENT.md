@@ -1432,3 +1432,53 @@ curl -s ifconfig.me
 - **新增场景**：在 `SCENARIOS` 加一项（`id`、`path`、`msg`、`match`），并在 zh.json / en.json 加 `best.<msg>.title|short|lead`（测试会检查文案齐全）。
 - **2026-12-05 实测**：国产 20、百万上下文 20、能看图 20、编程 11、免费 17 条；「推理模型」场景因名称识别不准暂不做。
 - **测试**：`site/tests/scenarios.test.ts`、`theme-script.test.ts`（sitemap）、e2e「场景榜单」。
+
+### 3.34 模型两两对比页（1.6）
+
+- **页面**：入口 `/vs/`（热门对比 24 组 + 按模型折叠列出全部对比），对比页 `/vs/<a>-vs-<b>/`，英文版 `/en/vs/…`。`views/VersusHubView.astro`、`views/VersusView.astro`，构建时渲染，不增加前端 JS。页脚「模型对比」、榜单入口页、模型详情页底部「常见对比」（最多 8 组）都链到这里；入口页和全部对比页进 sitemap。
+- **目的**：程序化 SEO，接住「A vs B 价格」「A 和 B 哪个便宜」这类长尾搜索；每页内容由数据生成（结论、参数、月成本、平台排名、FAQ），不是空壳页。
+- **对比页内容**：一句话结论（最低价混合价 3:1 的倍数，差距 < 10% 说「差不多」）→ 价格与参数表（最低价及平台、官方价、缓存价、上下文、最大输出、看图、平台数）→ 三种典型用量的月成本（聊天 1000 万入 + 300 万出、文档问答 1 亿入 + 500 万出、编程 2000 万入 + 1000 万出）→ 两边各自最便宜的 5 个平台 → FAQ（哪个便宜、哪个上下文长、各自去哪买；FAQ 价格按页面语言默认币种）→ 相关对比。可一键带入交互对比工具 `compare/?m=a,b`。
+- **热门池口径**（`lib/versus.ts`）：
+  - 候选模型与场景榜单同口径（`scenarios.ts` 的 `isGeneral`、`cheapestPaid`）：有官方报价、通用模型、有可比较的在售付费价。
+  - 同系列只留最新版：系列名 = 去掉数字后的模型名（`familyOf`，claude-opus-4.5 / 5.5 → claude-opus），版本号按名称中的数字逐位比较（`versionOf`、`compareVersion`）。只按平台数挑会偏向老模型（开源老模型转售平台多），所以先按系列取最新版。
+  - 系列在厂商内按「系列内最大平台数」排序；厂商按「候选模型平台数之和」排序；然后按厂商轮流取（每家第 1 名、再每家第 2 名…），凑满 `VERSUS_POOL_SIZE = 36` 个。池内任意两个生成一页（含同厂商），36 个 → 630 页 × 2 语言。
+  - 网址 key = 小写模型名（只留字母数字、点、连字符），池内重名时加厂商前缀；一对模型按 key 字母序只生成一个路径。
+  - `siteVersus(model)` 用 WeakMap 缓存，整次构建只算一次。
+- **2026-12-07 实测**：构建 2342 → 3604 页，耗时仍约 25 秒。
+- **调整**：想多收模型就调大 `VERSUS_POOL_SIZE`（页数按 n² 增长，注意构建时间和薄内容风险）；想换用量示例改 `USAGE_EXAMPLES` 并补 `vs.usage.<id>` 文案。
+- **测试**：`site/tests/versus.test.ts`、`theme-script.test.ts`（sitemap）、e2e「模型两两对比」。
+
+### 3.35 MCP 服务与价格徽章（1.6）
+
+- **MCP 服务**（`packages/mcp`，npm 包 `ai-api-price-mcp`，可发布，不依赖其它工作区包）：
+  - `src/data.ts` 读取并用 zod 校验 `/api/v1/latest.json`；默认地址 `https://promptso.top/` → `https://mypicko.github.io/ai-api-price/`，依次尝试（`AIPB_SITE` 覆盖）；单次请求 15 秒超时；内存缓存 1 小时，刷新失败时继续用旧数据。
+  - `src/query.ts` 纯函数：只看 `status = active` 且 `stale = false` 的报价；按 modelSlug 分组（不用 `Map.groupBy`，要支持 Node 20）；同模型按混合价（6 位有效数字，避免换算误差打乱「同价官方优先」）排序；模糊查找忽略大小写、空格、连字符、点，排序为完整名称 → 前缀 → 新版本优先 → 平台多。
+  - `src/server.ts` 注册 5 个只读工具：`search_models`、`get_model_prices`、`find_cheapest`、`compare_models`、`estimate_cost`（参数和返回见 API 文档 §2.13）；工具内部出错返回 `isError` 文本，不抛到协议层。结果是给大模型读的英文短文本，每条附价格单位、数据日期和详情页链接。
+  - `src/index.ts` stdio 入口（`bin`）。`pnpm --filter ai-api-price-mcp build` 用 `tsconfig.build.json`（NodeNext）编译到 `dist/`；相对导入统一写 `.js` 后缀。
+  - **发布到 npm**（需要维护者自己的 npm 账号）：`cd packages/mcp && npm publish`（`prepublishOnly` 会先编译）。发布前在 `package.json` 改版本号，`server.ts` 的 `SERVER_VERSION` 同步改。
+  - 关于页「在 AI 助手里查价格（MCP）」给出安装命令。
+- **价格徽章**（`site/src/lib/badge.ts`）：`/badge/<vendor>/<model>.svg`（USD、`/1M`）和 `/badge/cny/<vendor>/<model>.svg`（CNY、`/百万`），已下架模型不生成（2026-12-07 实测 2112 张）。价格口径与场景榜单相同（`cheapestPaid`）；只有免费价显示绿色「免费」，没有在售价显示灰色「暂无报价」。文字宽度按字符估算（全角 = 字号，窄字符 0.35，其它 0.6），模型名超过 40 字截断。模型详情页底部「在你的 README 里展示价格」给出 Markdown 代码（主站绝对地址，用 `canonicalSite`；中文页默认人民币版）。
+- **测试**：`mcp/tests/mcp.test.ts`（含用官方 SDK 的 `InMemoryTransport` + `Client` 调用全部工具）、`site/tests/badge.test.ts`。覆盖率统计包含 `packages/mcp/src/**`（不含入口 `index.ts`）。
+- **2026-12-07 实测**：编译后的服务用 stdio 连上线上数据，三个工具返回正常。
+
+### 3.36 推广（返佣）链接（1.6）
+
+- **配置**：`config/affiliates.yaml`（`AFFILIATES_FILE` 可改路径；文件不存在 / 空列表 = 不用推广）。每项 `key`（`v-<厂商>` 对应官方报价，`p-<平台>` 对应第三方平台，ID 见 providers.yaml）、`url`（https）、`program`（推广计划名，关于页公开）、可选 `hosts`（跟踪域名白名单）。schema 在 `shared/src/schema.ts`（`AffiliatesConfigSchema`），由 `load-data.ts` 的 `loadAffiliates` 读进 `SiteData.affiliates`。
+- **生效方式**（`lib/go.ts`）：只替换站外跳转页 `/go/<key>/` 的目标地址，所以统计口径不变（一次点击 = 一次 /go/ 访问）。`GoTarget` 增加 `sponsored`、`program`；`goRel` 给推广链接加 `rel="sponsored"`。
+- **构建期校验**（配错就让构建失败，`AffiliateConfigError`）：key 必须对应已有厂商 / 平台；不能重复；推广链接主域名（`baseDomain`，com.cn 这类两段式后缀取三段）必须和该厂商 / 平台官网或定价页一致，或者主机名在 `hosts` 里显式列出。目的：防止手误把用户带到别的网站。
+- **透明披露**：模型详情页平台名、对比页「去哪买最便宜」旁标「推广」（悬停说明）；跳转页显示中英文披露；关于页「推广链接说明」声明排序只按价格、列出全部在用的推广计划。**推广不影响任何价格、排序、榜单**——这些代码都不读 affiliates。
+- **对比页「去哪买最便宜」**：平台名改成经 /go/ 的站外链接（转化入口）。
+- **运营步骤**：在各平台申请推广 / 邀请计划（条款以平台为准，有的要求披露、有的禁止某些推广方式）→ 把专属链接填进 affiliates.yaml → 推送，下一次构建生效。点击量在 Cloudflare Web Analytics 里看 `/go/<key>/` 的访问数。
+- **测试**：`site/tests/go.test.ts`（含仓库里的 affiliates.yaml 必须能通过校验）。
+
+### 3.37 价格变动提醒（1.6）
+
+- **思路**：纯静态站、不收集邮箱（不存个人信息、不需要发信服务），用「浏览器快照 + 按模型 RSS」实现提醒。
+- **数据**：构建时生成 `/data/prices.json`（`lib/alert-data.ts`）：`slug → [展示名, 最低混合价 USD]`，口径同场景榜单（`cheapestPaid`），只有免费价 / 没有在售价的模型不收，价格保留 6 位有效数字。
+- **打开网站时提醒**（`components/PriceAlertBanner.tsx`，放在 `BaseLayout` 的 `<main>` 顶部，`client:idle`）：
+  - 没有收藏（`aipb.favorites` 为空）时什么都不做，不发请求。
+  - 有收藏时空闲加载 prices.json（同一页面只取一次），和 localStorage `aipb.alerts` 里的快照（`{prices: {slug: 价格}, at}`）对比（`lib/alerts.ts` 的 `diffPrices`）：变化 ≥ 1% 才提醒，降价在前，最多显示 3 个。
+  - 第一次（没有快照）静默存快照；新收藏的模型静默补进快照（已变动模型保留旧价）；点「知道了」用当前价格更新快照。模型暂时没有报价时快照保留旧值，恢复后还能对比。
+- **提醒页** `/alerts/`（`views/AlertsView.astro` + `components/AlertsTool.tsx`）：搜索添加 / 取消关注（就是收藏列表）；列出每个模型的 RSS 地址（主站绝对地址，`canonicalSite`）；一键复制全部地址；下载 OPML（`buildOpml`）导入 RSS 阅读器，或填进 RSS 转邮件 / 群机器人服务实现推送。页脚「价格提醒」、模型详情页「🔔 价格变动提醒」链到这里，进 sitemap。
+- **以后要做邮件订阅**：需要选一个邮件订阅服务（有自己的账号和隐私政策），在 pipeline 里按每日变动生成邮件内容；本节的 prices.json 和变动数据可以直接复用。
+- **测试**：`site/tests/alerts.test.ts`、e2e「价格提醒」。

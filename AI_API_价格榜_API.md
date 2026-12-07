@@ -724,6 +724,32 @@ curl -s https://alice.github.io/ai-api-price/api/v1/changes/2026-11.json
 
 首页和对比页在浏览器里读取的全量数据（DEV §3.19）：`packedRows`（按列打包的文本报价，见 `lib/pack.ts`）、`mediaRows`、`media`、`planRows`。字段随页面需要调整，**不保证兼容**，第三方请用 `/api/v1/*`。
 
+### 2.12 `GET /badge/{vendor}/{model}.svg` · `GET /badge/cny/{vendor}/{model}.svg` — 价格徽章（1.2.0 新增）
+
+每个在售模型一张 SVG 徽章（DEV §3.35）：左边模型名，右边最低在售付费价「输入 / 输出」。`/badge/…` 是美元、英文单位 `/1M`；`/badge/cny/…` 是人民币、中文单位 `/百万`。只有免费报价时显示「免费 / free」（绿色），没有在售报价时显示「暂无报价 / n/a」（灰色）；已下架的模型不生成。每天随数据更新，适合贴进 README：
+
+```markdown
+[![Claude Opus 5.5](https://promptso.top/badge/anthropic/claude-opus-5.5.svg)](https://promptso.top/models/anthropic/claude-opus-5.5/)
+```
+
+### 2.13 MCP 服务 `ai-api-price-mcp`（1.2.0 新增）
+
+npm 包（源码 `packages/mcp`，DEV §3.35），让支持 MCP 的 AI 助手查询价格。读取 `/api/v1/latest.json`（默认先 `https://promptso.top/`，失败再试 GitHub Pages 镜像；环境变量 `AIPB_SITE` 可改，逗号分隔），内存缓存 1 小时。
+
+```bash
+claude mcp add ai-api-price -- npx -y ai-api-price-mcp
+```
+
+| 工具               | 参数                                                                                                       | 返回                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `search_models`    | `query`、`limit`（1–50，默认 10）、`currency`（USD / CNY）                                                 | 匹配的模型：slug、上下文、平台数、最低价、详情链接 |
+| `get_model_prices` | `model`（slug 或名称）、`currency`                                                                         | 该模型在每个平台的价格（便宜在前）和证据链接       |
+| `find_cheapest`    | `query?`、`vendor?`、`minContext?`、`includeFree`（默认 false）、`limit`、`currency`                       | 每个模型取最便宜的一家后按混合价排序               |
+| `compare_models`   | `models`（2–6 个）、`monthlyInputTokens`（默认 1000 万）、`monthlyOutputTokens`（默认 300 万）、`currency` | 最低价及平台、官方价、上下文、月成本               |
+| `estimate_cost`    | `model`、`inputTokens`、`outputTokens`、`currency`                                                         | 每个平台的费用（不含缓存、阶梯价）                 |
+
+全部为只读工具（`readOnlyHint`）；找不到模型或数据读取失败时返回 `isError: true` 的文本说明，不会让请求失败。
+
 ---
 
 ## 3. 内部接口
@@ -936,3 +962,4 @@ models:
 | ----- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0.0 | 2026-10-18 | 初版规划                                                                                                                                                                                                              |
 | 1.1.0 | 2026-10-18 | 新增视频/图像生成报价：`/api/v1/media.json`、`/api/v1/media/changes.json`、`data/media/`；providers.json 增加 `mediaModelCount`；status.json 的 `sources[]` 增加可选的 `mediaOfferingCount`。原有接口的字段和含义不变 |
+| 1.2.0 | 2026-12-07 | 新增价格徽章 `/badge/…svg`（§2.12）和 MCP 服务 `ai-api-price-mcp`（§2.13）。原有接口不变                                                                                                                              |

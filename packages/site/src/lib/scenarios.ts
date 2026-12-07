@@ -78,11 +78,11 @@ export function scenarioById(id: string): Scenario | undefined {
   return SCENARIOS.find((s) => s.id === id);
 }
 
-const live = (o: PublicOffering): boolean => o.status === "active" && !o.stale;
+export const live = (o: PublicOffering): boolean => o.status === "active" && !o.stale;
 const blended = (o: PublicOffering): number => o.blended?.usd ?? 0;
-const isOfficial = (o: PublicOffering): boolean => OFFICIAL.has(o.platform);
+export const isOfficial = (o: PublicOffering): boolean => OFFICIAL.has(o.platform);
 
-function isGeneral(info: ModelInfo, offerings: readonly PublicOffering[]): boolean {
+export function isGeneral(info: ModelInfo, offerings: readonly PublicOffering[]): boolean {
   return (
     info.status !== "removed" &&
     offerings.some(isOfficial) &&
@@ -91,7 +91,7 @@ function isGeneral(info: ModelInfo, offerings: readonly PublicOffering[]): boole
   );
 }
 
-function cheapestPaid(offerings: readonly PublicOffering[]): PublicOffering | null {
+export function cheapestPaid(offerings: readonly PublicOffering[]): PublicOffering | null {
   const paid = offerings.filter((o) => !o.isFree && blended(o) > 0);
   const valid = paid.filter(
     (o) =>

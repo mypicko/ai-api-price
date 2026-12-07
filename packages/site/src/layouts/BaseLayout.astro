@@ -7,10 +7,12 @@ import "../styles/global.css";
 import { analyticsScript, parseAnalyticsConfig } from "../lib/analytics";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { PriceAlertBanner } from "../components/PriceAlertBanner";
+import { ALERT_PRICES_PATH } from "../lib/alerts";
 import { t } from "../lib/i18n";
 import { DEFAULT_CURRENCY, HTML_LANG, type Locale } from "../lib/locale";
 import { THEME_SCRIPT } from "../lib/theme-script";
-import { SITE_OG_PATH, absoluteUrl, pageHref } from "../lib/url";
+import { SITE_OG_PATH, absoluteUrl, joinBase, pageHref } from "../lib/url";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og";
 import { canonicalSite, siteVerificationMeta } from "../lib/seo";
 
@@ -93,6 +95,8 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     >
     <SiteHeader locale={locale} path={path} />
     <main id="main" class="page flex-1 py-6 sm:py-10">
+      {/* 收藏的模型价格变了就提示（DEV §3.37）；没有收藏时不渲染、不发请求 */}
+      <PriceAlertBanner client:idle locale={locale} pricesUrl={joinBase(base, ALERT_PRICES_PATH)} alertsHref={pageHref(base, locale, "alerts/")} />
       <slot />
     </main>
     <SiteFooter locale={locale} />

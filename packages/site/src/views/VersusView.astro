@@ -1,0 +1,276 @@
+---
+/**
+ * 模型两两对比页（DEV §3.34）：/vs/<a>-vs-<b>/。构建时渲染，不增加前端 JS；
+ * 金额 USD / CNY 各渲染一份，跟随 <html data-currency> 切换（同 GapPrices）。
+ */
+import type { Currency } from "@aipb/shared";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GapPrices from "../components/GapPrices.astro";
+import { t, type MessageKey } from "../lib/i18n";
+import { DEFAULT_CURRENCY, type Locale } from "../lib/locale";
+import { compareSearch } from "../lib/compare";
+import { formatPrice, formatTokens } from "../lib/shared-client";
+import { getSiteModel } from "../lib/site-data";
+import { platformName, vendorName } from "../lib/site-model";
+import { modelPath, pageHref } from "../lib/url";
+import { fxNote } from "../lib/views";
+import { goHref, goRel, goTarget } from "../lib/go";
+import {
+  formatRatio,
+  pairsFor,
+  siteVersus,
+  usageCost,
+  versusVerdict,
+  USAGE_EXAMPLES,
+  type VersusModel,
+  type VersusPair,
+} from "../lib/versus";
+
+interface Props {
+  locale: Locale;
+  pair: VersusPair;
+}
+
+const WHERE_LIMIT = 5;
+const CURRENCIES: readonly Currency[] = ["USD", "CNY"];
+const { locale, pair } = Astro.props;
+const { a, b } = pair;
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const { pairs } = siteVersus(model);
+const note = fxNote(model, locale);
+const both = [a, b] as const;
+const names = { a: a.info.displayName, b: b.info.displayName };
+const title = t(locale, "vs.title", names);
+const verdict = versusVerdict(a, b);
+const verdictText =
+  verdict.cheaper && verdict.pricier
+    ? t(locale, "vs.verdictCheaper", {
+        cheaper: verdict.cheaper.info.displayName,
+        pricier: verdict.pricier.info.displayName,
+        ratio: formatRatio(verdict.ratio),
+      })
+    : t(locale, "vs.verdictTie", names);
+const ctxA = a.info.contextWindow;
+const ctxB = b.info.contextWindow;
+const contextAnswer = (() => {
+  if (ctxA === null || ctxB === null) return t(locale, "vs.faq.contextUnknown");
+  if (ctxA === ctxB) return t(locale, "vs.faq.contextTie", { ctx: formatTokens(ctxA) });
+  const [longer, shorter] = ctxA > ctxB ? [a, b] : [b, a];
+  return t(locale, "vs.faq.contextA", {
+    longer: longer.info.displayName,
+    longerCtx: formatTokens(longer.info.contextWindow),
+    shorter: shorter.info.displayName,
+    shorterCtx: formatTokens(shorter.info.contextWindow),
+  });
+})();
+// FAQ 是纯文本，按页面语言的默认币种写（中文人民币、英文美元）
+const faqCurrency = DEFAULT_CURRENCY[locale];
+const whereAnswer = (m: VersusModel): string => {
+  const prices = faqCurrency === "USD" ? m.best.converted.usd : m.best.converted.cny;
+  const approx = faqCurrency !== m.best.currency;
+  return t(locale, "vs.faq.whereA", {
+    platform: platformName(model, m.best.platform, locale),
+    input: formatPrice(prices.input, faqCurrency, { locale, approx }),
+    output: formatPrice(prices.output, faqCurrency, { locale, approx }),
+  });
+};
+const money = (m: VersusModel, value: number | null, c: Currency): string =>
+  value === null ? "—" : formatPrice(value, c, { locale, approx: c !== m.best.currency });
+const cache = (m: VersusModel, c: Currency): string => {
+  const prices = c === "USD" ? m.best.converted.usd : m.best.converted.cny;
+  return formatPrice(prices.cacheRead, c, { locale, approx: c !== m.best.currency });
+};
+const related = [...pairsFor(pairs, a.info.slug, 4, pair.path), ...pairsFor(pairs, b.info.slug, 4, pair.path)].filter(
+  (p, i, list) => list.findIndex((q) => q.path === p.path) === i,
+);
+const compareHref = `${pageHref(base, locale, "compare/")}${compareSearch([a.info.slug, b.info.slug])}`;
+const faq = [
+  { q: t(locale, "vs.faq.cheaperQ", names), a: verdictText },
+  { q: t(locale, "vs.faq.contextQ", names), a: contextAnswer },
+  ...both.map((m) => ({ q: t(locale, "vs.faq.whereQ", { name: m.info.displayName }), a: whereAnswer(m) })),
+];
+---
+
+<BaseLayout locale={locale} path={pair.path} title={title} description={t(locale, "vs.description", names)}>
+  <article class="flex flex-col gap-8" data-testid="vs" data-pair={pair.path}>
+    <header class="flex flex-col gap-2">
+      <a class="text-small text-text-muted hover:text-accent hover:underline" href={pageHref(base, locale, "vs/")}>{t(locale, "vs.hubTitle")}</a>
+      <h1 class="text-h1">{title}</h1>
+      <p class="max-w-2xl text-lg" data-testid="vs-verdict">{verdictText}</p>
+      <p class="text-small text-text-muted tabular">{t(locale, "vs.updated", { date: model.dataDate })}</p>
+    </header>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.specs")}</h2>
+      <div class="overflow-x-auto rounded-lg border border-border">
+        <table class="w-full border-collapse text-table" data-testid="vs-table">
+          <caption class="sr-only">{title}</caption>
+          <thead class="bg-surface text-small text-text-muted">
+            <tr>
+              <th scope="col" class="px-3 py-2 text-left font-semibold"></th>
+              {
+                both.map((m) => (
+                  <th scope="col" class="px-3 py-2 text-left font-semibold">
+                    <a class="text-text hover:text-accent hover:underline" href={pageHref(base, locale, modelPath(m.info.slug))}>
+                      {m.info.displayName}
+                    </a>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.vendor")}</th>
+              {both.map((m) => <td class="px-3 py-2">{vendorName(model, m.info.vendor, locale)}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.best")}</th>
+              {both.map((m) => <td class="px-3 py-2 font-medium whitespace-nowrap"><GapPrices locale={locale} offering={m.best} fxNote={note} /></td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.bestOn")}</th>
+              {both.map((m) => <td class="px-3 py-2">{platformName(model, m.best.platform, locale)}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.official")}</th>
+              {both.map((m) => <td class="px-3 py-2 whitespace-nowrap">{m.official ? <GapPrices locale={locale} offering={m.official} fxNote={note} /> : "—"}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.cache")}</th>
+              {both.map((m) => <td class="px-3 py-2 whitespace-nowrap">{CURRENCIES.map((c) => <span class={`cur-${c} tabular`}>{cache(m, c)}</span>)}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.context")}</th>
+              {both.map((m) => <td class="px-3 py-2 tabular">{formatTokens(m.info.contextWindow)}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.maxOutput")}</th>
+              {both.map((m) => <td class="px-3 py-2 tabular">{formatTokens(m.info.maxOutput)}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.vision")}</th>
+              {both.map((m) => <td class="px-3 py-2">{t(locale, m.info.modalities.includes("image") ? "vs.yes" : "vs.no")}</td>)}
+            </tr>
+            <tr class="border-t border-border">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-text-muted">{t(locale, "vs.row.platforms")}</th>
+              {both.map((m) => <td class="px-3 py-2 tabular">{m.platformCount}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-small text-text-muted">{t(locale, "vs.unit")} {note}</p>
+      <p class="flex flex-wrap gap-x-4 gap-y-1 text-small">
+        <a class="link" href={compareHref} data-testid="vs-compare-tool">{t(locale, "vs.interactive")}</a>
+        {both.map((m) => <a class="link" href={pageHref(base, locale, modelPath(m.info.slug))}>{t(locale, "vs.details", { name: m.info.displayName })}</a>)}
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.costTitle")}</h2>
+      <p class="text-text-muted">{t(locale, "vs.costLead")}</p>
+      <div class="overflow-x-auto rounded-lg border border-border">
+        <table class="w-full border-collapse text-table" data-testid="vs-cost">
+          <thead class="bg-surface text-small text-text-muted">
+            <tr>
+              <th scope="col" class="px-3 py-2 text-left font-semibold">{t(locale, "vs.usageCol")}</th>
+              {both.map((m) => <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{m.info.displayName}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              USAGE_EXAMPLES.map((u) => (
+                <tr class="border-t border-border">
+                  <th scope="row" class="px-3 py-2 text-left font-normal">{t(locale, `vs.usage.${u.id}` as MessageKey)}</th>
+                  {both.map((m) => (
+                    <td class="px-3 py-2 text-right font-medium whitespace-nowrap">
+                      {CURRENCIES.map((c) => (
+                        <span class={`cur-${c} tabular`}>{money(m, usageCost(m.best, u, c), c)}</span>
+                      ))}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.whereTitle")}</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          both.map((m) => (
+            <div class="flex flex-col gap-2 rounded-lg border border-border p-4" data-testid="vs-where">
+              <h3 class="text-h3">{t(locale, "vs.whereLead", { name: m.info.displayName })}</h3>
+              <ol class="flex flex-col gap-1.5 text-small">
+                {m.cheapest.slice(0, WHERE_LIMIT).map((o, i) => (
+                  <li class="flex items-baseline justify-between gap-3">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="mr-1 font-bold text-text-muted tabular">{i + 1}</span>
+                      {goHref(model, base, o) ? (
+                        <a
+                          class="link"
+                          href={goHref(model, base, o)}
+                          rel={goRel(goTarget(model, o))}
+                          target="_blank"
+                          title={t(locale, "vs.visit", { name: platformName(model, o.platform, locale) })}
+                          data-testid="vs-visit"
+                        >
+                          {platformName(model, o.platform, locale)}
+                        </a>
+                      ) : (
+                        platformName(model, o.platform, locale)
+                      )}
+                      {goTarget(model, o)?.sponsored && (
+                        <span class="rounded border border-border px-1 text-micro text-text-muted" title={t(locale, "aff.tagTitle")}>
+                          {t(locale, "aff.tag")}
+                        </span>
+                      )}
+                    </span>
+                    <span class="shrink-0 text-text-muted">
+                      <GapPrices locale={locale} offering={o} fxNote={note} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-h2">{t(locale, "vs.faqTitle")}</h2>
+      <dl class="flex flex-col gap-4" data-testid="vs-faq">
+        {
+          faq.map((item) => (
+            <div class="flex flex-col gap-1">
+              <dt class="font-semibold">{item.q}</dt>
+              <dd class="text-text-muted">{item.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    {
+      related.length > 0 && (
+        <nav aria-label={t(locale, "vs.related")} class="flex flex-col gap-2">
+          <h2 class="text-h3">{t(locale, "vs.related")}</h2>
+          <ul class="flex flex-wrap gap-2">
+            {related.map((p) => (
+              <li>
+                <a class="inline-block rounded-md border border-border px-3 py-1.5 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)}>
+                  {p.a.info.displayName} vs {p.b.info.displayName}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>

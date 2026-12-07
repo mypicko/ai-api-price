@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import VersusView from "../../views/VersusView.astro";
+import { getSiteModel } from "../../lib/site-data";
+import { siteVersus, type VersusPair } from "../../lib/versus";
+
+export const getStaticPaths = (() =>
+  siteVersus(getSiteModel()).pairs.map((pair) => ({
+    params: { pair: pair.path.replace(/^vs\//, "").replace(/\/$/, "") },
+    props: { pair },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  pair: VersusPair;
+}
+
+const { pair } = Astro.props;
+---
+
+<VersusView locale="zh" pair={pair} />

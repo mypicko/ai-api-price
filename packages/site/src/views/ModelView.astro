@@ -17,8 +17,11 @@ import type { Locale } from "../lib/locale";
 import { convertCurrency, formatPrice, formatTokens } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { platformName, staleDays, vendorName, type ModelInfo } from "../lib/site-model";
-import { joinBase, modelOgPath, modelPath, pageHref } from "../lib/url";
+import { absoluteUrl, joinBase, modelOgPath, modelPath, pageHref } from "../lib/url";
 import { chartOfferings, fxNote, toEventView } from "../lib/views";
+import { pairsFor, siteVersus } from "../lib/versus";
+import { badgePath } from "../lib/badge";
+import { canonicalSite } from "../lib/seo";
 
 interface Props {
   locale: Locale;
@@ -44,6 +47,15 @@ const tierRange = (min: number, max: number | null): string =>
 const series = model.data.histories.get(info.slug)?.series ?? {};
 const gap = gapFor(model, info.slug);
 const rssHref = pageHref(base, locale, modelRssPath(info.slug));
+const versus = pairsFor(siteVersus(model).pairs, info.slug);
+// 徽章代码用主站的绝对地址（贴到站外才能显示）
+const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
+const canonical = canonicalSite(process.env, { origin: site, base });
+const badgeCurrency = locale === "zh" ? "CNY" : "USD";
+const badgeUrl = absoluteUrl(canonical.origin, joinBase(canonical.base, badgePath(info.slug, badgeCurrency)));
+const pageUrl = absoluteUrl(canonical.origin, pageHref(canonical.base, locale, modelPath(info.slug)));
+const badgeMarkdown = `[![${info.displayName}](${badgeUrl})](${pageUrl})`;
+const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgePath(info.slug, badgeCurrency === "CNY" ? "USD" : "CNY")));
 ---
 
 <BaseLayout
@@ -74,6 +86,7 @@ const rssHref = pageHref(base, locale, modelRssPath(info.slug));
         <a class="link" href={rssHref} data-testid="model-rss" title={t(locale, "rss.subscribeModel")}>
           <span aria-hidden="true">📡 </span>{t(locale, "rss.subscribeModel")}
         </a>
+        <a class="link" href={pageHref(base, locale, "alerts/")} data-testid="model-alerts">{t(locale, "alerts.modelLink")}</a>
       </p>
       <ModelActions client:idle slug={info.slug} locale={locale} base={base} />
       {info.status === "removed" && <StaleNotice message={t(locale, "model.status.removed")} />}
@@ -203,5 +216,41 @@ const rssHref = pageHref(base, locale, modelRssPath(info.slug));
         )
       }
     </section>
+
+    {
+      info.status !== "removed" && (
+        <details class="rounded-lg border border-border p-4" data-testid="model-badge">
+          <summary class="cursor-pointer font-medium">{t(locale, "badge.title")}</summary>
+          <div class="mt-3 flex flex-col gap-3 text-small">
+            <p class="text-text-muted">{t(locale, "badge.lead")}</p>
+            <img src={joinBase(base, badgePath(info.slug, badgeCurrency))} alt={info.displayName} height="20" class="self-start" loading="lazy" />
+            <pre class="overflow-x-auto rounded-md bg-surface p-3 font-mono text-micro"><code>{badgeMarkdown}</code></pre>
+            <p class="text-text-muted">
+              {t(locale, badgeCurrency === "CNY" ? "badge.usd" : "badge.cny")}: <code class="font-mono break-all">{badgeOther}</code>
+            </p>
+          </div>
+        </details>
+      )
+    }
+
+    {
+      versus.length > 0 && (
+        <nav aria-labelledby="model-vs" class="flex flex-col gap-2" data-testid="model-vs">
+          <h2 id="model-vs" class="text-h3">{t(locale, "vs.modelRelated")}</h2>
+          <ul class="flex flex-wrap gap-2">
+            {versus.map((p) => (
+              <li>
+                <a class="inline-block rounded-md border border-border px-3 py-1.5 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)}>
+                  {p.a.info.displayName} vs {p.b.info.displayName}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="inline-block px-3 py-1.5 text-small text-accent hover:underline" href={pageHref(base, locale, "vs/")}>{t(locale, "vs.viewAll")}</a>
+            </li>
+          </ul>
+        </nav>
+      )
+    }
   </article>
 </BaseLayout>

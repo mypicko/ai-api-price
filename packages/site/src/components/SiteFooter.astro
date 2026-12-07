@@ -46,6 +46,8 @@ const beian = icpBeian(process.env);
     <ul class="flex flex-wrap gap-x-4 gap-y-1">
       <li><a class="link" href={pageHref(base, locale, "rss.xml")}>{t(locale, "footer.rss")}</a></li>
       <li><a class="link" href={joinBase(base, "api/v1/latest.json")}>{t(locale, "footer.api")}</a></li>
+      <li><a class="link" href={pageHref(base, locale, "alerts/")}>{t(locale, "nav.alerts")}</a></li>
+      <li><a class="link" href={pageHref(base, locale, "vs/")}>{t(locale, "nav.vs")}</a></li>
       <li><a class="link" href={pageHref(base, locale, "about/")}>{t(locale, "nav.about")}</a></li>
       <li>
         <a class="link" href={submitUrl(repo)} target="_blank" rel="noopener noreferrer" title={t(locale, "feedback.submitTitle")} data-testid="submit-price">
