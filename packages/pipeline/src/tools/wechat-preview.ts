@@ -67,8 +67,7 @@ export function previewPage(article: WechatArticle, coverFile?: string): string 
 <body style="margin:0;background:#ededed;">
 <div style="max-width:420px;margin:0 auto;background:#fff;padding:20px 16px 32px;min-height:100vh;box-sizing:border-box;">
 ${coverFile ? `<img src="${escapeHtml(coverFile)}" alt="封面" style="width:100%;border-radius:6px;margin:0 0 12px;"/>` : ""}
-<h1 style="font-size:22px;line-height:1.4;margin:0 0 8px;color:#1f2328;">${escapeHtml(article.title)}</h1>
-<p style="font-size:13px;color:#8a8f98;margin:0 0 20px;">AI序言 · 摘要：${escapeHtml(article.digest)}</p>
+<h1 style="font-size:22px;line-height:1.4;margin:0 0 20px;color:#1f2328;">${escapeHtml(article.title)}</h1>
 ${article.html}
 <p style="font-size:14px;color:#576b95;margin:24px 0 0;">阅读原文 → ${escapeHtml(article.contentSourceUrl)}</p>
 </div></body></html>`;

@@ -274,7 +274,7 @@ async function commandWechatPreview(args: readonly string[]): Promise<number> {
     return 0;
   }
   out(
-    `标题：${result.article.title}\n摘要：${result.article.digest}\n预览：${path.relative(ROOT_DIR, result.file)}`,
+    `标题：${result.article.title}\n摘要：${result.article.digest || "（留空，公众号自动抓正文开头）"}\n预览：${path.relative(ROOT_DIR, result.file)}`,
   );
   return 0;
 }

@@ -8,7 +8,7 @@ import type { DailyReport } from "../../src/notify/types";
 import { buildWechatArticle, type ArticleContext } from "../../src/notify/wechat-article";
 import { toMediaPrice } from "../../src/notify/wechat-context";
 import { COVER_HEIGHT, COVER_WIDTH, renderCover } from "../../src/notify/wechat-cover";
-import { buildDigest, buildTitle, type Highlight } from "../../src/notify/wechat-highlights";
+import { buildTitle, type Highlight } from "../../src/notify/wechat-highlights";
 import { savingsTip, TIPS } from "../../src/notify/wechat-tip";
 import { reportForDate } from "../../src/tools/wechat-preview";
 import { NOW_ISO } from "../helpers";
@@ -105,13 +105,18 @@ const newImages = [
 describe("公众号日报：图像 / 视频", () => {
   it("官方视频/图像新模型进正文和标题，价格按张换算成人民币；同厂商同价的合成一张卡", () => {
     const article = buildWechatArticle(report([], newImages), ctx);
-    expect(article?.title).toBe("OpenAI 上线 2 款图像模型，低至 ¥0.0350/张");
-    const section = article?.html.slice(article.html.indexOf("图像 / 视频")) ?? "";
-    expect(section).toContain("2 款图像模型，同价");
-    expect(section).toContain("¥0.0350/张");
-    expect(section).toContain("¥0.0350/张 ~ ¥1.40/张");
+    expect(article?.title).toBe("OpenAI 一口气上了 2 款图像模型，最便宜 3.5 分一张");
+    const section = article?.html.slice(article.html.indexOf(">图像和视频<")) ?? "";
+    expect(section).toContain("gpt-image-2 等 2 款");
+    expect(section).toContain("默认</span> 3.5 分一张");
+    expect(section).toContain("最贵 1.4 元一张");
     expect(section).toContain("gpt-image-2b");
-    expect(article?.cover?.headline).toBe("OpenAI 上线 2 款图像模型，低至 ¥0.0350/张");
+    // 封面大字写第一件事；只有一件事时底行写固定的话
+    expect(article?.cover).toEqual({
+      kicker: "AI 价格日报 · 12/7",
+      headline: "OpenAI 一口气上了 2 款图像模型，最便宜 3.5 分一张",
+      sub: "每天更新的 AI 模型 API 价格",
+    });
   });
 
   it("视频/图像变价带单位；OpenRouter 的视频/图像变动不收录", () => {
@@ -121,8 +126,8 @@ describe("公众号日报：图像 / 视频", () => {
     });
     const or = event({ platform: "openrouter", offeringId: "openrouter:openai/gpt-image-2" });
     const html = buildWechatArticle(report([], [drop, or]), ctx)?.html ?? "";
-    expect(html).toContain("¥0.0700/张");
-    expect(html).toContain("<strong>¥0.0350/张</strong>");
+    expect(html).toContain("7 分一张");
+    expect(html).toContain("<strong>3.5 分一张</strong>");
     expect(buildWechatArticle(report([], [or]), ctx)).toBeNull();
   });
 
@@ -141,11 +146,11 @@ describe("公众号日报：图像 / 视频", () => {
   });
 });
 
-describe("看点：标题和摘要", () => {
+describe("看点：标题", () => {
   const h = (short: string, titles: readonly string[]): Highlight => ({
     score: 1,
+    section: "new",
     titles,
-    line: short,
     short,
   });
 
@@ -156,16 +161,6 @@ describe("看点：标题和摘要", () => {
     );
     expect(buildTitle("2026-12-07", h("x", ["一".repeat(40)]))).toHaveLength(32);
     expect(buildTitle("2026-12-07", undefined)).toBe("今日 AI 模型价格变动｜AI 价格日报 12/7");
-  });
-
-  it("摘要：两条看点放不下时只写第一条", () => {
-    expect(buildDigest([h("一".repeat(40), []), h("第二条", [])], "统计")).toBe(
-      `${"一".repeat(40)}；第二条。统计`,
-    );
-    // 52 + 「；第二条」放不下，只写第一条；统计也放不下就不加
-    expect(buildDigest([h("一".repeat(52), []), h("第二条", [])], "统计")).toBe("一".repeat(52));
-    expect(buildDigest([h("一".repeat(60), [])], "统计")).toHaveLength(54);
-    expect(buildDigest([], "官方降价 1")).toBe("官方降价 1");
   });
 });
 
@@ -224,7 +219,7 @@ describe("今日省钱建议", () => {
     expect(new Set(tips).size).toBe(TIPS.length);
     expect(tips.some((t) => t.includes("DeepSeek V3"))).toBe(true);
     expect(tips.some((t) => t.includes("Qwen Coder"))).toBe(true);
-    expect(tips.some((t) => t.includes("约 <strong>¥0.0350/张</strong>"))).toBe(true);
+    expect(tips.some((t) => t.includes("默认档 3.5 分一张"))).toBe(true);
   });
 
   it("轮到的场景没有数据时换下一个；全都没有时不写", () => {
@@ -236,7 +231,7 @@ describe("今日省钱建议", () => {
 
   it("日报末尾带省钱建议", () => {
     const html = buildWechatArticle(report([], newImages), tipCtx)?.html ?? "";
-    expect(html.indexOf("今日省钱建议")).toBeGreaterThan(html.indexOf("图像 / 视频"));
+    expect(html.indexOf("顺便说一句")).toBeGreaterThan(html.indexOf(">图像和视频<"));
   });
 });
 
