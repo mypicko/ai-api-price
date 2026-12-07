@@ -1,6 +1,6 @@
 /**
  * 公众号日报的「看点」：从当天变动里挑出最值得说的几件事。
- * - 第一件写进标题，第二、三件写进摘要，同一件事不在标题、摘要、封面、正文里重复说
+ * - 第一件写进标题和封面大字，第二件写在封面底行
  * - 每件事记着它在正文哪一节（section），标题说的那件事所在的小节排在正文最前面
  * - 文案按人说话的口气写（「OpenAI 一口气上了 8 款图像模型，最便宜 3.2 分一张」），不用模板腔
  * - 打分：官方视频/图像新模型 > 官方文本新模型 > 官方降价 > 官方视频/图像变价 > 官方涨价 > 官方下架
@@ -13,7 +13,6 @@ import {
   type ArticleContext,
   blendedCny,
   groupModels,
-  MAX_DIGEST_LENGTH,
   MAX_TITLE_LENGTH,
   maxPct,
   mediaMoney,
@@ -47,7 +46,7 @@ export interface Highlight {
   readonly section: SectionId;
   /** 标题主体的几种写法，由长到短 */
   readonly titles: readonly string[];
-  /** 摘要用的一句话（纯文本） */
+  /** 封面用的一句话（纯文本） */
   readonly short: string;
 }
 
@@ -217,19 +216,4 @@ export function buildTitle(date: string, top: Highlight | undefined): string {
   for (const t of titles)
     for (const s of suffixes) if (t.length + s.length <= MAX_TITLE_LENGTH) return `${t}${s}`;
   return truncate(titles.at(-1) ?? "", MAX_TITLE_LENGTH);
-}
-
-/**
- * 摘要：写标题之外的第二、三件事（标题已经说了第一件，不重复）；放不下就少写一件。
- * 不够两件事时补上 fallback（例如「另外还有 8 条第三方平台的调价。」）。
- */
-export function buildDigest(rest: readonly Highlight[], fallback: string): string {
-  const picked = rest.slice(0, 2).map((h) => `${h.short}。`);
-  // 不够两件事时用 fallback 补一句
-  const sentences = picked.length < 2 ? [...picked, fallback] : picked;
-  for (let n = sentences.length; n > 0; n -= 1) {
-    const text = sentences.slice(0, n).join("");
-    if (text.length <= MAX_DIGEST_LENGTH) return text;
-  }
-  return truncate(sentences[0] ?? "", MAX_DIGEST_LENGTH);
 }

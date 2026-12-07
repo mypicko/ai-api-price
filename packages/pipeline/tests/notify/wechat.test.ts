@@ -114,7 +114,7 @@ describe("公众号推送渠道（只存草稿）", () => {
     expect(drafts[0]?.thumbMediaId).toBe("FIXED");
   });
 
-  it("日报生成当天封面（品牌 + 日期）并上传，优先于固定封面", async () => {
+  it("日报按看点生成当天封面并上传，优先于固定封面", async () => {
     const { api, drafts, uploads } = fakeApi();
     const covers: string[] = [];
     const notifier = createWechatNotifier({
@@ -128,7 +128,7 @@ describe("公众号推送渠道（只存草稿）", () => {
       },
     });
     await notifier.send(report([drop]));
-    expect(covers).toEqual(["10 月 31 日"]);
+    expect(covers).toEqual(["DeepSeek V3 官方降价一半"]);
     expect(uploads).toEqual(["cover-daily.png"]);
     expect(drafts[0]?.thumbMediaId).toBe("UPLOADED-THUMB");
   });

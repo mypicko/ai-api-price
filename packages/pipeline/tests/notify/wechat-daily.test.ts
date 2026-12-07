@@ -8,7 +8,7 @@ import type { DailyReport } from "../../src/notify/types";
 import { buildWechatArticle, type ArticleContext } from "../../src/notify/wechat-article";
 import { toMediaPrice } from "../../src/notify/wechat-context";
 import { COVER_HEIGHT, COVER_WIDTH, renderCover } from "../../src/notify/wechat-cover";
-import { buildDigest, buildTitle, type Highlight } from "../../src/notify/wechat-highlights";
+import { buildTitle, type Highlight } from "../../src/notify/wechat-highlights";
 import { savingsTip, TIPS } from "../../src/notify/wechat-tip";
 import { reportForDate } from "../../src/tools/wechat-preview";
 import { NOW_ISO } from "../helpers";
@@ -111,11 +111,11 @@ describe("公众号日报：图像 / 视频", () => {
     expect(section).toContain("默认</span> 3.5 分一张");
     expect(section).toContain("最贵 1.4 元一张");
     expect(section).toContain("gpt-image-2b");
-    // 封面只放品牌和日期，不重复标题
+    // 封面大字写第一件事；只有一件事时底行写固定的话
     expect(article?.cover).toEqual({
-      kicker: "AI 模型 API 价格日报",
-      headline: "12 月 7 日",
-      sub: "每天更新的模型价格",
+      kicker: "AI 价格日报 · 12/7",
+      headline: "OpenAI 一口气上了 2 款图像模型，最便宜 3.5 分一张",
+      sub: "每天更新的 AI 模型 API 价格",
     });
   });
 
@@ -146,7 +146,7 @@ describe("公众号日报：图像 / 视频", () => {
   });
 });
 
-describe("看点：标题和摘要", () => {
+describe("看点：标题", () => {
   const h = (short: string, titles: readonly string[]): Highlight => ({
     score: 1,
     section: "new",
@@ -161,19 +161,6 @@ describe("看点：标题和摘要", () => {
     );
     expect(buildTitle("2026-12-07", h("x", ["一".repeat(40)]))).toHaveLength(32);
     expect(buildTitle("2026-12-07", undefined)).toBe("今日 AI 模型价格变动｜AI 价格日报 12/7");
-  });
-
-  it("摘要：写第二、三件事；放不下就少写一件，不够两件时补 fallback", () => {
-    expect(buildDigest([h("一".repeat(30), []), h("第二条", [])], "兜底。")).toBe(
-      `${"一".repeat(30)}。第二条。`,
-    );
-    // 50 + 「第二条。」放不下，只写第一条
-    expect(buildDigest([h("一".repeat(50), []), h("第二条", [])], "兜底。")).toBe(
-      `${"一".repeat(50)}。`,
-    );
-    expect(buildDigest([h("第二件", [])], "兜底。")).toBe("第二件。兜底。");
-    expect(buildDigest([h("一".repeat(60), [])], "兜底。")).toHaveLength(54);
-    expect(buildDigest([], "兜底。")).toBe("兜底。");
   });
 });
 

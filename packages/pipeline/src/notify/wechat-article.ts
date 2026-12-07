@@ -2,7 +2,8 @@
  * 公众号日报文章：把当天的价格变动排成一篇给读者看的图文（与飞书运维日报不同，不含告警、隔离区）。
  * - 只有官方变动（官方文本模型新上线 / 涨降价 / 下架，或官方视频/图像变动）的日子才发；
  *   只有第三方平台小变动的日子不发，留给周报汇总（DEV_DOCUMENT §3.24）
- * - 不重复：标题写第一件事，摘要写第二、三件，封面只放品牌和日期，正文直接进各小节（不再有导语和日期行）
+ * - 不重复：标题写第一件事，封面大字写第一件、底行写第二件；摘要不写内容（固定一句）；
+ *   正文直接进各小节（不再有导语和日期行）
  * - 版式：标题那件事所在的小节排第一，其余按 新模型 → 图像和视频 → 官方降价 → 官方涨价 → 官方下架
  *   → 第三方平台（一行一条，比官方便宜的标出来）；然后是顺便说一句（省钱建议）→ 价格单位 → 页脚
  * - 文案按人说话的口气写：价格写成「6.67 元」「3.2 分一张」，不堆统计数字，正文不加粗
@@ -13,7 +14,6 @@
 import type { ChangeEvent } from "@aipb/shared";
 import type { DailyReport } from "./types";
 import {
-  buildDigest,
   buildHighlights,
   buildTitle,
   type DailyEvents,
@@ -36,11 +36,23 @@ import {
   isOfficial,
   MAX_ROWS_PER_SECTION,
   newModelCard,
+  shortDate,
   unitNote,
   type WechatArticle,
 } from "./wechat-ui";
 
 export * from "./wechat-ui";
+
+/** 日报摘要：固定一句（不重复标题，也避免公众号自动抓正文开头） */
+export const DAILY_DIGEST = "每天更新的 AI 模型 API 价格。";
+/** 封面底行和网址同一行，太长会挤到一起 */
+const COVER_SUB_LENGTH = 32;
+const COVER_SUB_DEFAULT = "每天更新的 AI 模型 API 价格";
+
+/** 封面底行写第二件事；放不下时不截成半句，改写固定的话 */
+function coverSub(second: Highlight | undefined): string {
+  return second && second.short.length <= COVER_SUB_LENGTH ? second.short : COVER_SUB_DEFAULT;
+}
 
 const SHOWN_TYPES: ReadonlySet<ChangeEvent["type"]> = new Set([
   "new_model",
@@ -164,13 +176,6 @@ export function orderSections(
   return [...list.filter((x) => x.id === top.section), ...list.filter((x) => x.id !== top.section)];
 }
 
-/** 摘要不够两件事时补的一句；已经在摘要里说过的第三方调价不再算进「另外还有」 */
-function digestFallback(ev: DailyEvents, rest: readonly Highlight[]): string {
-  const mentioned = rest.slice(0, 2).filter((h) => h.section === "others").length;
-  const left = ev.others.length - mentioned;
-  return left > 0 ? `另外还有 ${left} 条第三方平台的调价。` : "完整价格表和走势点「阅读原文」看。";
-}
-
 const officialCount = (ev: DailyEvents): number =>
   ev.added.length + ev.down.length + ev.up.length + ev.removed.length + ev.media.length;
 
@@ -179,22 +184,23 @@ export function buildWechatArticle(report: DailyReport, ctx: ArticleContext): We
   if (officialCount(ev) === 0) return null;
 
   const highlights = buildHighlights(ev, ctx);
-  const [top, ...rest] = highlights;
+  const [top, second] = highlights;
   const tip = savingsTip(report.date, ctx);
   const body = orderSections(sections(ev, ctx), top)
     .map((x) => x.html)
     .join("");
-  const [, month = "", day = ""] = report.date.split("-");
   return {
     title: buildTitle(report.date, top),
-    digest: buildDigest(rest, digestFallback(ev, rest)),
+    // 不写摘要内容（用户要求去掉）；留空的话公众号会自动抓正文开头的小节标题和卡片文字，
+    // 所以放一句固定的话
+    digest: DAILY_DIGEST,
     html: `<section style="font-family:${FONT};color:${COLOR.text};">${body}${tip ? tipSection(tip) : ""}<p style="margin:24px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(ctx.usdCny)}</p>${footer()}</section>`,
     contentSourceUrl: `${report.siteUrl}/changes/wechat/`,
-    // 封面只放品牌和日期：标题已经写了当天的看点，封面再写一遍就重复了
+    // 封面大字写当天第一件事，底行写第二件
     cover: {
-      kicker: "AI 模型 API 价格日报",
-      headline: `${Number(month)} 月 ${Number(day)} 日`,
-      sub: "每天更新的模型价格",
+      kicker: `AI 价格日报 · ${shortDate(report.date)}`,
+      headline: top?.short ?? "今天的 AI 模型价格变动",
+      sub: coverSub(second),
     },
   };
 }

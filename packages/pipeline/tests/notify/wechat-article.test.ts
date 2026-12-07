@@ -2,6 +2,7 @@ import type { ChangeEvent } from "@aipb/shared";
 import { describe, expect, it } from "vitest";
 import {
   buildWechatArticle,
+  DAILY_DIGEST,
   MAX_DIGEST_LENGTH,
   MAX_TITLE_LENGTH,
   type ArticleContext,
@@ -70,14 +71,15 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(buildWechatArticle(report(noise), ctx)).toBeNull();
   });
 
-  it("标题写第一件事，摘要写第二件，不重复标题", () => {
+  it("标题和封面大字写第一件事，封面底行写第二件，摘要固定一句", () => {
     const article = buildWechatArticle(report([event(), newKimi]), ctx);
     // 名字里已经有厂商名中的「Kimi」，不再写成「月之暗面 Kimi Kimi K3.1 Pro」
     expect(article?.title).toBe("Kimi K3.1 Pro 上线｜AI 价格日报 10/31");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    // 标题已经说了 Kimi，摘要从第二件说起；正好一半时说「一半」；不够两件时补一句
-    expect(article?.digest).toBe("DeepSeek V3 官方降价一半。完整价格表和走势点「阅读原文」看。");
-    expect(article?.digest).not.toContain("Kimi");
+    // 摘要不写当天内容（固定一句）；封面大字写第一件、底行写第二件，正好一半时说「一半」
+    expect(article?.digest).toBe(DAILY_DIGEST);
+    expect(article?.cover?.headline).toBe("Kimi K3.1 Pro 上线");
+    expect(article?.cover?.sub).toBe("DeepSeek V3 官方降价一半");
     expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
   });
 
@@ -156,7 +158,7 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(buildWechatArticle(report([other, added]), ctx)).toBeNull();
   });
 
-  it("第三方降价后比官方价还便宜时写进摘要，写明平台；正文那一行标出便宜多少", () => {
+  it("第三方降价后比官方价还便宜时写明平台；正文那一行标出便宜多少", () => {
     const glm = event({
       offeringId: "together:zhipu/glm-5.2",
       modelSlug: "zhipu/glm-5.2",
@@ -171,10 +173,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
       officialPriceOf: (slug) =>
         slug === "zhipu/glm-5.2" ? { input: 4, output: 16, currency: "CNY" } : null,
     });
-    // 混合价 (3×2+6)/4 = 3，官方 (3×4+16)/4 = 7，便宜 57%：写进摘要，正文那一行也标出来
-    expect(article?.digest).toBe(
-      "GLM 5.2 在 Together AI 比官方便宜 57%。完整价格表和走势点「阅读原文」看。",
-    );
+    // 混合价 (3×2+6)/4 = 3，官方 (3×4+16)/4 = 7，便宜 57%：写在封面底行，正文那一行也标出来
+    expect(article?.cover?.sub).toBe("GLM 5.2 在 Together AI 比官方便宜 57%");
     const row = article?.html.slice(article.html.indexOf(">GLM 5.2<")) ?? "";
     expect(row).toContain("比官方便宜 57%");
     // 标题仍然用官方变动
