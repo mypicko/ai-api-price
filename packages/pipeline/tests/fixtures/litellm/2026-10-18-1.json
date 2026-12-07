@@ -20,7 +20,13 @@
       "search_context_size_low": 0,
       "search_context_size_medium": 0
     },
-    "supported_regions": ["global", "us-west-2", "eu-west-1", "ap-southeast-1", "ap-northeast-1"],
+    "supported_regions": [
+      "global",
+      "us-west-2",
+      "eu-west-1",
+      "ap-southeast-1",
+      "ap-northeast-1"
+    ],
     "supports_audio_input": true,
     "supports_audio_output": true,
     "supports_function_calling": true,
@@ -193,9 +199,19 @@
     "output_cost_per_token_above_200k_tokens_priority": 0.000027,
     "rpm": 2000,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
-    "supported_endpoints": ["/v1/chat/completions", "/v1/completions"],
-    "supported_modalities": ["text", "image", "audio", "video"],
-    "supported_output_modalities": ["text"],
+    "supported_endpoints": [
+      "/v1/chat/completions",
+      "/v1/completions"
+    ],
+    "supported_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_audio_input": true,
     "supports_function_calling": true,
     "supports_pdf_input": true,
@@ -238,9 +254,20 @@
     "output_cost_per_token": 0.0000025,
     "rpm": 100000,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
-    "supported_endpoints": ["/v1/chat/completions", "/v1/completions", "/v1/batch"],
-    "supported_modalities": ["text", "image", "audio", "video"],
-    "supported_output_modalities": ["text"],
+    "supported_endpoints": [
+      "/v1/chat/completions",
+      "/v1/completions",
+      "/v1/batch"
+    ],
+    "supported_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_audio_output": false,
     "supports_function_calling": true,
     "supports_parallel_function_calling": true,
@@ -308,7 +335,10 @@
     "max_tokens": 262144,
     "mode": "chat",
     "output_cost_per_token": 0.0000075,
-    "reasoning_effort_levels": ["none", "high"],
+    "reasoning_effort_levels": [
+      "none",
+      "high"
+    ],
     "source": "https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04",
     "supports_assistant_prefill": true,
     "supports_function_calling": true,
@@ -351,7 +381,9 @@
     "mode": "chat",
     "output_cost_per_token": 4.2e-7,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "supported_endpoints": ["/v1/chat/completions"],
+    "supported_endpoints": [
+      "/v1/chat/completions"
+    ],
     "supports_function_calling": true,
     "supports_native_streaming": true,
     "supports_parallel_function_calling": true,
@@ -373,7 +405,9 @@
     "mode": "chat",
     "output_cost_per_token": 4.2e-7,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "supported_endpoints": ["/v1/chat/completions"],
+    "supported_endpoints": [
+      "/v1/chat/completions"
+    ],
     "supports_assistant_prefill": true,
     "supports_function_calling": true,
     "supports_native_streaming": true,
@@ -399,18 +433,33 @@
       "output_cost_per_token": 0.00000198,
       "windows": [
         {
-          "hours_utc": ["00:00-01:00", "04:00-06:00", "10:00-00:00"],
-          "weekdays": [1, 2, 3, 4, 5]
+          "hours_utc": [
+            "00:00-01:00",
+            "04:00-06:00",
+            "10:00-00:00"
+          ],
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
         },
         {
           "hours_utc": "00:00-00:00",
-          "weekdays": [6, 7]
+          "weekdays": [
+            6,
+            7
+          ]
         }
       ]
     },
     "output_cost_per_token": 0.00000396,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "supported_endpoints": ["/v1/chat/completions"],
+    "supported_endpoints": [
+      "/v1/chat/completions"
+    ],
     "supports_assistant_prefill": true,
     "supports_function_calling": true,
     "supports_native_streaming": true,
@@ -429,8 +478,12 @@
     "max_tokens": 4028,
     "mode": "chat",
     "source": "https://ai.developer.meta.com/docs/models",
-    "supported_modalities": ["text"],
-    "supported_output_modalities": ["text"],
+    "supported_modalities": [
+      "text"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_function_calling": true,
     "supports_tool_choice": true
   },
@@ -475,7 +528,9 @@
     "mode": "chat",
     "output_cost_per_token": 0.000015,
     "source": "https://www.tencentcloud.com/document/product/1300/78937",
-    "supported_endpoints": ["/v1/chat/completions"],
+    "supported_endpoints": [
+      "/v1/chat/completions"
+    ],
     "supports_function_calling": true,
     "supports_native_streaming": true,
     "supports_prompt_caching": true,
@@ -528,9 +583,16 @@
     "max_tokens": 1024,
     "mode": "chat",
     "output_cost_per_token": 0.000012,
-    "supported_endpoints": ["/v1/responses"],
-    "supported_modalities": ["text", "image"],
-    "supported_output_modalities": ["text"],
+    "supported_endpoints": [
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_function_calling": true,
     "supports_parallel_function_calling": true,
     "supports_pdf_input": true,
@@ -553,9 +615,16 @@
     "mode": "responses",
     "output_cost_per_token": 0.00001,
     "source": "https://developers.openai.com/api/docs/models/gpt-5-codex",
-    "supported_endpoints": ["/v1/responses"],
-    "supported_modalities": ["text", "image"],
-    "supported_output_modalities": ["text"],
+    "supported_endpoints": [
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_function_calling": true,
     "supports_native_streaming": true,
     "supports_parallel_function_calling": true,
@@ -583,9 +652,17 @@
       "search_context_size_medium": 0.01
     },
     "source": "https://developers.openai.com/api/docs/pricing",
-    "supported_endpoints": ["/v1/batch", "/v1/responses"],
-    "supported_modalities": ["text", "image"],
-    "supported_output_modalities": ["text"],
+    "supported_endpoints": [
+      "/v1/batch",
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
     "supports_function_calling": true,
     "supports_native_streaming": true,
     "supports_parallel_function_calling": true,
@@ -617,18 +694,33 @@
       "output_cost_per_token": 0.00000198,
       "windows": [
         {
-          "hours_utc": ["00:00-01:00", "04:00-06:00", "10:00-00:00"],
-          "weekdays": [1, 2, 3, 4, 5]
+          "hours_utc": [
+            "00:00-01:00",
+            "04:00-06:00",
+            "10:00-00:00"
+          ],
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
         },
         {
           "hours_utc": "00:00-00:00",
-          "weekdays": [6, 7]
+          "weekdays": [
+            6,
+            7
+          ]
         }
       ]
     },
     "output_cost_per_token": 0.00000396,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "supported_endpoints": ["/v1/chat/completions"],
+    "supported_endpoints": [
+      "/v1/chat/completions"
+    ],
     "supports_assistant_prefill": true,
     "supports_function_calling": true,
     "supports_native_streaming": true,
