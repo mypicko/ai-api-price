@@ -33,6 +33,13 @@
         "cacheRead": 0.039,
         "cacheWrite": null,
         "effectiveDate": "2026-10-27"
+      },
+      {
+        "input": 0.54,
+        "output": 2.28,
+        "cacheRead": 0.054,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "cloudflare:moonshot/kimi-k2.6": [

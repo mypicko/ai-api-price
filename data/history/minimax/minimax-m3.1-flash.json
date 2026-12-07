@@ -113,6 +113,13 @@
         "cacheRead": 0.015,
         "cacheWrite": null,
         "effectiveDate": "2026-12-04"
+      },
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "parasail:minimax/minimax-m3.1-flash": [

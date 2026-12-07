@@ -8,6 +8,13 @@
         "cacheRead": 0.012,
         "cacheWrite": null,
         "effectiveDate": "2026-11-27"
+      },
+      {
+        "input": 0.12,
+        "output": 0.36,
+        "cacheRead": 0.024,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "openrouter:inclusionai/lingsante-3.1-air-vl": [
@@ -17,6 +24,13 @@
         "cacheRead": 0.012,
         "cacheWrite": null,
         "effectiveDate": "2026-11-27"
+      },
+      {
+        "input": 0.12,
+        "output": 0.36,
+        "cacheRead": 0.024,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ]
   }

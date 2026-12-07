@@ -8,6 +8,13 @@
         "cacheRead": 0.025,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.25,
+        "output": 2.43,
+        "cacheRead": 0.025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "deepinfra:alibaba/qwen3.6-27b": [
@@ -95,6 +102,13 @@
         "cacheRead": 0.025,
         "cacheWrite": null,
         "effectiveDate": "2026-12-04"
+      },
+      {
+        "input": 0.25,
+        "output": 2.43,
+        "cacheRead": 0.025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "siliconflow-cn:alibaba/qwen3.6-27b": [

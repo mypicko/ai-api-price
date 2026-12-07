@@ -280,6 +280,13 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-12-06"
+      },
+      {
+        "input": 0.8181,
+        "output": 1.5428,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-07"
       }
     ],
     "parasail:deepseek/deepseek-v4-pro": [
