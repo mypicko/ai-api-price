@@ -18,6 +18,7 @@ import {
   type WechatNotifierDeps,
 } from "./wechat";
 import { createWechatApi } from "./wechat-api";
+import { renderCover } from "./wechat-cover";
 import type { ArticleContext, WechatArticle } from "./wechat-article";
 
 export { buildReportText, shouldNotify } from "./format";
@@ -29,6 +30,8 @@ export interface NotifierDeps {
   readonly mailTransport?: MailTransport;
   /** 公众号文章需要的厂商名、平台名和当天价格；不提供时不启用公众号渠道 */
   readonly wechatContext?: () => Promise<ArticleContext>;
+  /** 仓库根目录：生成公众号日报封面时找字体；不提供时用固定封面 */
+  readonly rootDir?: string;
   readonly logger?: Logger;
 }
 
@@ -40,6 +43,16 @@ function wechatDeps(config: AppConfig, deps: NotifierDeps): WechatNotifierDeps |
     api: createWechatApi({ appId, appSecret }),
     loadContext: deps.wechatContext,
     fetchCover: () => fetchSiteCover(config.siteUrl),
+    ...(deps.rootDir
+      ? {
+          renderCover: (cover) =>
+            renderCover(cover, { rootDir: deps.rootDir ?? "", siteUrl: config.siteUrl }),
+        }
+      : {}),
+    onCoverFailed: (error) =>
+      deps.logger?.warn("公众号：生成当天封面失败，改用固定封面", {
+        error: error instanceof Error ? error.message : String(error),
+      }),
     onCoverUploaded: (mediaId) =>
       deps.logger?.warn(
         "公众号：已上传封面，把下面的 media_id 填进 WECHAT_THUMB_MEDIA_ID，以后不再重复上传",

@@ -8,7 +8,10 @@ import { escapeHtml } from "../notify/format";
 import type { DailyReport } from "../notify/types";
 import { buildWechatArticle, type WechatArticle } from "../notify/wechat-article";
 import { loadArticleContext } from "../notify/wechat-context";
-import { loadChangesMonth } from "../steps/state";
+import { renderCover } from "../notify/wechat-cover";
+import { ChangesMonthFileSchema } from "@aipb/shared";
+import { MEDIA_DIR } from "../steps/media-lane";
+import { loadChangesMonth, readJsonFile } from "../steps/state";
 
 export interface PreviewOptions {
   readonly rootDir: string;
@@ -28,7 +31,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * 用 data/changes 里某一天的变动拼一份日报（wechat:preview / wechat:draft 共用）。
- * 变动事件 ID 以日期开头：<YYYY-MM-DD>-<offeringId>-<序号>
+ * 视频/图像变动取自 data/media/changes。变动事件 ID 以日期开头：<YYYY-MM-DD>-<offeringId>-<序号>
  */
 export async function reportForDate(
   opts: Pick<PreviewOptions, "dataDir" | "siteUrl" | "date">,
@@ -36,7 +39,14 @@ export async function reportForDate(
   if (opts.date !== undefined && !DATE_RE.test(opts.date))
     throw new Error(`日期格式应为 YYYY-MM-DD：${opts.date}`);
   const month = (opts.date ?? new Date().toISOString()).slice(0, 7);
-  const events = (await loadChangesMonth(opts.dataDir, month))?.events ?? [];
+  const [text, media] = await Promise.all([
+    loadChangesMonth(opts.dataDir, month),
+    readJsonFile(
+      path.join(opts.dataDir, MEDIA_DIR, "changes", `${month}.json`),
+      ChangesMonthFileSchema,
+    ),
+  ]);
+  const events = text?.events ?? [];
   const date = opts.date ?? events.at(-1)?.id.slice(0, 10) ?? `${month}-01`;
   const now = new Date().toISOString();
   return {
@@ -44,16 +54,19 @@ export async function reportForDate(
     run: { id: "preview", startedAt: now, finishedAt: now, durationMs: 0, result: "success" },
     sources: [],
     changes: events.filter((e) => e.id.startsWith(`${date}-`)),
+    // 视频/图像变动的计价单位由文章上下文（media/latest.json）补，这里不需要 mediaUnits
+    mediaChanges: (media?.events ?? []).filter((e) => e.id.startsWith(`${date}-`)),
     quarantined: [],
     errors: [],
     siteUrl: opts.siteUrl,
   };
 }
 
-export function previewPage(article: WechatArticle): string {
+export function previewPage(article: WechatArticle, coverFile?: string): string {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(article.title)}</title></head>
 <body style="margin:0;background:#ededed;">
 <div style="max-width:420px;margin:0 auto;background:#fff;padding:20px 16px 32px;min-height:100vh;box-sizing:border-box;">
+${coverFile ? `<img src="${escapeHtml(coverFile)}" alt="封面" style="width:100%;border-radius:6px;margin:0 0 12px;"/>` : ""}
 <h1 style="font-size:22px;line-height:1.4;margin:0 0 8px;color:#1f2328;">${escapeHtml(article.title)}</h1>
 <p style="font-size:13px;color:#8a8f98;margin:0 0 20px;">AI序言 · 摘要：${escapeHtml(article.digest)}</p>
 ${article.html}
@@ -70,6 +83,11 @@ export async function runWechatPreview(opts: PreviewOptions): Promise<PreviewRes
   if (!article) return { date: report.date, file: null, article: null };
   await mkdir(opts.outDir, { recursive: true });
   const file = path.join(opts.outDir, `wechat-${report.date}.html`);
-  await writeFile(file, previewPage(article), "utf8");
+  const coverName = `wechat-${report.date}-cover.png`;
+  if (article.cover) {
+    const png = await renderCover(article.cover, { rootDir: opts.rootDir, siteUrl: opts.siteUrl });
+    await writeFile(path.join(opts.outDir, coverName), png);
+  }
+  await writeFile(file, previewPage(article, article.cover ? coverName : undefined), "utf8");
   return { date: report.date, file, article };
 }

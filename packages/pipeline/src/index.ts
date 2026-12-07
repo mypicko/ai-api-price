@@ -110,6 +110,7 @@ function notifierDeps(rt: Runtime): NotifierDeps {
     http: rt.http,
     now: () => new Date(),
     wechatContext: () => loadArticleContext(ROOT_DIR, DATA_DIR),
+    rootDir: ROOT_DIR,
     logger: rt.logger,
   };
 }

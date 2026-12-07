@@ -2,13 +2,19 @@
  * 公众号推送渠道（DEV_DOCUMENT §3.24）：只新建草稿，由人在「公众号助手」里确认后手动群发
  * （个人主体未认证订阅号没有群发接口权限）。
  * - 当天没有值得发的变动时什么都不做
- * - 封面优先用 WECHAT_THUMB_MEDIA_ID；没填时下载网站分享图上传为永久素材，并通过回调提示保存 media_id
+ * - 日报封面每天按当天看点生成（wechat-cover.ts）并上传为永久素材；生成或上传失败时退回固定封面
+ * - 固定封面优先用 WECHAT_THUMB_MEDIA_ID；没填时下载网站分享图上传为永久素材，并通过回调提示保存 media_id
  */
 import type { WechatConfig } from "../config";
 import { PipelineError } from "../core/errors";
 import type { DailyReport, Notifier } from "./types";
 import type { WechatApi } from "./wechat-api";
-import { buildWechatArticle, type ArticleContext, type WechatArticle } from "./wechat-article";
+import {
+  buildWechatArticle,
+  type ArticleContext,
+  type CoverText,
+  type WechatArticle,
+} from "./wechat-article";
 
 export interface WechatNotifierDeps {
   readonly config: WechatConfig;
@@ -16,6 +22,9 @@ export interface WechatNotifierDeps {
   readonly loadContext: () => Promise<ArticleContext>;
   /** 下载封面图（PNG） */
   readonly fetchCover: () => Promise<Uint8Array<ArrayBuffer>>;
+  /** 按看点生成当天的封面（PNG）；不提供时一律用固定封面 */
+  readonly renderCover?: (cover: CoverText) => Promise<Uint8Array<ArrayBuffer>>;
+  readonly onCoverFailed?: (error: unknown) => void;
   readonly onCoverUploaded?: (mediaId: string) => void;
   readonly onDraftCreated?: (title: string, mediaId: string) => void;
 }
@@ -31,9 +40,23 @@ export async function saveWechatDraft(
     digest: article.digest,
     content: article.html,
     contentSourceUrl: article.contentSourceUrl,
-    thumbMediaId: await thumbMediaId(deps),
+    thumbMediaId: (await dailyCover(deps, article.cover)) ?? (await thumbMediaId(deps)),
   });
   deps.onDraftCreated?.(article.title, draftId);
+}
+
+/** 生成并上传当天的封面；失败只提示，不影响存草稿 */
+async function dailyCover(
+  deps: WechatNotifierDeps,
+  cover: CoverText | undefined,
+): Promise<string | null> {
+  if (!cover || !deps.renderCover) return null;
+  try {
+    return await deps.api.uploadImage(await deps.renderCover(cover), "cover-daily.png");
+  } catch (error) {
+    deps.onCoverFailed?.(error);
+    return null;
+  }
 }
 
 async function thumbMediaId(deps: WechatNotifierDeps): Promise<string> {
