@@ -129,20 +129,40 @@ export function heading(title: string, count: number, color: string, bg: string)
 }
 
 /** 有汇率时换算成人民币，否则按原币种 */
-export function money(value: number | null, currency: Currency, usdCny: number | null): string {
-  if (usdCny === null) return formatPrice(value, currency);
-  return formatPrice(convertCurrency(value, currency, "CNY", usdCny), "CNY");
+/**
+ * 人民币写成口语：6.67 元、2 元、0.27 元；不到 1 毛写成分（3.2 分）；100 元以上取整。
+ * 读者在手机上扫一眼就懂，比「¥0.0316」「¥2.00」少一层换算。
+ */
+export function yuan(value: number | null): string {
+  if (value === null) return "—";
+  if (value === 0) return "免费";
+  if (value >= 100) return `${Math.round(value)} 元`;
+  if (value >= 0.1) return `${Number(value.toFixed(2))} 元`;
+  return `${Number((value * 100).toPrecision(2))} 分`;
 }
 
-/** 视频/图像价格：换算成人民币后带单位（¥0.0316/张） */
+/** 有汇率（或本来就是人民币）时写成口语人民币，否则按原币种 */
+export function money(value: number | null, currency: Currency, usdCny: number | null): string {
+  if (currency === "CNY") return yuan(value);
+  if (usdCny === null) return formatPrice(value, currency);
+  return yuan(convertCurrency(value, currency, "CNY", usdCny));
+}
+
+const MEDIA_UNIT_WORD: Readonly<Record<MediaUnit, string>> = {
+  per_image: "一张",
+  per_second: "一秒",
+};
+
+/** 视频/图像价格：换算成人民币后带单位（3.2 分一张、0.5 元一秒） */
 export function mediaMoney(
   value: number | null,
   currency: Currency,
   unit: MediaUnit,
   usdCny: number | null,
 ): string {
-  if (usdCny === null) return formatMediaPrice(value, currency, unit);
-  return formatMediaPrice(convertCurrency(value, currency, "CNY", usdCny), "CNY", unit);
+  if (currency !== "CNY" && usdCny === null) return formatMediaPrice(value, currency, unit);
+  const cny = currency === "CNY" ? value : convertCurrency(value, currency, "CNY", usdCny ?? 1);
+  return value === null || value === 0 ? yuan(cny) : `${yuan(cny)}${MEDIA_UNIT_WORD[unit]}`;
 }
 
 /** 混合价（3 份输入 + 1 份输出），换算成人民币；缺价格时为 null */
@@ -180,7 +200,7 @@ export function changeLines(
 
 export function priceText(price: PricePair | null, usdCny: number | null): string {
   if (!price) return muted("价格见网站");
-  return `${muted("输入")} <strong>${money(price.input, price.currency, usdCny)}</strong>&nbsp;&nbsp;${muted("输出")} <strong>${money(price.output, price.currency, usdCny)}</strong>`;
+  return `${muted("输入")} ${money(price.input, price.currency, usdCny)}&nbsp;&nbsp;${muted("输出")} ${money(price.output, price.currency, usdCny)}`;
 }
 
 /** 同一厂商、同名的新模型合并成一组（多个平台同时上线） */
@@ -241,10 +261,10 @@ export function cards(items: readonly string[], unit: string): string {
 
 export function unitNote(usdCny: number | null): string {
   return usdCny === null
-    ? "价格单位：每百万 tokens，按各平台原币种显示。"
-    : `价格单位：人民币 / 每百万 tokens；美元报价按 1 美元 ≈ ${usdCny.toFixed(2)} 元换算。`;
+    ? "文本模型的价格都按每百万 tokens 算，币种照各平台原样。"
+    : `文本模型的价格都按每百万 tokens 算，美元价按 1 美元 ≈ ${usdCny.toFixed(2)} 元换成了人民币。`;
 }
 
 export function footer(): string {
-  return `<section style="margin:32px 0 0;padding:14px 16px;border-radius:10px;border:1px solid ${COLOR.border};"><p style="margin:0;font-size:14px;line-height:1.6;color:${COLOR.text};font-weight:600;">查看完整价格榜</p><p style="margin:4px 0 0;font-size:13px;line-height:1.7;color:${COLOR.muted};">点左下角「阅读原文」，看全部模型的价格对比、价格走势和成本计算器。</p></section><p style="margin:16px 0 0;font-size:12px;line-height:1.7;color:${COLOR.muted};">数据每天自动抓取自各厂商官网和平台公开报价，仅供参考，以官方页面为准。</p>`;
+  return `<p style="margin:32px 0 0;font-size:14px;line-height:1.75;color:${COLOR.text};">所有模型的完整价格表、价格走势和费用计算器都在网站上，点左下角「阅读原文」就能看。</p><p style="margin:12px 0 0;font-size:12px;line-height:1.7;color:${COLOR.muted};">价格每天从各家官网和平台自动抓取，以官网为准。</p>`;
 }

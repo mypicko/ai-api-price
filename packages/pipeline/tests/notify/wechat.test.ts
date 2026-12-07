@@ -128,7 +128,7 @@ describe("公众号推送渠道（只存草稿）", () => {
       },
     });
     await notifier.send(report([drop]));
-    expect(covers).toEqual(["DeepSeek V3 官方降价 50%"]);
+    expect(covers).toEqual(["DeepSeek V3 官方降价一半"]);
     expect(uploads).toEqual(["cover-daily.png"]);
     expect(drafts[0]?.thumbMediaId).toBe("UPLOADED-THUMB");
   });
