@@ -2,7 +2,7 @@
  * 公众号日报文章：把当天的价格变动排成一篇给读者看的图文（与飞书运维日报不同，不含告警、隔离区）。
  * - 只有官方变动（官方文本模型新上线 / 涨降价 / 下架，或官方视频/图像变动）的日子才发；
  *   只有第三方平台小变动的日子不发，留给周报汇总（DEV_DOCUMENT §3.24）
- * - 不重复：标题写第一件事，封面大字写第一件、底行写第二件；摘要不写内容（固定一句）；
+ * - 不重复：标题写第一件事，封面大字写第一件、底行写第二件；摘要留空；
  *   正文直接进各小节（不再有导语和日期行）
  * - 版式：标题那件事所在的小节排第一，其余按 新模型 → 图像和视频 → 官方降价 → 官方涨价 → 官方下架
  *   → 第三方平台（一行一条，比官方便宜的标出来）；然后是顺便说一句（省钱建议）→ 价格单位 → 页脚
@@ -43,8 +43,6 @@ import {
 
 export * from "./wechat-ui";
 
-/** 日报摘要：固定一句（不重复标题，也避免公众号自动抓正文开头） */
-export const DAILY_DIGEST = "每天更新的 AI 模型 API 价格。";
 /** 封面底行和网址同一行，太长会挤到一起 */
 const COVER_SUB_LENGTH = 32;
 const COVER_SUB_DEFAULT = "每天更新的 AI 模型 API 价格";
@@ -191,9 +189,8 @@ export function buildWechatArticle(report: DailyReport, ctx: ArticleContext): We
     .join("");
   return {
     title: buildTitle(report.date, top),
-    // 不写摘要内容（用户要求去掉）；留空的话公众号会自动抓正文开头的小节标题和卡片文字，
-    // 所以放一句固定的话
-    digest: DAILY_DIGEST,
+    // 摘要留空：同一件事不在标题、封面、摘要里重复说（公众号会自动抓正文开头 54 字填上）
+    digest: "",
     html: `<section style="font-family:${FONT};color:${COLOR.text};">${body}${tip ? tipSection(tip) : ""}<p style="margin:24px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(ctx.usdCny)}</p>${footer()}</section>`,
     contentSourceUrl: `${report.siteUrl}/changes/wechat/`,
     // 封面大字写当天第一件事，底行写第二件

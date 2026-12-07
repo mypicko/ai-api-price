@@ -2,7 +2,6 @@ import type { ChangeEvent } from "@aipb/shared";
 import { describe, expect, it } from "vitest";
 import {
   buildWechatArticle,
-  DAILY_DIGEST,
   MAX_DIGEST_LENGTH,
   MAX_TITLE_LENGTH,
   type ArticleContext,
@@ -71,13 +70,13 @@ describe("buildWechatArticle：公众号日报文章", () => {
     expect(buildWechatArticle(report(noise), ctx)).toBeNull();
   });
 
-  it("标题和封面大字写第一件事，封面底行写第二件，摘要固定一句", () => {
+  it("标题和封面大字写第一件事，封面底行写第二件，摘要留空", () => {
     const article = buildWechatArticle(report([event(), newKimi]), ctx);
     // 名字里已经有厂商名中的「Kimi」，不再写成「月之暗面 Kimi Kimi K3.1 Pro」
     expect(article?.title).toBe("Kimi K3.1 Pro 上线｜AI 价格日报 10/31");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    // 摘要不写当天内容（固定一句）；封面大字写第一件、底行写第二件，正好一半时说「一半」
-    expect(article?.digest).toBe(DAILY_DIGEST);
+    // 摘要留空；封面大字写第一件、底行写第二件，正好一半时说「一半」
+    expect(article?.digest).toBe("");
     expect(article?.cover?.headline).toBe("Kimi K3.1 Pro 上线");
     expect(article?.cover?.sub).toBe("DeepSeek V3 官方降价一半");
     expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
