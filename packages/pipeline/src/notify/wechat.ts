@@ -2,7 +2,7 @@
  * 公众号推送渠道（DEV_DOCUMENT §3.24）：只新建草稿，由人在「公众号助手」里确认后手动群发
  * （个人主体未认证订阅号没有群发接口权限）。
  * - 当天没有值得发的变动时什么都不做
- * - 日报封面每天按当天看点生成（wechat-cover.ts）并上传为永久素材；生成或上传失败时退回固定封面
+ * - 日报、周报的封面按看点生成（wechat-cover.ts）并上传为永久素材；生成或上传失败时退回固定封面
  * - 固定封面优先用 WECHAT_THUMB_MEDIA_ID；没填时下载网站分享图上传为永久素材，并通过回调提示保存 media_id
  */
 import type { WechatConfig } from "../config";
@@ -45,7 +45,7 @@ export async function saveWechatDraft(
   deps.onDraftCreated?.(article.title, draftId);
 }
 
-/** 生成并上传当天的封面；失败只提示，不影响存草稿 */
+/** 生成并上传这篇的封面（日报、周报）；失败只提示，不影响存草稿 */
 async function dailyCover(
   deps: WechatNotifierDeps,
   cover: CoverText | undefined,

@@ -72,7 +72,7 @@ export interface MediaPrice {
   readonly range: readonly [number, number] | null;
 }
 
-/** 封面图上的文字（只有日报带；没有时用固定封面） */
+/** 封面图上的文字（日报、周报带；没有时用固定封面） */
 export interface CoverText {
   readonly kicker: string;
   readonly headline: string;
@@ -241,12 +241,18 @@ export function newModelCard(g: ModelGroup, ctx: ArticleContext): string {
   );
 }
 
-export function changeCard(e: ChangeEvent, ctx: ArticleContext): string {
-  return card(
-    e.displayName,
-    `${ctx.vendorName(e.vendor)} · ${ctx.platformName(e.platform)}`,
-    changeLines(e, ctx.usdCny),
-  );
+/** aliases：同一次调价的其它名字（别名、快照版），写在卡片最后一行 */
+export function changeCard(
+  e: ChangeEvent,
+  ctx: ArticleContext,
+  aliases: readonly string[] = [],
+): string {
+  const also =
+    aliases.length > 0 ? [muted(`同样调价的还有 ${escapeHtml(aliases.join("、"))}`)] : [];
+  return card(e.displayName, `${ctx.vendorName(e.vendor)} · ${ctx.platformName(e.platform)}`, [
+    ...changeLines(e, ctx.usdCny),
+    ...also,
+  ]);
 }
 
 export function moreNote(rest: number, unit: string): string {

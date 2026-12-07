@@ -1,36 +1,36 @@
 /**
  * 公众号周报（DEV_DOCUMENT §3.31）：每周一汇总上周一到上周日的价格变动，外加「国内最便宜的大模型」排行。
+ * - 写法和日报一样（wechat-article.ts）：标题和封面写这周最大的事，摘要留空，不放统计卡；
+ *   小节、看点打分、卡片全部和日报共用，官方和第三方分开，同一次调价的别名合成一张卡
  * - 同一报价一周内多次变价合并成「周初价 → 周末价」，来回变动抵消的不算
- * - 新模型只列官方（国内 / 国际）首发，同名多平台合并；涨降价官方在前，按幅度排序；不收 OpenRouter 聚合价
+ * - 新模型只列官方（国内 / 国际）首发，同名多平台合并；视频/图像单独一节；不收 OpenRouter 聚合价
  * - 排行：国内站官方（official-cn）、在售、文本、非免费、人民币报价，按 (3×输入 + 输出) / 4 的混合价升序；
  *   去掉 OCR / 翻译 / 向量 / 语音等专用模型，带日期的快照版与主版本同价时只留主版本
- * - 版式、配色、卡片与日报共用（wechat-article.ts）；一周没有变动也照常出（只有排行），排行也为空时返回 null
+ * - 一周没有变动也照常出（只有排行），排行也为空时返回 null
  */
-import { formatPrice, type ChangeEvent, type ChangeField, type Offering } from "@aipb/shared";
+import type { ChangeEvent, ChangeField, Offering } from "@aipb/shared";
 import { escapeHtml } from "./format";
-import { cheapestCn } from "./wechat-ranking";
+import { collapseAll } from "./wechat-aliases";
 import {
   type ArticleContext,
+  buildSections,
   byImportance,
-  cards,
-  changeCard,
   COLOR,
+  coverSub,
   EXCLUDED_PLATFORMS,
   FONT,
   footer,
-  groupModels,
   heading,
   isOfficial,
-  MAX_DIGEST_LENGTH,
-  MAX_TITLE_LENGTH,
-  maxPct,
   muted,
-  newModelCard,
+  orderSections,
+  priceText,
   shortDate,
-  truncate,
   unitNote,
   type WechatArticle,
 } from "./wechat-article";
+import { buildHighlights, type DailyEvents, fitTitle, type Highlight } from "./wechat-highlights";
+import { cheapestCn } from "./wechat-ranking";
 
 export { cheapestCn, RANKING_SIZE } from "./wechat-ranking";
 const DAY_MS = 86_400_000;
@@ -78,97 +78,111 @@ function rankingSection(list: readonly Offering[], ctx: ArticleContext): string 
   const rows = list
     .map(
       (o, i) =>
-        `<p style="margin:0;padding:9px 0;border-bottom:1px solid ${COLOR.border};font-size:14px;line-height:1.5;color:${COLOR.text};"><strong style="display:inline-block;width:22px;color:${i < 3 ? COLOR.up : COLOR.muted};">${i + 1}</strong>${escapeHtml(o.displayName)} ${muted(`· ${escapeHtml(ctx.vendorName(o.vendor))}`)}<br/><span style="display:inline-block;width:22px;"></span>${muted("输入")} <strong>${formatPrice(o.input, "CNY")}</strong>&nbsp;&nbsp;${muted("输出")} <strong>${formatPrice(o.output, "CNY")}</strong></p>`,
+        `<p style="margin:0;padding:9px 0;border-bottom:1px solid ${COLOR.border};font-size:14px;line-height:1.5;color:${COLOR.text};"><span style="display:inline-block;width:22px;font-weight:600;color:${i < 3 ? COLOR.up : COLOR.muted};">${i + 1}</span>${escapeHtml(o.displayName)} ${muted(`· ${escapeHtml(ctx.vendorName(o.vendor))}`)}<br/><span style="display:inline-block;width:22px;"></span>${priceText(o, ctx.usdCny)}</p>`,
     )
     .join("");
-  return `${heading("国内最便宜的大模型", list.length, COLOR.new, COLOR.newBg)}<p style="margin:0 0 6px;font-size:12px;line-height:1.6;color:${COLOR.muted};">各厂商国内站官方价，按「3 份输入 + 1 份输出」的混合价从低到高；不含免费模型。</p><section>${rows}</section>`;
+  return `${heading("国内最便宜的大模型", list.length, COLOR.new, COLOR.newBg)}<p style="margin:0 0 6px;font-size:12px;line-height:1.6;color:${COLOR.muted};">各家国内官网的价格，输入按 3 份、输出按 1 份折算后从便宜到贵排，免费的不算。</p><section>${rows}</section>`;
 }
 
 export interface WeeklyInput {
   readonly start: string;
   readonly end: string;
   readonly events: readonly ChangeEvent[];
+  /** 这一周的视频/图像变动（data/media/changes） */
+  readonly mediaEvents?: readonly ChangeEvent[];
   readonly offerings: readonly Offering[];
   readonly siteUrl: string;
 }
 
-function weeklyTitle(
-  range: string,
-  added: readonly ChangeEvent[],
-  down: readonly ChangeEvent[],
-  ctx: ArticleContext,
-): string {
-  const prefix = `AI 价格周报 ${range}｜`;
-  const newModel = added.find(isOfficial);
-  const drop = down.find(isOfficial) ?? down[0];
-  const pct = drop ? ` ${Math.round(maxPct(drop) * 100)}%` : "";
-  const candidates = [
-    ...(newModel
-      ? [`${newModel.displayName} 上线`, `${ctx.vendorName(newModel.vendor)} 新模型上线`]
-      : []),
-    ...(drop
-      ? [`${drop.displayName} 降价${pct}`, `${ctx.vendorName(drop.vendor)} 降价${pct}`]
-      : []),
-    added.length + down.length > 0
-      ? `新模型 ${groupModels(added).length} · 降价 ${down.length}`
-      : "",
-    "国内最便宜模型榜",
-  ].filter((c) => c !== "");
-  const fits = candidates.find((c) => prefix.length + c.length <= MAX_TITLE_LENGTH);
-  return `${prefix}${fits ?? "国内最便宜模型榜"}`;
+const keep = (e: ChangeEvent): boolean => !EXCLUDED_PLATFORMS.has(e.platform);
+const isType =
+  (...types: readonly ChangeEvent["type"][]) =>
+  (e: ChangeEvent): boolean =>
+    types.includes(e.type);
+
+/** 一周的变动按日报的分法归类；涨降价先合并成「周初价 → 周末价」，再合并同一次调价的别名 */
+export function classifyWeek(input: WeeklyInput, ctx: ArticleContext): DailyEvents {
+  const text = input.events.filter(keep);
+  const official = text.filter(isOfficial);
+  const merged = mergeWeekChanges(text).toSorted(byImportance);
+  const officialMedia = (input.mediaEvents ?? []).filter((e) => keep(e) && isOfficial(e));
+  const media = [
+    ...officialMedia.filter(isType("new_model", "removed")),
+    ...mergeWeekChanges(officialMedia),
+  ].toSorted(byImportance);
+  const {
+    lists: [down = [], up = [], others = []],
+    aliases,
+  } = collapseAll([
+    merged.filter((e) => isOfficial(e) && e.type === "price_down"),
+    merged.filter((e) => isOfficial(e) && e.type === "price_up"),
+    [
+      ...merged.filter((e) => !isOfficial(e)),
+      ...text.filter((e) => !isOfficial(e) && e.type === "new_model"),
+    ],
+  ]);
+  return {
+    added: official.filter(isType("new_model")).toSorted(byImportance),
+    down,
+    up,
+    removed: official.filter(isType("removed")),
+    media,
+    mediaUnits: Object.fromEntries(
+      media.map((e) => [e.offeringId, ctx.mediaPriceOf?.(e.offeringId)?.unit ?? "per_image"]),
+    ),
+    others,
+    aliases,
+  };
 }
 
+const COVER_SUB_WEEKLY = "每周一汇总 AI 模型 API 价格";
+const RANKING_TITLE = "国内最便宜的大模型排行";
+
+/** 标题：这周最大的事在前，「AI 价格周报 11/30-12/6」在后；放不下时先去掉日期 */
+function weeklyTitle(range: string, top: Highlight | undefined): string {
+  return fitTitle(top?.titles ?? [RANKING_TITLE], [
+    `｜AI 价格周报 ${range}`,
+    `｜价格周报 ${range}`,
+    "｜AI 价格周报",
+    "｜周报",
+    "",
+  ]);
+}
+
+const eventCount = (ev: DailyEvents): number =>
+  ev.added.length +
+  ev.down.length +
+  ev.up.length +
+  ev.removed.length +
+  ev.media.length +
+  ev.others.length;
+
+const QUIET_NOTE = `<p style="margin:0;font-size:14px;line-height:1.75;color:${COLOR.text};">这周各家的价格都没动。</p>`;
+
 export function buildWeeklyArticle(input: WeeklyInput, ctx: ArticleContext): WechatArticle | null {
-  const events = input.events.filter((e) => !EXCLUDED_PLATFORMS.has(e.platform));
-  const added = events
-    .filter((e) => e.type === "new_model" && isOfficial(e))
-    .toSorted(byImportance);
-  const merged = mergeWeekChanges(events).toSorted(byImportance);
-  const down = merged.filter((e) => e.type === "price_down");
-  const up = merged.filter((e) => e.type === "price_up");
+  const ev = classifyWeek(input, ctx);
   const ranking = cheapestCn(input.offerings);
-  if (added.length + down.length + up.length + ranking.length === 0) return null;
+  if (eventCount(ev) + ranking.length === 0) return null;
 
-  const models = groupModels(added);
+  const [top, second] = buildHighlights(ev, ctx);
   const range = `${shortDate(input.start)}-${shortDate(input.end)}`;
-  const counts = [
-    models.length > 0 ? `新模型 ${models.length}` : "",
-    down.length > 0 ? `降价 ${down.length}` : "",
-    up.length > 0 ? `涨价 ${up.length}` : "",
-  ].filter((c) => c !== "");
-  const intro = `<section style="background:linear-gradient(135deg,#eef4ff 0%,#f8faff 100%);border-radius:12px;padding:16px;"><p style="margin:0;font-size:12px;letter-spacing:1px;color:${COLOR.new};font-weight:600;">AI 模型 API 价格周报</p><p style="margin:4px 0 6px;font-size:20px;font-weight:700;color:${COLOR.text};">${range}</p><p style="margin:0;font-size:14px;line-height:1.6;color:${COLOR.text};">${counts.length > 0 ? `本周${counts.join("，")}。` : "本周价格平稳，没有官方变动。"}</p></section><p style="margin:10px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(ctx.usdCny)}</p>`;
-  const body = [
-    models.length > 0
-      ? heading("本周新模型", models.length, COLOR.new, COLOR.newBg) +
-        cards(
-          models.map((g) => newModelCard(g, ctx)),
-          "个",
-        )
-      : "",
-    down.length > 0
-      ? heading("本周降价", down.length, COLOR.down, COLOR.downBg) +
-        cards(
-          down.map((e) => changeCard(e, ctx)),
-          "条",
-        )
-      : "",
-    up.length > 0
-      ? heading("本周涨价", up.length, COLOR.up, COLOR.upBg) +
-        cards(
-          up.map((e) => changeCard(e, ctx)),
-          "条",
-        )
-      : "",
+  const ordered = orderSections(buildSections(ev, ctx), top);
+  // 排行放在官方变动之后、第三方平台之前
+  const html = [
+    ...ordered.filter((x) => x.id !== "others").map((x) => x.html),
     ranking.length > 0 ? rankingSection(ranking, ctx) : "",
+    ...ordered.filter((x) => x.id === "others").map((x) => x.html),
   ].join("");
-
   return {
-    title: weeklyTitle(range, added, down, ctx),
-    digest: truncate(
-      `${counts.length > 0 ? `${counts.join(" · ")}；` : ""}附国内最便宜的大模型排行`,
-      MAX_DIGEST_LENGTH,
-    ),
-    html: `<section style="font-family:${FONT};color:${COLOR.text};">${intro}${body}${footer()}</section>`,
+    title: weeklyTitle(range, top),
+    // 摘要留空：不把标题和正文再说一遍（公众号会自动抓正文开头）
+    digest: "",
+    html: `<section style="font-family:${FONT};color:${COLOR.text};">${eventCount(ev) === 0 ? QUIET_NOTE : ""}${html}<p style="margin:24px 0 0;font-size:12px;line-height:1.6;color:${COLOR.muted};">${unitNote(ctx.usdCny)}</p>${footer()}</section>`,
     contentSourceUrl: `${input.siteUrl}/changes/wechat/`,
+    cover: {
+      kicker: `AI 价格周报 · ${range}`,
+      headline: top?.short ?? RANKING_TITLE,
+      sub: coverSub(second, COVER_SUB_WEEKLY),
+    },
   };
 }

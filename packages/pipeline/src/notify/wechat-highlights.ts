@@ -9,6 +9,7 @@
  * - 标题：看点在前、「AI 价格日报 12/7」在后；放不下时先缩短后缀，再换更短的写法，不把名字截成半截
  */
 import { formatPct, type ChangeEvent, type MediaKind, type MediaUnit } from "@aipb/shared";
+import type { AliasMap } from "./wechat-aliases";
 import {
   type ArticleContext,
   blendedCny,
@@ -36,6 +37,8 @@ export interface DailyEvents {
   readonly mediaUnits: Readonly<Record<string, MediaUnit>>;
   /** 第三方平台的文本模型新上线、涨降价 */
   readonly others: readonly ChangeEvent[];
+  /** 同一次调价的别名（wechat-aliases.ts），卡片里列出 */
+  readonly aliases?: AliasMap;
 }
 
 /** 正文小节 */
@@ -123,17 +126,26 @@ function textNewHighlights(ev: DailyEvents, ctx: ArticleContext): readonly Highl
   });
 }
 
+/** 官方涨降价一半以上算大新闻，排到单个新模型前面 */
+const BIG_CHANGE = 0.5;
+const BIG_CHANGE_BONUS = 30;
+const isDoubled = (e: ChangeEvent): boolean =>
+  e.type === "price_up" && Math.abs(maxPct(e) - 1) < 0.005;
+
 function officialChange(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): Highlight {
   const down = e.type === "price_down";
   const act = down ? "降价" : "涨价";
   const vendor = ctx.vendorName(e.vendor);
   const pct = pctText(e);
   const full = withVendor(vendor, e.displayName);
-  const base = (down ? 80 : 60) + Math.min(maxPct(e), 1) * 10;
+  const bonus = maxPct(e) >= BIG_CHANGE ? BIG_CHANGE_BONUS : 0;
+  const base = (down ? 80 : 60) + Math.min(maxPct(e), 1) * 10 + bonus;
+  const doubled = isDoubled(e);
   return {
     score: unit ? base - 3 : base,
     section: unit ? "media" : down ? "down" : "up",
     titles: unique([
+      ...(doubled ? [`${full} 价格翻倍`, `${e.displayName} 价格翻倍`] : []),
       `${full} ${act} ${pct}`,
       `${e.displayName} ${act} ${pct}`,
       `${e.displayName} ${act}`,
@@ -141,7 +153,7 @@ function officialChange(e: ChangeEvent, ctx: ArticleContext, unit?: MediaUnit): 
       `${vendor} ${act}`,
       `模型${act}`,
     ]),
-    short: `${full} 官方${act}${amountText(e)}`,
+    short: doubled ? `${full} 官方价格翻倍` : `${full} 官方${act}${amountText(e)}`,
   };
 }
 
@@ -211,8 +223,15 @@ export function buildHighlights(ev: DailyEvents, ctx: ArticleContext): readonly 
 /** 看点在前、日期在后；按「写法 × 后缀」依次找第一个放得下的 */
 export function buildTitle(date: string, top: Highlight | undefined): string {
   const d = shortDate(date);
-  const titles = top?.titles ?? ["今日 AI 模型价格变动"];
-  const suffixes = [`｜AI 价格日报 ${d}`, `｜价格日报 ${d}`, ""];
+  return fitTitle(top?.titles ?? ["今日 AI 模型价格变动"], [
+    `｜AI 价格日报 ${d}`,
+    `｜价格日报 ${d}`,
+    "",
+  ]);
+}
+
+/** 依次试「写法 × 后缀」，取第一个不超过 32 字的；都放不下时截断最短的写法 */
+export function fitTitle(titles: readonly string[], suffixes: readonly string[]): string {
   for (const t of titles)
     for (const s of suffixes) if (t.length + s.length <= MAX_TITLE_LENGTH) return `${t}${s}`;
   return truncate(titles.at(-1) ?? "", MAX_TITLE_LENGTH);

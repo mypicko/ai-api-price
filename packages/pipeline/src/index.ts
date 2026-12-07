@@ -345,9 +345,14 @@ async function commandWechatWeekly(args: readonly string[], rt: Runtime): Promis
     out(`${result.start}～${result.end} 没有可写的内容，不生成周报`);
     return 0;
   }
-  out(`标题：${result.article.title}\n摘要：${result.article.digest}`);
+  out(
+    `标题：${result.article.title}\n摘要：${result.article.digest || "（留空，公众号自动抓正文开头）"}`,
+  );
   if (args.includes("--preview")) {
-    const file = await writeWeeklyPreview(path.join(ROOT_DIR, ".preview"), result);
+    const file = await writeWeeklyPreview(path.join(ROOT_DIR, ".preview"), result, {
+      rootDir: ROOT_DIR,
+      siteUrl: rt.config.siteUrl,
+    });
     out(`预览：${path.relative(ROOT_DIR, file ?? "")}`);
     return 0;
   }
