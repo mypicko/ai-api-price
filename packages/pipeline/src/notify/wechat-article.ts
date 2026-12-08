@@ -13,6 +13,7 @@
  */
 import type { ChangeEvent } from "@aipb/shared";
 import type { DailyReport } from "./types";
+import { collapseAll } from "./wechat-aliases";
 import {
   buildHighlights,
   buildTitle,
@@ -48,8 +49,8 @@ const COVER_SUB_LENGTH = 32;
 const COVER_SUB_DEFAULT = "每天更新的 AI 模型 API 价格";
 
 /** 封面底行写第二件事；放不下时不截成半句，改写固定的话 */
-function coverSub(second: Highlight | undefined): string {
-  return second && second.short.length <= COVER_SUB_LENGTH ? second.short : COVER_SUB_DEFAULT;
+export function coverSub(second: Highlight | undefined, fallback = COVER_SUB_DEFAULT): string {
+  return second && second.short.length <= COVER_SUB_LENGTH ? second.short : fallback;
 }
 
 const SHOWN_TYPES: ReadonlySet<ChangeEvent["type"]> = new Set([
@@ -83,23 +84,34 @@ export function classifyEvents(report: DailyReport, ctx: ArticleContext): DailyE
   const media = (report.mediaChanges ?? [])
     .filter((e) => keep(e) && isOfficial(e))
     .toSorted(byImportance);
+  const {
+    lists: [down = [], up = [], others = []],
+    aliases,
+  } = collapseAll([
+    of("price_down"),
+    of("price_up"),
+    text.filter((e) => !isOfficial(e) && e.type !== "removed"),
+  ]);
   return {
     added: of("new_model"),
-    down: of("price_down"),
-    up: of("price_up"),
+    down,
+    up,
     removed: of("removed"),
     media,
     mediaUnits: unitsOf(media, report, ctx),
-    others: text.filter((e) => !isOfficial(e) && e.type !== "removed"),
+    others,
+    aliases,
   };
 }
 
-interface Section {
+export interface Section {
   readonly id: SectionId;
   readonly html: string;
 }
 
-function sections(ev: DailyEvents, ctx: ArticleContext): readonly Section[] {
+/** 正文各小节（日报、周报共用），默认顺序：新模型 → 图像和视频 → 官方降价 → 官方涨价 → 官方下架 → 第三方平台 */
+export function buildSections(ev: DailyEvents, ctx: ArticleContext): readonly Section[] {
+  const aliasesOf = (e: ChangeEvent): readonly string[] => ev.aliases?.[e.id] ?? [];
   const models = groupModels(ev.added);
   const media = ev.media.filter((e) => e.type !== "removed");
   const removed = [...ev.removed, ...ev.media.filter((e) => e.type === "removed")];
@@ -129,7 +141,7 @@ function sections(ev: DailyEvents, ctx: ArticleContext): readonly Section[] {
           html:
             heading("官方降价", ev.down.length, COLOR.down, COLOR.downBg) +
             cards(
-              ev.down.map((e) => changeCard(e, ctx)),
+              ev.down.map((e) => changeCard(e, ctx, aliasesOf(e))),
               "条",
             ),
         }
@@ -140,7 +152,7 @@ function sections(ev: DailyEvents, ctx: ArticleContext): readonly Section[] {
           html:
             heading("官方涨价", ev.up.length, COLOR.up, COLOR.upBg) +
             cards(
-              ev.up.map((e) => changeCard(e, ctx)),
+              ev.up.map((e) => changeCard(e, ctx, aliasesOf(e))),
               "条",
             ),
         }
@@ -158,7 +170,7 @@ function sections(ev: DailyEvents, ctx: ArticleContext): readonly Section[] {
           id: "others",
           html:
             heading("第三方平台", ev.others.length, COLOR.removed, COLOR.removedBg) +
-            othersSection(ev.others, ctx),
+            othersSection(ev.others, ctx, ev.aliases),
         }
       : null,
   ];
@@ -184,7 +196,7 @@ export function buildWechatArticle(report: DailyReport, ctx: ArticleContext): We
   const highlights = buildHighlights(ev, ctx);
   const [top, second] = highlights;
   const tip = savingsTip(report.date, ctx);
-  const body = orderSections(sections(ev, ctx), top)
+  const body = orderSections(buildSections(ev, ctx), top)
     .map((x) => x.html)
     .join("");
   return {

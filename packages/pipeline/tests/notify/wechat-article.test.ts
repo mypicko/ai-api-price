@@ -71,15 +71,41 @@ describe("buildWechatArticle：公众号日报文章", () => {
   });
 
   it("标题和封面大字写第一件事，封面底行写第二件，摘要留空", () => {
-    const article = buildWechatArticle(report([event(), newKimi]), ctx);
+    const small = event({ fields: [{ field: "output", old: 8, new: 6, pct: -0.25 }] });
+    const article = buildWechatArticle(report([small, newKimi]), ctx);
     // 名字里已经有厂商名中的「Kimi」，不再写成「月之暗面 Kimi Kimi K3.1 Pro」
     expect(article?.title).toBe("Kimi K3.1 Pro 上线｜AI 价格日报 10/31");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    // 摘要留空；封面大字写第一件、底行写第二件，正好一半时说「一半」
+    // 摘要留空；封面大字写第一件、底行写第二件
     expect(article?.digest).toBe("");
     expect(article?.cover?.headline).toBe("Kimi K3.1 Pro 上线");
-    expect(article?.cover?.sub).toBe("DeepSeek V3 官方降价一半");
+    expect(article?.cover?.sub).toBe("DeepSeek V3 官方降价 25%");
     expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
+  });
+
+  it("官方涨降价一半以上算大新闻，排在新模型前面；正好一半说「一半」，正好翻倍说「翻倍」", () => {
+    const half = buildWechatArticle(report([event(), newKimi]), ctx);
+    expect(half?.title).toBe("DeepSeek V3 降价 50%｜AI 价格日报 10/31");
+    expect(half?.cover?.headline).toBe("DeepSeek V3 官方降价一半");
+    expect(half?.cover?.sub).toBe("Kimi K3.1 Pro 上线");
+    const doubled = event({
+      type: "price_up",
+      fields: [{ field: "output", old: 4, new: 8, pct: 1 }],
+    });
+    const up = buildWechatArticle(report([doubled, newKimi]), ctx);
+    expect(up?.title).toBe("DeepSeek V3 价格翻倍｜AI 价格日报 10/31");
+    expect(up?.cover?.headline).toBe("DeepSeek V3 官方价格翻倍");
+  });
+
+  it("同一次调价的别名合成一张卡，卡片里列出其它名字", () => {
+    const alias = event({
+      id: "a2",
+      offeringId: "official:deepseek/deepseek-chat-latest",
+      displayName: "deepseek-chat-latest",
+    });
+    const html = buildWechatArticle(report([alias, event()]), ctx)?.html ?? "";
+    expect(html).toMatch(/官方降价<\/span><span[^>]*>1</);
+    expect(html).toContain("同样调价的还有 deepseek-chat-latest");
   });
 
   it("没有新模型时标题用降幅最大的官方降价", () => {
@@ -235,7 +261,8 @@ describe("buildWechatArticle：公众号日报文章", () => {
       platform: "together",
       displayName: "第三方模型",
     });
-    const html = buildWechatArticle(report([event(), other, newKimi]), ctx)?.html ?? "";
+    const small = event({ fields: [{ field: "output", old: 8, new: 6, pct: -0.25 }] });
+    const html = buildWechatArticle(report([small, other, newKimi]), ctx)?.html ?? "";
     expect(html).not.toContain("10 月 31 日");
     expect(html).not.toContain("今日看点");
     expect(html).not.toMatch(/另外，|<strong>[^<]*官方降价/);

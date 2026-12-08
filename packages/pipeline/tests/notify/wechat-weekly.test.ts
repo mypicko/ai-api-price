@@ -1,10 +1,6 @@
 import type { ChangeEvent, Offering } from "@aipb/shared";
 import { describe, expect, it } from "vitest";
-import {
-  MAX_DIGEST_LENGTH,
-  MAX_TITLE_LENGTH,
-  type ArticleContext,
-} from "../../src/notify/wechat-article";
+import { MAX_TITLE_LENGTH, type ArticleContext } from "../../src/notify/wechat-article";
 import {
   buildWeeklyArticle,
   cheapestCn,
@@ -136,28 +132,90 @@ describe("公众号周报（DEV §3.31）", () => {
     expect(list.map((o: Offering) => o.displayName)).toEqual(["Qwen Flash"]);
   });
 
-  it("生成文章：标题带日期范围、不超长；正文有新模型、降价、涨价和最便宜排行", () => {
+  const week = { start: "2026-11-16", end: "2026-11-22", siteUrl: "https://promptso.top" };
+
+  it("生成文章：标题写这周最大的事、周报和日期在后；摘要留空，没有统计卡；封面带看点", () => {
     const article = buildWeeklyArticle(
       {
-        start: "2026-11-16",
-        end: "2026-11-22",
+        ...week,
         events: [
           ev("2026-11-17", "new_model", "official:deepseek/v5"),
-          ev("2026-11-18", "price_down", "official-cn:qwen/a", [f("input", 4, 2)]),
-          ev("2026-11-19", "price_up", "official:qwen/b", [f("output", 2, 3)]),
+          ev("2026-11-18", "price_down", "official-cn:qwen/a", [f("input", 4, 3)]),
+          ev("2026-11-19", "price_up", "official:qwen/b", [f("output", 2, 2.2)]),
         ],
         offerings: [offering("official-cn:qwen/cheap", 0.5, 1)],
-        siteUrl: "https://promptso.top",
       },
       ctx,
     );
-    expect(article).not.toBeNull();
-    expect(article?.title.startsWith("AI 价格周报 11/16-11/22｜")).toBe(true);
+    expect(article?.title).toBe("DeepSeek v5 上线｜价格周报 11/16-11/22");
     expect(article?.title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-    expect(article?.digest.length).toBeLessThanOrEqual(MAX_DIGEST_LENGTH);
-    for (const text of ["本周新模型", "本周降价", "本周涨价", "国内最便宜", "v5", "cheap"])
-      expect(article?.html).toContain(text);
+    expect(article?.digest).toBe("");
+    expect(article?.cover).toEqual({
+      kicker: "AI 价格周报 · 11/16-11/22",
+      headline: "DeepSeek v5 上线",
+      sub: "通义千问 a 官方降价 25%",
+    });
+    const html = article?.html ?? "";
+    for (const text of [">新模型<", ">官方降价<", ">官方涨价<", "国内最便宜", "v5", "cheap"])
+      expect(html).toContain(text);
+    expect(html).not.toMatch(/本周新模型|新模型 1，|AI 模型 API 价格周报/);
+    // 单位说明在文末
+    expect(html.indexOf("文本模型的价格")).toBeGreaterThan(html.indexOf("国内最便宜"));
     expect(article?.contentSourceUrl).toBe("https://promptso.top/changes/wechat/");
+  });
+
+  it("标题先缩短后缀、再去掉日期，只留「AI 价格周报」；官方翻倍排在新模型前面", () => {
+    const article = buildWeeklyArticle(
+      {
+        ...week,
+        events: [
+          ev("2026-11-17", "new_model", "official:deepseek/v5"),
+          ev("2026-11-18", "price_up", "official:gemini/gemini-4-argon", [f("input", 2, 4)], {
+            displayName: "Gemini 4 Argon",
+          }),
+        ],
+        offerings: [],
+      },
+      ctx,
+    );
+    expect(article?.title).toBe("Gemini 4 Argon 价格翻倍｜AI 价格周报");
+  });
+
+  it("官方和第三方分开：第三方单独一节、排在排行后面；同一次调价的别名合成一张卡", () => {
+    const html =
+      buildWeeklyArticle(
+        {
+          ...week,
+          events: [
+            ev("2026-11-18", "price_up", "official:openai/gpt-5.6", [f("input", 2, 3)]),
+            ev("2026-11-18", "price_up", "official:openai/gpt-5.6-sol", [f("input", 2, 3)]),
+            ev("2026-11-18", "price_down", "chutes:qwen/a", [f("input", 4, 2)]),
+          ],
+          offerings: [offering("official-cn:qwen/cheap", 0.5, 1)],
+        },
+        ctx,
+      )?.html ?? "";
+    expect(html).toMatch(/官方涨价<\/span><span[^>]*>1</);
+    expect(html).toContain("同样调价的还有 gpt-5.6-sol");
+    expect(html).not.toContain(">官方降价<");
+    expect(html.indexOf(">第三方平台<")).toBeGreaterThan(html.indexOf("国内最便宜"));
+  });
+
+  it("视频/图像变动单独一节；排行的价格写成「元」，不加粗", () => {
+    const html =
+      buildWeeklyArticle(
+        {
+          ...week,
+          events: [],
+          mediaEvents: [ev("2026-11-18", "new_model", "official:openai/gpt-image-3")],
+          offerings: [offering("official-cn:qwen/cheap", 0.5, 1)],
+        },
+        { ...ctx, mediaPriceOf: () => null },
+      )?.html ?? "";
+    expect(html).toContain(">图像和视频<");
+    expect(html).toContain("gpt-image-3");
+    expect(html).toContain("0.5 元");
+    expect(html).not.toMatch(/¥|<strong>/);
   });
 
   it("一周没有任何变动也照常出周报（只有最便宜排行）；连排行都没有时返回 null", () => {
@@ -167,6 +225,8 @@ describe("公众号周报（DEV §3.31）", () => {
       ctx,
     );
     expect(quiet?.html).toContain("国内最便宜");
+    expect(quiet?.html).toContain("这周各家的价格都没动");
+    expect(quiet?.title).toBe("国内最便宜的大模型排行｜AI 价格周报 11/16-11/22");
     expect(buildWeeklyArticle({ ...input, offerings: [] }, ctx)).toBeNull();
   });
 });

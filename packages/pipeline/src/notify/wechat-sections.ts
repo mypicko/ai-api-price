@@ -3,6 +3,7 @@
  */
 import { formatPct, type ChangeEvent, type MediaUnit } from "@aipb/shared";
 import { escapeHtml } from "./format";
+import type { AliasMap } from "./wechat-aliases";
 import { officialSaving } from "./wechat-highlights";
 import {
   type ArticleContext,
@@ -99,7 +100,11 @@ function otherRow(name: string, meta: string, tag: string, detail: string): stri
 }
 
 /** 第三方平台：新上线（同名合并）和涨降价，每条一行，按幅度排序 */
-export function othersSection(events: readonly ChangeEvent[], ctx: ArticleContext): string {
+export function othersSection(
+  events: readonly ChangeEvent[],
+  ctx: ArticleContext,
+  aliases: AliasMap = {},
+): string {
   const added = groupModels(events.filter((e) => e.type === "new_model")).map((g) =>
     otherRow(
       g.first.displayName,
@@ -115,8 +120,9 @@ export function othersSection(events: readonly ChangeEvent[], ctx: ArticleContex
       const down = e.type === "price_down";
       const pct = formatPct(down ? -maxPct(e) : maxPct(e));
       const saving = officialSaving(e, ctx);
+      const more = aliases[e.id]?.length ?? 0;
       return otherRow(
-        e.displayName,
+        more > 0 ? `${e.displayName} 等 ${more + 1} 个` : e.displayName,
         ctx.platformName(e.platform),
         pill(pct, down ? COLOR.down : COLOR.up, down ? COLOR.downBg : COLOR.upBg) +
           (saving === null ? "" : pill(`比官方便宜 ${saving}%`, COLOR.new, COLOR.newBg)),
