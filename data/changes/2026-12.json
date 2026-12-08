@@ -5878,6 +5878,70 @@
       "detectedAt": "2026-12-08T08:18:14Z"
     },
     {
+      "id": "2026-12-08-fireworks:moonshot/kimi-k3-1",
+      "type": "price_down",
+      "offeringId": "fireworks:moonshot/kimi-k3",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3",
+      "displayName": "Kimi K3",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 2.1,
+          "new": 1.5,
+          "pct": -0.2857
+        },
+        {
+          "field": "output",
+          "old": 10.5,
+          "new": 7.5,
+          "pct": -0.2857
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.21,
+          "new": 0.15,
+          "pct": -0.2857
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-08T08:48:47Z"
+    },
+    {
+      "id": "2026-12-08-openrouter:alibaba/qwen3.6-35b-a3b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-35b-a3b",
+      "displayName": "Qwen3.6 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.117,
+          "new": 0.111,
+          "pct": -0.05128
+        },
+        {
+          "field": "output",
+          "old": 0.878,
+          "new": 0.835,
+          "pct": -0.04897
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.105,
+          "new": 0.1,
+          "pct": -0.04762
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-08T08:48:47Z"
+    },
+    {
       "id": "2026-12-08-openrouter:alibaba/qwen4-35b-a3b-tee-1",
       "type": "new_model",
       "offeringId": "openrouter:alibaba/qwen4-35b-a3b-tee",

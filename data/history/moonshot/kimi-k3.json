@@ -90,6 +90,13 @@
         "cacheRead": 0.21,
         "cacheWrite": null,
         "effectiveDate": "2026-12-05"
+      },
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-08"
       }
     ],
     "gmi:moonshot/kimi-k3": [
