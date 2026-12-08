@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-5.1-tee",
+  "series": {
+    "openrouter:zhipu/glm-5.1-tee": [
+      {
+        "input": 0.85,
+        "output": 2.75,
+        "cacheRead": 0.085,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-08"
+      }
+    ]
+  }
+}

@@ -189,6 +189,32 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-07T08:12:48Z"
+    },
+    {
+      "id": "2026-12-08-openrouter:alibaba/happywan-1",
+      "type": "new_model",
+      "offeringId": "openrouter:alibaba/happywan",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/happywan",
+      "displayName": "HappyWan",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-08T08:18:14Z"
+    },
+    {
+      "id": "2026-12-08-openrouter:alibaba/happywan-prime-1",
+      "type": "new_model",
+      "offeringId": "openrouter:alibaba/happywan-prime",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/happywan-prime",
+      "displayName": "HappyWan Prime",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-08T08:18:14Z"
     }
   ]
 }

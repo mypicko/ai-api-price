@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-nano-banana-2.1-batch",
+  "series": {
+    "openrouter:google/gemini-nano-banana-2.1-batch": [
+      {
+        "input": 0.75,
+        "output": 3.75,
+        "cacheRead": 0.075,
+        "cacheWrite": 0,
+        "effectiveDate": "2026-12-08"
+      }
+    ]
+  }
+}

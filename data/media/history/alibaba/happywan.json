@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/happywan",
+  "series": {
+    "openrouter:alibaba/happywan": [
+      {
+        "input": null,
+        "output": 0.05,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-08"
+      }
+    ]
+  }
+}
