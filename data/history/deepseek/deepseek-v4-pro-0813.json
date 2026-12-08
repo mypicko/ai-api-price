@@ -231,9 +231,9 @@
         "effectiveDate": "2026-12-07"
       },
       {
-        "input": 0.3,
+        "input": 0.2173,
         "output": 4.4,
-        "cacheRead": 0.3,
+        "cacheRead": 0.22,
         "cacheWrite": null,
         "effectiveDate": "2026-12-08"
       }

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "amazon/ergo-1.0-tee",
+  "series": {
+    "openrouter:amazon/ergo-1.0-tee": [
+      {
+        "input": 0.765,
+        "output": 2.385,
+        "cacheRead": 0.0270045,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-08"
+      }
+    ]
+  }
+}

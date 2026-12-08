@@ -53,6 +53,13 @@
         "cacheRead": 0.016,
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 0.113,
+        "output": 0.382,
+        "cacheRead": 0.014,
+        "cacheWrite": 0.177,
+        "effectiveDate": "2026-12-08"
       }
     ],
     "together:alibaba/qwen3.8-flash": [

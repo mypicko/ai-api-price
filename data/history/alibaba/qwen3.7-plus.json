@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3.7-plus",
   "series": {
+    "fireworks:alibaba/qwen3.7-plus": [
+      {
+        "input": 0.4,
+        "output": 1.6,
+        "cacheRead": 0.08,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
+      }
+    ],
     "official-cn:alibaba/qwen3.7-plus": [
       {
         "input": 2,
@@ -26,6 +35,13 @@
         "cacheRead": 0.064,
         "cacheWrite": 0.4,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 0.2208,
+        "output": 0.8808,
+        "cacheRead": 0.0448,
+        "cacheWrite": 0.2752,
+        "effectiveDate": "2026-12-08"
       }
     ],
     "together:alibaba/qwen3.7-plus": [
@@ -33,15 +49,6 @@
         "input": 0.32,
         "output": 1.28,
         "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
-      }
-    ],
-    "fireworks:alibaba/qwen3.7-plus": [
-      {
-        "input": 0.4,
-        "output": 1.6,
-        "cacheRead": 0.08,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
