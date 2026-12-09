@@ -19,4 +19,19 @@
 #     url: https://openrouter.ai/?ref=xxxx
 #     program: OpenRouter referral
 
-affiliates: []
+affiliates:
+  - key: v-alibaba
+    url: https://www.aliyun.com/minisite/goods?userCode=zasf4wdb
+    program: 阿里云云大使
+  - key: v-zhipu
+    url: https://www.bigmodel.cn/glm-coding?ic=7LORYTNVBO
+    program: 智谱 GLM Coding 邀请计划
+  - key: v-tencent
+    url: https://cloud.tencent.com/act/cps/redirect?redirect=36674&cps_key=25e9584450884b0f17777f3c587ca49f
+    program: 腾讯云推广大使
+  - key: p-siliconflow-cn
+    url: https://cloud.siliconflow.cn/i/bdSdWhLW
+    program: 硅基流动邀请计划
+  - key: p-novita
+    url: https://novita.ai/?ref=odhiodm&utm_source=affiliate
+    program: Novita AI Affiliate Program

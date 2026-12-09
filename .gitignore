@@ -15,3 +15,6 @@ packages/site/playwright-report/
 
 # 迁移验证时的本地备份
 .migrate-backup.*/
+AFFILIATE_APPLY.md
+推广链接填写表.xlsx
+~$*.xlsx
