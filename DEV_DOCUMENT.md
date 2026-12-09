@@ -1410,7 +1410,7 @@ curl -s ifconfig.me
   - 不放统计卡和导语，摘要留空，价格单位说明放文末；排行价格用 `yuan()`（「0.2 元」），不加粗。
 - **标题与封面**：标题「<这周最大的事>｜AI 价格周报 11/16-11/22」，看点按 §3.24 的打分选；放不下时后缀依次换成「｜价格周报 11/16-11/22」「｜AI 价格周报」「｜周报」、不带后缀；没有变动时为「国内最便宜的大模型排行｜…」。封面按看点生成（大字第一件、底行第二件，放不下时写「每周一汇总 AI 模型 API 价格」），预览同时写出 `.preview/wechat-weekly-<结束日>-cover.png`。
 - **命令**：`pnpm pipeline wechat:weekly [运行日] [--preview] [--monday-only]`；`--preview` 写 `.preview/wechat-weekly-<结束日>.html`。排版卡片、配色与日报共用（`wechat-article.ts` 导出的组件），存草稿与日报共用 `saveWechatDraft`。
-- **自动运行**：`daily.yml` 的 `wechat` 任务在日报之后加「存周报草稿（周一）」步骤（`--monday-only`，日报失败也运行），标题经任务输出 `weekly_title` 交给 `summary`，飞书提醒同时列出日报和周报标题，并提示订阅号每天只能群发一次（建议周一发周报）。
+- **自动运行**：`daily.yml` 的 `wechat` 任务在日报之后加「存周报草稿（周一）」步骤（`--monday-only`，日报失败也运行；手动运行 daily 时勾选输入 `weekly` 可在任何一天存周报草稿，统计的仍是上一个完整的周一到周日：`gh workflow run daily.yml -f weekly=true`），标题经任务输出 `weekly_title` 交给 `summary`，飞书提醒同时列出日报和周报标题，并提示订阅号每天只能群发一次（建议周一发周报）。
 - **测试**：`pipeline/tests/notify/wechat-weekly.test.ts`、`run-summary.test.ts`、`workflows.test.ts`。
 
 ### 3.32 国内 vs 海外对比页（1.5）

@@ -147,10 +147,22 @@ describe("工作流安全守卫", () => {
       weekly_title: "${{ steps.weekly.outputs.weekly_title }}",
     });
     expect(step?.env?.["WECHAT_WEEKLY_TITLE"]).toBe("${{ needs.wechat.outputs.weekly_title }}");
-    const wechatRuns = ((wf.jobs["wechat"]?.["steps"] ?? []) as readonly { run?: string }[]).map(
-      (s) => s.run,
+    const wechatSteps = (wf.jobs["wechat"]?.["steps"] ?? []) as readonly {
+      readonly id?: string;
+      readonly run?: string;
+      readonly env?: Readonly<Record<string, string>>;
+    }[];
+    // 周报默认只在周一存；手动运行勾选 weekly 时任何一天都存（开关经环境变量传进脚本）
+    const weekly = wechatSteps.find((s) => s.id === "weekly");
+    expect(weekly?.run).toContain("pnpm pipeline wechat:weekly --monday-only");
+    expect(weekly?.run).toMatch(
+      /if \[ "\$WEEKLY_FORCE" = "true" \]; then\s+pnpm pipeline wechat:weekly\n/,
     );
-    expect(wechatRuns).toContain("pnpm pipeline wechat:weekly --monday-only");
+    expect(weekly?.run).not.toContain("${{");
+    expect(weekly?.env?.["WEEKLY_FORCE"]).toBe("${{ inputs.weekly }}");
+    const inputs = (wf.on as { workflow_dispatch: { inputs: Record<string, unknown> } })
+      .workflow_dispatch.inputs;
+    expect(inputs["weekly"]).toMatchObject({ type: "boolean", default: false });
   });
 
   it("公众号专题工作流：只能手动触发、跑在腾讯云运行器上、只读权限、不用 actions/checkout", () => {
