@@ -1,10 +1,10 @@
 {
   "run": {
-    "id": "48231239080",
-    "startedAt": "2026-12-09T04:49:02Z",
-    "finishedAt": "2026-12-09T04:50:08Z",
-    "durationMs": 66202,
-    "result": "success"
+    "id": "48234340270",
+    "startedAt": "2026-12-09T05:14:09Z",
+    "finishedAt": "2026-12-09T05:15:12Z",
+    "durationMs": 63230,
+    "result": "partial"
   },
   "sources": [
     {
@@ -12,10 +12,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 65,
-      "durationMs": 1155,
+      "durationMs": 1429,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -23,10 +23,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 69,
-      "durationMs": 2674,
+      "durationMs": 2287,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -34,10 +34,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 81,
-      "durationMs": 471,
+      "durationMs": 415,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -45,10 +45,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 2,
-      "durationMs": 576,
+      "durationMs": 485,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -56,10 +56,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 9,
-      "durationMs": 3578,
+      "durationMs": 3276,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -68,10 +68,10 @@
       "status": "ok",
       "offeringCount": 245,
       "mediaOfferingCount": 76,
-      "durationMs": 3712,
+      "durationMs": 2686,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -79,10 +79,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 1299,
-      "durationMs": 4691,
+      "durationMs": 3671,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -90,10 +90,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 0,
-      "durationMs": 91,
+      "durationMs": 90,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -101,10 +101,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 27,
-      "durationMs": 97,
+      "durationMs": 94,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -112,10 +112,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 3,
-      "durationMs": 4377,
+      "durationMs": 3330,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -123,10 +123,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 13,
-      "durationMs": 3800,
+      "durationMs": 2765,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -134,10 +134,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 33,
-      "durationMs": 3801,
+      "durationMs": 2766,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -145,10 +145,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 6,
-      "durationMs": 1933,
+      "durationMs": 1744,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -156,10 +156,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 6,
-      "durationMs": 3585,
+      "durationMs": 2576,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -167,10 +167,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 31,
-      "durationMs": 316,
+      "durationMs": 174,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -179,10 +179,10 @@
       "status": "ok",
       "offeringCount": 373,
       "mediaOfferingCount": 30,
-      "durationMs": 4028,
+      "durationMs": 3291,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -190,10 +190,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 323,
-      "durationMs": 65144,
+      "durationMs": 62220,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -201,10 +201,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 3,
-      "durationMs": 4462,
+      "durationMs": 3554,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -212,10 +212,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 59,
-      "durationMs": 2879,
+      "durationMs": 2527,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -223,32 +223,32 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 25,
-      "durationMs": 4602,
+      "durationMs": 4016,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
       "id": "stepfun-cn",
       "kind": "html",
-      "status": "ok",
-      "offeringCount": 6,
-      "durationMs": 5943,
-      "errorCode": null,
-      "errorMessage": null,
+      "status": "failed",
+      "offeringCount": 0,
+      "durationMs": 16060,
+      "errorCode": "E1001",
+      "errorMessage": "[E1001] 网络错误：https://platform.stepfun.com/docs/zh/guides/pricing/details",
       "lastSuccessAt": "2026-12-09T04:49:02Z",
-      "consecutiveFailures": 0
+      "consecutiveFailures": 1
     },
     {
       "id": "volcengine",
       "kind": "api",
       "status": "ok",
       "offeringCount": 8,
-      "durationMs": 6771,
+      "durationMs": 6632,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     },
     {
@@ -256,15 +256,21 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 34,
-      "durationMs": 1532,
+      "durationMs": 1471,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2026-12-09T04:49:02Z",
+      "lastSuccessAt": "2026-12-09T05:14:09Z",
       "consecutiveFailures": 0
     }
   ],
   "quarantine": [],
   "warnings": [
+    {
+      "code": "E1001",
+      "sourceId": "stepfun-cn",
+      "offeringId": null,
+      "message": "[E1001] 网络错误：https://platform.stepfun.com/docs/zh/guides/pricing/details"
+    },
     {
       "code": "W2003",
       "sourceId": "litellm",
