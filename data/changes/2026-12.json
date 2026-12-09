@@ -7093,6 +7093,38 @@
       "detectedAt": "2026-12-09T05:14:09Z"
     },
     {
+      "id": "2026-12-09-openrouter:alibaba/qwen3.5-9b-2",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.5-9b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-9b",
+      "displayName": "Qwen3.5-9B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.083,
+          "new": 0.085,
+          "pct": 0.0241
+        },
+        {
+          "field": "output",
+          "old": 0.122,
+          "new": 0.125,
+          "pct": 0.02459
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.0765,
+          "pct": 0.02
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-09T08:05:14Z"
+    },
+    {
       "id": "2026-12-09-openrouter:alibaba/qwen3.6-27b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.6-27b",
@@ -7344,6 +7376,26 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-09T07:44:12Z"
+    },
+    {
+      "id": "2026-12-09-openrouter:deepseek/deepseek-v4-pro-0813-4",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro-0813",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro-0813",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.2909,
+          "new": 0.289,
+          "pct": -0.006531
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-09T08:05:14Z"
     },
     {
       "id": "2026-12-09-openrouter:deepseek/deepseek-v4-pro-1",
