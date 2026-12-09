@@ -6990,6 +6990,38 @@
       "detectedAt": "2026-12-09T03:37:59Z"
     },
     {
+      "id": "2026-12-09-openrouter:alibaba/qwen3-235b-a22b-2507-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3-235b-a22b-2507",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3-235b-a22b-2507",
+      "displayName": "Qwen3 235B A22B Instruct 2507",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.14,
+          "new": 0.09,
+          "pct": -0.3571
+        },
+        {
+          "field": "output",
+          "old": 0.8,
+          "new": 0.55,
+          "pct": -0.3125
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.05,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-09T07:44:12Z"
+    },
+    {
       "id": "2026-12-09-openrouter:alibaba/qwen3-coder-30b-a3b-instruct-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3-coder-30b-a3b-instruct",
@@ -7177,6 +7209,38 @@
       "detectedAt": "2026-12-09T04:49:02Z"
     },
     {
+      "id": "2026-12-09-openrouter:alibaba/qwen4-35b-a3b-2",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen4-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen4-35b-a3b",
+      "displayName": "Qwen4 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.024,
+          "new": 0.06,
+          "pct": 1.5
+        },
+        {
+          "field": "output",
+          "old": 0.144,
+          "new": 0.36,
+          "pct": 1.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0012,
+          "new": 0.003,
+          "pct": 1.5
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-09T07:44:12Z"
+    },
+    {
       "id": "2026-12-09-openrouter:amazon/ergo-1.0-tee-1",
       "type": "price_down",
       "offeringId": "openrouter:amazon/ergo-1.0-tee",
@@ -7254,6 +7318,32 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-09T04:49:02Z"
+    },
+    {
+      "id": "2026-12-09-openrouter:deepseek/deepseek-v4-pro-0813-3",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro-0813",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro-0813",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.2956,
+          "new": 0.2909,
+          "pct": -0.0159
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.3,
+          "new": 0.29,
+          "pct": -0.03333
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-09T07:44:12Z"
     },
     {
       "id": "2026-12-09-openrouter:deepseek/deepseek-v4-pro-1",
@@ -7383,6 +7473,38 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-09T03:37:59Z"
+    },
+    {
+      "id": "2026-12-09-openrouter:google/gemma-4-26b-a4b-it-2",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.0765,
+          "new": 0.09,
+          "pct": 0.1765
+        },
+        {
+          "field": "output",
+          "old": 0.2295,
+          "new": 0.27,
+          "pct": 0.1765
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03825,
+          "new": 0.045,
+          "pct": 0.1765
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-09T07:44:12Z"
     },
     {
       "id": "2026-12-09-openrouter:google/gemma-4-26b-a4b-it-tee-1",
