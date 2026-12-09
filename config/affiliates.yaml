@@ -7,6 +7,8 @@
 # - program：推广计划名称，会在「关于」页公开列出
 # - hosts（可选）：推广链接如果走第三方跟踪域名，在这里列出完整主机名
 #
+# 只接入返现金的推广计划（代金券、赠金、余额类不接）。
+#
 # 规则：推广链接只替换「官网」跳转地址，页面上标「推广」、加 rel="sponsored"，不影响任何价格和排序。
 # 构建时会校验：key 不存在、域名对不上、重复 key 都会让构建失败。
 #
@@ -23,15 +25,9 @@ affiliates:
   - key: v-alibaba
     url: https://www.aliyun.com/minisite/goods?userCode=zasf4wdb
     program: 阿里云云大使
-  - key: v-zhipu
-    url: https://www.bigmodel.cn/glm-coding?ic=7LORYTNVBO
-    program: 智谱 GLM Coding 邀请计划
   - key: v-tencent
     url: https://cloud.tencent.com/act/cps/redirect?redirect=36674&cps_key=25e9584450884b0f17777f3c587ca49f
     program: 腾讯云推广大使
-  - key: p-siliconflow-cn
-    url: https://cloud.siliconflow.cn/i/bdSdWhLW
-    program: 硅基流动邀请计划
   - key: p-novita
     url: https://novita.ai/?ref=odhiodm&utm_source=affiliate
     program: Novita AI Affiliate Program
