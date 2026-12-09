@@ -44,6 +44,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "hyperbolic:minimax/minimax-m3": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ],
     "nebius:minimax/minimax-m3": [
       {
         "input": 0.3,

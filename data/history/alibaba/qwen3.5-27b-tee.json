@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen3.5-27b-tee",
+  "series": {
+    "openrouter:alibaba/qwen3.5-27b-tee": [
+      {
+        "input": 0.18,
+        "output": 1.5,
+        "cacheRead": 0.018,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ]
+  }
+}

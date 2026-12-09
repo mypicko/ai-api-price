@@ -46,6 +46,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "hyperbolic:nvidia/nemotron-3-ultra-550b-a55b": [
+      {
+        "input": 0.5,
+        "output": 2.2,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ],
     "nebius:nvidia/nemotron-3-ultra-550b-a55b": [
       {
         "input": 1,
@@ -90,6 +99,13 @@
         "cacheRead": 0.1,
         "cacheWrite": null,
         "effectiveDate": "2026-12-08"
+      },
+      {
+        "input": 0.6,
+        "output": 2.4,
+        "cacheRead": 0.12,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
       }
     ],
     "wandb:nvidia/nemotron-3-ultra-550b-a55b": [

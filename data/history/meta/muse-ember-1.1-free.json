@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/muse-ember-1.1-free",
+  "series": {
+    "openrouter:meta/muse-ember-1.1-free": [
+      {
+        "input": 0,
+        "output": 0,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-nano-banana-3",
+  "series": {
+    "official:google/gemini-nano-banana-3": [
+      {
+        "input": null,
+        "output": 0.0336,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ]
+  }
+}

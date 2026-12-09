@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemma-4-31b-it-tee",
+  "series": {
+    "openrouter:google/gemma-4-31b-it-tee": [
+      {
+        "input": 0.096,
+        "output": 0.296,
+        "cacheRead": 0.05664,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-09"
+      }
+    ]
+  }
+}
