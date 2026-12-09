@@ -58,4 +58,12 @@ describe("搜索引擎站点验证", () => {
       }),
     ).toEqual([{ name: "google-site-verification", content: "abc-DEF_123" }]);
   });
+
+  it("支持推广平台 Impact 的网站验证", () => {
+    expect(
+      siteVerificationMeta({ IMPACT_SITE_VERIFICATION: "cf283387-00b4-455e-9cc8-b33443e4c203" }),
+    ).toEqual([
+      { name: "impact-site-verification", content: "cf283387-00b4-455e-9cc8-b33443e4c203" },
+    ]);
+  });
 });

@@ -15,6 +15,8 @@ const TOKEN = /^[\w-]{1,128}$/;
 const ENGINES = [
   { env: "GOOGLE_SITE_VERIFICATION", name: "google-site-verification" },
   { env: "BAIDU_SITE_VERIFICATION", name: "baidu-site-verification" },
+  // 推广平台 Impact（BytePlus 联盟）的网站所有权验证
+  { env: "IMPACT_SITE_VERIFICATION", name: "impact-site-verification" },
 ] as const;
 
 /** 只接受字母、数字、下划线和连字符，格式不对的值直接忽略 */

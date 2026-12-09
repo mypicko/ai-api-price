@@ -1308,7 +1308,7 @@ curl -s ifconfig.me
 - **实现**：satori 排版成 SVG（文字转成路径）→ resvg 转 PNG。必须关掉 resvg 的 `loadSystemFonts`，否则每张都扫描系统字体，单张 1～2 秒；关掉后约 10ms，2100 多张图构建约 35 秒，共约 90MB。
 - **字体**：`packages/site/assets/fonts/noto-sans-sc-700-og.woff`，Noto Sans SC 粗体子集（GB2312 一级 3755 个汉字 + ASCII + 常用符号，1.6MB，SIL OFL 许可，见同目录 `OFL.txt`）。子集外的生僻字会显示不出来；需要时用 fontTools 重新生成子集。
 - **meta**：`BaseLayout` 输出 `og:image`（含宽高）、`og:site_name`、`og:locale`、`twitter:card=summary_large_image`；模型页传自己的分享图，其他页面用全站图。微信聊天里的链接预览不读 og 标签，这一点无法通过静态网站解决。
-- **站点验证**：`GOOGLE_SITE_VERIFICATION` / `BAIDU_SITE_VERIFICATION` 仓库变量（`lib/seo.ts`，格式不合法的值直接忽略），提交步骤见 README「提交到 Google 和百度」。
+- **站点验证**：`GOOGLE_SITE_VERIFICATION` / `BAIDU_SITE_VERIFICATION` / `IMPACT_SITE_VERIFICATION`（推广平台 Impact）仓库变量（`lib/seo.ts`，格式不合法的值直接忽略），提交步骤见 README「提交到 Google 和百度」。
 
 ### 3.22 推理服务商直连（1.4）
 

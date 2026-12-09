@@ -128,6 +128,7 @@ jobs:
           ANALYTICS_SCRIPT_URL: ${{ vars.ANALYTICS_SCRIPT_URL }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           BAIDU_SITE_VERIFICATION: ${{ vars.BAIDU_SITE_VERIFICATION }}
+          IMPACT_SITE_VERIFICATION: ${{ vars.IMPACT_SITE_VERIFICATION }}
           # 海外镜像：canonical / hreflang 指向国内主站，避免被搜索引擎当成重复站（DEV §3.28）
           CANONICAL_URL: ${{ vars.CN_SITE_URL }}
         run: pnpm build
@@ -281,6 +282,7 @@ jobs:
           ANALYTICS_TOKEN: ${{ vars.ANALYTICS_TOKEN }}
           ANALYTICS_SCRIPT_URL: ${{ vars.ANALYTICS_SCRIPT_URL }}
           BAIDU_SITE_VERIFICATION: ${{ vars.BAIDU_SITE_VERIFICATION }}
+          IMPACT_SITE_VERIFICATION: ${{ vars.IMPACT_SITE_VERIFICATION }}
         run: pnpm build
 
       - name: 发布
