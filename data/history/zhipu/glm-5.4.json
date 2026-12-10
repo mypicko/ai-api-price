@@ -17,6 +17,15 @@
         "effectiveDate": "2026-12-04"
       }
     ],
+    "bedrock:zhipu/glm-5.4": [
+      {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": 1.75,
+        "effectiveDate": "2026-12-10"
+      }
+    ],
     "crusoe:zhipu/glm-5.4": [
       {
         "input": 1.4,

@@ -7726,6 +7726,19 @@
       "detectedAt": "2026-12-10T07:31:57Z"
     },
     {
+      "id": "2026-12-10-bedrock:zhipu/glm-5.4-1",
+      "type": "new_model",
+      "offeringId": "bedrock:zhipu/glm-5.4",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.4",
+      "displayName": "GLM 5.4",
+      "platform": "bedrock",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-10T11:20:43Z"
+    },
+    {
       "id": "2026-12-10-chutes:amazon/ergo-1.0-1",
       "type": "price_up",
       "offeringId": "chutes:amazon/ergo-1.0",
@@ -8236,6 +8249,38 @@
       "detectedAt": "2026-12-10T07:31:57Z"
     },
     {
+      "id": "2026-12-10-openrouter:alibaba/qwen3.5-9b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.5-9b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-9b",
+      "displayName": "Qwen3.5-9B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.085,
+          "new": 0.082,
+          "pct": -0.03529
+        },
+        {
+          "field": "output",
+          "old": 0.125,
+          "new": 0.12,
+          "pct": -0.04
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0765,
+          "new": 0.073,
+          "pct": -0.04575
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-10T11:20:43Z"
+    },
+    {
       "id": "2026-12-10-openrouter:alibaba/qwen3.6-35b-a3b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
@@ -8385,6 +8430,32 @@
       "detectedAt": "2026-12-10T07:31:57Z"
     },
     {
+      "id": "2026-12-10-openrouter:deepseek/deepseek-v4-pro-0813-2",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro-0813",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro-0813",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1294,
+          "new": 0.2411,
+          "pct": 0.8632
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.13,
+          "new": 0.24,
+          "pct": 0.8462
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-10T11:20:43Z"
+    },
+    {
       "id": "2026-12-10-openrouter:deepseek/deepseek-v4-pro-1",
       "type": "price_up",
       "offeringId": "openrouter:deepseek/deepseek-v4-pro",
@@ -8415,6 +8486,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-10T07:31:57Z"
+    },
+    {
+      "id": "2026-12-10-openrouter:deepseek/deepseek-v4-pro-2",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.4125,
+          "new": 0.87894,
+          "pct": 1.131
+        },
+        {
+          "field": "output",
+          "old": 1.5568,
+          "new": 1.5069,
+          "pct": -0.03205
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.23,
+          "new": 0.2,
+          "pct": -0.1304
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-10T11:20:43Z"
     },
     {
       "id": "2026-12-10-openrouter:deepseek/deepseek-v4.1-flash-1017-1",
@@ -8565,6 +8668,38 @@
       "detectedAt": "2026-12-10T07:31:57Z"
     },
     {
+      "id": "2026-12-10-openrouter:zhipu/glm-5.1-2",
+      "type": "price_up",
+      "offeringId": "openrouter:zhipu/glm-5.1",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.1",
+      "displayName": "GLM 5.1",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.9394,
+          "new": 1.4,
+          "pct": 0.4903
+        },
+        {
+          "field": "output",
+          "old": 2.9524,
+          "new": 4.4,
+          "pct": 0.4903
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.17446,
+          "new": 0.26,
+          "pct": 0.4903
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-10T11:20:43Z"
+    },
+    {
       "id": "2026-12-10-openrouter:zhipu/glm-5.2-tee-1",
       "type": "removed",
       "offeringId": "openrouter:zhipu/glm-5.2-tee",
@@ -8608,6 +8743,19 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-10T07:31:57Z"
+    },
+    {
+      "id": "2026-12-10-siliconflow:xingchen/xing4.1-preview-1",
+      "type": "new_model",
+      "offeringId": "siliconflow:xingchen/xing4.1-preview",
+      "vendor": "xingchen",
+      "modelSlug": "xingchen/xing4.1-preview",
+      "displayName": "Xing4.1-Preview",
+      "platform": "siliconflow",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-10T11:20:43Z"
     },
     {
       "id": "2026-12-10-together:zhipu/glm-5.3-1",
