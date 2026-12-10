@@ -1,0 +1,14 @@
+{
+  "modelSlug": "nvidia/nemotron-lightning-3.5-30b-a3b-spot",
+  "series": {
+    "fireworks:nvidia/nemotron-lightning-3.5-30b-a3b-spot": [
+      {
+        "input": 0.025,
+        "output": 0.1,
+        "cacheRead": 0.005,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

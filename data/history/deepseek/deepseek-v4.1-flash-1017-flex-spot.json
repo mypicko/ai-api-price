@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-1017-flex-spot",
+  "series": {
+    "fireworks:deepseek/deepseek-v4.1-flash-1017-flex-spot": [
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

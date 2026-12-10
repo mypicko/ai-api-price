@@ -148,6 +148,13 @@
         "cacheRead": 0.26,
         "cacheWrite": null,
         "effectiveDate": "2026-11-23"
+      },
+      {
+        "input": 0.9394,
+        "output": 2.9524,
+        "cacheRead": 0.17446,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "siliconflow:zhipu/glm-5.1": [

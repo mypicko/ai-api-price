@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-5.3-flash-us-spot",
+  "series": {
+    "fireworks:zhipu/glm-5.3-flash-us-spot": [
+      {
+        "input": 0.1125,
+        "output": 0.375,
+        "cacheRead": 0.0225,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

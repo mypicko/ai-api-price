@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-us-spot",
+  "series": {
+    "fireworks:deepseek/deepseek-v4.1-flash-us-spot": [
+      {
+        "input": 0.225,
+        "output": 0.9,
+        "cacheRead": 0.0045,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

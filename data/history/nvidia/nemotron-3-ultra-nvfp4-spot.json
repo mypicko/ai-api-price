@@ -1,0 +1,14 @@
+{
+  "modelSlug": "nvidia/nemotron-3-ultra-nvfp4-spot",
+  "series": {
+    "fireworks:nvidia/nemotron-3-ultra-nvfp4-spot": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen4-max-spot",
+  "series": {
+    "fireworks:alibaba/qwen4-max-spot": [
+      {
+        "input": 0.75,
+        "output": 2.25,
+        "cacheRead": 0.0375,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

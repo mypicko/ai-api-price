@@ -340,6 +340,13 @@
         "cacheRead": 0.26,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 1.26,
+        "output": 3.96,
+        "cacheRead": 0.234,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "wandb:zhipu/glm-5.3": [

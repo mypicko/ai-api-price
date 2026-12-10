@@ -194,6 +194,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-11-20"
+      },
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "gmi:deepseek/deepseek-v4.1-flash-1017": [
@@ -391,6 +398,13 @@
         "cacheRead": 0.001,
         "cacheWrite": null,
         "effectiveDate": "2026-12-01"
+      },
+      {
+        "input": 0.045,
+        "output": 0.25,
+        "cacheRead": 0.0025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1017": [

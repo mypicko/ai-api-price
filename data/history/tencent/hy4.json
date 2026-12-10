@@ -29,6 +29,13 @@
         "cacheRead": 0.0357,
         "cacheWrite": null,
         "effectiveDate": "2026-12-09"
+      },
+      {
+        "input": 0.834,
+        "output": 2.501,
+        "cacheRead": 0.042,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "gmi:tencent/hy4": [

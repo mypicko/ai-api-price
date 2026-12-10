@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-5.3-flex-spot",
+  "series": {
+    "fireworks:zhipu/glm-5.3-flex-spot": [
+      {
+        "input": 0.35,
+        "output": 1.1,
+        "cacheRead": 0.065,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}

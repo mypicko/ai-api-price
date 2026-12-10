@@ -26,6 +26,15 @@
         "effectiveDate": "2026-12-03"
       }
     ],
+    "databricks:zhipu/glm-5.4": [
+      {
+        "input": 1.4,
+        "output": 4.39999,
+        "cacheRead": 0.25998,
+        "cacheWrite": 1.4,
+        "effectiveDate": "2026-12-10"
+      }
+    ],
     "nebius:zhipu/glm-5.4": [
       {
         "input": 1.4,

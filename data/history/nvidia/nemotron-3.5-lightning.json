@@ -33,6 +33,13 @@
         "cacheRead": 0.01,
         "cacheWrite": null,
         "effectiveDate": "2026-10-31"
+      },
+      {
+        "input": 0.025,
+        "output": 0.1,
+        "cacheRead": 0.005,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ],
     "nebius:nvidia/nemotron-3.5-lightning": [
@@ -100,6 +107,13 @@
         "cacheRead": 0.03,
         "cacheWrite": null,
         "effectiveDate": "2026-12-04"
+      },
+      {
+        "input": 0.025,
+        "output": 0.1,
+        "cacheRead": 0.005,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
       }
     ]
   }

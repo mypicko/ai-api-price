@@ -1,0 +1,14 @@
+{
+  "modelSlug": "moonshot/kimi-k3.1-pro-us-spot",
+  "series": {
+    "fireworks:moonshot/kimi-k3.1-pro-us-spot": [
+      {
+        "input": 1.25,
+        "output": 6.25,
+        "cacheRead": 0.125,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-10"
+      }
+    ]
+  }
+}
