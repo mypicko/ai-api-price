@@ -1,6 +1,6 @@
 /**
  * 站外跳转页 /go/<key>/：用户点「官网」先到站内跳转页，1 秒后去目标网站。
- * Cloudflare Web Analytics 只统计页面访问、没有自定义事件，所以把一次点击记成一次 /go/<key>/ 访问（DEV §3.26）。
+ * 把一次点击记成一次 /go/<key>/ 页面访问（最初用的 Cloudflare Web Analytics 没有自定义事件；现在的自建 Umami 同样按页面统计，DEV §3.26）。
  * - 官方报价（official / official-cn）按厂商：v-<vendor>，跳到厂商定价页，没有就跳官网
  * - 第三方平台按平台：p-<platform>，跳到平台定价页，没有就跳官网
  * - config/affiliates.yaml 里配置了推广链接的，改跳推广链接（DEV §3.36），页面上标「推广」、链接加 rel="sponsored"。

@@ -943,6 +943,8 @@ concurrency: { group: daily, cancel-in-progress: false }
 
 ### 8.7 本地后台的访问数据（可选）
 
+> ⚠️ 2026-12-10 起网站统计已换成自建 Umami（§3.27），Cloudflare 不再收到新访问；本节配置只对旧数据有效，后台改读 Umami 之前，访问数据直接看 `https://stats.promptso.top`。
+
 `pnpm admin` 的「访问数据」板块读取 Cloudflare Web Analytics。三个值只放在本机的 `.env`，**不要**放进 GitHub Secrets：
 
 1. Cloudflare 后台 → 右上角头像 → My Profile → API Tokens → Create Token → Custom token；权限选 **Account → Account Analytics → Read**，Account Resources 选你的账号；生成后复制到 `CF_API_TOKEN`（只显示一次）
@@ -1130,7 +1132,7 @@ curl -s ifconfig.me
 | S9  | 不跟随跳转到陌生域名 | HTTP 客户端只跟随同域名跳转                                                                   |
 | S10 | 合规抓取             | 遵守 robots.txt；每天 1 次；带可识别的 UA；只抓公开页面                                       |
 | S11 | 前端无敏感数据       | 静态站没有用户数据；`localStorage` 只存偏好设置                                               |
-| S12 | 内容安全策略         | 通过 `<meta http-equiv="Content-Security-Policy">` 限制脚本来源为 self                        |
+| S12 | 内容安全策略         | 通过 `<meta http-equiv="Content-Security-Policy">` 限制脚本来源为 self（统计服务域名按 `ANALYTICS_*` 自动加入）；国内站 nginx 另有一份响应头 CSP，换统计服务时要同步改（§3.27） |
 | S13 | 免责声明             | 每页页脚注明"价格仅供参考，以各厂商官网为准"                                                  |
 
 ---
@@ -1349,7 +1351,7 @@ curl -s ifconfig.me
 - **定位**：只在本机运行、只读的运维后台，`pnpm admin` 启动后打开 http://localhost:4400 （`--port` 可改端口）。服务只监听 127.0.0.1，每次刷新都重新读 `data/`，不改任何文件；网站是 GitHub Pages 静态站，没有服务器，所以后台不部署上线。看之前先 `git pull` 拿到线上最新数据。
 - **板块**（`packages/pipeline/src/admin/`）：
   - 概览：模型数、在售报价、平台、厂商、已下架、数据源成功数、告警数、隔离区条数；最近一次运行的时间、结果、耗时和汇率
-  - 访问数据：近 30 天浏览量和访问次数、公众号带来的浏览（`/changes/wechat/`）、站外点击（`/go/` 跳转页，§3.26）、每日柱状图、热门页面、访问来源、国家/地区（页面排行取前 500 条用来统计这两项，热门页面只显示前 10；Cloudflare GraphQL `rumPageloadEventsAdaptiveGroups`，缓存 10 分钟，`?refresh=1` 强制刷新）。没配置时提示要填哪些变量，接口出错时显示错误信息，其它板块照常。配置见 §8.7
+  - 访问数据：近 30 天浏览量和访问次数、公众号带来的浏览（`/changes/wechat/`）、站外点击（`/go/` 跳转页，§3.26）、每日柱状图、热门页面、访问来源、国家/地区（页面排行取前 500 条用来统计这两项，热门页面只显示前 10；Cloudflare GraphQL `rumPageloadEventsAdaptiveGroups`，缓存 10 分钟，`?refresh=1` 强制刷新）。⚠️ 网站 2026-12-10 起改用自建 Umami（§3.27），这个板块仍读 Cloudflare，之后不会再有新数据；改成读 Umami 接口之前，访问数据请直接看 `https://stats.promptso.top`。没配置时提示要填哪些变量，接口出错时显示错误信息，其它板块照常。配置见 §8.7
   - 抓取状态：每个数据源的状态、报价数、耗时、上次成功时间、错误；失败的排最前，连续失败 3 次以上标红
   - 告警和隔离区：`status.json` 的告警按代码分组（附 §9 的中文含义），可展开明细（带模型名）；隔离区条目
   - 变动趋势：近 30 天每天的降价、涨价、新模型、下架（堆叠柱状图，悬停看数字）
@@ -1358,7 +1360,7 @@ curl -s ifconfig.me
 
 ### 3.26 站外跳转页与点击统计（1.5）
 
-- **为什么**：Cloudflare Web Analytics 只统计页面访问，没有自定义事件，也不记录查询参数，所以用独立路径区分来源和点击。为以后接推广链接（「去购买」）先把点击量摸清楚。
+- **为什么**：当时用的 Cloudflare Web Analytics 只统计页面访问，没有自定义事件，也不记录查询参数，所以用独立路径区分来源和点击（2026-12-10 换成 Umami 后仍沿用这套路径，`/go/<key>/` 在 Umami 里同样按页面统计）。为以后接推广链接（「去购买」）先把点击量摸清楚。
 - **跳转页**：`/go/<key>/`（`pages/go/[key].astro` + `lib/go.ts`），官方报价按厂商 `v-<vendor>`、第三方平台按平台 `p-<platform>`，目标是 `providers.yaml` 的 `pricingUrl`，没有就用 `website`；都没有的不生成。页面 `noindex, nofollow`，用 `<meta refresh>` 1 秒后跳转（不用内联脚本，符合 CSP），统计脚本先加载上报；`robots.txt` 禁止抓取 `/go/`。
 - **入口**：模型详情页「各平台报价」表第一列的平台名链接到对应跳转页（`data-testid="visit-platform"`）；「查看定价页」证据链接不变，仍直达原始来源。
 - **看数据**：本地后台「访问数据」的「站外点击」（§3.25）。以后接推广链接时，只改 `lib/go.ts` 的目标地址，并在页面上标注「推广链接」，排序不受影响。
@@ -1369,8 +1371,9 @@ curl -s ifconfig.me
 - **分工**：抓取、提交数据、GitHub Pages 都不变（GitHub Pages 作海外镜像）；`daily.yml` 的 `deploy-cn` 任务在 `update` 之后跑在腾讯云运行器上：从 `api.github.com` 下载 main（含当天 data/），`pnpm build`（`SITE_URL` = 仓库变量 `CN_SITE_URL`、`BASE_PATH=/`、`ICP_BEIAN`），发布到 `/var/www/price/releases/<时间>`，再原子切换 `current` 链接，保留最近 3 个版本。只读权限、不碰任何密钥；构建约 85 秒，每个版本约 200M。
 - **开关**：仓库变量 `CN_SITE_URL`（`https://promptso.top`）设置了才运行；`CN_DEPLOY_DIR` 可改发布目录（默认 `/var/www/price`）。设置了 `CN_SITE_URL` 后公众号「阅读原文」也指向国内站。
 - **备案号**：域名 `promptso.top` 已备案（个人，`豫ICP备2026013506号-1`，2026-04-10 通过）。页脚显示备案号并链接 `https://beian.miit.gov.cn/`（`lib/seo.ts` 的 `icpBeian`，环境变量 `ICP_BEIAN`，只在国内站构建时设置）。个人备案的网站不宜放商业内容，加推广链接前先确认备案规则。
-- **服务器 nginx**（`/etc/nginx/sites-available/default`）：`root /var/www/price/current`；`/_astro/` 带哈希的资源缓存 1 年，页面 `no-cache`；gzip；`try_files $uri $uri/ $uri.html =404`，404 用站点的 `404.html`；安全头放在 `snippets/price-security-headers.conf`，每个 location 都 include（location 里有 `add_header` 时不继承 server 级的）；www 和 http 都 301 到 `https://promptso.top`。证书 Let's Encrypt（webroot `/var/www/letsencrypt`，自动续期已验证）。发布目录 `/var/www/price` 属于 `runner` 用户。
-- **访问统计**：沿用同一个 Cloudflare Web Analytics 令牌，国内站和海外镜像的访问记在同一个站点下。
+- **服务器 nginx**（`/etc/nginx/sites-available/default`）：`root /var/www/price/current`；`/_astro/` 带哈希的资源缓存 1 年，页面 `no-cache`；gzip；`try_files $uri $uri/ $uri.html =404`，404 用站点的 `404.html`；安全头放在 `snippets/price-security-headers.conf`，每个 location 都 include（location 里有 `add_header` 时不继承 server 级的）；其中第 7 行是响应头 `Content-Security-Policy`，`script-src` 和 `connect-src` 额外放行统计服务的域名，2026-12-10 起为 `https://stats.promptso.top`（之前是 Cloudflare 的 `static.cloudflareinsights.com` / `cloudflareinsights.com`，改动前的备份为 `price-security-headers.conf.bak-20261210`）；www 和 http 都 301 到 `https://promptso.top`。证书 Let's Encrypt（webroot `/var/www/letsencrypt`，自动续期已验证）。发布目录 `/var/www/price` 属于 `runner` 用户。
+- **访问统计**：2026-12-10 起用自建 Umami（`https://stats.promptso.top`，网站「AI API 价格榜」），之前用 Cloudflare Web Analytics。仓库变量 `ANALYTICS_PROVIDER=umami`、`ANALYTICS_TOKEN`=Umami 网站 ID、`ANALYTICS_SCRIPT_URL=https://stats.promptso.top/tt.js`；`update`（GitHub Pages 镜像）和 `deploy-cn` 用同一组变量，两边的访问记在同一个网站下。上报接口是 `https://stats.promptso.top/api/send`。
+- **⚠️ 换统计服务时要改两处**：国内站同时有两层 CSP——构建时 `astro.config.ts` 按 `ANALYTICS_*` 自动生成的 `<meta>` CSP，和服务器 `/etc/nginx/snippets/price-security-headers.conf` 里写死的响应头 CSP。浏览器两层都要满足，所以以后换统计服务时，除了改 GitHub 变量，**还要同步改服务器这份 snippet 里 `script-src` / `connect-src` 的域名**（改完 `nginx -t` 再 reload），否则国内站的统计脚本会被拦（GitHub Pages 镜像没有这层响应头，不受影响）。
 
 ### 3.28 双域名 canonical（1.5）
 
@@ -1472,7 +1475,7 @@ curl -s ifconfig.me
 - **构建期校验**（配错就让构建失败，`AffiliateConfigError`）：key 必须对应已有厂商 / 平台；不能重复；推广链接主域名（`baseDomain`，com.cn 这类两段式后缀取三段）必须和该厂商 / 平台官网或定价页一致，或者主机名在 `hosts` 里显式列出。目的：防止手误把用户带到别的网站。
 - **透明披露**：模型详情页平台名、对比页「去哪买最便宜」旁标「推广」（悬停说明）；跳转页显示中英文披露；关于页「推广链接说明」声明排序只按价格、列出全部在用的推广计划。**推广不影响任何价格、排序、榜单**——这些代码都不读 affiliates。
 - **对比页「去哪买最便宜」**：平台名改成经 /go/ 的站外链接（转化入口）。
-- **运营步骤**：在各平台申请推广 / 邀请计划（条款以平台为准，有的要求披露、有的禁止某些推广方式）→ 把专属链接填进 affiliates.yaml → 推送，下一次构建生效。点击量在 Cloudflare Web Analytics 里看 `/go/<key>/` 的访问数。
+- **运营步骤**：在各平台申请推广 / 邀请计划（条款以平台为准，有的要求披露、有的禁止某些推广方式）→ 把专属链接填进 affiliates.yaml → 推送，下一次构建生效。点击量在 Umami（`https://stats.promptso.top`）里看 `/go/<key>/` 的访问数（2026-12-10 之前的在 Cloudflare Web Analytics）。
 - **测试**：`site/tests/go.test.ts`（含仓库里的 affiliates.yaml 必须能通过校验）。
 
 ### 3.37 价格变动提醒（1.6）
