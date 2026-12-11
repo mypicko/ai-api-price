@@ -1,6 +1,7 @@
 {
   "name": "ai-api-price-mcp",
-  "version": "0.1.0",
+  "mcpName": "io.github.mypicko/ai-api-price",
+  "version": "0.1.1",
   "description": "MCP server: query daily-updated AI model API prices (30 platforms, 2000+ offerings) from AI API Price Board",
   "type": "module",
   "license": "MIT",

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mypicko/ai-api-price",
+  "title": "AI API Price Board",
+  "description": "Daily-updated AI model API prices across 30 platforms: search, compare, find cheapest.",
+  "websiteUrl": "https://promptso.top/",
+  "repository": {
+    "url": "https://github.com/mypicko/ai-api-price",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ai-api-price-mcp",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

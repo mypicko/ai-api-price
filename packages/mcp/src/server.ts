@@ -15,7 +15,7 @@ import {
 } from "./query.js";
 
 export const SERVER_NAME = "ai-api-price";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.1.1";
 
 const MAX_LIMIT = 50;
 const MAX_TOKENS = 1e12;
