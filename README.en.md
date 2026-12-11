@@ -310,3 +310,11 @@ gh variable set BAIDU_SITE_VERIFICATION --body your-value
 - Alibaba is scraped from the Beijing region prices on Alibaba Cloud's international site (listed in USD). Kimi and SiliconFlow are scraped from their international sites, so those prices are in USD. China-site prices for Kimi, MiniMax, StepFun and SiliconFlow are filled in from [models.dev](https://models.dev) community data (shown as "Official (China)" and "SiliconFlow (China)", converted from CNY to USD). Baidu Qianfan has no data yet. The reason is that GitHub Actions runs outside mainland China and cannot reach these China sites. If you need CNY prices from the China sites, run the pipeline on a machine in mainland China or maintain them by hand in `config/manual/`
 - `github.io` can be slow to load from mainland China; consider also deploying to Cloudflare Pages
 - See [DEV_DOCUMENT.md §14](DEV_DOCUMENT.md#14-问题汇总) for the full list of known issues
+
+## License
+
+- MCP server (`packages/mcp/`): MIT, see [packages/mcp/LICENSE](packages/mcp/LICENSE)
+- Price data (`data/` and the JSON under `/api/` on the website): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "AI API Price Board" and link to https://promptso.top/
+- Everything else: all rights reserved
+
+See [LICENSE](LICENSE).

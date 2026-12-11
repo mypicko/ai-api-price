@@ -1,0 +1,26 @@
+AI API Price Board (https://promptso.top) - License
+
+Copyright (c) 2026 mypicko
+
+This repository is under three different licenses, depending on the part:
+
+1. MCP server: packages/mcp/
+   Licensed under the MIT License. See packages/mcp/LICENSE for the full text.
+   The npm package "ai-api-price-mcp" is published under the same license.
+
+2. Price data: data/ and the JSON files served under /api/ on the website
+   Licensed under the Creative Commons Attribution 4.0 International License
+   (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+   You may share and adapt the data, including commercially, as long as you
+   give appropriate credit: name "AI API Price Board" and link to
+   https://promptso.top/ wherever the data is shown.
+
+3. Everything else in this repository (website, data pipeline, shared code,
+   configuration, documentation, design and other files)
+   All rights reserved. No permission is granted to copy, modify, distribute
+   or host it, except as allowed by applicable law or by GitHub's Terms of
+   Service for viewing and forking on GitHub.
+
+Prices are collected from public vendor pages and provided "as is", without
+warranty of any kind. They may be delayed or wrong; always check the vendor's
+official pricing before buying.

@@ -337,3 +337,11 @@ gh variable set BAIDU_PUSH_LIMIT --body 50
 - 阿里抓取的是阿里云国际站公布的北京地域价（美元标价）；Kimi、硅基流动直接抓取的是国际站的美元价格；Kimi、MiniMax、阶跃、硅基流动的国内站价格通过 [models.dev](https://models.dev) 社区数据补充（平台显示为「官方（国内站）」「硅基流动（国内站）」，是由人民币换算的美元价）。百度千帆暂时没有数据。原因是 GitHub Actions 运行在海外，访问不了这些国内站。如果需要国内人民币价格，可以在国内机器上运行管线，或者人工维护 `config/manual/`
 - 国内访问 `github.io` 可能较慢，可以考虑同时部署到 Cloudflare Pages
 - 详见 [DEV_DOCUMENT.md §14 问题汇总](DEV_DOCUMENT.md#14-问题汇总)
+
+## 协议
+
+- MCP 服务（`packages/mcp/`）：MIT，见 [packages/mcp/LICENSE](packages/mcp/LICENSE)
+- 价格数据（`data/` 和网站 `/api/` 下的 JSON）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)，使用时请注明「AI API 价格榜」并链接 https://promptso.top/
+- 其余代码和文件：保留所有权利
+
+详见 [LICENSE](LICENSE)。
