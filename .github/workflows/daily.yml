@@ -20,6 +20,10 @@ on:
         description: "是否推送飞书"
         type: boolean
         default: true
+      weekly:
+        description: "不是周一也存周报草稿（统计上一个完整的周一到周日）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -212,7 +216,8 @@ jobs:
           WECHAT_AUTHOR: ${{ vars.WECHAT_AUTHOR }}
         run: pnpm pipeline wechat:draft
 
-      # 每周一另存一篇周报（上周一到上周日 + 国内最便宜排行，DEV_DOCUMENT §3.31）；日报失败也照常运行
+      # 每周一另存一篇周报（上周一到上周日 + 国内最便宜排行，DEV_DOCUMENT §3.31）；日报失败也照常运行。
+      # 手动运行时勾选 weekly，不是周一也存（统计的仍是上一个完整的周一到周日）
       - name: 存周报草稿（周一）
         id: weekly
         if: ${{ !cancelled() }}
@@ -224,7 +229,13 @@ jobs:
           WECHAT_APPSECRET: ${{ secrets.WECHAT_APPSECRET }}
           WECHAT_THUMB_MEDIA_ID: ${{ vars.WECHAT_THUMB_MEDIA_ID }}
           WECHAT_AUTHOR: ${{ vars.WECHAT_AUTHOR }}
-        run: pnpm pipeline wechat:weekly --monday-only
+          WEEKLY_FORCE: ${{ inputs.weekly }}
+        run: |
+          if [ "$WEEKLY_FORCE" = "true" ]; then
+            pnpm pipeline wechat:weekly
+          else
+            pnpm pipeline wechat:weekly --monday-only
+          fi
 
   # 国内站：在腾讯云服务器上构建网站，发布到本机 nginx 的目录（DEV_DOCUMENT §3.27）。
   # 仓库变量 CN_SITE_URL（如 https://promptso.top）设置了才运行；ICP_BEIAN 是页脚显示的备案号。
