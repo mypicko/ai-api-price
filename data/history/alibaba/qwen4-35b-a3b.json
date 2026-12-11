@@ -17,6 +17,15 @@
         "effectiveDate": "2026-12-07"
       }
     ],
+    "deepinfra:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.06,
+        "output": 0.36,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-11"
+      }
+    ],
     "novita:alibaba/qwen4-35b-a3b": [
       {
         "input": 0.057,

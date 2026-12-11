@@ -1,0 +1,14 @@
+{
+  "modelSlug": "minimax/minimax-internal-model",
+  "series": {
+    "official-cn:minimax/minimax-internal-model": [
+      {
+        "input": 5,
+        "output": 20,
+        "cacheRead": 0.3,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-11"
+      }
+    ]
+  }
+}

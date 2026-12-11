@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemma-4-31b-it",
   "series": {
+    "bedrock:google/gemma-4-31b-it": [
+      {
+        "input": 0.14,
+        "output": 0.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-11"
+      }
+    ],
     "chutes:google/gemma-4-31b-it": [
       {
         "input": 0.12,
