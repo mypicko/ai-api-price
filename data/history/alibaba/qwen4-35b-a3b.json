@@ -15,6 +15,13 @@
         "cacheRead": 0.002925,
         "cacheWrite": null,
         "effectiveDate": "2026-12-07"
+      },
+      {
+        "input": 0.029,
+        "output": 0.175,
+        "cacheRead": 0.00145,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-13"
       }
     ],
     "deepinfra:alibaba/qwen4-35b-a3b": [
