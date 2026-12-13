@@ -2,6 +2,8 @@
 
 **English** | [中文](#中文)
 
+[![mypicko/ai-api-price MCP server](https://glama.ai/mcp/servers/mypicko/ai-api-price/badges/score.svg)](https://glama.ai/mcp/servers/mypicko/ai-api-price)
+
 An [MCP](https://modelcontextprotocol.io) server that lets Claude, Cursor and other AI assistants answer "how much does this model cost, and where is it cheapest?" with **daily-updated prices** for 2,000+ offerings across 30 platforms: official APIs (OpenAI, Anthropic, Google, DeepSeek, Qwen, GLM, Kimi…), aggregators (OpenRouter, SiliconFlow), clouds (Azure, Bedrock, Vertex) and inference providers (Together, Fireworks, DeepInfra, Groq).
 
 Data comes from the free, open JSON API of [AI API Price Board](https://promptso.top/). No API key needed.
@@ -42,6 +44,10 @@ claude mcp add ai-api-price -- npx -y ai-api-price-mcp
 Requires Node.js 20+.
 
 Then just ask: _"What's the cheapest model with a 1M context window?"_, _"Compare GPT and Claude Sonnet for 50M input tokens a month"_, _"Where can I buy DeepSeek cheapest?"_
+
+## Try it on Glama
+
+On the [Glama listing](https://glama.ai/mcp/servers/mypicko/ai-api-price) you can browse the server's tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## Configuration
 
