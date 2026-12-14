@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-5.3-free",
+  "series": {
+    "openrouter:zhipu/glm-5.3-free": [
+      {
+        "input": 0,
+        "output": 0,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-14"
+      }
+    ]
+  }
+}

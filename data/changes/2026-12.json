@@ -10487,6 +10487,748 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-13T10:03:54Z"
+    },
+    {
+      "id": "2026-12-14-baseten:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.39,
+          "new": 0.3,
+          "pct": -0.2308
+        },
+        {
+          "field": "output",
+          "old": 1.56,
+          "new": 1.2,
+          "pct": -0.2308
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0091,
+          "new": 0.007,
+          "pct": -0.2308
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-databricks:openai/gpt-5-1",
+      "type": "removed",
+      "offeringId": "databricks:openai/gpt-5",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5",
+      "displayName": "GPT-5",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-databricks:openai/gpt-5-mini-1",
+      "type": "removed",
+      "offeringId": "databricks:openai/gpt-5-mini",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-mini",
+      "displayName": "GPT-5 Mini",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-databricks:openai/gpt-5-nano-1",
+      "type": "removed",
+      "offeringId": "databricks:openai/gpt-5-nano",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-nano",
+      "displayName": "GPT-5 Nano",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official-cn:minimax/minimax-m4-highspeed-1",
+      "type": "new_model",
+      "offeringId": "official-cn:minimax/minimax-m4-highspeed",
+      "vendor": "minimax",
+      "modelSlug": "minimax/minimax-m4-highspeed",
+      "displayName": "MiniMax-M4-Highspeed",
+      "platform": "official-cn",
+      "currency": "CNY",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5",
+      "displayName": "GPT-5",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-2025-08-07-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-2025-08-07",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-2025-08-07",
+      "displayName": "gpt-5-2025-08-07",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-mini-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-mini",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-mini",
+      "displayName": "GPT-5 Mini",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-mini-2025-08-07-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-mini-2025-08-07",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-mini-2025-08-07",
+      "displayName": "gpt-5-mini-2025-08-07",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-nano-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-nano",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-nano",
+      "displayName": "GPT-5 Nano",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-nano-2025-08-07-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-nano-2025-08-07",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-nano-2025-08-07",
+      "displayName": "gpt-5-nano-2025-08-07",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-pro-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-pro",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-pro",
+      "displayName": "GPT-5 Pro",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/gpt-5-pro-2025-10-06-1",
+      "type": "removed",
+      "offeringId": "official:openai/gpt-5-pro-2025-10-06",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-pro-2025-10-06",
+      "displayName": "gpt-5-pro-2025-10-06",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/o3-1",
+      "type": "removed",
+      "offeringId": "official:openai/o3",
+      "vendor": "openai",
+      "modelSlug": "openai/o3",
+      "displayName": "o3",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/o3-2025-04-16-1",
+      "type": "removed",
+      "offeringId": "official:openai/o3-2025-04-16",
+      "vendor": "openai",
+      "modelSlug": "openai/o3-2025-04-16",
+      "displayName": "o3-2025-04-16",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/o3-pro-1",
+      "type": "removed",
+      "offeringId": "official:openai/o3-pro",
+      "vendor": "openai",
+      "modelSlug": "openai/o3-pro",
+      "displayName": "o3 Pro",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-official:openai/o3-pro-2025-06-10-1",
+      "type": "removed",
+      "offeringId": "official:openai/o3-pro-2025-06-10",
+      "vendor": "openai",
+      "modelSlug": "openai/o3-pro-2025-06-10",
+      "displayName": "o3-pro-2025-06-10",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:alibaba/qwen3.5-397b-a17b-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.5-397b-a17b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-397b-a17b",
+      "displayName": "Qwen3.5 397B A17B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.45,
+          "new": 0.6,
+          "pct": 0.3333
+        },
+        {
+          "field": "output",
+          "old": 3,
+          "new": 3.6,
+          "pct": 0.2
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.22,
+          "new": 0.12,
+          "pct": -0.4545
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:alibaba/qwen3.6-27b-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.6-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-27b",
+      "displayName": "Qwen3.6 27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.249,
+          "new": 0.32,
+          "pct": 0.2851
+        },
+        {
+          "field": "output",
+          "old": 2.43,
+          "new": 3.2,
+          "pct": 0.3169
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.09462,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:alibaba/qwen3.7-plus-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.7-plus",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.7-plus",
+      "displayName": "Qwen3.7 Plus",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.2208,
+          "new": 0.32,
+          "pct": 0.4493
+        },
+        {
+          "field": "output",
+          "old": 0.8808,
+          "new": 1.28,
+          "pct": 0.4532
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0448,
+          "new": 0.064,
+          "pct": 0.4286
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.2752,
+          "new": 0.4,
+          "pct": 0.4535
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:alibaba/qwen3.8-27b-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.8-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.8-27b",
+      "displayName": "Qwen3.8 27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.06,
+          "new": 0.45,
+          "pct": 6.5
+        },
+        {
+          "field": "output",
+          "old": 1.96,
+          "new": 3,
+          "pct": 0.5306
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.059,
+          "new": 0.1,
+          "pct": 0.6949
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:deepseek/deepseek-v4-pro-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.89,
+          "new": 0.84514,
+          "pct": -0.0504
+        },
+        {
+          "field": "output",
+          "old": 1.5069,
+          "new": 1.5381,
+          "pct": 0.0207
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:deepseek/deepseek-v4.1-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash",
+      "displayName": "DeepSeek V4.1 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.0498,
+          "new": 0.05,
+          "pct": 0.004016
+        },
+        {
+          "field": "output",
+          "old": 0.1992,
+          "new": 0.48,
+          "pct": 1.41
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.000996,
+          "new": 0.018,
+          "pct": 17.07
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:google/gemma-4-26b-a4b-it-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.0675,
+          "new": 0.09,
+          "pct": 0.3333
+        },
+        {
+          "field": "output",
+          "old": 0.2025,
+          "new": 0.27,
+          "pct": 0.3333
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03375,
+          "new": 0.045,
+          "pct": 0.3333
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:meta/muse-glimmer-30b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:meta/muse-glimmer-30b",
+      "vendor": "meta",
+      "modelSlug": "meta/muse-glimmer-30b",
+      "displayName": "Muse Glimmer 30B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.3,
+          "new": 0.13,
+          "pct": -0.5667
+        },
+        {
+          "field": "output",
+          "old": 1.2,
+          "new": 0.9,
+          "pct": -0.25
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.04,
+          "new": 0.02,
+          "pct": -0.5
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:moonshot/kimi-k3.1-pro-1",
+      "type": "price_down",
+      "offeringId": "openrouter:moonshot/kimi-k3.1-pro",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.1-pro",
+      "displayName": "Kimi K3.1 Pro",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.253,
+          "new": 0.21,
+          "pct": -0.17
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:nvidia/nemotron-3.5-lightning-1",
+      "type": "price_down",
+      "offeringId": "openrouter:nvidia/nemotron-3.5-lightning",
+      "vendor": "nvidia",
+      "modelSlug": "nvidia/nemotron-3.5-lightning",
+      "displayName": "Nemotron 3.5 Lightning",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.05,
+          "new": 0.02,
+          "pct": -0.6
+        },
+        {
+          "field": "output",
+          "old": 0.16,
+          "new": 0.09,
+          "pct": -0.4375
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01,
+          "new": 0.005,
+          "pct": -0.5
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-batch-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-batch",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-batch",
+      "displayName": "GPT-5 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-image-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-image",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-image",
+      "displayName": "GPT-5 Image",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-mini-batch-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-mini-batch",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-mini-batch",
+      "displayName": "GPT-5 Mini (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-nano-batch-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-nano-batch",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-nano-batch",
+      "displayName": "GPT-5 Nano (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-pro-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-pro",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-pro",
+      "displayName": "GPT-5 Pro",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/gpt-5-pro-batch-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/gpt-5-pro-batch",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5-pro-batch",
+      "displayName": "GPT-5 Pro (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/o3-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/o3",
+      "vendor": "openai",
+      "modelSlug": "openai/o3",
+      "displayName": "o3",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/o3-batch-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/o3-batch",
+      "vendor": "openai",
+      "modelSlug": "openai/o3-batch",
+      "displayName": "o3 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:openai/o3-pro-1",
+      "type": "removed",
+      "offeringId": "openrouter:openai/o3-pro",
+      "vendor": "openai",
+      "modelSlug": "openai/o3-pro",
+      "displayName": "o3 Pro",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:zhipu/glm-4.7-1",
+      "type": "price_up",
+      "offeringId": "openrouter:zhipu/glm-4.7",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-4.7",
+      "displayName": "GLM 4.7",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.4,
+          "new": 0.6,
+          "pct": 0.5
+        },
+        {
+          "field": "output",
+          "old": 1.75,
+          "new": 2.2,
+          "pct": 0.2571
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.08,
+          "new": 0.11,
+          "pct": 0.375
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:zhipu/glm-5.1-1",
+      "type": "price_up",
+      "offeringId": "openrouter:zhipu/glm-5.1",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.1",
+      "displayName": "GLM 5.1",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.9394,
+          "new": 1.4,
+          "pct": 0.4903
+        },
+        {
+          "field": "output",
+          "old": 2.9524,
+          "new": 4.4,
+          "pct": 0.4903
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.17446,
+          "new": 0.26,
+          "pct": 0.4903
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
+    },
+    {
+      "id": "2026-12-14-openrouter:zhipu/glm-5.3-free-1",
+      "type": "new_model",
+      "offeringId": "openrouter:zhipu/glm-5.3-free",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-free",
+      "displayName": "GLM 5.3 (free)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-14T10:50:51Z"
     }
   ]
 }

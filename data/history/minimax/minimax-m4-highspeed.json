@@ -1,0 +1,14 @@
+{
+  "modelSlug": "minimax/minimax-m4-highspeed",
+  "series": {
+    "official-cn:minimax/minimax-m4-highspeed": [
+      {
+        "input": 10,
+        "output": 40,
+        "cacheRead": 0.6,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-14"
+      }
+    ]
+  }
+}
