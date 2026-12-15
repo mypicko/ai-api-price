@@ -272,6 +272,26 @@ export const QuarantineFileSchema = z.object({
 });
 export type QuarantineFile = z.infer<typeof QuarantineFileSchema>;
 
+/** 出现过的模型两两对比页（网站 /vs/ 页，DEV §3.34）：掉出热门池后继续保留，避免已收录的页面变成 404 */
+export const VersusRecordSchema = z.object({
+  /** 相对路径：vs/<aKey>-vs-<bKey>/ */
+  path: z.string().regex(/^vs\/[a-z0-9.-]+-vs-[a-z0-9.-]+\/$/),
+  /** 两个模型的 modelSlug（vendor/model）和网址里的短名 */
+  a: z.string(),
+  aKey: z.string(),
+  b: z.string(),
+  bKey: z.string(),
+  /** 第一次生成的数据日期 */
+  firstSeen: IsoDateSchema,
+});
+export type VersusRecord = z.infer<typeof VersusRecordSchema>;
+
+/** data/versus-pairs.json（按 path 排序） */
+export const VersusPairsFileSchema = z.object({
+  pairs: z.array(VersusRecordSchema),
+});
+export type VersusPairsFile = z.infer<typeof VersusPairsFileSchema>;
+
 export const FxProviderSchema = z.enum(["frankfurter", "er-api", "previous", "fallback"]);
 export type FxProvider = z.infer<typeof FxProviderSchema>;
 

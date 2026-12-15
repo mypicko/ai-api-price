@@ -5,8 +5,11 @@
  * - 热门池：每个厂商内按在售平台数 → 收录时间（新的优先）排序，再按厂商轮流取，
  *   保证 OpenAI / Anthropic 这类平台数不多的厂商也有代表；同一主版本只留一个
  * - 池内任意两个模型生成一页（含同厂商，「Sonnet vs Opus」也是常见搜索）
+ * - 生成过的页面记在 data/versus-pairs.json（scripts/record-versus.ts，每天跑管线后更新）：
+ *   掉出热门池后只要两个模型都还能比，页面继续保留；不能比了（下架、没有付费价）就跳到对比入口页，
+ *   不让已收录的网址变成 404
  */
-import type { Currency } from "@aipb/shared";
+import type { Currency, VersusRecord } from "@aipb/shared";
 import type { PublicOffering } from "./derive";
 import { baseSlug, cheapestPaid, isGeneral, isOfficial, live } from "./scenarios";
 import type { ModelInfo, SiteModel } from "./site-model";
@@ -86,10 +89,14 @@ function officialOf(offerings: readonly PublicOffering[]): PublicOffering | null
 
 type Candidate = Omit<VersusModel, "key" | "rank">;
 
-function candidate(info: ModelInfo): Candidate | null {
+/**
+ * 能进对比页的模型。loose = 以前生成过的对比页（掉出热门池后保留）：只要模型没下架、还有在售付费价就行，
+ * 不要求官方价和通用模型，数据过期（stale）的报价也算，尽量不让已收录的页面消失
+ */
+function candidate(info: ModelInfo, loose = false): Candidate | null {
   if (info.status === "removed") return null;
-  const offerings = info.offerings.filter(live);
-  if (!isGeneral(info, offerings)) return null;
+  const offerings = info.offerings.filter((o) => (loose ? o.status === "active" : live(o)));
+  if (!loose && !isGeneral(info, offerings)) return null;
   const best = cheapestPaid(offerings);
   if (!best) return null;
   const cheapest = offerings
@@ -277,8 +284,78 @@ export function formatRatio(ratio: number): string {
 
 export interface SiteVersus {
   readonly pool: readonly VersusModel[];
+  /** 当前热门池的两两对比，加上以前生成过、两个模型都还能比的对比 */
   readonly pairs: readonly VersusPair[];
   readonly byPath: ReadonlyMap<string, VersusPair>;
+  /** 以前生成过、现在不能比了的对比页路径（跳到对比入口页） */
+  readonly retired: readonly string[];
+}
+
+/** 不在热门池里的模型：排在池子后面（按 slug 排，结果稳定） */
+function outsiders(
+  model: SiteModel,
+  history: readonly VersusRecord[],
+  pool: readonly VersusModel[],
+): ReadonlyMap<string, VersusModel> {
+  const inPool = new Set(pool.map((m) => m.info.slug));
+  const slugs = [...new Set(history.flatMap((r) => [r.a, r.b]))]
+    .filter((slug) => !inPool.has(slug))
+    .toSorted();
+  const infos = new Map(model.models.map((info) => [info.slug, info] as const));
+  const result = new Map<string, VersusModel>();
+  for (const slug of slugs) {
+    const info = infos.get(slug);
+    const c = info ? candidate(info, true) : null;
+    if (c) result.set(slug, { ...c, key: urlKey(c.info.model), rank: pool.length + result.size });
+  }
+  return result;
+}
+
+/** 以前生成过的对比：两个模型都还能比的保留（网址不变），否则记为 retired */
+export function keptPairs(
+  model: SiteModel,
+  pool: readonly VersusModel[],
+  current: ReadonlySet<string>,
+  history: readonly VersusRecord[],
+): { readonly kept: readonly VersusPair[]; readonly retired: readonly string[] } {
+  const bySlug = new Map<string, VersusModel>([
+    ...outsiders(model, history, pool),
+    ...pool.map((m) => [m.info.slug, m] as const),
+  ]);
+  const side = (slug: string, key: string): VersusModel | null => {
+    const m = bySlug.get(slug);
+    return m && m.key !== key ? { ...m, key } : (m ?? null);
+  };
+  const kept: VersusPair[] = [];
+  const retired: string[] = [];
+  for (const r of history) {
+    if (current.has(r.path)) continue;
+    const a = side(r.a, r.aKey);
+    const b = side(r.b, r.bKey);
+    if (a && b && r.a !== r.b) kept.push({ a, b, path: r.path });
+    else retired.push(r.path);
+  }
+  return { kept, retired };
+}
+
+/** 把这次生成的对比合并进记录（已有的保留原样，新的记上日期），按 path 排序 */
+export function mergeVersusHistory(
+  history: readonly VersusRecord[],
+  pairs: readonly VersusPair[],
+  date: string,
+): readonly VersusRecord[] {
+  const byPath = new Map(history.map((r) => [r.path, r] as const));
+  for (const p of pairs)
+    if (!byPath.has(p.path))
+      byPath.set(p.path, {
+        path: p.path,
+        a: p.a.info.slug,
+        aKey: p.a.key,
+        b: p.b.info.slug,
+        bKey: p.b.key,
+        firstSeen: date,
+      });
+  return [...byPath.values()].toSorted((x, y) => x.path.localeCompare(y.path));
 }
 
 const cache = new WeakMap<SiteModel, SiteVersus>();
@@ -288,8 +365,20 @@ export function siteVersus(model: SiteModel): SiteVersus {
   const cached = cache.get(model);
   if (cached) return cached;
   const pool = versusPool(model);
-  const pairs = versusPairs(pool);
-  const result = { pool, pairs, byPath: new Map(pairs.map((p) => [p.path, p] as const)) };
+  const current = versusPairs(pool);
+  const { kept, retired } = keptPairs(
+    model,
+    pool,
+    new Set(current.map((p) => p.path)),
+    model.data.versusHistory,
+  );
+  const pairs = [...current, ...kept];
+  const result = {
+    pool,
+    pairs,
+    byPath: new Map(pairs.map((p) => [p.path, p] as const)),
+    retired,
+  };
   cache.set(model, result);
   return result;
 }

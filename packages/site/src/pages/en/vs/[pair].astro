@@ -1,20 +1,25 @@
 ---
 import type { GetStaticPaths } from "astro";
+import RedirectView from "../../../views/RedirectView.astro";
 import VersusView from "../../../views/VersusView.astro";
 import { getSiteModel } from "../../../lib/site-data";
 import { siteVersus, type VersusPair } from "../../../lib/versus";
 
-export const getStaticPaths = (() =>
-  siteVersus(getSiteModel()).pairs.map((pair) => ({
-    params: { pair: pair.path.replace(/^vs\//, "").replace(/\/$/, "") },
-    props: { pair },
-  }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => {
+  const { pairs, retired } = siteVersus(getSiteModel());
+  const param = (path: string) => path.replace(/^vs\//, "").replace(/\/$/, "");
+  return [
+    ...pairs.map((pair) => ({ params: { pair: param(pair.path) }, props: { pair } })),
+    // 以前生成过、现在不能比了的对比页：跳到对比入口页，不变成 404
+    ...retired.map((path) => ({ params: { pair: param(path) }, props: { pair: null } })),
+  ];
+}) satisfies GetStaticPaths;
 
 interface Props {
-  pair: VersusPair;
+  pair: VersusPair | null;
 }
 
 const { pair } = Astro.props;
 ---
 
-<VersusView locale="en" pair={pair} />
+{pair ? <VersusView locale="en" pair={pair} /> : <RedirectView locale="en" to="vs/" />}

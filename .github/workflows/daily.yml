@@ -105,6 +105,10 @@ jobs:
           if [ "$INPUT_NOTIFY" = "false" ]; then args+=(--no-notify); fi
           pnpm pipeline run "${args[@]}"
 
+      # 记下这次会生成的模型对比页，掉出热门池后继续保留，已收录的网址不变成 404（DEV §3.34）
+      - name: 记录对比页
+        run: pnpm versus:record
+
       - name: 提交数据
         run: |
           git config user.name "github-actions[bot]"

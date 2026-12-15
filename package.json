@@ -11,6 +11,7 @@
     "admin": "pnpm --filter @aipb/pipeline exec tsx src/index.ts admin",
     "dev": "pnpm --filter @aipb/site dev",
     "build": "pnpm --filter @aipb/site build",
+    "versus:record": "tsx packages/site/scripts/record-versus.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

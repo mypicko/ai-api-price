@@ -1,0 +1,10 @@
+---
+/** 旧的场景页（已删除，场景榜单并入首页）：/scene/1/ … /scene/15/ 跳到首页 */
+import RedirectView from "../../views/RedirectView.astro";
+
+export function getStaticPaths() {
+  return Array.from({ length: 15 }, (_, i) => ({ params: { n: String(i + 1) } }));
+}
+---
+
+<RedirectView locale="zh" to="" />

@@ -1,0 +1,37 @@
+---
+/**
+ * 永久搬走的旧网址：立即跳到新页面（<meta refresh> 0 秒，搜索引擎按永久跳转处理），
+ * canonical 指向新页面，不收录本页。用于删掉的场景页 /scene/<n>/、模型下架后的对比页等。
+ * 静态站（nginx / GitHub Pages）没法按路径返回 301，所以用页面跳转。
+ */
+import { canonicalSite } from "../lib/seo";
+import { absoluteUrl, pageHref } from "../lib/url";
+import { HTML_LANG, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+  /** 新页面路径（与语言无关，同 BaseLayout 的 path），首页为 "" */
+  to: string;
+}
+
+const { locale, to } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
+const canonical = canonicalSite(process.env, { origin: site, base });
+const target = pageHref(base, locale, to);
+const canonicalHref = absoluteUrl(canonical.origin, pageHref(canonical.base, locale, to));
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={canonicalHref} />
+    <title>{locale === "zh" ? "页面已移动" : "Page moved"}</title>
+  </head>
+  <body>
+    <a href={target}>{canonicalHref}</a>
+  </body>
+</html>

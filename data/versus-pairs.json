@@ -1,0 +1,6460 @@
+{
+  "pairs": [
+    {
+      "path": "vs/claude-haiku-5.5-vs-claude-opus-5.5/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "anthropic/claude-opus-5.5",
+      "bKey": "claude-opus-5.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-claude-sonnet-5.5/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "anthropic/claude-sonnet-5.5",
+      "bKey": "claude-sonnet-5.5",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-command-r-08-2024/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "cohere/command-r-08-2024",
+      "bKey": "command-r-08-2024",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-command-r-plus-08-2024/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-r1/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-v3.2/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-v4-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-v4-pro/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-doubao-seed-2.0-code/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-doubao-seed-2.1-pro/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-ernie-5.5-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-ernie-light-dt/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gemini-3.8-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gemma-4-26b-a4b-it/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gemma-4-31b-it/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-glm-4.5-air/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-glm-5.3-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-glm-5.4/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gpt-6-luna/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gpt-6.1-terra/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gpt-6.2-sol/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-grok-4.20-0309-non-reasoning/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-grok-4.20-0309-reasoning/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-grok-4.7/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-hy4-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-hy4/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-kimi-k2.7-code/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-kimi-k3.1-pro/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-kimi-k3/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-minimax-m3.1-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-minimax-m4/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-mistral-large-4.0/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-mistral-medium-3.5/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-nova-lite-v1/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-nova-pro-v1/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-qwen3.8-27b/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-qwen4-35b-a3b/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-qwen4-max/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-step-3.7-flash/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-step-5/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-claude-sonnet-5.5/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "anthropic/claude-sonnet-5.5",
+      "bKey": "claude-sonnet-5.5",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-command-r-08-2024/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "cohere/command-r-08-2024",
+      "bKey": "command-r-08-2024",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-command-r-plus-08-2024/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-deepseek-r1/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-deepseek-v3.2/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-deepseek-v4-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-deepseek-v4-pro/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-doubao-seed-2.0-code/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-doubao-seed-2.1-pro/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-ernie-5.5-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-ernie-light-dt/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gemini-3.8-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gemma-4-26b-a4b-it/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gemma-4-31b-it/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-glm-4.5-air/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-glm-5.3-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-glm-5.4/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gpt-6-luna/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gpt-6.1-terra/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-gpt-6.2-sol/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-grok-4.20-0309-non-reasoning/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-grok-4.20-0309-reasoning/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-grok-4.7/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-hy4-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-hy4/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-kimi-k2.7-code/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-kimi-k3.1-pro/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-kimi-k3/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-minimax-m3.1-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-minimax-m4/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-mistral-large-4.0/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-mistral-medium-3.5/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-nova-lite-v1/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-nova-pro-v1/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-qwen3.8-27b/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-qwen4-35b-a3b/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-qwen4-max/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-step-3.7-flash/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.5-vs-step-5/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-command-r-08-2024/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "cohere/command-r-08-2024",
+      "bKey": "command-r-08-2024",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-command-r-plus-08-2024/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-deepseek-r1/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-deepseek-v3.2/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-deepseek-v4-pro/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-doubao-seed-2.0-code/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-doubao-seed-2.1-pro/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gemini-3.8-flash/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gemma-4-26b-a4b-it/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gemma-4-31b-it/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-glm-4.5-air/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-glm-5.3-flash/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-glm-5.4/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gpt-6-luna/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gpt-6.1-terra/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-gpt-6.2-sol/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-grok-4.20-0309-non-reasoning/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-grok-4.20-0309-reasoning/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-grok-4.7/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-hy4-flash/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-hy4/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-kimi-k2.7-code/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-kimi-k3.1-pro/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-kimi-k3/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-minimax-m3.1-flash/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-minimax-m4/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-mistral-large-4.0/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-mistral-medium-3.5/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-nova-lite-v1/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-nova-pro-v1/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-qwen3.8-27b/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-qwen4-35b-a3b/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/claude-sonnet-5.5-vs-qwen4-max/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-command-r-plus-08-2024/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-deepseek-r1/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-deepseek-v3.2/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-deepseek-v4-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-deepseek-v4-pro/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-doubao-seed-2.0-code/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-doubao-seed-2.1-pro/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-ernie-5.5-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-ernie-light-dt/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gemini-3.8-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gemma-4-26b-a4b-it/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gemma-4-31b-it/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-glm-4.5-air/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-glm-5.3-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-glm-5.4/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-6-luna/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-6.1-terra/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-6.2-sol/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-grok-4.20-0309-non-reasoning/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-grok-4.20-0309-reasoning/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-grok-4.7/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-hy4-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-hy4/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-kimi-k2.7-code/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-kimi-k3.1-pro/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-kimi-k3/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-minimax-m3.1-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-minimax-m4/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-mistral-large-4.0/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-mistral-medium-3.5/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-nova-lite-v1/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-nova-pro-v1/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-qwen3.8-27b/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-qwen4-35b-a3b/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-qwen4-max/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-step-3.7-flash/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-step-5/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-r1/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-v3.2/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-v4-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-v4-pro/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-doubao-seed-2.0-code/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-doubao-seed-2.1-pro/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-ernie-5.5-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-ernie-light-dt/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gemini-3.8-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gemma-4-26b-a4b-it/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gemma-4-31b-it/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-glm-4.5-air/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-glm-5.3-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-glm-5.4/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-6-luna/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-6.1-terra/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-6.2-sol/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-grok-4.20-0309-non-reasoning/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-grok-4.20-0309-reasoning/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-grok-4.7/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-hy4-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-hy4/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-kimi-k2.7-code/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-kimi-k3.1-pro/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-kimi-k3/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-minimax-m3.1-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-minimax-m4/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-mistral-large-4.0/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-mistral-medium-3.5/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-nova-lite-v1/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-nova-pro-v1/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-qwen3.8-27b/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-qwen4-35b-a3b/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-qwen4-max/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-step-3.7-flash/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-step-5/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-deepseek-v3.2/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-deepseek-v4-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-deepseek-v4-pro/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-glm-5.4/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gpt-6.1-terra/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-grok-4.20-0309-non-reasoning/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-grok-4.7/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-hy4-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-hy4/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-kimi-k2.7-code/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-kimi-k3/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-minimax-m4/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-qwen4-max/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-step-3.7-flash/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-step-5/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-deepseek-v4-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "deepseek/deepseek-v4-flash",
+      "bKey": "deepseek-v4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-deepseek-v4-pro/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-glm-5.4/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gpt-6.1-terra/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-grok-4.20-0309-non-reasoning/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-grok-4.7/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-hy4-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-hy4/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-kimi-k2.7-code/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-kimi-k3/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-minimax-m4/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-qwen4-max/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-step-3.7-flash/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-step-5/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-glm-5.4/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gpt-6.1-terra/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-grok-4.7/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-hy4-flash/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-hy4/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-kimi-k2.7-code/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-kimi-k3/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-minimax-m4/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-flash-vs-qwen4-max/",
+      "a": "deepseek/deepseek-v4-flash",
+      "aKey": "deepseek-v4-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-glm-5.4/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gpt-6.1-terra/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-grok-4.20-0309-non-reasoning/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-grok-4.7/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-hy4-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-hy4/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-kimi-k2.7-code/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-kimi-k3/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-minimax-m4/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-qwen4-max/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-step-3.7-flash/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-vs-step-5/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-doubao-seed-2.1-pro/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-ernie-5.5-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-ernie-light-dt/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gemini-3.8-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gemma-4-26b-a4b-it/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gemma-4-31b-it/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-glm-4.5-air/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-glm-5.3-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-glm-5.4/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-6-luna/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-6.1-terra/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-6.2-sol/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-grok-4.20-0309-non-reasoning/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-grok-4.20-0309-reasoning/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-grok-4.7/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-hy4-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-hy4/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-kimi-k2.7-code/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-kimi-k3.1-pro/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-kimi-k3/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-minimax-m3.1-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-minimax-m4/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-mistral-large-4.0/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-mistral-medium-3.5/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-nova-lite-v1/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-nova-pro-v1/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-qwen3.8-27b/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-qwen4-35b-a3b/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-qwen4-max/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-step-3.7-flash/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-step-5/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-ernie-5.5-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-ernie-light-dt/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gemini-3.8-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gemma-4-26b-a4b-it/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gemma-4-31b-it/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-glm-4.5-air/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-glm-5.3-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-glm-5.4/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-6-luna/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-6.1-terra/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-6.2-sol/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-grok-4.20-0309-non-reasoning/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-grok-4.20-0309-reasoning/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-grok-4.7/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-hy4-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-hy4/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-kimi-k2.7-code/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-kimi-k3.1-pro/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-kimi-k3/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-minimax-m3.1-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-minimax-m4/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-mistral-large-4.0/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-mistral-medium-3.5/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-nova-lite-v1/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-nova-pro-v1/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-qwen3.8-27b/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-qwen4-35b-a3b/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-qwen4-max/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-step-3.7-flash/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-step-5/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-ernie-light-dt/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gemini-3.8-flash/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gemma-4-26b-a4b-it/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gemma-4-31b-it/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-glm-4.5-air/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-glm-5.3-flash/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-glm-5.4/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gpt-6-luna/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gpt-6.1-terra/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gpt-6.2-sol/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-grok-4.20-0309-reasoning/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-grok-4.7/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-hy4-flash/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-hy4/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-kimi-k2.7-code/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-kimi-k3.1-pro/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-kimi-k3/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-minimax-m3.1-flash/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-minimax-m4/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-mistral-large-4.0/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-mistral-medium-3.5/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-nova-lite-v1/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-nova-pro-v1/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-qwen3.8-27b/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-qwen4-35b-a3b/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-qwen4-max/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-step-3.7-flash/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-step-5/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gemini-3.8-flash/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gemma-4-26b-a4b-it/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gemma-4-31b-it/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-glm-4.5-air/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-glm-5.3-flash/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-glm-5.4/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gpt-6-luna/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gpt-6.1-terra/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gpt-6.2-sol/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-grok-4.20-0309-reasoning/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-grok-4.7/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-hy4-flash/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-hy4/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-kimi-k2.7-code/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-kimi-k3.1-pro/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-kimi-k3/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-minimax-m3.1-flash/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-minimax-m4/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-mistral-large-4.0/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-mistral-medium-3.5/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-nova-lite-v1/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-nova-pro-v1/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-qwen3.8-27b/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-qwen4-35b-a3b/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-qwen4-max/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-step-3.7-flash/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-step-5/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gemma-4-26b-a4b-it/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gemma-4-31b-it/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-glm-4.5-air/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-glm-5.3-flash/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-glm-5.4/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gpt-6-luna/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gpt-6.1-terra/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gpt-6.2-sol/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-grok-4.20-0309-non-reasoning/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-grok-4.20-0309-reasoning/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-grok-4.7/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-hy4-flash/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-hy4/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-kimi-k2.7-code/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-kimi-k3.1-pro/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-kimi-k3/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-minimax-m3.1-flash/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-minimax-m4/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-mistral-large-4.0/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-mistral-medium-3.5/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-nova-lite-v1/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-nova-pro-v1/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-qwen3.8-27b/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-qwen4-35b-a3b/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-qwen4-max/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-step-3.7-flash/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-step-5/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gemma-4-31b-it/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-glm-4.5-air/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-glm-5.3-flash/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-glm-5.4/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-6-luna/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-6.1-terra/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-6.2-sol/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-grok-4.20-0309-non-reasoning/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-grok-4.20-0309-reasoning/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-grok-4.7/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-hy4-flash/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-hy4/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-kimi-k2.7-code/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-kimi-k3.1-pro/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-kimi-k3/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-minimax-m3.1-flash/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-minimax-m4/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-mistral-large-4.0/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-mistral-medium-3.5/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-nova-lite-v1/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-nova-pro-v1/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-qwen3.8-27b/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-qwen4-35b-a3b/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-qwen4-max/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-step-3.7-flash/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-step-5/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-glm-4.5-air/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-glm-5.3-flash/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-glm-5.4/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-gpt-6-luna/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-gpt-6.1-terra/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-gpt-6.2-sol/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-grok-4.20-0309-non-reasoning/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-grok-4.20-0309-reasoning/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-grok-4.7/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-hy4-flash/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-hy4/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-kimi-k2.7-code/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-kimi-k3.1-pro/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-kimi-k3/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-minimax-m3.1-flash/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-minimax-m4/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-mistral-large-4.0/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-mistral-medium-3.5/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-nova-lite-v1/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-nova-pro-v1/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-qwen3.8-27b/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-qwen4-35b-a3b/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-qwen4-max/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-step-3.7-flash/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-step-5/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-glm-5.3-flash/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-glm-5.4/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-gpt-6-luna/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-gpt-6.1-terra/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-gpt-6.2-sol/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-grok-4.20-0309-non-reasoning/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-grok-4.20-0309-reasoning/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-grok-4.7/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-hy4-flash/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-hy4/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-kimi-k2.7-code/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-kimi-k3.1-pro/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-kimi-k3/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-minimax-m3.1-flash/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-minimax-m4/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-mistral-large-4.0/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-mistral-medium-3.5/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-nova-lite-v1/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-nova-pro-v1/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-qwen3.8-27b/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-qwen4-35b-a3b/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-qwen4-max/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-step-3.7-flash/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-step-5/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-glm-5.4/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-gpt-6-luna/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-gpt-6.1-terra/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-gpt-6.2-sol/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-grok-4.20-0309-non-reasoning/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-grok-4.20-0309-reasoning/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-grok-4.7/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-hy4-flash/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-hy4/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-kimi-k2.7-code/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-kimi-k3.1-pro/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-kimi-k3/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-minimax-m3.1-flash/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-minimax-m4/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-mistral-large-4.0/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-mistral-medium-3.5/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-nova-lite-v1/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-nova-pro-v1/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-qwen3.8-27b/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-qwen4-35b-a3b/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-qwen4-max/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-step-3.7-flash/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-step-5/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-gpt-6-luna/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-gpt-6.1-terra/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-gpt-6.2-sol/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-grok-4.20-0309-non-reasoning/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/glm-5.4-vs-grok-4.20-0309-reasoning/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-grok-4.7/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-hy4-flash/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-hy4/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-kimi-k2.7-code/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-kimi-k3.1-pro/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-kimi-k3/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-minimax-m3.1-flash/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-minimax-m4/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-mistral-large-4.0/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-mistral-medium-3.5/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-nova-lite-v1/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-nova-pro-v1/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-qwen3.8-27b/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-qwen4-35b-a3b/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-qwen4-max/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-step-3.7-flash/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/glm-5.4-vs-step-5/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-gpt-6.1-terra/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-gpt-6.2-sol/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-grok-4.20-0309-non-reasoning/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-grok-4.7/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-hy4-flash/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-hy4/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-kimi-k2.7-code/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-kimi-k3/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-minimax-m4/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-mistral-large-4.0/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-nova-lite-v1/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-nova-pro-v1/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-qwen3.8-27b/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-qwen4-max/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-step-3.7-flash/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6-luna-vs-step-5/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-gpt-6.2-sol/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-grok-4.20-0309-non-reasoning/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-grok-4.7/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-hy4-flash/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-hy4/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-kimi-k2.7-code/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-kimi-k3/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-minimax-m4/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-mistral-large-4.0/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-nova-lite-v1/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-nova-pro-v1/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-qwen3.8-27b/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-qwen4-max/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-step-3.7-flash/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-step-5/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-grok-4.20-0309-non-reasoning/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-grok-4.7/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-hy4-flash/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-hy4/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-kimi-k2.7-code/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-kimi-k3/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-minimax-m4/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-mistral-large-4.0/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-nova-lite-v1/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-nova-pro-v1/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-qwen3.8-27b/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-qwen4-max/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-step-3.7-flash/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-step-5/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-grok-4.20-0309-reasoning/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-grok-4.7/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-hy4-flash/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-hy4/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-kimi-k2.7-code/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-kimi-k3.1-pro/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-kimi-k3/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-minimax-m3.1-flash/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-minimax-m4/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-mistral-large-4.0/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-mistral-medium-3.5/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-nova-lite-v1/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-nova-pro-v1/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-qwen3.8-27b/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-qwen4-35b-a3b/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-non-reasoning-vs-qwen4-max/",
+      "a": "x-ai/grok-4.20-0309-non-reasoning",
+      "aKey": "grok-4.20-0309-non-reasoning",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-grok-4.7/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-hy4-flash/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-hy4/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-kimi-k2.7-code/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-kimi-k3.1-pro/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-kimi-k3/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-minimax-m3.1-flash/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-minimax-m4/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-mistral-large-4.0/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-mistral-medium-3.5/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-nova-lite-v1/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-nova-pro-v1/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-qwen3.8-27b/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-qwen4-35b-a3b/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-qwen4-max/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-step-3.7-flash/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.20-0309-reasoning-vs-step-5/",
+      "a": "x-ai/grok-4.20-0309-reasoning",
+      "aKey": "grok-4.20-0309-reasoning",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-hy4-flash/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-hy4/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-kimi-k2.7-code/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-kimi-k3.1-pro/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-kimi-k3/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-minimax-m3.1-flash/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-minimax-m4/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-mistral-large-4.0/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-mistral-medium-3.5/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-nova-lite-v1/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-nova-pro-v1/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-qwen3.8-27b/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-qwen4-35b-a3b/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-qwen4-max/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-step-3.7-flash/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/grok-4.7-vs-step-5/",
+      "a": "x-ai/grok-4.7",
+      "aKey": "grok-4.7",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-kimi-k2.7-code/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-kimi-k3.1-pro/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-kimi-k3/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-minimax-m3.1-flash/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-minimax-m4/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-mistral-large-4.0/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-mistral-medium-3.5/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-nova-lite-v1/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-nova-pro-v1/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-qwen3.8-27b/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-qwen4-35b-a3b/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-qwen4-max/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-step-3.7-flash/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-flash-vs-step-5/",
+      "a": "tencent/hy4-flash",
+      "aKey": "hy4-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-hy4-flash/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-kimi-k2.7-code/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-kimi-k3.1-pro/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-kimi-k3/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-minimax-m3.1-flash/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-minimax-m4/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-mistral-large-4.0/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-mistral-medium-3.5/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-nova-lite-v1/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-nova-pro-v1/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-qwen3.8-27b/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-qwen4-35b-a3b/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-qwen4-max/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-step-3.7-flash/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/hy4-vs-step-5/",
+      "a": "tencent/hy4",
+      "aKey": "hy4",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-kimi-k3.1-pro/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-kimi-k3/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-minimax-m3.1-flash/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-minimax-m4/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-mistral-large-4.0/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-mistral-medium-3.5/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-nova-lite-v1/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-nova-pro-v1/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-qwen3.8-27b/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-qwen4-35b-a3b/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-qwen4-max/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-step-3.7-flash/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "path": "vs/kimi-k2.7-code-vs-step-5/",
+      "a": "moonshot/kimi-k2.7-code",
+      "aKey": "kimi-k2.7-code",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "path": "vs/kimi-k3-vs-kimi-k3.1-pro/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-minimax-m3.1-flash/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-minimax-m4/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-mistral-large-4.0/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-mistral-medium-3.5/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-nova-lite-v1/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-nova-pro-v1/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-qwen3.8-27b/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-qwen4-35b-a3b/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-qwen4-max/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-step-3.7-flash/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3-vs-step-5/",
+      "a": "moonshot/kimi-k3",
+      "aKey": "kimi-k3",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-minimax-m3.1-flash/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-minimax-m4/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-mistral-large-4.0/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-mistral-medium-3.5/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-nova-lite-v1/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-nova-pro-v1/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-qwen3.8-27b/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-qwen4-35b-a3b/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-qwen4-max/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-step-3.7-flash/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/kimi-k3.1-pro-vs-step-5/",
+      "a": "moonshot/kimi-k3.1-pro",
+      "aKey": "kimi-k3.1-pro",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-minimax-m4/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-mistral-large-4.0/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-mistral-medium-3.5/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-nova-lite-v1/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-nova-pro-v1/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-qwen3.8-27b/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-qwen4-35b-a3b/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-qwen4-max/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-step-3.7-flash/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m3.1-flash-vs-step-5/",
+      "a": "minimax/minimax-m3.1-flash",
+      "aKey": "minimax-m3.1-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-mistral-large-4.0/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-mistral-medium-3.5/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-nova-lite-v1/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-nova-pro-v1/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-qwen3.8-27b/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-qwen4-35b-a3b/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-qwen4-max/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-step-3.7-flash/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/minimax-m4-vs-step-5/",
+      "a": "minimax/minimax-m4",
+      "aKey": "minimax-m4",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-mistral-medium-3.5/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-nova-lite-v1/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-nova-pro-v1/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-qwen3.8-27b/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-qwen4-35b-a3b/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-qwen4-max/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-step-3.7-flash/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-large-4.0-vs-step-5/",
+      "a": "mistral/mistral-large-4.0",
+      "aKey": "mistral-large-4.0",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-nova-lite-v1/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-nova-pro-v1/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-qwen3.8-27b/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-qwen4-35b-a3b/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-qwen4-max/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-step-3.7-flash/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/mistral-medium-3.5-vs-step-5/",
+      "a": "mistral/mistral-medium-3.5",
+      "aKey": "mistral-medium-3.5",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-nova-pro-v1/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-qwen3.8-27b/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-qwen4-35b-a3b/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-qwen4-max/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-step-3.7-flash/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-lite-v1-vs-step-5/",
+      "a": "amazon/nova-lite-v1",
+      "aKey": "nova-lite-v1",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-pro-v1-vs-qwen3.8-27b/",
+      "a": "amazon/nova-pro-v1",
+      "aKey": "nova-pro-v1",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-pro-v1-vs-qwen4-35b-a3b/",
+      "a": "amazon/nova-pro-v1",
+      "aKey": "nova-pro-v1",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-pro-v1-vs-qwen4-max/",
+      "a": "amazon/nova-pro-v1",
+      "aKey": "nova-pro-v1",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-pro-v1-vs-step-3.7-flash/",
+      "a": "amazon/nova-pro-v1",
+      "aKey": "nova-pro-v1",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/nova-pro-v1-vs-step-5/",
+      "a": "amazon/nova-pro-v1",
+      "aKey": "nova-pro-v1",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen3.8-27b-vs-qwen4-35b-a3b/",
+      "a": "alibaba/qwen3.8-27b",
+      "aKey": "qwen3.8-27b",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen3.8-27b-vs-qwen4-max/",
+      "a": "alibaba/qwen3.8-27b",
+      "aKey": "qwen3.8-27b",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen3.8-27b-vs-step-3.7-flash/",
+      "a": "alibaba/qwen3.8-27b",
+      "aKey": "qwen3.8-27b",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen3.8-27b-vs-step-5/",
+      "a": "alibaba/qwen3.8-27b",
+      "aKey": "qwen3.8-27b",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen4-35b-a3b-vs-qwen4-max/",
+      "a": "alibaba/qwen4-35b-a3b",
+      "aKey": "qwen4-35b-a3b",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen4-35b-a3b-vs-step-3.7-flash/",
+      "a": "alibaba/qwen4-35b-a3b",
+      "aKey": "qwen4-35b-a3b",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen4-35b-a3b-vs-step-5/",
+      "a": "alibaba/qwen4-35b-a3b",
+      "aKey": "qwen4-35b-a3b",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen4-max-vs-step-3.7-flash/",
+      "a": "alibaba/qwen4-max",
+      "aKey": "qwen4-max",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/qwen4-max-vs-step-5/",
+      "a": "alibaba/qwen4-max",
+      "aKey": "qwen4-max",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/step-3.7-flash-vs-step-5/",
+      "a": "stepfun/step-3.7-flash",
+      "aKey": "step-3.7-flash",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-07"
+    }
+  ]
+}

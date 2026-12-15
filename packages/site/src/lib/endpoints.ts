@@ -111,9 +111,14 @@ export function robotsResponse(site: URL | undefined): Response {
   const sitemap = absoluteUrl(siteOrigin(site), joinBase(currentBase(), "sitemap.xml"));
   // 站外跳转页（lib/go.ts）只用来统计点击，不需要收录
   const go = joinBase(currentBase(), "go/");
-  return new Response(`User-agent: *\nAllow: /\nDisallow: ${go}\n\nSitemap: ${sitemap}\n`, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  // 开放接口（/api/v1/*.json）是给程序读的数据，别占搜索引擎抓网页的额度；不影响程序调用
+  const api = joinBase(currentBase(), "api/");
+  return new Response(
+    `User-agent: *\nAllow: /\nDisallow: ${go}\nDisallow: ${api}\n\nSitemap: ${sitemap}\n`,
+    {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    },
+  );
 }
 
 /** 首页价格榜全量数据（不缩进，减小体积） */

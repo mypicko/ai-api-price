@@ -5,6 +5,7 @@ import {
   compareVersion,
   familyOf,
   formatRatio,
+  mergeVersusHistory,
   pairsFor,
   popularPairs,
   siteVersus,
@@ -18,7 +19,8 @@ import {
   versusVerdict,
   type VersusModel,
 } from "../src/lib/versus";
-import { fixtureModel, withOfferings } from "./helpers";
+import { buildSiteModel } from "../src/lib/site-model";
+import { fixtureData, fixtureModel, NOW, withOfferings } from "./helpers";
 
 const keys = (pool: readonly VersusModel[]) => pool.map((m) => m.info.slug);
 
@@ -149,6 +151,50 @@ describe("模型两两对比（DEV §3.34）", () => {
     const paths = sitemapPaths(model);
     expect(paths).toContain("vs/");
     for (const p of siteVersus(model).pairs) expect(paths).toContain(p.path);
+  });
+
+  it("生成过的对比页：掉出热门池后两个模型都还能比就保留，否则记为 retired；记录按 path 合并", () => {
+    const model = fixtureModel();
+    const { pool, pairs } = siteVersus(model);
+    const [x, y] = pool;
+    if (!x || !y) throw new Error("fixture");
+    const removed = model.models.find((m) => m.status === "removed")?.slug ?? "nobody/gone";
+    // 模拟以前：池子里还有一个现在被挤出去的模型（这里换个 key 当作以前的网址）
+    const history = [
+      {
+        path: "vs/old-a-vs-old-b/",
+        a: x.info.slug,
+        aKey: "old-a",
+        b: y.info.slug,
+        bKey: "old-b",
+        firstSeen: "2026-12-01",
+      },
+      {
+        path: "vs/gone-vs-old-a/",
+        a: removed,
+        aKey: "gone",
+        b: x.info.slug,
+        bKey: "old-a",
+        firstSeen: "2026-12-01",
+      },
+      ...mergeVersusHistory([], pairs.slice(0, 1), "2026-12-01"),
+    ];
+    const next = siteVersus(buildSiteModel({ ...fixtureData(), versusHistory: history }, NOW));
+    const kept = next.byPath.get("vs/old-a-vs-old-b/");
+    expect(kept?.a.info.slug).toBe(x.info.slug);
+    expect(kept?.a.key).toBe("old-a");
+    expect(next.retired).toEqual(["vs/gone-vs-old-a/"]);
+    // 当前池子里的对比不重复
+    expect(next.pairs).toHaveLength(pairs.length + 1);
+    expect(
+      sitemapPaths(buildSiteModel({ ...fixtureData(), versusHistory: history }, NOW)),
+    ).not.toContain("vs/gone-vs-old-a/");
+
+    const merged = mergeVersusHistory(history, pairs, "2026-12-15");
+    expect(merged.map((r) => r.path)).toEqual(merged.map((r) => r.path).toSorted());
+    expect(merged.find((r) => r.path === "vs/old-a-vs-old-b/")?.firstSeen).toBe("2026-12-01");
+    expect(merged).toHaveLength(pairs.length + 2);
+    expect(merged.find((r) => r.path === pairs[1]?.path)?.firstSeen).toBe("2026-12-15");
   });
 
   it("文案中英文齐全（三种用量）", () => {

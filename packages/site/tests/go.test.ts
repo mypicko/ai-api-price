@@ -50,6 +50,9 @@ describe("站外跳转页 /go/<key>/（点击统计）", () => {
 
   it("robots.txt 不让搜索引擎抓取跳转页", async () => {
     expect(await robotsResponse(new URL("https://a.github.io")).text()).toContain("Disallow: /go/");
+    expect(await robotsResponse(new URL("https://a.github.io")).text()).toContain(
+      "Disallow: /api/",
+    );
   });
 });
 

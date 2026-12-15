@@ -16,6 +16,7 @@ import {
   ProvidersConfigSchema,
   QuarantineFileSchema,
   StatusFileSchema,
+  VersusPairsFileSchema,
   type Affiliate,
   type ChangesMonthFile,
   type FxFile,
@@ -26,6 +27,7 @@ import {
   type ProvidersConfig,
   type QuarantineFile,
   type StatusFile,
+  type VersusRecord,
 } from "@aipb/shared";
 import { DataLoadError, formatIssues, type IssueLike } from "./data-errors";
 import { shanghaiDate } from "./i18n";
@@ -54,6 +56,8 @@ export interface SiteData {
   readonly plans: readonly PlanFile[];
   /** config/affiliates.yaml：推广链接（没有文件时为空） */
   readonly affiliates: readonly Affiliate[];
+  /** data/versus-pairs.json：出现过的对比页（没有文件时为空） */
+  readonly versusHistory: readonly VersusRecord[];
 }
 
 export interface LoadOptions {
@@ -197,6 +201,10 @@ export function loadAffiliates(file: string | undefined): readonly Affiliate[] {
   );
 }
 
+export function versusFile(dataDir: string): string {
+  return join(dataDir, "versus-pairs.json");
+}
+
 export function loadSiteData(options: LoadOptions): SiteData {
   const { dataDir } = options;
   const latest = readOptional(LatestFileSchema, join(dataDir, "latest.json"));
@@ -219,5 +227,6 @@ export function loadSiteData(options: LoadOptions): SiteData {
     media: loadMediaData(dataDir),
     plans: loadPlans(options.plansDir),
     affiliates: loadAffiliates(options.affiliatesFile),
+    versusHistory: readOptional(VersusPairsFileSchema, versusFile(dataDir))?.pairs ?? [],
   };
 }
