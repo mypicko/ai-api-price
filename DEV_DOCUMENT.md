@@ -1451,6 +1451,11 @@ curl -s ifconfig.me
   - 系列在厂商内按「系列内最大平台数」排序；厂商按「候选模型平台数之和」排序；然后按厂商轮流取（每家第 1 名、再每家第 2 名…），凑满 `VERSUS_POOL_SIZE = 36` 个。池内任意两个生成一页（含同厂商），36 个 → 630 页 × 2 语言。
   - 网址 key = 小写模型名（只留字母数字、点、连字符），池内重名时加厂商前缀；一对模型按 key 字母序只生成一个路径。
   - `siteVersus(model)` 用 WeakMap 缓存，整次构建只算一次。
+- **生成过的页面不消失**（2026-12-15 起）：热门池每天随数据变化，掉出池子的模型以前的对比页会变成 404（Search Console 里出现过 20 多个）。现在：
+  - `data/versus-pairs.json`（schema `VersusPairsFileSchema`）记下生成过的每一对：path、两边的 modelSlug 和网址 key、首次日期，按 path 排序，只增不减。
+  - 每天 workflow 在「运行价格管线」之后、「提交数据」之前跑 `pnpm versus:record`（`site/scripts/record-versus.ts`）把当天的对比合并进去；`DATA_DIR` / `VERSUS_FILE` 可对旧数据补记（上线时已补记 2026-12-07 起每天的数据，807 对）。
+  - 构建时（`keptPairs`）：记录里不在当前池子的对比，两边模型都没下架、还有在售付费价（宽松口径，不要求官方价，数据过期的报价也算）就照常生成、进 sitemap，网址用记录里的 key；否则生成跳转页（`views/RedirectView.astro`，meta refresh 0 秒 + canonical + noindex）跳到 `/vs/`。
+- **旧场景页** `/scene/1/`～`/scene/15/`（早期功能，已删除）同样用 `RedirectView` 跳到首页（`pages/scene/[n].astro`）。robots.txt 另加 `Disallow: /api/`，开放接口 JSON 不占搜索引擎抓网页的额度（不影响程序调用）。
 - **2026-12-07 实测**：构建 2342 → 3604 页，耗时仍约 25 秒。
 - **调整**：想多收模型就调大 `VERSUS_POOL_SIZE`（页数按 n² 增长，注意构建时间和薄内容风险）；想换用量示例改 `USAGE_EXAMPLES` 并补 `vs.usage.<id>` 文案。
 - **测试**：`site/tests/versus.test.ts`、`theme-script.test.ts`（sitemap）、e2e「模型两两对比」。
