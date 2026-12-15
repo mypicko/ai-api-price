@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
+  "series": {
+    "fireworks:deepseek/deepseek-v4.1-flash-1214-ultrafast": [
+      {
+        "input": 0.375,
+        "output": 1.5,
+        "cacheRead": 0.0075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ]
+  }
+}

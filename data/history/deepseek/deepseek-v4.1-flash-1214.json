@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
   "series": {
+    "baseten:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.007,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ],
     "chutes:deepseek/deepseek-v4.1-flash-1214": [
       {
         "input": 0.2975,
@@ -62,6 +71,13 @@
         "cacheRead": 0.006,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      },
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1214": [

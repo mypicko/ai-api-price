@@ -102,6 +102,13 @@
         "cacheRead": 0.11,
         "cacheWrite": null,
         "effectiveDate": "2026-12-14"
+      },
+      {
+        "input": 0.4,
+        "output": 1.75,
+        "cacheRead": 0.08,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "vertex:zhipu/glm-4.7": [

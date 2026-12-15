@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-1214-batch",
+  "series": {
+    "openrouter:deepseek/deepseek-v4.1-flash-1214-batch": [
+      {
+        "input": 0.05,
+        "output": 0.2,
+        "cacheRead": 0.002,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ]
+  }
+}

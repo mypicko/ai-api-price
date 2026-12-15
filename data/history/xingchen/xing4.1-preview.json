@@ -8,6 +8,13 @@
         "cacheRead": 0,
         "cacheWrite": null,
         "effectiveDate": "2026-11-28"
+      },
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "siliconflow:xingchen/xing4.1-preview": [
