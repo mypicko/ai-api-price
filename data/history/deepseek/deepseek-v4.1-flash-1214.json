@@ -1,0 +1,77 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+  "series": {
+    "chutes:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.2975,
+        "output": 1.19,
+        "cacheRead": 0.04165,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "cloudflare:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "crusoe:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.2117,
+        "output": 0.876,
+        "cacheRead": 0.00511,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "deepinfra:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.098,
+        "output": 0.294,
+        "cacheRead": 0.00294,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "fireworks:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "novita:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "openrouter:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.08,
+        "output": 0.1,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ],
+    "parasail:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
+      }
+    ]
+  }
+}

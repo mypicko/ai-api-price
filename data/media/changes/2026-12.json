@@ -228,6 +228,26 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-09T03:37:59Z"
+    },
+    {
+      "id": "2026-12-15-openrouter:black-forest-labs/flux-3-video-1",
+      "type": "price_down",
+      "offeringId": "openrouter:black-forest-labs/flux-3-video",
+      "vendor": "black-forest-labs",
+      "modelSlug": "black-forest-labs/flux-3-video",
+      "displayName": "FLUX 3 Video",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "output",
+          "old": 0.17,
+          "new": 0.15,
+          "pct": -0.1176
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-15T03:03:09Z"
     }
   ]
 }

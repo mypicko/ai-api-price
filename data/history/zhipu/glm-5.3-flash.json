@@ -22,6 +22,13 @@
         "cacheRead": 0.03,
         "cacheWrite": null,
         "effectiveDate": "2026-12-13"
+      },
+      {
+        "input": 0.1155,
+        "output": 0.385,
+        "cacheRead": 0.0231,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
       }
     ],
     "coreweave:zhipu/glm-5.3-flash": [
@@ -178,6 +185,13 @@
         "cacheRead": 0.03,
         "cacheWrite": null,
         "effectiveDate": "2026-12-09"
+      },
+      {
+        "input": 0.08,
+        "output": 0.28,
+        "cacheRead": 0.016,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
       }
     ],
     "nebius:zhipu/glm-5.3-flash": [
@@ -410,6 +424,13 @@
         "cacheRead": 0.02,
         "cacheWrite": null,
         "effectiveDate": "2026-12-12"
+      },
+      {
+        "input": 0.042,
+        "output": 0.184,
+        "cacheRead": 0.041,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-15"
       }
     ],
     "parasail:zhipu/glm-5.3-flash": [
