@@ -150,6 +150,7 @@ describe("validate / quarantine:list", () => {
     expect(schemaFor("changes/2026-10.json")).not.toBeNull();
     expect(schemaFor("history/../x.json")).toBeNull();
     expect(schemaFor("media/latest.json")).not.toBeNull();
+    expect(schemaFor("versus-pairs.json")).not.toBeNull();
     expect(schemaFor("media/quarantine.json")).not.toBeNull();
     expect(schemaFor("media/history/minimax/minimax-h3.json")).not.toBeNull();
     expect(schemaFor("media/changes/2026-10.json")).not.toBeNull();

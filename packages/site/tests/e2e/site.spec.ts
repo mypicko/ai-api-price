@@ -9,10 +9,13 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** 打开页面并等待所有 island 水合完成，避免水合前的点击/输入不生效（DEV §14 #9） */
+/**
+ * 打开页面并等待 island 水合完成，避免水合前的点击/输入不生效（DEV §14 #9）。
+ * client:visible 的 island（如价格走势图）滚动到视口才水合，首屏以下时不等它们，要用时先滚动过去。
+ */
 async function gotoHydrated(page: Page, path: string): Promise<void> {
   await page.goto(path);
-  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  await expect(page.locator('astro-island[ssr]:not([client="visible"])')).toHaveCount(0);
 }
 
 const bodyRows = (page: Page) => page.getByTestId("price-table").locator("tbody tr");

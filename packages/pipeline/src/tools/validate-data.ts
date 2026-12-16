@@ -12,6 +12,7 @@ import {
   MediaLatestFileSchema,
   QuarantineFileSchema,
   StatusFileSchema,
+  VersusPairsFileSchema,
 } from "@aipb/shared";
 import type { z } from "zod";
 import { isNotFound } from "../config-files";
@@ -28,6 +29,7 @@ const FIXED_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   "quarantine.json": QuarantineFileSchema,
   "fx.json": FxFileSchema,
   "status.json": StatusFileSchema,
+  "versus-pairs.json": VersusPairsFileSchema,
   "media/latest.json": MediaLatestFileSchema,
   "media/quarantine.json": QuarantineFileSchema,
 };
