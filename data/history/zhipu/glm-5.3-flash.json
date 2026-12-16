@@ -144,6 +144,13 @@
         "cacheRead": 0.0225,
         "cacheWrite": null,
         "effectiveDate": "2026-11-26"
+      },
+      {
+        "input": 0.0975,
+        "output": 0.325,
+        "cacheRead": 0.0195,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "fireworks:zhipu/glm-5.3-flash": [

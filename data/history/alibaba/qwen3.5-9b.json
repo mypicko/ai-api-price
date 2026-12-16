@@ -161,7 +161,7 @@
       {
         "input": 0.071,
         "output": 0.104,
-        "cacheRead": 0.063,
+        "cacheRead": 0.064,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
       }

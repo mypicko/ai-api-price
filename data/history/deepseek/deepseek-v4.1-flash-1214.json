@@ -28,6 +28,15 @@
         "effectiveDate": "2026-12-15"
       }
     ],
+    "coreweave:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ],
     "crusoe:deepseek/deepseek-v4.1-flash-1214": [
       {
         "input": 0.2117,
@@ -35,6 +44,15 @@
         "cacheRead": 0.00511,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      }
+    ],
+    "databricks:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": 0.3,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "deepinfra:deepseek/deepseek-v4.1-flash-1214": [
@@ -53,6 +71,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      },
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "novita:deepseek/deepseek-v4.1-flash-1214": [
@@ -73,9 +98,9 @@
         "effectiveDate": "2026-12-15"
       },
       {
-        "input": 0.15,
-        "output": 0.6,
-        "cacheRead": 0.003,
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
       }
@@ -87,6 +112,15 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      }
+    ],
+    "together:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.24,
+        "output": 0.96,
+        "cacheRead": 0.0048,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ]
   }

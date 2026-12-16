@@ -1,0 +1,23 @@
+{
+  "modelSlug": "google/lyria-4",
+  "series": {
+    "official:google/lyria-4": [
+      {
+        "input": 0,
+        "output": 0,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ],
+    "openrouter:google/lyria-4": [
+      {
+        "input": 0,
+        "output": 0,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ]
+  }
+}

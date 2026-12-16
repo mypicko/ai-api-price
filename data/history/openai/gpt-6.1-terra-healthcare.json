@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-6.1-terra-healthcare",
+  "series": {
+    "official:openai/gpt-6.1-terra-healthcare": [
+      {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.05,
+        "cacheWrite": 1.25,
+        "effectiveDate": "2026-12-16"
+      }
+    ]
+  }
+}

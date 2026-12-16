@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "databricks:deepseek/deepseek-v4.1-flash-1017-fast": [
+      {
+        "input": 0.59997,
+        "output": 2.40002,
+        "cacheRead": 0.014,
+        "cacheWrite": 0.59997,
+        "effectiveDate": "2026-12-16"
+      }
+    ],
     "nebius:deepseek/deepseek-v4.1-flash-1017-fast": [
       {
         "input": 0.6,

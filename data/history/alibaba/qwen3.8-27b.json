@@ -63,6 +63,13 @@
         "cacheRead": 0.15,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.35,
+        "output": 2.5,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "deepinfra:alibaba/qwen3.8-27b": [
