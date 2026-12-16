@@ -11,6 +11,7 @@ import {
   goRel,
   goTarget,
   goTargets,
+  showAffiliateNotice,
 } from "../src/lib/go";
 import { loadAffiliates, type SiteData } from "../src/lib/load-data";
 import { buildSiteModel } from "../src/lib/site-model";
@@ -59,6 +60,17 @@ describe("站外跳转页 /go/<key>/（点击统计）", () => {
 describe("推广链接（DEV §3.36）", () => {
   const withAffiliates = (affiliates: SiteData["affiliates"]) =>
     buildSiteModel({ ...fixtureData(), affiliates }, NOW);
+
+  it("配置了推广链接才在每页顶部显示佣金披露", () => {
+    expect(showAffiliateNotice(withAffiliates([]))).toBe(false);
+    expect(
+      showAffiliateNotice(
+        withAffiliates([
+          { key: "p-siliconflow", url: "https://cloud.siliconflow.cn/i/abc", program: "SF" },
+        ]),
+      ),
+    ).toBe(true);
+  });
 
   it("主域名：两段式后缀取三段", () => {
     expect(baseDomain("cloud.siliconflow.cn")).toBe("siliconflow.cn");

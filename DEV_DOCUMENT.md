@@ -1480,6 +1480,7 @@ curl -s ifconfig.me
 - **构建期校验**（配错就让构建失败，`AffiliateConfigError`）：key 必须对应已有厂商 / 平台；不能重复；推广链接主域名（`baseDomain`，com.cn 这类两段式后缀取三段）必须和该厂商 / 平台官网或定价页一致，或者主机名在 `hosts` 里显式列出。目的：防止手误把用户带到别的网站。
 - **透明披露**：模型详情页平台名、对比页「去哪买最便宜」旁标「推广」（悬停说明）；跳转页显示中英文披露；关于页「推广链接说明」声明排序只按价格、列出全部在用的推广计划。**推广不影响任何价格、排序、榜单**——这些代码都不读 affiliates。
 - **对比页「去哪买最便宜」**：平台名改成经 /go/ 的站外链接（转化入口）。
+- **页面顶部佣金披露**（2026-12-16，DigitalOcean / Awin 审核要求）：只要 affiliates.yaml 里有推广链接，全站布局（`BaseLayout`）在每页 H1 上方显示一行小字（`components/AffiliateNotice.astro`，`showAffiliateNotice()`）。英文用对方要求的原句 "We earn commissions when you shop through the links below."，中文「通过下方链接注册或购买，我们会获得佣金；价格和排序不受影响。」，后面链到关于页 `#affiliates`。跳转页（`/go/`、旧场景页、media）不用 BaseLayout，不显示。
 - **运营步骤**：在各平台申请推广 / 邀请计划（条款以平台为准，有的要求披露、有的禁止某些推广方式）→ 把专属链接填进 affiliates.yaml → 推送，下一次构建生效。点击量在 Umami（`https://stats.promptso.top`）里看 `/go/<key>/` 的访问数（2026-12-10 之前的在 Cloudflare Web Analytics）。
 - **测试**：`site/tests/go.test.ts`（含仓库里的 affiliates.yaml 必须能通过校验）。
 

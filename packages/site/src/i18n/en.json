@@ -458,6 +458,8 @@
   "about.badge": "Every model page has \"Show this price in your README\" with a daily-updated price badge you can copy.",
   "aff.tag": "Referral",
   "aff.tagTitle": "Referral link: we may earn a commission if you sign up or buy through it. Prices and rankings are not affected.",
+  "aff.notice": "We earn commissions when you shop through the links below.",
+  "aff.notice.more": "How referral links work",
   "about.aff": "Referral links",
   "about.aff.body": "Prices, rankings and lists on this site are computed from price data only; no paid placement. Some \"visit\" links are referral links (marked \"Referral\"): we may earn a commission if you sign up or buy through them, which helps cover running costs. You pay the same price.",
   "about.aff.none": "No referral links are in use right now.",

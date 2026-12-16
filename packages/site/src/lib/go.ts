@@ -136,3 +136,11 @@ export function goHref(model: SiteModel, base: string, o: OfferingRef): string |
 export function goRel(target: GoTarget | null): string {
   return target?.sponsored ? "noopener nofollow sponsored" : "noopener nofollow";
 }
+
+/**
+ * 是否在每页顶部显示佣金披露（联盟计划要求，DEV §3.36）：只要配置了推广链接就显示。
+ * 推广链接出现在模型页、对比页等很多页面，统一放在全站布局里。
+ */
+export function showAffiliateNotice(model: SiteModel): boolean {
+  return model.data.affiliates.length > 0;
+}

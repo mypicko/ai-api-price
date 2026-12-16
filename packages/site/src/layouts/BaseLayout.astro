@@ -7,6 +7,7 @@ import "../styles/global.css";
 import { analyticsScript, parseAnalyticsConfig } from "../lib/analytics";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import AffiliateNotice from "../components/AffiliateNotice.astro";
 import { PriceAlertBanner } from "../components/PriceAlertBanner";
 import { ALERT_PRICES_PATH } from "../lib/alerts";
 import { t } from "../lib/i18n";
@@ -95,6 +96,8 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     >
     <SiteHeader locale={locale} path={path} />
     <main id="main" class="page flex-1 py-6 sm:py-10">
+      {/* 佣金披露（联盟计划要求放在页面顶部，DEV §3.36） */}
+      <AffiliateNotice locale={locale} />
       {/* 收藏的模型价格变了就提示（DEV §3.37）；没有收藏时不渲染、不发请求 */}
       <PriceAlertBanner client:idle locale={locale} pricesUrl={joinBase(base, ALERT_PRICES_PATH)} alertsHref={pageHref(base, locale, "alerts/")} />
       <slot />

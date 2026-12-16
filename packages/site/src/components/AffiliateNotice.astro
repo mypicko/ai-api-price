@@ -1,0 +1,30 @@
+---
+/**
+ * 佣金披露：每页 H1 上方一行小字（联盟计划要求放在页面顶部，DEV §3.36）。
+ * 没有配置推广链接时不渲染。
+ */
+import { showAffiliateNotice } from "../lib/go";
+import { t } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { getSiteModel } from "../lib/site-data";
+import { pageHref } from "../lib/url";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const shown = showAffiliateNotice(getSiteModel());
+---
+
+{
+  shown && (
+    <p class="mb-4 text-small text-text-muted" data-testid="aff-notice">
+      {t(locale, "aff.notice")}{" "}
+      <a class="link text-text-muted" href={`${pageHref(base, locale, "about/")}#affiliates`}>
+        {t(locale, "aff.notice.more")}
+      </a>
+    </p>
+  )
+}
