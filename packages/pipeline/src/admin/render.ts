@@ -79,7 +79,7 @@ function rankTable(title: string, items: readonly RankItem[]): string {
 function traffic(d: Dashboard): string {
   const t = d.traffic;
   if (t.kind === "unconfigured") {
-    const body = `<p class="note">还没有配置 Cloudflare 统计接口。在项目根目录的 <code>.env</code> 里填写：${t.missing.map((k) => `<code>${esc(k)}</code>`).join("、")}，然后刷新页面。获取方法见 DEV_DOCUMENT §8.7。</p>`;
+    const body = `<p class="note">还没有配置访问数据。在项目根目录的 <code>.env</code> 里填写：${t.missing.map((k) => `<code>${esc(k)}</code>`).join("、")}，然后刷新页面。获取方法见 DEV_DOCUMENT §8.7。</p>`;
     return section("traffic", "访问数据", body);
   }
   if (t.kind === "error")
@@ -104,7 +104,7 @@ function traffic(d: Dashboard): string {
     "traffic",
     "访问数据",
     `<div class="stats">${stats}</div>${chart}${ranks}`,
-    "数据来自 Cloudflare Web Analytics，结果缓存 10 分钟；地址后加 ?refresh=1 强制刷新。公众号带来的浏览 = 「阅读原文」落地页 /changes/wechat/ 的浏览量；站外点击 = 经 /go/ 跳转页去各平台官网的次数（只统计浏览量前 500 的页面）。",
+    "数据来自自建 Umami（经 SSH 只读查询，北京时间），结果缓存 10 分钟；地址后加 ?refresh=1 强制刷新。公众号带来的浏览 = 「阅读原文」落地页 /changes/wechat/ 的浏览量；站外点击 = 经 /go/ 跳转页去各平台官网的次数（只统计浏览量前 500 的页面）。",
   );
 }
 

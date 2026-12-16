@@ -4,7 +4,7 @@
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { fetchCloudflareAnalytics, parseAnalyticsEnv } from "./analytics";
+import { fetchUmamiAnalytics, parseAnalyticsEnv, type QueryRunner } from "./analytics";
 import { buildDashboard, loadAdminData, type TrafficState } from "./dashboard";
 import { esc } from "./html";
 import { renderDashboard } from "./render";
@@ -18,7 +18,8 @@ export interface AdminServerOptions {
   readonly dataDir: string;
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly now?: () => Date;
-  readonly fetchImpl?: typeof fetch;
+  /** 测试时替换 ssh 查询 */
+  readonly runQuery?: QueryRunner;
 }
 
 export type AdminHandler = (req: IncomingMessage, res: ServerResponse) => Promise<void>;
@@ -29,15 +30,17 @@ export function createAdminHandler(opts: AdminServerOptions): AdminHandler {
 
   async function traffic(refresh: boolean): Promise<TrafficState> {
     const env = parseAnalyticsEnv(opts.env);
-    if (!env.ok) return { kind: "unconfigured", missing: env.missing };
+    if (!env.ok)
+      return "missing" in env
+        ? { kind: "unconfigured", missing: env.missing }
+        : { kind: "error", message: env.invalid };
     const at = now().getTime();
     if (!refresh && cache && at - cache.at < TRAFFIC_CACHE_MS) return cache.state;
     let state: TrafficState;
     try {
-      const report = await fetchCloudflareAnalytics(env.config, {
+      const report = await fetchUmamiAnalytics(env.config, {
         days: TRAFFIC_DAYS,
-        now: now(),
-        ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+        ...(opts.runQuery ? { runQuery: opts.runQuery } : {}),
       });
       state = { kind: "ok", report, days: TRAFFIC_DAYS };
     } catch (error) {

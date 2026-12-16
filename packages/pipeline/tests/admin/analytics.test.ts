@@ -1,78 +1,93 @@
 import { describe, expect, it } from "vitest";
 import {
-  CLOUDFLARE_GRAPHQL_URL,
-  fetchCloudflareAnalytics,
+  fetchUmamiAnalytics,
   parseAnalyticsEnv,
-  parseCloudflareResponse,
+  parseUmamiOutput,
+  sshArgs,
+  UMAMI_QUERY,
 } from "../../src/admin/analytics";
 
-const group = (count: number, dimensions: Record<string, string>, visits?: number) => ({
-  count,
-  ...(visits === undefined ? {} : { sum: { visits } }),
-  dimensions,
-});
+const SITE = "484dceba-f687-467e-9693-d3d5402b7a17";
+const CONFIG = { sshHost: "learn-server", websiteId: SITE, umamiDir: "/opt/umami" };
 
-const SAMPLE = {
-  data: {
-    viewer: {
-      accounts: [
-        {
-          daily: [group(120, { date: "2026-10-30" }, 80), group(150, { date: "2026-10-31" }, 95)],
-          paths: [group(60, { requestPath: "/ai-api-price/" })],
-          referers: [group(30, { refererHost: "www.google.com" }), group(5, { refererHost: "" })],
-          countries: [group(100, { countryName: "CN" })],
-        },
-      ],
-    },
-  },
-  errors: null,
-};
+const output = (overrides: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    daily: [
+      { date: "2026-10-30", pv: 120, visits: 80 },
+      { date: "2026-10-31", pv: 150, visits: 95 },
+    ],
+    visits: 170,
+    paths: [{ label: "/", n: 60 }],
+    referers: [
+      { label: "www.google.com", n: 30 },
+      { label: "", n: 5 },
+    ],
+    countries: [
+      { label: "CN", n: 100 },
+      { label: "SG", n: 3 },
+      { label: null, n: 1 },
+    ],
+    ...overrides,
+  }) + "\n";
 
-describe("访问数据（Cloudflare Web Analytics）", () => {
-  it("parseAnalyticsEnv：三项都填才启用，缺项时说明缺什么", () => {
+describe("访问数据（自建 Umami）", () => {
+  it("parseAnalyticsEnv：主机和网站 ID 都填才启用，缺项时说明缺什么，目录默认 /opt/umami", () => {
     expect(parseAnalyticsEnv({})).toEqual({
       ok: false,
-      missing: ["CF_API_TOKEN", "CF_ACCOUNT_ID", "CF_SITE_TAG"],
+      missing: ["UMAMI_SSH_HOST", "UMAMI_WEBSITE_ID"],
     });
-    expect(parseAnalyticsEnv({ CF_API_TOKEN: "t", CF_ACCOUNT_ID: "a", CF_SITE_TAG: "s" })).toEqual({
+    expect(parseAnalyticsEnv({ UMAMI_SSH_HOST: "learn-server", UMAMI_WEBSITE_ID: SITE })).toEqual({
       ok: true,
-      config: { apiToken: "t", accountId: "a", siteTag: "s" },
+      config: CONFIG,
     });
   });
 
-  it("parseCloudflareResponse：每日浏览量和访客、热门页面、来源（空来源记为直接访问）、国家", () => {
-    expect(parseCloudflareResponse(SAMPLE)).toEqual({
+  it("parseAnalyticsEnv：拒绝可能注入命令的主机名、目录和不是 UUID 的网站 ID", () => {
+    const base = { UMAMI_SSH_HOST: "learn-server", UMAMI_WEBSITE_ID: SITE };
+    for (const env of [
+      { ...base, UMAMI_SSH_HOST: "-oProxyCommand=touch x" },
+      { ...base, UMAMI_SSH_HOST: "host;rm" },
+      { ...base, UMAMI_WEBSITE_ID: "abc" },
+      { ...base, UMAMI_DIR: "/opt/umami; reboot" },
+      { ...base, UMAMI_DIR: "opt/umami" },
+    ]) {
+      const result = parseAnalyticsEnv(env);
+      expect(result.ok).toBe(false);
+      expect(result).toHaveProperty("invalid");
+    }
+  });
+
+  it("parseUmamiOutput：每日浏览量和访问次数、来源（空来源记为直接访问）、国家代码转成中文名", () => {
+    expect(parseUmamiOutput(output())).toEqual({
       daily: [
         { date: "2026-10-30", pageViews: 120, visits: 80 },
         { date: "2026-10-31", pageViews: 150, visits: 95 },
       ],
-      totals: { pageViews: 270, visits: 175 },
-      topPaths: [{ label: "/ai-api-price/", count: 60 }],
+      totals: { pageViews: 270, visits: 170 },
+      topPaths: [{ label: "/", count: 60 }],
       topReferers: [
         { label: "www.google.com", count: 30 },
         { label: "直接访问", count: 5 },
       ],
-      topCountries: [{ label: "CN", count: 100 }],
+      topCountries: [
+        { label: "中国", count: 100 },
+        { label: "新加坡", count: 3 },
+        { label: "（未知）", count: 1 },
+      ],
       wechatVisits: 0,
       outbound: [],
     });
   });
 
-  it("parseCloudflareResponse：热门页面只留前 10；统计公众号落地页访问和 /go/ 站外点击", () => {
+  it("parseUmamiOutput：热门页面只留前 10；统计公众号落地页访问和 /go/ 站外点击", () => {
     const paths = [
-      ...Array.from({ length: 12 }, (_, i) =>
-        group(100 - i, { requestPath: `/ai-api-price/p${i}/` }),
-      ),
-      group(9, { requestPath: "/ai-api-price/changes/wechat/" }),
-      group(7, { requestPath: "/ai-api-price/go/p-openrouter/" }),
-      group(3, { requestPath: "/ai-api-price/go/v-alibaba/" }),
-      group(2, { requestPath: "/ai-api-price/go/p-openrouter/" }),
+      ...Array.from({ length: 12 }, (_, i) => ({ label: `/p${i}/`, n: 100 - i })),
+      { label: "/changes/wechat/", n: 9 },
+      { label: "/go/p-openrouter/", n: 7 },
+      { label: "/go/v-alibaba/", n: 3 },
+      { label: "/ai-api-price/go/p-openrouter/", n: 2 },
     ];
-    const account = SAMPLE.data.viewer.accounts[0];
-    const report = parseCloudflareResponse({
-      ...SAMPLE,
-      data: { viewer: { accounts: [{ ...account, paths }] } },
-    });
+    const report = parseUmamiOutput(output({ paths }));
     expect(report.topPaths).toHaveLength(10);
     expect(report.wechatVisits).toBe(9);
     expect(report.outbound).toEqual([
@@ -81,48 +96,53 @@ describe("访问数据（Cloudflare Web Analytics）", () => {
     ]);
   });
 
-  it("parseCloudflareResponse：接口返回 errors 时抛出它的错误信息", () => {
-    expect(() =>
-      parseCloudflareResponse({
-        data: null,
-        errors: [{ message: "not authorized for that account" }],
-      }),
-    ).toThrow(/not authorized/);
+  it("parseUmamiOutput：输出不是 JSON 或格式不对时给出中文错误", () => {
+    expect(() => parseUmamiOutput("ERROR: relation does not exist")).toThrow(/没有返回 JSON/);
+    expect(() => parseUmamiOutput('{"daily":1}')).toThrow(/格式和预期不一致/);
   });
 
-  it("fetchCloudflareAnalytics：带 Bearer 令牌 POST 到 GraphQL，按站点和日期范围查询", async () => {
-    const calls: { url: string; init: RequestInit }[] = [];
-    const fetchImpl = (async (url: string | URL | Request, init: RequestInit = {}) => {
-      calls.push({ url: String(url), init });
-      return new Response(JSON.stringify(SAMPLE), { status: 200 });
-    }) as typeof fetch;
-    const result = await fetchCloudflareAnalytics(
-      { apiToken: "tok", accountId: "acc", siteTag: "site" },
-      { days: 7, now: new Date("2026-10-31T12:00:00Z"), fetchImpl },
-    );
-    expect(result.totals.pageViews).toBe(270);
-    expect(calls[0]?.url).toBe(CLOUDFLARE_GRAPHQL_URL);
-    expect((calls[0]?.init.headers as Record<string, string>).authorization).toBe("Bearer tok");
-    const body = JSON.parse(String(calls[0]?.init.body));
-    expect(body.variables).toEqual({
-      accountTag: "acc",
-      filter: {
-        AND: [
-          { datetime_geq: "2026-10-25T00:00:00Z", datetime_leq: "2026-10-31T12:00:00Z" },
-          { siteTag: "site" },
-        ],
+  it("fetchUmamiAnalytics：用 BatchMode 的 ssh 在服务器上执行只读查询，查询从标准输入传入", async () => {
+    const calls: { args: readonly string[]; input: string }[] = [];
+    const report = await fetchUmamiAnalytics(CONFIG, {
+      days: 30,
+      runQuery: async (args, input) => {
+        calls.push({ args, input });
+        return output();
       },
     });
+    expect(report.totals.pageViews).toBe(270);
+    expect(calls[0]?.args).toEqual(sshArgs(CONFIG, 30));
+    expect(calls[0]?.args.slice(0, 5)).toEqual([
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "learn-server",
+    ]);
+    expect(calls[0]?.args[5]).toBe(
+      `cd /opt/umami && docker compose exec -T db psql -U umami -d umami -X -q -v site=${SITE} -v days=30`,
+    );
+    expect(calls[0]?.input).toBe(UMAMI_QUERY);
   });
 
-  it("fetchCloudflareAnalytics：HTTP 失败时报错，不带令牌", async () => {
-    const fetchImpl = (async () => new Response("forbidden", { status: 403 })) as typeof fetch;
-    const error = await fetchCloudflareAnalytics(
-      { apiToken: "secret-token", accountId: "acc", siteTag: "site" },
-      { days: 7, now: new Date("2026-10-31T12:00:00Z"), fetchImpl },
-    ).catch((e: unknown) => e);
-    const message = error instanceof Error ? error.message : "";
-    expect(message).toContain("403");
-    expect(message).not.toContain("secret-token");
+  it("查询只读、只取聚合数据，不查 IP、城市这类个人信息", () => {
+    expect(UMAMI_QUERY).not.toMatch(/\b(insert|update|delete|drop|alter|truncate)\b/i);
+    expect(UMAMI_QUERY).not.toMatch(/\b(city|ip|hostname|distinct_id)\b/i);
+    expect(UMAMI_QUERY).toContain("event_type = 1");
+    expect(UMAMI_QUERY).toContain("Asia/Shanghai");
+  });
+
+  it("fetchUmamiAnalytics：天数不合法时直接报错；ssh 失败时把错误传出来", async () => {
+    await expect(
+      fetchUmamiAnalytics(CONFIG, { days: 0, runQuery: async () => "" }),
+    ).rejects.toThrow(/统计天数/);
+    await expect(
+      fetchUmamiAnalytics(CONFIG, {
+        days: 7,
+        runQuery: async () => {
+          throw new Error("ssh 退出码 255：Permission denied (publickey)");
+        },
+      }),
+    ).rejects.toThrow(/Permission denied/);
   });
 });

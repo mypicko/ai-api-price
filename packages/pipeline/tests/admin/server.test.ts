@@ -3,30 +3,23 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { beijingTime } from "../../src/admin/render";
+import type { QueryRunner } from "../../src/admin/analytics";
 import { startAdminServer, type RunningAdminServer } from "../../src/admin/server";
 import { makeOffering } from "../helpers";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../../../..");
 const NOW = new Date("2026-10-31T12:00:00Z");
 
-const TRAFFIC = {
-  data: {
-    viewer: {
-      accounts: [
-        {
-          daily: [{ count: 321, sum: { visits: 200 }, dimensions: { date: "2026-10-31" } }],
-          paths: [
-            { count: 99, dimensions: { requestPath: "/ai-api-price/compare/" } },
-            { count: 4, dimensions: { requestPath: "/ai-api-price/go/p-openrouter/" } },
-          ],
-          referers: [],
-          countries: [],
-        },
-      ],
-    },
-  },
-  errors: null,
-};
+const TRAFFIC = JSON.stringify({
+  daily: [{ date: "2026-10-31", pv: 321, visits: 200 }],
+  visits: 200,
+  paths: [
+    { label: "/compare/", n: 99 },
+    { label: "/go/p-openrouter/", n: 4 },
+  ],
+  referers: [],
+  countries: [],
+});
 
 async function writeData(dir: string): Promise<void> {
   const offerings = [
@@ -127,16 +120,20 @@ async function writeData(dir: string): Promise<void> {
   ]);
 }
 
-function trafficFetch(body: unknown, status = 200) {
+function trafficQuery(result: string | Error) {
   let calls = 0;
-  const impl = (async () => {
+  const impl: QueryRunner = async () => {
     calls += 1;
-    return new Response(JSON.stringify(body), { status });
-  }) as typeof fetch;
+    if (result instanceof Error) throw result;
+    return result;
+  };
   return { impl, calls: () => calls };
 }
 
-const CF_ENV = { CF_API_TOKEN: "secret-token", CF_ACCOUNT_ID: "acc", CF_SITE_TAG: "site" };
+const UMAMI_ENV = {
+  UMAMI_SSH_HOST: "learn-server",
+  UMAMI_WEBSITE_ID: "484dceba-f687-467e-9693-d3d5402b7a17",
+};
 
 describe("本地后台服务", () => {
   let dataDir: string;
@@ -152,9 +149,9 @@ describe("本地后台服务", () => {
     await rm(dataDir, { recursive: true, force: true });
   });
 
-  const start = async (env: Record<string, string>, fetchImpl?: typeof fetch) => {
+  const start = async (env: Record<string, string>, runQuery?: QueryRunner) => {
     server = await startAdminServer(
-      { rootDir: REPO_ROOT, dataDir, env, now: () => NOW, ...(fetchImpl ? { fetchImpl } : {}) },
+      { rootDir: REPO_ROOT, dataDir, env, now: () => NOW, ...(runQuery ? { runQuery } : {}) },
       0,
     );
     return server;
@@ -177,33 +174,39 @@ describe("本地后台服务", () => {
     expect(html).not.toContain("<b>raw-model</b>");
   });
 
-  it("没配置 Cloudflare 时提示要填哪些变量", async () => {
+  it("没配置 Umami 时提示要填哪些变量", async () => {
     const html = await (await fetch((await start({})).url)).text();
-    expect(html).toContain("CF_API_TOKEN");
-    expect(html).toContain("还没有配置 Cloudflare 统计接口");
+    expect(html).toContain("UMAMI_SSH_HOST");
+    expect(html).toContain("还没有配置访问数据");
   });
 
-  it("配置了 Cloudflare 时显示访问数据，10 分钟内复用缓存，?refresh=1 强制刷新", async () => {
-    const cf = trafficFetch(TRAFFIC);
-    const s = await start(CF_ENV, cf.impl);
+  it("配置了 Umami 时显示访问数据，10 分钟内复用缓存，?refresh=1 强制刷新", async () => {
+    const q = trafficQuery(TRAFFIC);
+    const s = await start(UMAMI_ENV, q.impl);
     const html = await (await fetch(s.url)).text();
     expect(html).toContain("321");
-    expect(html).toContain("/ai-api-price/compare/");
+    expect(html).toContain("/compare/");
     expect(html).toContain("站外点击");
     expect(html).toContain("p-openrouter");
-    expect(html).not.toContain("secret-token");
+    expect(html).toContain("自建 Umami");
     await fetch(s.url);
-    expect(cf.calls()).toBe(1);
+    expect(q.calls()).toBe(1);
     await fetch(`${s.url}?refresh=1`);
-    expect(cf.calls()).toBe(2);
+    expect(q.calls()).toBe(2);
   });
 
-  it("Cloudflare 接口出错时显示错误信息，页面其它部分照常", async () => {
-    const cf = trafficFetch({}, 403);
-    const html = await (await fetch((await start(CF_ENV, cf.impl)).url)).text();
+  it("查询出错或配置不合法时显示错误信息，页面其它部分照常", async () => {
+    const q = trafficQuery(new Error("ssh 退出码 255：Permission denied (publickey)"));
+    const html = await (await fetch((await start(UMAMI_ENV, q.impl)).url)).text();
     expect(html).toContain("获取失败");
-    expect(html).toContain("HTTP 403");
+    expect(html).toContain("Permission denied");
     expect(html).toContain('id="sources"');
+    await server?.close();
+    const bad = await (
+      await fetch((await start({ ...UMAMI_ENV, UMAMI_SSH_HOST: "a;b" }, q.impl)).url)
+    ).text();
+    expect(bad).toContain("UMAMI_SSH_HOST 只能是");
+    expect(q.calls()).toBe(1);
   });
 
   it("data/ 是空的也能打开；其它路径返回 404", async () => {
