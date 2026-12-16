@@ -12029,6 +12029,64 @@
       "detectedAt": "2026-12-15T16:52:05Z"
     },
     {
+      "id": "2026-12-16-hyperbolic:deepseek/deepseek-v4.1-flash-1017-2",
+      "type": "price_down",
+      "offeringId": "hyperbolic:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "hyperbolic",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.15,
+          "new": 0.14,
+          "pct": -0.06667
+        },
+        {
+          "field": "output",
+          "old": 0.6,
+          "new": 0.56,
+          "pct": -0.06667
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.003,
+          "new": 0.0028,
+          "pct": -0.06667
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-16T03:11:48Z"
+    },
+    {
+      "id": "2026-12-16-hyperbolic:zhipu/glm-5.3-flash-1",
+      "type": "price_up",
+      "offeringId": "hyperbolic:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "hyperbolic",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.08,
+          "new": 0.085,
+          "pct": 0.0625
+        },
+        {
+          "field": "output",
+          "old": 0.28,
+          "new": 0.29,
+          "pct": 0.03571
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-16T03:11:48Z"
+    },
+    {
       "id": "2026-12-16-official:bytedance/doubao-seed-evolving-1",
       "type": "price_down",
       "offeringId": "official:bytedance/doubao-seed-evolving",
@@ -12183,6 +12241,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-16T02:56:36Z"
+    },
+    {
+      "id": "2026-12-16-openrouter:alibaba/qwen3.5-9b-3",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.5-9b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-9b",
+      "displayName": "Qwen3.5-9B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.071,
+          "new": 0.085,
+          "pct": 0.1972
+        },
+        {
+          "field": "output",
+          "old": 0.104,
+          "new": 0.125,
+          "pct": 0.2019
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.064,
+          "new": 0.0765,
+          "pct": 0.1953
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-16T03:11:48Z"
     },
     {
       "id": "2026-12-16-openrouter:alibaba/qwen3.6-35b-a3b-1",
@@ -12446,6 +12536,64 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-16T02:56:36Z"
+    },
+    {
+      "id": "2026-12-16-openrouter:deepseek/deepseek-v4-pro-3",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.54939,
+          "new": 0.54094,
+          "pct": -0.01538
+        },
+        {
+          "field": "output",
+          "old": 1.5451,
+          "new": 1.5604,
+          "pct": 0.009902
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-16T03:11:48Z"
+    },
+    {
+      "id": "2026-12-16-openrouter:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.036,
+          "new": 0.045,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 0.5,
+          "new": 0.25,
+          "pct": -0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01,
+          "new": 0.0025,
+          "pct": -0.75
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-16T03:11:48Z"
     },
     {
       "id": "2026-12-16-openrouter:deepseek/deepseek-v4.1-flash-1214-1",

@@ -263,9 +263,9 @@
     ],
     "hyperbolic:deepseek/deepseek-v4.1-flash-1017": [
       {
-        "input": 0.15,
-        "output": 0.6,
-        "cacheRead": 0.003,
+        "input": 0.14,
+        "output": 0.56,
+        "cacheRead": 0.0028,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
       }
@@ -456,6 +456,13 @@
         "cacheRead": 0.01,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      },
+      {
+        "input": 0.045,
+        "output": 0.25,
+        "cacheRead": 0.0025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1017": [
