@@ -17,6 +17,13 @@
         "cacheRead": 0.1,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.077,
+        "output": 0.385,
+        "cacheRead": 0.077,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
       }
     ],
     "bedrock:openai/gpt-oss-120b": [

@@ -72,6 +72,15 @@
         "effectiveDate": "2026-12-16"
       }
     ],
+    "crusoe:alibaba/qwen3.8-27b": [
+      {
+        "input": 0.25,
+        "output": 2,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-16"
+      }
+    ],
     "deepinfra:alibaba/qwen3.8-27b": [
       {
         "input": 0.15,

@@ -169,6 +169,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/claude-haiku-5.5-vs-gpt-6.3-astra/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/claude-haiku-5.5-vs-grok-4.20-0309-non-reasoning/",
       "a": "anthropic/claude-haiku-5.5",
       "aKey": "claude-haiku-5.5",
@@ -481,6 +489,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/claude-opus-5.5-vs-gpt-6.3-astra/",
+      "a": "anthropic/claude-opus-5.5",
+      "aKey": "claude-opus-5.5",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/claude-opus-5.5-vs-grok-4.20-0309-non-reasoning/",
       "a": "anthropic/claude-opus-5.5",
       "aKey": "claude-opus-5.5",
@@ -761,6 +777,14 @@
       "firstSeen": "2026-12-13"
     },
     {
+      "path": "vs/claude-sonnet-5.5-vs-gpt-6.3-astra/",
+      "a": "anthropic/claude-sonnet-5.5",
+      "aKey": "claude-sonnet-5.5",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/claude-sonnet-5.5-vs-grok-4.20-0309-non-reasoning/",
       "a": "anthropic/claude-sonnet-5.5",
       "aKey": "claude-sonnet-5.5",
@@ -1039,6 +1063,14 @@
       "b": "openai/gpt-6.2-sol",
       "bKey": "gpt-6.2-sol",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-6.3-astra/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
     },
     {
       "path": "vs/command-r-08-2024-vs-grok-4.20-0309-non-reasoning/",
@@ -1329,6 +1361,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-6.3-astra/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/command-r-plus-08-2024-vs-grok-4.20-0309-non-reasoning/",
       "a": "cohere/command-r-plus-08-2024",
       "aKey": "command-r-plus-08-2024",
@@ -1609,6 +1649,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/deepseek-r1-vs-gpt-6.3-astra/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/deepseek-r1-vs-grok-4.20-0309-non-reasoning/",
       "a": "deepseek/deepseek-r1",
       "aKey": "deepseek-r1",
@@ -1879,6 +1927,14 @@
       "b": "openai/gpt-6.2-sol",
       "bKey": "gpt-6.2-sol",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-v3.2-vs-gpt-6.3-astra/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
     },
     {
       "path": "vs/deepseek-v3.2-vs-grok-4.20-0309-non-reasoning/",
@@ -2369,6 +2425,14 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "path": "vs/deepseek-v4-pro-vs-gpt-6.3-astra/",
+      "a": "deepseek/deepseek-v4-pro",
+      "aKey": "deepseek-v4-pro",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/deepseek-v4-pro-vs-grok-4.20-0309-non-reasoning/",
       "a": "deepseek/deepseek-v4-pro",
       "aKey": "deepseek-v4-pro",
@@ -2617,6 +2681,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-6.3-astra/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/doubao-seed-2.0-code-vs-grok-4.20-0309-non-reasoning/",
       "a": "bytedance/doubao-seed-2.0-code",
       "aKey": "doubao-seed-2.0-code",
@@ -2855,6 +2927,14 @@
       "b": "openai/gpt-6.2-sol",
       "bKey": "gpt-6.2-sol",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-6.3-astra/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
     },
     {
       "path": "vs/doubao-seed-2.1-pro-vs-grok-4.20-0309-non-reasoning/",
@@ -3513,6 +3593,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gemini-3.8-flash-vs-gpt-6.3-astra/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/gemini-3.8-flash-vs-grok-4.20-0309-non-reasoning/",
       "a": "google/gemini-3.8-flash",
       "aKey": "gemini-3.8-flash",
@@ -3721,6 +3809,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-6.3-astra/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/gemma-4-26b-a4b-it-vs-grok-4.20-0309-non-reasoning/",
       "a": "google/gemma-4-26b-a4b-it",
       "aKey": "gemma-4-26b-a4b-it",
@@ -3921,6 +4017,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gemma-4-31b-it-vs-gpt-6.3-astra/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/gemma-4-31b-it-vs-grok-4.20-0309-non-reasoning/",
       "a": "google/gemma-4-31b-it",
       "aKey": "gemma-4-31b-it",
@@ -4113,6 +4217,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-4.5-air-vs-gpt-6.3-astra/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/glm-4.5-air-vs-grok-4.20-0309-non-reasoning/",
       "a": "zhipu/glm-4.5-air",
       "aKey": "glm-4.5-air",
@@ -4297,6 +4409,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-5.3-flash-vs-gpt-6.3-astra/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/glm-5.3-flash-vs-grok-4.20-0309-non-reasoning/",
       "a": "zhipu/glm-5.3-flash",
       "aKey": "glm-5.3-flash",
@@ -4473,6 +4593,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-5.4-vs-gpt-6.3-astra/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/glm-5.4-vs-grok-4.20-0309-non-reasoning/",
       "a": "zhipu/glm-5.4",
       "aKey": "glm-5.4",
@@ -4641,6 +4769,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gpt-6-luna-vs-gpt-6.3-astra/",
+      "a": "openai/gpt-6-luna",
+      "aKey": "gpt-6-luna",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/gpt-6-luna-vs-grok-4.20-0309-non-reasoning/",
       "a": "openai/gpt-6-luna",
       "aKey": "gpt-6-luna",
@@ -4799,6 +4935,14 @@
       "b": "openai/gpt-6.2-sol",
       "bKey": "gpt-6.2-sol",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.1-terra-vs-gpt-6.3-astra/",
+      "a": "openai/gpt-6.1-terra",
+      "aKey": "gpt-6.1-terra",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-16"
     },
     {
       "path": "vs/gpt-6.1-terra-vs-grok-4.20-0309-non-reasoning/",
@@ -5103,6 +5247,142 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-grok-4.20-0309-non-reasoning/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "x-ai/grok-4.20-0309-non-reasoning",
+      "bKey": "grok-4.20-0309-non-reasoning",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-grok-4.7/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-hy4-flash/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-hy4/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-kimi-k2.7-code/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-kimi-k3/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-minimax-m4/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-mistral-large-4.0/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-nova-lite-v1/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-nova-pro-v1/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-qwen3.8-27b/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-qwen4-max/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-16"
     },
     {
       "path": "vs/grok-4.20-0309-non-reasoning-vs-grok-4.20-0309-reasoning/",
