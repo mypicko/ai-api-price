@@ -13,6 +13,7 @@ import { correctionUrl, repoFromEnv } from "../lib/feedback";
 import { formatPrice } from "../lib/shared-client";
 import { absoluteUrl, modelPath, pageHref } from "../lib/url";
 import { goHref, goRel, goTarget } from "../lib/go";
+import { localizeNote } from "../lib/notes";
 
 interface Props {
   locale: Locale;
@@ -22,6 +23,11 @@ interface Props {
 const { locale } = Astro.props;
 // 平台多时最便宜的排前面，方便比价
 const offerings = Astro.props.offerings.toSorted(byBlendedUsd);
+// 表格下方的备注：英文页翻成英文，翻不了的中文备注不显示（lib/notes.ts）
+const notes = offerings.flatMap((o) => {
+  const note = localizeNote(o.notes, locale);
+  return note ? [{ o, note }] : [];
+});
 const repo = repoFromEnv(process.env);
 const base = import.meta.env.BASE_URL;
 const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
@@ -138,16 +144,14 @@ const labels = {
   </table>
 </div>
 {
-  offerings.some((o) => o.notes) && (
+  notes.length > 0 && (
     <dl class="mt-3 flex flex-col gap-1 text-small text-text-muted">
-      {offerings
-        .filter((o) => o.notes)
-        .map((o) => (
-          <div class="flex gap-2">
-            <dt class="shrink-0 font-medium">{platformName(model, o.platform, locale)}</dt>
-            <dd>{o.notes}</dd>
-          </div>
-        ))}
+      {notes.map(({ o, note }) => (
+        <div class="flex gap-2">
+          <dt class="shrink-0 font-medium">{platformName(model, o.platform, locale)}</dt>
+          <dd>{note}</dd>
+        </div>
+      ))}
     </dl>
   )
 }

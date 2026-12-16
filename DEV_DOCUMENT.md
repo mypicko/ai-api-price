@@ -505,6 +505,7 @@ alibaba/qwen-plus: [qwen-plus-latest, "通义千问-Plus"]
 - 厂商名和模型名不翻译
 - 币种默认：中文页 CNY，英文页 USD；用户手动切换后以用户选择为准
 - 日期：中文页 `2026年10月19日`，英文页 `Oct 19, 2026`；时区统一按 `Asia/Shanghai` 显示
+- 报价备注（`offering.notes`）由管线和人工数据源写成中文；英文页经 `lib/notes.ts` 的 `localizeNote()` 按规则翻译（OpenRouter 服务商报价、DeepInfra/Novita 官方接口、分时段价、缓存写入、限时折扣等），**翻译不了的中文备注在英文页不显示**。管线新增备注写法时，在 `lib/notes.ts` 加一条规则和测试（2026-12-16）
 
 ### 3.13 视频/图像生成模型（1.1）
 
