@@ -5385,6 +5385,22 @@
       "firstSeen": "2026-12-16"
     },
     {
+      "path": "vs/gpt-6.3-astra-vs-step-3.7-flash/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "path": "vs/gpt-6.3-astra-vs-step-5/",
+      "a": "openai/gpt-6.3-astra",
+      "aKey": "gpt-6.3-astra",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-16"
+    },
+    {
       "path": "vs/grok-4.20-0309-non-reasoning-vs-grok-4.20-0309-reasoning/",
       "a": "x-ai/grok-4.20-0309-non-reasoning",
       "aKey": "grok-4.20-0309-non-reasoning",

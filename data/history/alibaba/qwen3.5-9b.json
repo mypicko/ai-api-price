@@ -157,13 +157,6 @@
         "cacheRead": 0.0765,
         "cacheWrite": null,
         "effectiveDate": "2026-12-11"
-      },
-      {
-        "input": 0.074,
-        "output": 0.108,
-        "cacheRead": 0.066,
-        "cacheWrite": null,
-        "effectiveDate": "2026-12-16"
       }
     ],
     "parasail:alibaba/qwen3.5-9b": [
