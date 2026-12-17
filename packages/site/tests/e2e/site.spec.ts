@@ -235,6 +235,9 @@ test.describe("其他页面", () => {
     await expect(failed).toContainText("8");
     await expect(failed).toContainText("E1003");
     await expect(page.getByTestId("quarantine")).toContainText("Qwen Plus");
+    const contact = page.getByTestId("about-contact").getByRole("link", { name: "feedback@promptso.top" });
+    await expect(contact).toHaveAttribute("href", /^mailto:feedback@promptso\.top\?subject=/);
+    await expect(page.getByTestId("footer-contact")).toHaveAttribute("href", /\/about\/#contact$/);
   });
 
   test("价格榜标签：文本 / 视频 / 图像在同一位置切换，按秒 / 按张计价，同步到 URL", async ({

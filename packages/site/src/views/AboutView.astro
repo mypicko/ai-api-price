@@ -8,6 +8,7 @@ import { getSiteModel } from "../lib/site-data";
 import { platformName } from "../lib/site-model";
 import { joinBase, pageHref } from "../lib/url";
 import { goTargets } from "../lib/go";
+import { CONTACT_EMAIL, contactMailto, issuesUrl, repoFromEnv } from "../lib/feedback";
 
 interface Props {
   locale: Locale;
@@ -31,6 +32,7 @@ const endpoints = [
   "fx.json",
   "status.json",
 ];
+const repo = repoFromEnv(process.env);
 const fieldLabel = (f: string): string => t(locale, `change.field.${f}` as MessageKey);
 ---
 
@@ -237,6 +239,17 @@ const fieldLabel = (f: string): string => t(locale, `change.field.${f}` as Messa
           </p>
         )
       }
+    </section>
+
+    <section aria-labelledby="contact" class="flex flex-col gap-3" data-testid="about-contact">
+      <h2 id="contact" class="text-h2">{t(locale, "about.contact")}</h2>
+      <p class="text-text-muted">{t(locale, "about.contact.body")}</p>
+      <p>
+        {t(locale, "about.contact.email")}<a class="link font-mono" href={contactMailto(t(locale, "about.contact.subject"))}>{CONTACT_EMAIL}</a>
+      </p>
+      <p class="text-small text-text-muted">
+        {t(locale, "about.contact.github")}<a class="link" href={issuesUrl(repo)} target="_blank" rel="noopener noreferrer">github.com/{repo}/issues</a>
+      </p>
     </section>
 
     <section aria-labelledby="disclaimer" class="flex flex-col gap-3">

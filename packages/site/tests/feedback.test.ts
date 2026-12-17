@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  CONTACT_EMAIL,
   DEFAULT_REPO,
+  contactMailto,
   correctionUrl,
   issuesUrl,
   repoFromEnv,
@@ -44,5 +46,13 @@ describe("feedback：纠错与提交报价链接", () => {
       "https://github.com/alice/prices/issues/new?template=submit-price.yml",
     );
     expect(issuesUrl("alice/prices")).toBe("https://github.com/alice/prices/issues");
+  });
+
+  it("反馈邮件链接：默认地址 + 编码后的主题", () => {
+    expect(CONTACT_EMAIL).toBe("feedback@promptso.top");
+    expect(contactMailto("[Promptso 反馈] ")).toBe(
+      "mailto:feedback@promptso.top?subject=%5BPromptso%20%E5%8F%8D%E9%A6%88%5D%20",
+    );
+    expect(contactMailto("Hi & bye", "a@b.c")).toBe("mailto:a@b.c?subject=Hi%20%26%20bye");
   });
 });

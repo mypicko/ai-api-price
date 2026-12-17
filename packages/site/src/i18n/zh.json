@@ -487,5 +487,11 @@
   "alerts.more": " 等 {count} 个",
   "alerts.view": "查看提醒设置",
   "alerts.dismiss": "知道了",
-  "alerts.modelLink": "🔔 价格变动提醒"
+  "alerts.modelLink": "🔔 价格变动提醒",
+  "about.contact": "联系与反馈",
+  "about.contact.body": "发现价格不对、想补充某个平台或模型、有功能建议，或者想谈合作，都欢迎来信，一般 1～2 个工作日内回复。",
+  "about.contact.email": "邮箱：",
+  "about.contact.subject": "[Promptso 反馈] ",
+  "about.contact.github": "也可以在 GitHub 提 Issue：",
+  "footer.contact": "联系我们"
 }

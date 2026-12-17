@@ -487,5 +487,11 @@
   "alerts.more": " and more ({count} total)",
   "alerts.view": "Alert settings",
   "alerts.dismiss": "Dismiss",
-  "alerts.modelLink": "🔔 Price alerts"
+  "alerts.modelLink": "🔔 Price alerts",
+  "about.contact": "Contact & feedback",
+  "about.contact.body": "Spotted a wrong price, want a platform or model added, have a feature idea, or want to talk about a partnership? Email us; we usually reply within 1–2 business days.",
+  "about.contact.email": "Email: ",
+  "about.contact.subject": "[Promptso feedback] ",
+  "about.contact.github": "Or open an issue on GitHub: ",
+  "footer.contact": "Contact"
 }

@@ -52,3 +52,11 @@ export function submitUrl(repo: string): string {
 export function issuesUrl(repo: string): string {
   return `https://github.com/${repo}/issues`;
 }
+
+/** 反馈邮箱（腾讯企业邮，2026-12-17 开通） */
+export const CONTACT_EMAIL = "feedback@promptso.top";
+
+/** 邮件链接，带预填主题，方便收件时分类 */
+export function contactMailto(subject: string, email: string = CONTACT_EMAIL): string {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+}

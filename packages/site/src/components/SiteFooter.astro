@@ -49,6 +49,7 @@ const beian = icpBeian(process.env);
       <li><a class="link" href={pageHref(base, locale, "alerts/")}>{t(locale, "nav.alerts")}</a></li>
       <li><a class="link" href={pageHref(base, locale, "vs/")}>{t(locale, "nav.vs")}</a></li>
       <li><a class="link" href={pageHref(base, locale, "about/")}>{t(locale, "nav.about")}</a></li>
+      <li><a class="link" href={`${pageHref(base, locale, "about/")}#contact`} data-testid="footer-contact">{t(locale, "footer.contact")}</a></li>
       <li>
         <a class="link" href={submitUrl(repo)} target="_blank" rel="noopener noreferrer" title={t(locale, "feedback.submitTitle")} data-testid="submit-price">
           {t(locale, "feedback.submit")}
