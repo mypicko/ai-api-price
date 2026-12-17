@@ -3,9 +3,9 @@
   "series": {
     "baseten:deepseek/deepseek-v4.1-flash-1214-fast": [
       {
-        "input": 0.6,
-        "output": 2.4,
-        "cacheRead": 0.014,
+        "input": 0.5,
+        "output": 2,
+        "cacheRead": 0.01,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
       }
