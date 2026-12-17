@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
       }
+    ],
+    "together:deepseek/deepseek-v4.1-flash-1214-spot": [
+      {
+        "input": 0.06,
+        "output": 0.24,
+        "cacheRead": 0.0012,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-17"
+      }
     ]
   }
 }

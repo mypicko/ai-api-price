@@ -276,6 +276,13 @@
         "cacheRead": 0.045,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
+      },
+      {
+        "input": 0.0765,
+        "output": 0.2295,
+        "cacheRead": 0.03825,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-17"
       }
     ],
     "parasail:google/gemma-4-26b-a4b-it": [

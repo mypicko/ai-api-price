@@ -8,6 +8,13 @@
         "cacheRead": 0.99,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.99,
+        "output": 1.49,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-17"
       }
     ],
     "chutes:alibaba/qwen3.8-27b": [

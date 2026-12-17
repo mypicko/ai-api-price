@@ -42,6 +42,13 @@
         "cacheRead": 0.11,
         "cacheWrite": null,
         "effectiveDate": "2026-12-13"
+      },
+      {
+        "input": 0.21,
+        "output": 1.9,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-17"
       }
     ],
     "parasail:alibaba/qwen3-vl-235b-a22b-instruct": [
