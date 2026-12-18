@@ -1,0 +1,14 @@
+{
+  "modelSlug": "mistral/mistral-5.0-nano",
+  "series": {
+    "official:mistral/mistral-5.0-nano": [
+      {
+        "input": 0.105,
+        "output": 0.3,
+        "cacheRead": 0.0125,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
+      }
+    ]
+  }
+}

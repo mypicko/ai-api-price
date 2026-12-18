@@ -1,0 +1,14 @@
+{
+  "modelSlug": "nvidia/nemotron-3-nano-omni-reasoning-30b-a3b",
+  "series": {
+    "crusoe:nvidia/nemotron-3-nano-omni-reasoning-30b-a3b": [
+      {
+        "input": 0.3,
+        "output": 1.83,
+        "cacheRead": 0.3,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
+      }
+    ]
+  }
+}

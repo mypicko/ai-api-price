@@ -45,6 +45,13 @@
         "cacheRead": 0.0091,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      },
+      {
+        "input": 0.231,
+        "output": 0.924,
+        "cacheRead": 0.0054,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "chutes:deepseek/deepseek-v4.1-flash-1017": [
@@ -79,6 +86,13 @@
         "cacheRead": 0.006,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      },
+      {
+        "input": 0.3,
+        "output": 0.6,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "crusoe:deepseek/deepseek-v4.1-flash-1017": [
@@ -268,6 +282,13 @@
         "cacheRead": 0.0028,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
+      },
+      {
+        "input": 0.07,
+        "output": 0.28,
+        "cacheRead": 0.0014,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "nebius:deepseek/deepseek-v4.1-flash-1017": [
@@ -463,6 +484,13 @@
         "cacheRead": 0.0025,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
+      },
+      {
+        "input": 0.1,
+        "output": 0.4,
+        "cacheRead": 0.002,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1017": [

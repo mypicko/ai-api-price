@@ -1,0 +1,23 @@
+{
+  "modelSlug": "mistral/mistral-5-flash",
+  "series": {
+    "official:mistral/mistral-5-flash": [
+      {
+        "input": 0.21,
+        "output": 0.6,
+        "cacheRead": 0.025,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
+      }
+    ],
+    "openrouter:mistral/mistral-5-flash": [
+      {
+        "input": 0.105,
+        "output": 0.3,
+        "cacheRead": 0.0125,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
+      }
+    ]
+  }
+}

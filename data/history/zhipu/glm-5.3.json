@@ -54,6 +54,13 @@
         "cacheRead": 0.104,
         "cacheWrite": null,
         "effectiveDate": "2026-11-24"
+      },
+      {
+        "input": 0.45,
+        "output": 2,
+        "cacheRead": 0.0001,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "coreweave:zhipu/glm-5.3": [
