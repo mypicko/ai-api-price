@@ -57,6 +57,7 @@ const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plan
               dataUrl={pageHref(base, locale, BOARD_DATA_PATH)}
               repo={repo}
               plansPageUrl={plansPageUrl}
+              plansHref={pageHref(base, locale, "plans/")}
               packedRows={JSON.stringify(packRows(initialRows(rows)))}
               locale={locale}
               base={base}

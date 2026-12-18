@@ -30,6 +30,8 @@ export interface PriceBoardProps extends Omit<PriceTableProps, "rows" | "media" 
   /** GitHub 仓库与编程套餐页地址，用于纠错链接 */
   readonly repo: string;
   readonly plansPageUrl: string;
+  /** 独立编程套餐页（含 base） */
+  readonly plansHref?: string;
 }
 
 function replaceSearch(search: string): void {
@@ -128,7 +130,7 @@ function TabList(props: {
 }
 
 export function PriceBoard(props: PriceBoardProps) {
-  const { packedRows, dataUrl, counts, repo, plansPageUrl, ...rest } = props;
+  const { packedRows, dataUrl, counts, repo, plansPageUrl, plansHref, ...rest } = props;
   const [tab, setTab] = useState<BoardTab>("text");
   useEffect(() => setTab(parseBoardTab(window.location.search)), []);
   const [full, state] = useFullData(dataUrl, tab !== "text");
@@ -166,6 +168,7 @@ export function PriceBoard(props: PriceBoardProps) {
             fxNote={props.fxNote}
             repo={repo}
             pageUrl={plansPageUrl}
+            {...(plansHref ? { fullPageHref: plansHref } : {})}
           />
         ) : (
           <MediaTable

@@ -370,6 +370,36 @@ test.describe("其他页面", () => {
     expect(planUrl.searchParams.get("page")).toContain("kind=plans");
   });
 
+  test("编程套餐独立页：要点、表格可筛选、问答，首页标签和导航都能进入", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoHydrated(page, "/?kind=plans");
+    await page.getByTestId("plans-full-page").click();
+    await expect(page).toHaveURL(/\/plans\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI 编程套餐（Coding Plan）价格对比");
+    const summary = page.getByTestId("plans-summary");
+    await expect(summary).toContainText("2 家 · 4 个");
+    await expect(summary).toContainText("智谱 GLM Coding Plan Lite");
+    await expect(summary).toContainText("GitHub Copilot Pro");
+    await expect(page.getByTestId("plans-full-page")).toHaveCount(0);
+    const table = page.getByTestId("plans-table");
+    await expect(table.locator("tbody tr")).toHaveCount(4);
+    await page.getByTestId("plan-filters").getByPlaceholder(/搜索套餐/).fill("copilot");
+    await expect(table.locator("tbody tr")).toHaveCount(2);
+    await expect(page).toHaveURL(/\/plans\/\?q=copilot/);
+    const planUrl = new URL(
+      (await page.locator('tr[data-id="copilot-pro"]').getByTestId("report-plan").getAttribute("href")) ?? "",
+    );
+    expect(planUrl.searchParams.get("page")).toMatch(/\/plans\/$/);
+    await expect(page.getByTestId("plans-faq").locator("h3")).toHaveCount(4);
+    await page.goto("/en/plans/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Coding Plan Price Comparison");
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Coding plans" })).toHaveAttribute(
+      "href",
+      /\/en\/plans\/$/,
+    );
+    expect(errors).toEqual([]);
+  });
+
   test("国内外价差：首页榜单和模型详情页说明，方向用文字和箭头标出", async ({ page }) => {
     await page.goto("/");
     const board = page.getByTestId("gap-board");

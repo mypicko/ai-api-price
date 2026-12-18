@@ -1,0 +1,114 @@
+---
+/**
+ * 编程套餐独立页：/plans/。首页「套餐」标签只是带参数的标签页，搜索引擎收录不到，
+ * 这里给它一个独立网址、标题和说明，表格复用 PlansTable（构建时渲染，再水合筛选排序）。
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PlansTable } from "../components/PlansTable";
+import { repoFromEnv } from "../lib/feedback";
+import { t, type MessageKey } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+import { toPlanRows, type PlanRow } from "../lib/plans";
+import { planSummary, type PlanPick } from "../lib/plans-summary";
+import { formatPrice } from "../lib/shared-client";
+import { getSiteModel } from "../lib/site-data";
+import { absoluteUrl, pageHref } from "../lib/url";
+import { fxNote } from "../lib/views";
+
+interface Props {
+  locale: Locale;
+}
+
+const PATH = "plans/";
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const rows = toPlanRows(model, model.data.plans, locale);
+const summary = planSummary(rows);
+const repo = repoFromEnv(process.env);
+const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
+const pageUrl = absoluteUrl(site, pageHref(base, locale, PATH));
+
+const monthly = (row: PlanRow): string =>
+  t(locale, "plansPage.perMonth", {
+    price: formatPrice(row.currency === "CNY" ? row.monthly.cny : row.monthly.usd, row.currency, { locale }),
+  });
+const pickCard = (label: MessageKey, p: PlanPick | null, hint?: string) =>
+  p && { label: t(locale, label), value: `${p.row.providerName} ${p.row.name}`, hint: hint ?? monthly(p.row) };
+const cards = [
+  {
+    label: t(locale, "plansPage.statPlans"),
+    value: t(locale, "plansPage.statPlansValue", { providers: summary.providers, plans: summary.plans }),
+    hint: "",
+  },
+  pickCard("plansPage.statCheapestCn", summary.cheapestCn),
+  pickCard("plansPage.statCheapestIntl", summary.cheapestIntl),
+  pickCard(
+    "plansPage.statEasiest",
+    summary.easiestBreakEven,
+    summary.easiestBreakEven?.perMonth
+      ? t(locale, "plansPage.statEasiestHint", { count: summary.easiestBreakEven.perMonth })
+      : undefined,
+  ),
+].filter((c): c is { label: string; value: string; hint: string } => Boolean(c));
+const faq = [1, 2, 3, 4].map((n) => ({
+  q: t(locale, `plansPage.faq.q${n}` as MessageKey),
+  a: t(locale, `plansPage.faq.a${n}` as MessageKey),
+}));
+---
+
+<BaseLayout
+  locale={locale}
+  path={PATH}
+  title={t(locale, "plansPage.title")}
+  description={t(locale, "plansPage.description")}
+>
+  <div class="flex flex-col gap-8" data-testid="plans-page">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-h1">{t(locale, "plansPage.title")}</h1>
+      <p class="max-w-3xl text-text-muted">{t(locale, "plansPage.lead", { plans: summary.plans })}</p>
+    </header>
+
+    {
+      rows.length > 0 && (
+        <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="plans-summary">
+          {cards.map((c) => (
+            <div class="flex flex-col gap-1 rounded-lg border border-border px-4 py-3">
+              <dt class="text-small text-text-muted">{c.label}</dt>
+              <dd class="font-semibold">{c.value}</dd>
+              {c.hint && <dd class="text-small text-text-muted tabular">{c.hint}</dd>}
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <section aria-label={t(locale, "plans.caption")}>
+      <PlansTable client:load rows={rows} locale={locale} fxNote={fxNote(model, locale)} repo={repo} pageUrl={pageUrl} />
+    </section>
+
+    <section aria-labelledby="plans-choose" class="flex max-w-3xl flex-col gap-3">
+      <h2 id="plans-choose" class="text-h2">{t(locale, "plansPage.choose")}</h2>
+      <p class="text-text-muted">{t(locale, "plansPage.choose.plan")}</p>
+      <p class="text-text-muted">{t(locale, "plansPage.choose.api")}</p>
+      <p class="text-text-muted">{t(locale, "plansPage.choose.unsure")}</p>
+      <p class="text-small">
+        {t(locale, "plansPage.choose.links")}
+        <a class="link" href={pageHref(base, locale, "")}>{t(locale, "plansPage.choose.board")}</a> ·
+        <a class="link" href={pageHref(base, locale, "calculator/")}>{t(locale, "plansPage.choose.calculator")}</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="plans-faq" class="flex max-w-3xl flex-col gap-3" data-testid="plans-faq">
+      <h2 id="plans-faq" class="text-h2">{t(locale, "plansPage.faq")}</h2>
+      {
+        faq.map((item) => (
+          <div class="flex flex-col gap-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p class="text-text-muted">{item.a}</p>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>

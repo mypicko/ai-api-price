@@ -32,6 +32,8 @@ export interface PlansTableProps {
   readonly repo: string;
   /** 编程套餐标签页的绝对地址，写进纠错表单 */
   readonly pageUrl: string;
+  /** 独立套餐页的链接；只在首页标签里给，套餐页自己不显示 */
+  readonly fullPageHref?: string;
 }
 
 /**
@@ -263,6 +265,13 @@ export function PlansTable(props: PlansTableProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="max-w-3xl text-small text-text-muted">{t("plans.lead")}</p>
+      {props.fullPageHref && (
+        <p className="text-small">
+          <a className="link" href={props.fullPageHref} data-testid="plans-full-page">
+            {t("plans.fullPage")}
+          </a>
+        </p>
+      )}
       <PlanFilterBar
         value={filters}
         count={rows.length}

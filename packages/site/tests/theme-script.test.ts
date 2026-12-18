@@ -114,9 +114,10 @@ describe("endpoints", () => {
     );
     const model = fixtureModel();
     expect(sitemapPaths(model)).toHaveLength(
-      13 + model.models.length + siteVersus(model).pairs.length,
+      14 + model.models.length + siteVersus(model).pairs.length,
     );
     expect(sitemapPaths(model)).toContain("cn-vs-intl/");
+    expect(sitemapPaths(model)).toContain("plans/");
     expect(sitemapPaths(model)).toEqual(
       expect.arrayContaining(["best/", "best/chinese/", "best/free/"]),
     );

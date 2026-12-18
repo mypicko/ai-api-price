@@ -87,6 +87,7 @@ export const STATIC_PAGES = [
   "changes/",
   "cn-vs-intl/",
   "best/",
+  "plans/",
   ...SCENARIOS.map((s) => s.path),
   "vs/",
   "alerts/",
