@@ -14310,6 +14310,358 @@
       "detectedAt": "2026-12-18T02:28:44Z"
     },
     {
+      "id": "2026-12-18-baseten:openai/gpt-oss-120b-2",
+      "type": "price_down",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 0.65,
+          "new": 0.385,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-baseten:zhipu/glm-5.3-1",
+      "type": "price_up",
+      "offeringId": "baseten:zhipu/glm-5.3",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3",
+      "displayName": "GLM 5.3",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.078,
+          "new": 1.82,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 3.388,
+          "new": 5.72,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1078,
+          "new": 0.182,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-baseten:zhipu/glm-5.3-flash-1",
+      "type": "price_up",
+      "offeringId": "baseten:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1155,
+          "new": 0.195,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.385,
+          "new": 0.65,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0231,
+          "new": 0.039,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:alibaba/qwen3.5-27b-1",
+      "type": "price_up",
+      "offeringId": "chutes:alibaba/qwen3.5-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-27b",
+      "displayName": "Qwen3.5-27B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.18,
+          "new": 0.225,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 1.5,
+          "new": 1.88,
+          "pct": 0.2533
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.045,
+          "new": 0.05625,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:alibaba/qwen3.6-27b-1",
+      "type": "price_up",
+      "offeringId": "chutes:alibaba/qwen3.6-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-27b",
+      "displayName": "Qwen3.6 27B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.249,
+          "new": 0.31,
+          "pct": 0.245
+        },
+        {
+          "field": "output",
+          "old": 2.43,
+          "new": 3.04,
+          "pct": 0.251
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.09462,
+          "new": 0.1178,
+          "pct": 0.245
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:alibaba/qwen3.8-27b-1",
+      "type": "price_up",
+      "offeringId": "chutes:alibaba/qwen3.8-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.8-27b",
+      "displayName": "Qwen3.8 27B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.06,
+          "new": 0.075,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 1.25,
+          "new": 1.56,
+          "pct": 0.248
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01632,
+          "new": 0.0204,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:alibaba/qwen4-35b-a3b-1",
+      "type": "price_up",
+      "offeringId": "chutes:alibaba/qwen4-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen4-35b-a3b",
+      "displayName": "Qwen4 35B A3B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.029,
+          "new": 0.036,
+          "pct": 0.2414
+        },
+        {
+          "field": "output",
+          "old": 0.175,
+          "new": 0.22,
+          "pct": 0.2571
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.00145,
+          "new": 0.0018,
+          "pct": 0.2414
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:amazon/ergo-1.0-1",
+      "type": "price_up",
+      "offeringId": "chutes:amazon/ergo-1.0",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0",
+      "displayName": "Amazon Ergo",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.6375,
+          "new": 0.85,
+          "pct": 0.3333
+        },
+        {
+          "field": "output",
+          "old": 1.9875,
+          "new": 2.65,
+          "pct": 0.3333
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0213563,
+          "new": 0.028475,
+          "pct": 0.3333
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_up",
+      "offeringId": "chutes:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.175,
+          "new": 0.35,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 0.7,
+          "new": 1.4,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0245,
+          "new": 0.049,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:google/gemma-4-26b-a4b-it-1",
+      "type": "price_up",
+      "offeringId": "chutes:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.032,
+          "new": 0.04,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 0.117,
+          "new": 0.146,
+          "pct": 0.2479
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.00864,
+          "new": 0.0108,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-chutes:google/gemma-4-31b-it-1",
+      "type": "price_up",
+      "offeringId": "chutes:google/gemma-4-31b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it",
+      "displayName": "Gemma 4 31B",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.096,
+          "new": 0.12,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 0.296,
+          "new": 0.37,
+          "pct": 0.25
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.05664,
+          "new": 0.0708,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
       "id": "2026-12-18-cloudflare:zhipu/glm-5.3-1",
       "type": "price_up",
       "offeringId": "cloudflare:zhipu/glm-5.3",
@@ -14634,6 +14986,38 @@
       "detectedAt": "2026-12-18T02:28:44Z"
     },
     {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.5-27b-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.5-27b-tee",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-27b-tee",
+      "displayName": "Qwen3.5-27B (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.18,
+          "new": 0.225,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 1.5,
+          "new": 1.88,
+          "pct": 0.2533
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.045,
+          "new": 0.05625,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
       "id": "2026-12-18-openrouter:alibaba/qwen3.5-9b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.5-9b",
@@ -14664,6 +15048,70 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-18T02:28:44Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.5-9b-2",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.5-9b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-9b",
+      "displayName": "Qwen3.5-9B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.085,
+          "new": 0.079,
+          "pct": -0.07059
+        },
+        {
+          "field": "output",
+          "old": 0.125,
+          "new": 0.116,
+          "pct": -0.072
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0765,
+          "new": 0.071,
+          "pct": -0.0719
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.6-27b-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.6-27b-tee",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-27b-tee",
+      "displayName": "Qwen3.6 27B (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.249,
+          "new": 0.31,
+          "pct": 0.245
+        },
+        {
+          "field": "output",
+          "old": 2.43,
+          "new": 3.04,
+          "pct": 0.251
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.09462,
+          "new": 0.1178,
+          "pct": 0.245
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
     },
     {
       "id": "2026-12-18-openrouter:alibaba/qwen3.6-35b-a3b-1",
@@ -14698,6 +15146,38 @@
       "detectedAt": "2026-12-18T02:28:44Z"
     },
     {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.6-35b-a3b-2",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-35b-a3b",
+      "displayName": "Qwen3.6 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.117,
+          "new": 0.12,
+          "pct": 0.02564
+        },
+        {
+          "field": "output",
+          "old": 0.878,
+          "new": 0.9,
+          "pct": 0.02506
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.105,
+          "new": 0.108,
+          "pct": 0.02857
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
       "id": "2026-12-18-openrouter:alibaba/qwen3.8-27b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.8-27b",
@@ -14728,6 +15208,166 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-18T02:28:44Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.8-27b-2",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.8-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.8-27b",
+      "displayName": "Qwen3.8 27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.45,
+          "new": 0.04,
+          "pct": -0.9111
+        },
+        {
+          "field": "output",
+          "old": 3,
+          "new": 1.35,
+          "pct": -0.55
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1,
+          "new": 0.018,
+          "pct": -0.82
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:alibaba/qwen3.8-27b-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.8-27b-tee",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.8-27b-tee",
+      "displayName": "Qwen3.8 27B (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.06,
+          "new": 0.075,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 1.25,
+          "new": 1.56,
+          "pct": 0.248
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01632,
+          "new": 0.0204,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:alibaba/qwen4-35b-a3b-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen4-35b-a3b-tee",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen4-35b-a3b-tee",
+      "displayName": "Qwen4 35B A3B (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.029,
+          "new": 0.036,
+          "pct": 0.2414
+        },
+        {
+          "field": "output",
+          "old": 0.175,
+          "new": 0.22,
+          "pct": 0.2571
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.00145,
+          "new": 0.0018,
+          "pct": 0.2414
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:amazon/ergo-1.0-1",
+      "type": "price_down",
+      "offeringId": "openrouter:amazon/ergo-1.0",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0",
+      "displayName": "Amazon Ergo",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1,
+          "new": 0.78,
+          "pct": -0.22
+        },
+        {
+          "field": "output",
+          "old": 3,
+          "new": 2.34,
+          "pct": -0.22
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03,
+          "new": 0.02574,
+          "pct": -0.142
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:amazon/ergo-1.0-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:amazon/ergo-1.0-tee",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0-tee",
+      "displayName": "Amazon Ergo (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.6375,
+          "new": 0.85,
+          "pct": 0.3333
+        },
+        {
+          "field": "output",
+          "old": 1.9875,
+          "new": 2.65,
+          "pct": 0.3333
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0213563,
+          "new": 0.028475,
+          "pct": 0.3333
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
     },
     {
       "id": "2026-12-18-openrouter:deepseek/deepseek-chat-1",
@@ -14786,6 +15426,38 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-18T02:28:44Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:deepseek/deepseek-v4-pro-0813-1",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro-0813",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro-0813",
+      "displayName": "DeepSeek V4 Pro 0813",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.32,
+          "new": 0.66,
+          "pct": -0.5
+        },
+        {
+          "field": "output",
+          "old": 3.96,
+          "new": 1.98,
+          "pct": -0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.044,
+          "new": 0.022,
+          "pct": -0.5
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
     },
     {
       "id": "2026-12-18-openrouter:deepseek/deepseek-v4.1-flash-1017-1",
@@ -14865,6 +15537,102 @@
       "detectedAt": "2026-12-18T02:28:44Z"
     },
     {
+      "id": "2026-12-18-openrouter:google/gemma-4-26b-a4b-it-2",
+      "type": "price_down",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.0765,
+          "new": 0.032878,
+          "pct": -0.5702
+        },
+        {
+          "field": "output",
+          "old": 0.2295,
+          "new": 0.120553,
+          "pct": -0.4747
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03825,
+          "new": 0.009225,
+          "pct": -0.7588
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:google/gemma-4-26b-a4b-it-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it-tee",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it-tee",
+      "displayName": "Gemma 4 26B A4B  (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.032,
+          "new": 0.04,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 0.117,
+          "new": 0.146,
+          "pct": 0.2479
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.00864,
+          "new": 0.0108,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:google/gemma-4-31b-it-tee-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-31b-it-tee",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it-tee",
+      "displayName": "Gemma 4 31B (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.096,
+          "new": 0.12,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 0.296,
+          "new": 0.37,
+          "pct": 0.25
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.05664,
+          "new": 0.0708,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
       "id": "2026-12-18-openrouter:inclusionai/ling-3.0-flash-vl-1",
       "type": "removed",
       "offeringId": "openrouter:inclusionai/ling-3.0-flash-vl",
@@ -14924,6 +15692,38 @@
       "detectedAt": "2026-12-18T02:28:44Z"
     },
     {
+      "id": "2026-12-18-openrouter:mistral/mistral-5-flash-2",
+      "type": "price_down",
+      "offeringId": "openrouter:mistral/mistral-5-flash",
+      "vendor": "mistral",
+      "modelSlug": "mistral/mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.105,
+          "new": 0.084,
+          "pct": -0.2
+        },
+        {
+          "field": "output",
+          "old": 0.3,
+          "new": 0.24,
+          "pct": -0.2
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0125,
+          "new": 0.01,
+          "pct": -0.2
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
       "id": "2026-12-18-openrouter:mistral/mistral-5-nano-1",
       "type": "new_model",
       "offeringId": "openrouter:mistral/mistral-5-nano",
@@ -14935,6 +15735,38 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-18T02:28:44Z"
+    },
+    {
+      "id": "2026-12-18-openrouter:mistral/mistral-5-nano-2",
+      "type": "price_down",
+      "offeringId": "openrouter:mistral/mistral-5-nano",
+      "vendor": "mistral",
+      "modelSlug": "mistral/mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.0525,
+          "new": 0.042,
+          "pct": -0.2
+        },
+        {
+          "field": "output",
+          "old": 0.15,
+          "new": 0.12,
+          "pct": -0.2
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.00625,
+          "new": 0.005,
+          "pct": -0.2
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
     },
     {
       "id": "2026-12-18-openrouter:moonshot/kimi-k3.1-pro-1",
@@ -14987,6 +15819,66 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-18T02:28:44Z"
+    },
+    {
+      "id": "2026-12-18-parasail:alibaba/qwen3-235b-a22b-2507-1",
+      "type": "context_change",
+      "offeringId": "parasail:alibaba/qwen3-235b-a22b-2507",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3-235b-a22b-2507",
+      "displayName": "Qwen3 235B A22B Instruct 2507",
+      "platform": "parasail",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 131072,
+          "new": 262144,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-parasail:alibaba/qwen3-vl-235b-a22b-instruct-1",
+      "type": "context_change",
+      "offeringId": "parasail:alibaba/qwen3-vl-235b-a22b-instruct",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3-vl-235b-a22b-instruct",
+      "displayName": "Qwen3 VL 235B A22B Instruct",
+      "platform": "parasail",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 131072,
+          "new": 262144,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
+    },
+    {
+      "id": "2026-12-18-parasail:zhipu/glm-5.2-1",
+      "type": "context_change",
+      "offeringId": "parasail:zhipu/glm-5.2",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.2",
+      "displayName": "GLM 5.2",
+      "platform": "parasail",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 262144,
+          "new": 1048576,
+          "pct": 3
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-18T05:30:37Z"
     }
   ]
 }

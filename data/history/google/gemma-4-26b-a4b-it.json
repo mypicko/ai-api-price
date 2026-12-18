@@ -31,6 +31,13 @@
         "cacheRead": 0.00864,
         "cacheWrite": null,
         "effectiveDate": "2026-12-11"
+      },
+      {
+        "input": 0.04,
+        "output": 0.146,
+        "cacheRead": 0.0108,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "cloudflare:google/gemma-4-26b-a4b-it": [
@@ -278,9 +285,9 @@
         "effectiveDate": "2026-12-16"
       },
       {
-        "input": 0.0765,
-        "output": 0.2295,
-        "cacheRead": 0.03825,
+        "input": 0.032878,
+        "output": 0.120553,
+        "cacheRead": 0.009225,
         "cacheWrite": null,
         "effectiveDate": "2026-12-18"
       }

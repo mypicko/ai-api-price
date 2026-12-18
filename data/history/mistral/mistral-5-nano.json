@@ -12,9 +12,9 @@
     ],
     "openrouter:mistral/mistral-5-nano": [
       {
-        "input": 0.0525,
-        "output": 0.15,
-        "cacheRead": 0.00625,
+        "input": 0.042,
+        "output": 0.12,
+        "cacheRead": 0.005,
         "cacheWrite": null,
         "effectiveDate": "2026-12-18"
       }

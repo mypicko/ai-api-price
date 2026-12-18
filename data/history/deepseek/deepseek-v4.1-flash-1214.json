@@ -31,6 +31,13 @@
         "cacheRead": 0.0245,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      },
+      {
+        "input": 0.35,
+        "output": 1.4,
+        "cacheRead": 0.049,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-18"
       }
     ],
     "cloudflare:deepseek/deepseek-v4.1-flash-1214": [

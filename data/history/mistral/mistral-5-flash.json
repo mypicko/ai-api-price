@@ -12,9 +12,9 @@
     ],
     "openrouter:mistral/mistral-5-flash": [
       {
-        "input": 0.105,
-        "output": 0.3,
-        "cacheRead": 0.0125,
+        "input": 0.084,
+        "output": 0.24,
+        "cacheRead": 0.01,
         "cacheWrite": null,
         "effectiveDate": "2026-12-18"
       }
