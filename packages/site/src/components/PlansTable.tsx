@@ -229,6 +229,25 @@ function Row({
         )}
       </td>
       <td className="px-3 py-2.5 text-right text-small whitespace-nowrap">
+        {row.affiliateHref && (
+          <div className="mb-0.5 flex items-center justify-end gap-1">
+            <a
+              href={row.affiliateHref}
+              target="_blank"
+              rel="noopener nofollow sponsored"
+              className="link"
+              data-testid="plan-affiliate"
+            >
+              {t("plans.visit")}
+            </a>
+            <span
+              className="rounded border border-border px-1 text-micro text-text-muted"
+              title={t("aff.tagTitle")}
+            >
+              {t("aff.tag")}
+            </span>
+          </div>
+        )}
         <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">
           {t("plans.source")}
         </a>

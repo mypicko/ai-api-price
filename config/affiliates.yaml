@@ -2,7 +2,7 @@
 #
 # 用法：在各平台申请推广 / 邀请计划，拿到自己的专属链接后填在下面。
 # - key：v-<厂商 ID>（对应官方报价，例如 v-deepseek）或 p-<平台 ID>（第三方平台，例如 p-siliconflow），
-#   ID 见 config/providers.yaml
+#   ID 见 config/providers.yaml；编程套餐用 s-<提供方 ID>（例如 s-bailian），ID 见 config/plans/*.yaml 的 provider.id
 # - url：你的专属推广链接，必须 https，域名要和该厂商 / 平台官网同一个主域名
 # - program：推广计划名称，会在「关于」页公开列出
 # - hosts（可选）：推广链接如果走第三方跟踪域名，在这里列出完整主机名
@@ -24,6 +24,13 @@
 affiliates:
   - key: v-alibaba
     url: https://www.aliyun.com/minisite/goods?userCode=zasf4wdb
+    program: 阿里云云大使
+  # 编程套餐：只能用会上报云大使访问的页面（2026-12-19 实测：help.aliyun.com 不上报，benefit/scene/codingplan 跳转时丢推广码）
+  - key: s-bailian-token
+    url: https://www.aliyun.com/benefit/scene/tokenplan?userCode=zasf4wdb
+    program: 阿里云云大使
+  - key: s-bailian
+    url: https://www.aliyun.com/product/bailian?userCode=zasf4wdb
     program: 阿里云云大使
   - key: v-tencent
     url: https://cloud.tencent.com/act/cps/redirect?redirect=36674&cps_key=25e9584450884b0f17777f3c587ca49f

@@ -1,0 +1,42 @@
+provider:
+  {
+    id: bailian-token,
+    nameZh: 阿里云百炼 Token Plan,
+    nameEn: Alibaba Cloud Model Studio Token Plan,
+    region: cn,
+  }
+currency: CNY
+sourceUrl: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview
+verifiedAt: 2026-12-19
+toolsZh: 个人版；主流 AI 编程工具，可用千问、DeepSeek、智谱等文本模型，也含图像 / 视频模型；暂不支持退订
+toolsEn: Personal edition; mainstream AI coding tools with Qwen, DeepSeek, GLM and more, plus image/video models; no refunds
+breakEvenModel: alibaba/qwen3.7-plus
+plans:
+  - id: bailian-token-lite
+    name: Lite
+    monthly: 39
+    quotaKind: points
+    quotaZh: "每月 20,000 Credits，1~2 个 Agent 并发"
+    quotaEn: "20,000 credits per month, 1-2 concurrent agents"
+    notesZh: 新用户限时 ¥19.5/月起（至 2026 年底）
+    notesEn: New users from ¥19.5/mo (until end of 2026)
+  - id: bailian-token-essential
+    name: Essential
+    monthly: 79
+    quotaKind: points
+    quotaZh: "每月 45,000 Credits，2~3 个 Agent 并发"
+    quotaEn: "45,000 credits per month, 2-3 concurrent agents"
+    notesZh: 新用户限时 ¥39.5/月起（至 2026 年底）
+    notesEn: New users from ¥39.5/mo (until end of 2026)
+  - id: bailian-token-standard
+    name: Standard
+    monthly: 139
+    quotaKind: points
+    quotaZh: "每月 80,000 Credits，3~4 个 Agent 并发，含 Harness 权益"
+    quotaEn: "80,000 credits per month, 3-4 concurrent agents, Harness benefits included"
+  - id: bailian-token-pro
+    name: Pro
+    monthly: 312
+    quotaKind: points
+    quotaZh: "每月 200,000 Credits，6~8 个 Agent 并发，含 Harness 权益"
+    quotaEn: "200,000 credits per month, 6-8 concurrent agents, Harness benefits included"

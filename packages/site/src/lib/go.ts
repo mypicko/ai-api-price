@@ -3,6 +3,7 @@
  * 把一次点击记成一次 /go/<key>/ 页面访问（最初用的 Cloudflare Web Analytics 没有自定义事件；现在的自建 Umami 同样按页面统计，DEV §3.26）。
  * - 官方报价（official / official-cn）按厂商：v-<vendor>，跳到厂商定价页，没有就跳官网
  * - 第三方平台按平台：p-<platform>，跳到平台定价页，没有就跳官网
+ * - 编程套餐按提供方：s-<provider>，只在配置了推广链接时生成（没配置的套餐直接链到官方页面）
  * - config/affiliates.yaml 里配置了推广链接的，改跳推广链接（DEV §3.36），页面上标「推广」、链接加 rel="sponsored"。
  *   推广只改跳转地址，不影响任何排序和价格。
  */
@@ -62,6 +63,21 @@ export function goKey(o: OfferingRef): string {
   return isOfficial(o.platform) ? `v-${o.vendor}` : `p-${o.platform}`;
 }
 
+export const planGoKey = (providerId: string): string => `s-${providerId}`;
+
+function planTargets(model: SiteModel): readonly BaseTarget[] {
+  const configured = new Set(model.data.affiliates.map((a) => a.key));
+  return model.data.plans
+    .filter((file) => configured.has(planGoKey(file.provider.id)))
+    .map((file) => ({
+      key: planGoKey(file.provider.id),
+      url: file.sourceUrl,
+      nameZh: file.provider.nameZh,
+      nameEn: file.provider.nameEn,
+      homes: [file.sourceUrl],
+    }));
+}
+
 function baseTargets(model: SiteModel): readonly BaseTarget[] {
   const vendors = [...model.vendors.values()].map((v) => ({
     key: `v-${v.id}`,
@@ -77,7 +93,7 @@ function baseTargets(model: SiteModel): readonly BaseTarget[] {
       const homes = [p.website, p.pricingUrl].filter((u): u is string => typeof u === "string");
       return url ? [{ key: `p-${p.id}`, url, nameZh: p.nameZh, nameEn: p.nameEn, homes }] : [];
     });
-  return [...vendors, ...platforms];
+  return [...vendors, ...platforms, ...planTargets(model)];
 }
 
 /** 推广链接的域名要和官网同一个主域名，或在 hosts 里显式允许；不满足就让构建失败，防止配错把用户带到别的网站 */
@@ -109,7 +125,7 @@ export function goTargets(model: SiteModel): readonly GoTarget[] {
     throw new AffiliateConfigError("config/affiliates.yaml 里有重复的 key");
   for (const key of byKey.keys())
     if (!bases.some((b) => b.key === key))
-      throw new AffiliateConfigError(`${key}：没有这个厂商 / 平台（或它没有官网地址）`);
+      throw new AffiliateConfigError(`${key}：没有这个厂商 / 平台 / 套餐提供方（或它没有官网地址）`);
   const targets = bases.map((base): GoTarget => {
     const { key, url, nameZh, nameEn } = base;
     const affiliate = byKey.get(key);
@@ -130,6 +146,12 @@ export function goTarget(model: SiteModel, o: OfferingRef): GoTarget | null {
 export function goHref(model: SiteModel, base: string, o: OfferingRef): string | null {
   const target = goTarget(model, o);
   return target ? joinBase(base, `go/${target.key}/`) : null;
+}
+
+/** 套餐提供方的推广跳转路径；没配置推广链接时为 null */
+export function planGoHref(model: SiteModel, base: string, providerId: string): string | null {
+  const key = planGoKey(providerId);
+  return goTargets(model).some((t) => t.key === key) ? joinBase(base, `go/${key}/`) : null;
 }
 
 /** 站外链接的 rel：推广链接加 sponsored（搜索引擎要求标注） */

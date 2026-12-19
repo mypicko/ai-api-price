@@ -383,6 +383,11 @@ test.describe("其他页面", () => {
     await expect(page.getByTestId("plans-full-page")).toHaveCount(0);
     const table = page.getByTestId("plans-table");
     await expect(table.locator("tbody tr")).toHaveCount(4);
+    const promo = page.locator('tr[data-id="glm-lite"]');
+    await expect(promo).toContainText("推广");
+    await expect(promo.getByTestId("plan-affiliate")).toHaveAttribute("href", /\/go\/s-zhipu\/$/);
+    await expect(promo.getByTestId("plan-affiliate")).toHaveAttribute("rel", /sponsored/);
+    await expect(page.locator('tr[data-id="copilot-pro"]').getByTestId("plan-affiliate")).toHaveCount(0);
     await page.getByTestId("plan-filters").getByPlaceholder(/搜索套餐/).fill("copilot");
     await expect(table.locator("tbody tr")).toHaveCount(2);
     await expect(page).toHaveURL(/\/plans\/\?q=copilot/);

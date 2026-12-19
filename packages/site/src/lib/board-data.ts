@@ -33,13 +33,13 @@ export function boardTableRows(model: SiteModel, locale: Locale): readonly Table
   return model.offerings.map((o) => toTableRow(model, o, locale));
 }
 
-export function boardData(model: SiteModel, locale: Locale): BoardData {
+export function boardData(model: SiteModel, locale: Locale, base = "/"): BoardData {
   const mediaRows = model.media.offerings.map((o) => toMediaTableRow(model, o, locale));
   return {
     packedRows: packRows(boardTableRows(model, locale)),
     mediaRows,
     media: mediaRows.map(toMediaSearchItem),
-    planRows: toPlanRows(model, model.data.plans, locale),
+    planRows: toPlanRows(model, model.data.plans, locale, base),
   };
 }
 

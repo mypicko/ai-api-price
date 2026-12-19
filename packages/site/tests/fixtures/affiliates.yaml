@@ -1,0 +1,8 @@
+# e2e 用的推广配置（套餐夹具里没有百炼，不能直接用仓库的 config/affiliates.yaml）
+affiliates:
+  - key: v-alibaba
+    url: https://www.aliyun.com/minisite/goods?userCode=test
+    program: 阿里云云大使
+  - key: s-zhipu
+    url: https://bigmodel.cn/?ref=test
+    program: 测试推广计划

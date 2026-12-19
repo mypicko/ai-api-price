@@ -1479,6 +1479,7 @@ curl -s ifconfig.me
 - **配置**：`config/affiliates.yaml`（`AFFILIATES_FILE` 可改路径；文件不存在 / 空列表 = 不用推广）。每项 `key`（`v-<厂商>` 对应官方报价，`p-<平台>` 对应第三方平台，ID 见 providers.yaml）、`url`（https）、`program`（推广计划名，关于页公开）、可选 `hosts`（跟踪域名白名单）。schema 在 `shared/src/schema.ts`（`AffiliatesConfigSchema`），由 `load-data.ts` 的 `loadAffiliates` 读进 `SiteData.affiliates`。
 - **生效方式**（`lib/go.ts`）：只替换站外跳转页 `/go/<key>/` 的目标地址，所以统计口径不变（一次点击 = 一次 /go/ 访问）。`GoTarget` 增加 `sponsored`、`program`；`goRel` 给推广链接加 `rel="sponsored"`。
 - **构建期校验**（配错就让构建失败，`AffiliateConfigError`）：key 必须对应已有厂商 / 平台；不能重复；推广链接主域名（`baseDomain`，com.cn 这类两段式后缀取三段）必须和该厂商 / 平台官网或定价页一致，或者主机名在 `hosts` 里显式列出。目的：防止手误把用户带到别的网站。
+- **编程套餐**（2026-12-19）：key 用 `s-<提供方>`（`config/plans/*.yaml` 的 `provider.id`）。只有配置了推广链接的提供方才生成 `/go/s-<提供方>/`，套餐表多一个「去官网订阅」链接并标「推广」；「官方页面」仍指向价格来源，排序不变。阿里云链接必须用会上报 `bridge.aliyun.com/abs/amb/visit` 的页面：`benefit/scene/tokenplan`、`product/bailian` 可以；`help.aliyun.com` 不上报；`benefit/scene/codingplan` 跳转时会丢掉 userCode。
 - **透明披露**：模型详情页平台名、对比页「去哪买最便宜」旁标「推广」（悬停说明）；跳转页显示中英文披露；关于页「推广链接说明」声明排序只按价格、列出全部在用的推广计划。**推广不影响任何价格、排序、榜单**——这些代码都不读 affiliates。
 - **对比页「去哪买最便宜」**：平台名改成经 /go/ 的站外链接（转化入口）。
 - **页面顶部佣金披露**（2026-12-16，DigitalOcean / Awin 审核要求）：只要 affiliates.yaml 里有推广链接，全站布局（`BaseLayout`）在每页 H1 上方显示一行小字（`components/AffiliateNotice.astro`，`showAffiliateNotice()`）。英文用对方要求的原句 "We earn commissions when you shop through the links below."，中文「通过下方链接注册或购买，我们会获得佣金；价格和排序不受影响。」，后面链到关于页 `#affiliates`。跳转页（`/go/`、旧场景页、media）不用 BaseLayout，不显示。

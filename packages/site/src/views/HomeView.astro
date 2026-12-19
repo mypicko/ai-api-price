@@ -23,7 +23,7 @@ const rows = boardTableRows(model, locale);
 const vendors = vendorOptions(model, locale);
 const platforms = platformOptions(model, locale);
 const modelCount = new Set(rows.map((r) => r.modelSlug)).size;
-const counts = boardCounts(boardData(model, locale));
+const counts = boardCounts(boardData(model, locale, import.meta.env.BASE_URL));
 const repo = repoFromEnv(process.env);
 const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
 const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plans`;

@@ -124,7 +124,7 @@ export function robotsResponse(site: URL | undefined): Response {
 
 /** 首页价格榜全量数据（不缩进，减小体积） */
 export function boardDataResponse(locale: Locale): Response {
-  return new Response(JSON.stringify(boardData(getSiteModel(), locale)), {
+  return new Response(JSON.stringify(boardData(getSiteModel(), locale, import.meta.env.BASE_URL)), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
 }

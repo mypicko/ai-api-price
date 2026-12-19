@@ -283,6 +283,7 @@
   "plans.breakEvenTitle": "At {model} official rates, about {cost} per request",
   "plans.noModel": "No official price for the pricing model",
   "plans.creditsTitle": "Includes {credits} in credits",
+  "plans.visit": "Subscribe",
   "plans.source": "Official page",
   "plans.verifiedAt": "Checked {date}",
   "plans.footnote": "Plan prices and limits are checked by hand; promotions and regional prices follow the official pages. Break-even compares price only, not whether limits suffice or service quality.",

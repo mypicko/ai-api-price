@@ -37,6 +37,7 @@ export default defineConfig({
     env: {
       DATA_DIR: "tests/fixtures/data",
       PLANS_DIR: "tests/fixtures/plans",
+      AFFILIATES_FILE: "tests/fixtures/affiliates.yaml",
       SITE_URL: `http://localhost:${PORT}`,
       BASE_PATH: "/",
       ASTRO_TELEMETRY_DISABLED: "1",

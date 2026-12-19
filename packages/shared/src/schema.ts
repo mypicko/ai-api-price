@@ -399,11 +399,11 @@ export type ProvidersConfig = z.infer<typeof ProvidersConfigSchema>;
 
 /**
  * config/affiliates.yaml：推广（返佣）链接（DEV §3.36）。
- * key 与站外跳转页一致：v-<厂商>（官方报价）/ p-<平台>（第三方平台）。
+ * key 与站外跳转页一致：v-<厂商>（官方报价）/ p-<平台>（第三方平台）/ s-<套餐提供方>（编程套餐）。
  * url 必须是 https，且默认要和该厂商 / 平台官网同一个主域名；推广链接走第三方跟踪域名时在 hosts 里显式列出。
  */
 export const AffiliateSchema = z.object({
-  key: z.string().regex(/^[vp]-[a-z0-9.-]+$/, "key 格式应为 v-<厂商> 或 p-<平台>"),
+  key: z.string().regex(/^[vps]-[a-z0-9.-]+$/, "key 格式应为 v-<厂商>、p-<平台> 或 s-<套餐提供方>"),
   url: z
     .string()
     .url()

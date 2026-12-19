@@ -5,6 +5,7 @@
  * 月费 ÷ 单次费用 = 每月用到多少次开始比按量付费划算（前提是额度够用）。
  */
 import type { Currency, PlanFile, PlanQuotaKind, Region } from "@aipb/shared";
+import { planGoHref } from "./go";
 import type { Locale } from "./locale";
 import type { SiteModel } from "./site-model";
 
@@ -38,6 +39,8 @@ export interface PlanRow {
   readonly tools: string;
   readonly sourceUrl: string;
   readonly verifiedAt: string;
+  /** 推广跳转页路径（/go/s-<provider>/，含 base）；没有推广链接时为 null */
+  readonly affiliateHref: string | null;
   /** 用来折算按量费用的模型；数据里没有这个模型时为 null */
   readonly model: PricedModel | null;
 }
@@ -87,11 +90,13 @@ export function toPlanRows(
   model: SiteModel,
   files: readonly PlanFile[],
   locale: Locale,
+  base = "/",
 ): readonly PlanRow[] {
   const zh = locale === "zh";
   return files
     .flatMap((file) => {
       const priced = pricedModel(model, file.breakEvenModel, file.provider.region);
+      const affiliateHref = planGoHref(model, base, file.provider.id);
       return file.plans.map((plan) => ({
         id: plan.id,
         providerId: file.provider.id,
@@ -111,6 +116,7 @@ export function toPlanRows(
         tools: zh ? file.toolsZh : file.toolsEn,
         sourceUrl: file.sourceUrl,
         verifiedAt: file.verifiedAt,
+        affiliateHref,
         model: priced,
       }));
     })

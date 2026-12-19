@@ -11,9 +11,11 @@ import {
   goRel,
   goTarget,
   goTargets,
+  planGoHref,
   showAffiliateNotice,
 } from "../src/lib/go";
-import { loadAffiliates, type SiteData } from "../src/lib/load-data";
+import { loadAffiliates, loadPlans, type SiteData } from "../src/lib/load-data";
+import { toPlanRows } from "../src/lib/plans";
 import { buildSiteModel } from "../src/lib/site-model";
 import { fixtureData, fixtureModel, NOW, REPO_ROOT } from "./helpers";
 
@@ -123,6 +125,28 @@ describe("推广链接（DEV §3.36）", () => {
     expect(() => goTargets(withAffiliates([dup, dup]))).toThrow(/重复/);
   });
 
+  it("编程套餐：只有配置了推广链接的提供方才生成跳转页，表格行带上跳转路径", () => {
+    const plans = loadPlans(join(__dirname, "fixtures", "plans"));
+    const build = (affiliates: SiteData["affiliates"]) =>
+      buildSiteModel({ ...fixtureData(), plans, affiliates }, NOW);
+    const none = build([]);
+    expect(goTargets(none).some((t) => t.key.startsWith("s-"))).toBe(false);
+    expect(planGoHref(none, "/x/", "zhipu")).toBeNull();
+
+    const source = plans.find((f) => f.provider.id === "zhipu")?.sourceUrl ?? "";
+    const url = `${new URL(source).origin}/?ref=a`;
+    const m = build([{ key: "s-zhipu", url, program: "x" }]);
+    expect(goTargets(m).find((t) => t.key === "s-zhipu")).toMatchObject({ url, sponsored: true });
+    const rows = toPlanRows(m, plans, "zh", "/x/");
+    for (const r of rows)
+      expect(r.affiliateHref).toBe(r.providerId === "zhipu" ? "/x/go/s-zhipu/" : null);
+    expect(rows.map((r) => r.id)).toEqual(toPlanRows(none, plans, "zh").map((r) => r.id));
+
+    const bad = build([{ key: "s-zhipu", url: "https://evil.example/", program: "x" }]);
+    expect(() => goTargets(bad)).toThrow(/evil\.example/);
+    expect(() => goTargets(build([{ key: "s-nope", url, program: "x" }]))).toThrow(/s-nope/);
+  });
+
   it("配置文件：不存在为空；空列表 / null 为空；格式不对报错（只收 https）", () => {
     const dir = mkdtempSync(join(tmpdir(), "aff-"));
     expect(loadAffiliates(join(dir, "none.yaml"))).toEqual([]);
@@ -151,6 +175,7 @@ describe("推广链接（DEV §3.36）", () => {
       {
         ...fixtureData(),
         affiliates: loadAffiliates(join(REPO_ROOT, "config", "affiliates.yaml")),
+        plans: loadPlans(join(REPO_ROOT, "config", "plans")),
       },
       NOW,
     );
