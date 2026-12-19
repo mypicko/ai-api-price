@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen4-35b-a3b-batch",
+  "series": {
+    "openrouter:alibaba/qwen4-35b-a3b-batch": [
+      {
+        "input": 0.03,
+        "output": 0.18,
+        "cacheRead": 0.002,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ]
+  }
+}
