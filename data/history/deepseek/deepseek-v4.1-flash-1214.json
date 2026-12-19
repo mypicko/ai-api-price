@@ -38,6 +38,13 @@
         "cacheRead": 0.049,
         "cacheWrite": null,
         "effectiveDate": "2026-12-18"
+      },
+      {
+        "input": 0.55,
+        "output": 1.4,
+        "cacheRead": 0.077,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "cloudflare:deepseek/deepseek-v4.1-flash-1214": [
@@ -47,6 +54,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      },
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0001,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "coreweave:deepseek/deepseek-v4.1-flash-1214": [
@@ -74,6 +88,13 @@
         "cacheRead": 0.006,
         "cacheWrite": 0.3,
         "effectiveDate": "2026-12-16"
+      },
+      {
+        "input": 0.24997,
+        "output": 1.00002,
+        "cacheRead": 0.00497,
+        "cacheWrite": 0.24997,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "deepinfra:deepseek/deepseek-v4.1-flash-1214": [
@@ -147,6 +168,13 @@
         "cacheRead": 0.009,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      },
+      {
+        "input": 0.034,
+        "output": 0.6,
+        "cacheRead": 0.0165,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1214": [
@@ -172,6 +200,15 @@
         "cacheRead": 0.0012,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      }
+    ],
+    "wandb:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ]
   }

@@ -1,0 +1,32 @@
+{
+  "modelSlug": "google/gemini-helium",
+  "series": {
+    "official:google/gemini-helium": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ],
+    "openrouter:google/gemini-helium": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ],
+    "vertex:google/gemini-helium": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ]
+  }
+}

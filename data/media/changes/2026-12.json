@@ -248,6 +248,19 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-15T03:03:09Z"
+    },
+    {
+      "id": "2026-12-19-openrouter:bytedance/seedance-2.6-1",
+      "type": "new_model",
+      "offeringId": "openrouter:bytedance/seedance-2.6",
+      "vendor": "bytedance",
+      "modelSlug": "bytedance/seedance-2.6",
+      "displayName": "Seedance 2.6",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-19T02:18:43Z"
     }
   ]
 }

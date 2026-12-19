@@ -1,0 +1,14 @@
+{
+  "modelSlug": "moonshot/kimi-k3-tee",
+  "series": {
+    "openrouter:moonshot/kimi-k3-tee": [
+      {
+        "input": 1.85,
+        "output": 9.5,
+        "cacheRead": 0.140045,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ]
+  }
+}

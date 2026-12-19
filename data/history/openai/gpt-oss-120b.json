@@ -24,6 +24,13 @@
         "cacheRead": 0.077,
         "cacheWrite": null,
         "effectiveDate": "2026-12-16"
+      },
+      {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "bedrock:openai/gpt-oss-120b": [
@@ -236,6 +243,13 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-05"
+      },
+      {
+        "input": 0.037,
+        "output": 0.17,
+        "cacheRead": 0.0185,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ],
     "parasail:openai/gpt-oss-120b": [

@@ -31,6 +31,15 @@
         "effectiveDate": "2026-12-18"
       }
     ],
+    "coreweave:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.06,
+        "output": 0.36,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ],
     "deepinfra:alibaba/qwen4-35b-a3b": [
       {
         "input": 0.06,
@@ -88,6 +97,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      }
+    ],
+    "wandb:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.06,
+        "output": 0.36,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
       }
     ]
   }

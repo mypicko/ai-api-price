@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-helium-batch",
+  "series": {
+    "openrouter:google/gemini-helium-batch": [
+      {
+        "input": 0.75,
+        "output": 3.75,
+        "cacheRead": 0.0375,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ]
+  }
+}

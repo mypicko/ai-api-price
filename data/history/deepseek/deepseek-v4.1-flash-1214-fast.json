@@ -9,6 +9,24 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
       }
+    ],
+    "databricks:deepseek/deepseek-v4.1-flash-1214-fast": [
+      {
+        "input": 0.50001,
+        "output": 1.99997,
+        "cacheRead": 0.01001,
+        "cacheWrite": 0.50001,
+        "effectiveDate": "2026-12-19"
+      }
+    ],
+    "together:deepseek/deepseek-v4.1-flash-1214-fast": [
+      {
+        "input": 0.48,
+        "output": 1.92,
+        "cacheRead": 0.0096,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
     ]
   }
 }

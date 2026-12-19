@@ -1,0 +1,14 @@
+{
+  "modelSlug": "stepfun/stepaudio-3-chat",
+  "series": {
+    "official-cn:stepfun/stepaudio-3-chat": [
+      {
+        "input": 0.4022,
+        "output": 3.2772,
+        "cacheRead": 0.10427,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-19"
+      }
+    ]
+  }
+}
