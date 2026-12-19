@@ -16571,6 +16571,38 @@
       "detectedAt": "2026-12-19T10:18:47Z"
     },
     {
+      "id": "2026-12-19-openrouter:deepseek/deepseek-v4.1-flash-1214-3",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.034,
+          "new": 0.15,
+          "pct": 3.412
+        },
+        {
+          "field": "output",
+          "old": 0.75,
+          "new": 0.6,
+          "pct": -0.2
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0165,
+          "new": 0.003,
+          "pct": -0.8182
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-19T11:16:58Z"
+    },
+    {
       "id": "2026-12-19-openrouter:deepseek/deepseek-v4.1-flash-1214-batch-1",
       "type": "price_up",
       "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214-batch",
@@ -16633,6 +16665,38 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-19T10:18:47Z"
+    },
+    {
+      "id": "2026-12-19-openrouter:deepseek/deepseek-v4.1-flash-1214-batch-3",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214-batch",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214-batch",
+      "displayName": "DeepSeek V4.1 Flash 1214 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.048,
+          "new": 0.05,
+          "pct": 0.04167
+        },
+        {
+          "field": "output",
+          "old": 0.19,
+          "new": 0.15,
+          "pct": -0.2105
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.002,
+          "new": 0,
+          "pct": -1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-19T11:16:58Z"
     },
     {
       "id": "2026-12-19-openrouter:deepseek/deepseek-v4.1-flash-1214-tee-1",
