@@ -16376,6 +16376,38 @@
       "detectedAt": "2026-12-19T10:18:47Z"
     },
     {
+      "id": "2026-12-19-openrouter:alibaba/qwen3.6-35b-a3b-3",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-35b-a3b",
+      "displayName": "Qwen3.6 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.12,
+          "new": 0.117,
+          "pct": -0.025
+        },
+        {
+          "field": "output",
+          "old": 0.9,
+          "new": 0.878,
+          "pct": -0.02444
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.108,
+          "new": 0.105,
+          "pct": -0.02778
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-19T12:01:29Z"
+    },
+    {
       "id": "2026-12-19-openrouter:alibaba/qwen3.8-27b-1",
       "type": "price_up",
       "offeringId": "openrouter:alibaba/qwen3.8-27b",
