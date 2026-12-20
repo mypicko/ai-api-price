@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/muse-glimmer-1.5",
   "series": {
+    "deepinfra:meta/muse-glimmer-1.5": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.04,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-20"
+      }
+    ],
     "openrouter:meta/muse-glimmer-1.5": [
       {
         "input": 0.3,

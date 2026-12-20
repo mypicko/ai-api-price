@@ -17290,6 +17290,437 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-19T02:18:43Z"
+    },
+    {
+      "id": "2026-12-20-baseten:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.3,
+          "new": 0.231,
+          "pct": -0.23
+        },
+        {
+          "field": "output",
+          "old": 1.2,
+          "new": 0.924,
+          "pct": -0.23
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.007,
+          "new": 0.0054,
+          "pct": -0.2286
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-baseten:openai/gpt-oss-120b-1",
+      "type": "price_down",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1,
+          "new": 0.077,
+          "pct": -0.23
+        },
+        {
+          "field": "output",
+          "old": 0.5,
+          "new": 0.385,
+          "pct": -0.23
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1,
+          "new": 0.077,
+          "pct": -0.23
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-baseten:zhipu/glm-5.3-1",
+      "type": "price_down",
+      "offeringId": "baseten:zhipu/glm-5.3",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3",
+      "displayName": "GLM 5.3",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.4,
+          "new": 1.078,
+          "pct": -0.23
+        },
+        {
+          "field": "output",
+          "old": 4.4,
+          "new": 3.388,
+          "pct": -0.23
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.14,
+          "new": 0.1078,
+          "pct": -0.23
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-baseten:zhipu/glm-5.3-flash-1",
+      "type": "price_up",
+      "offeringId": "baseten:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.15,
+          "new": 0.195,
+          "pct": 0.3
+        },
+        {
+          "field": "output",
+          "old": 0.5,
+          "new": 0.65,
+          "pct": 0.3
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03,
+          "new": 0.039,
+          "pct": 0.3
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-crusoe:alibaba/qwen3-235b-a22b-instruct-2507-1",
+      "type": "removed",
+      "offeringId": "crusoe:alibaba/qwen3-235b-a22b-instruct-2507",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3-235b-a22b-instruct-2507",
+      "displayName": "Qwen3-235B-A22B-Instruct-2507",
+      "platform": "crusoe",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-crusoe:deepseek/deepseek-v3-0324-1",
+      "type": "removed",
+      "offeringId": "crusoe:deepseek/deepseek-v3-0324",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v3-0324",
+      "displayName": "DeepSeek-V3-0324",
+      "platform": "crusoe",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-crusoe:meta/llama-3.3-70b-instruct-1",
+      "type": "removed",
+      "offeringId": "crusoe:meta/llama-3.3-70b-instruct",
+      "vendor": "meta",
+      "modelSlug": "meta/llama-3.3-70b-instruct",
+      "displayName": "Llama-3.3-70B-Instruct",
+      "platform": "crusoe",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-deepinfra:meta/muse-glimmer-1.5-1",
+      "type": "new_model",
+      "offeringId": "deepinfra:meta/muse-glimmer-1.5",
+      "vendor": "meta",
+      "modelSlug": "meta/muse-glimmer-1.5",
+      "displayName": "Muse Glimmer 1.5",
+      "platform": "deepinfra",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-digitalocean:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_down",
+      "offeringId": "digitalocean:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "digitalocean",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.3,
+          "new": 0.15,
+          "pct": -0.5
+        },
+        {
+          "field": "output",
+          "old": 1.2,
+          "new": 0.6,
+          "pct": -0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.006,
+          "new": 0.003,
+          "pct": -0.5
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-fireworks:zhipu/glm-5.3-flash-ultrafast-1",
+      "type": "new_model",
+      "offeringId": "fireworks:zhipu/glm-5.3-flash-ultrafast",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash-ultrafast",
+      "displayName": "glm-5p3-flash-ultrafast",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:alibaba/qwen3.5-35b-a3b-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.5-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-35b-a3b",
+      "displayName": "Qwen3.5-35B-A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.065,
+          "new": 0.15,
+          "pct": 1.308
+        },
+        {
+          "field": "output",
+          "old": 0.75,
+          "new": 1,
+          "pct": 0.3333
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0325,
+          "new": 0.05,
+          "pct": 0.5385
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:alibaba/qwen3.6-35b-a3b-1",
+      "type": "price_up",
+      "offeringId": "openrouter:alibaba/qwen3.6-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-35b-a3b",
+      "displayName": "Qwen3.6 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.117,
+          "new": 0.12,
+          "pct": 0.02564
+        },
+        {
+          "field": "output",
+          "old": 0.878,
+          "new": 0.9,
+          "pct": 0.02506
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.105,
+          "new": 0.108,
+          "pct": 0.02857
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1,
+          "new": 0.098,
+          "pct": -0.02
+        },
+        {
+          "field": "output",
+          "old": 0.4,
+          "new": 0.294,
+          "pct": -0.265
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.002,
+          "new": 0.00294,
+          "pct": 0.47
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.15,
+          "new": 0.034,
+          "pct": -0.7733
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.003,
+          "new": 0.0165,
+          "pct": 4.5
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:google/gemma-3-27b-it-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-3-27b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-3-27b-it",
+      "displayName": "Gemma 3 27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "output",
+          "old": 0.16,
+          "new": 0.45,
+          "pct": 1.813
+        },
+        {
+          "field": "cacheRead",
+          "old": null,
+          "new": 0.04,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:meta/muse-spark-1.2-contributor-1",
+      "type": "removed",
+      "offeringId": "openrouter:meta/muse-spark-1.2-contributor",
+      "vendor": "meta",
+      "modelSlug": "meta/muse-spark-1.2-contributor",
+      "displayName": "Muse Spark 1.2 Contributor",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:meta/muse-spark-1.3-contributor-1",
+      "type": "removed",
+      "offeringId": "openrouter:meta/muse-spark-1.3-contributor",
+      "vendor": "meta",
+      "modelSlug": "meta/muse-spark-1.3-contributor",
+      "displayName": "Muse Spark 1.3 Contributor",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
+    },
+    {
+      "id": "2026-12-20-openrouter:moonshot/kimi-k2.5-1",
+      "type": "price_up",
+      "offeringId": "openrouter:moonshot/kimi-k2.5",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k2.5",
+      "displayName": "Kimi K2.5",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.5,
+          "new": 0.6,
+          "pct": 0.2
+        },
+        {
+          "field": "output",
+          "old": 2.5,
+          "new": 3,
+          "pct": 0.2
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.15,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-20T01:59:28Z"
     }
   ]
 }

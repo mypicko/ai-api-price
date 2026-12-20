@@ -36,6 +36,13 @@
         "cacheRead": 0.14,
         "cacheWrite": null,
         "effectiveDate": "2026-12-19"
+      },
+      {
+        "input": 1.078,
+        "output": 3.388,
+        "cacheRead": 0.1078,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-20"
       }
     ],
     "bedrock:zhipu/glm-5.3": [
