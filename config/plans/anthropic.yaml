@@ -1,7 +1,7 @@
 provider: { id: anthropic, nameZh: Claude（Anthropic）, nameEn: Claude (Anthropic), region: intl }
 currency: USD
 sourceUrl: https://claude.com/pricing
-verifiedAt: 2026-11-20
+verifiedAt: 2026-12-21
 toolsZh: Claude Code、Claude 网页 / 桌面 / 移动端
 toolsEn: Claude Code, Claude web / desktop / mobile apps
 breakEvenModel: anthropic/claude-sonnet-5.5

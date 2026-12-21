@@ -2,7 +2,7 @@ provider:
   { id: openai, nameZh: ChatGPT / Codex（OpenAI）, nameEn: ChatGPT / Codex (OpenAI), region: intl }
 currency: USD
 sourceUrl: https://chatgpt.com/pricing/
-verifiedAt: 2026-12-19
+verifiedAt: 2026-12-21
 toolsZh: Codex（CLI / IDE / 云端）与 ChatGPT
 toolsEn: Codex (CLI / IDE / cloud) and ChatGPT
 breakEvenModel: openai/gpt-5.6
