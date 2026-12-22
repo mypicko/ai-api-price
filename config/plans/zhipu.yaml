@@ -1,20 +1,20 @@
 provider: { id: zhipu, nameZh: 智谱 GLM Coding Plan, nameEn: Zhipu GLM Coding Plan, region: cn }
 currency: CNY
 sourceUrl: https://bigmodel.cn/glm-coding
-verifiedAt: 2026-11-20
+verifiedAt: 2026-12-22
 toolsZh: ZCode、Claude Code、Cursor 等 20+ 指定编程工具（在指定工具外调用不能使用套餐额度）
 toolsEn: ZCode, Claude Code, Cursor and 20+ supported coding tools (plan quota only applies inside supported tools)
-breakEvenModel: zhipu/glm-5.3
+breakEvenModel: zhipu/glm-5.4
 plans:
   - id: glm-lite
     name: Lite
     monthly: 118
     annualMonthly: 82.6
     quotaKind: points
-    quotaZh: "每 5 小时 2,000 积分、每周 10,000 积分（GLM-5.3 每万 token：输入 6.9、缓存 1.7、输出 24 积分）"
-    quotaEn: "2,000 points per 5h, 10,000 per week (GLM-5.3 per 10K tokens: 6.9 input, 1.7 cached, 24 output points)"
-    notesZh: 连续包季 8 折（¥94.4/月）；非高峰时段积分按 5 折抵扣
-    notesEn: Quarterly billing 20% off (¥94.4/mo); off-peak usage costs 50% of points
+    quotaZh: "每 5 小时 2,000 积分、每周 10,000 积分（GLM-5.4 每万 token：输入 4.6、缓存 1.1、输出 16 积分；用 GLM-5.3 约为 1.5 倍）"
+    quotaEn: "2,000 points per 5h, 10,000 per week (GLM-5.4 per 10K tokens: 4.6 input, 1.1 cached, 16 output points; GLM-5.3 costs about 1.5x)"
+    notesZh: 连续包季 8 折（¥94.4/月）；非高峰时段（工作日 14:00–18:00 以外）积分按 5 折抵扣
+    notesEn: Quarterly billing 20% off (¥94.4/mo); off-peak usage (outside weekdays 14:00–18:00, UTC+8) costs 50% of points
   - id: glm-pro
     name: Pro
     monthly: 538

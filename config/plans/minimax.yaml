@@ -1,7 +1,7 @@
 provider: { id: minimax, nameZh: MiniMax M Plan, nameEn: MiniMax M Plan, region: cn }
 currency: CNY
 sourceUrl: https://www.minimax.cn/m-plan
-verifiedAt: 2026-12-19
+verifiedAt: 2026-12-22
 toolsZh: MiniMax Code（网页、桌面、TUI、移动端），或用 API Key 接入 Claude Code、Codex、Cursor 等
 toolsEn: MiniMax Code (web, desktop, TUI, mobile), or API key for Claude Code, Codex, Cursor and more
 breakEvenModel: minimax/minimax-m4
@@ -11,8 +11,8 @@ plans:
     monthly: 49
     annualMonthly: 40.83
     quotaKind: relative
-    quotaZh: 基础用量，可用 M4、DeepSeek V4.1 Flash（这两个无 5 小时限额）；官方未公开具体额度
-    quotaEn: Base usage with M4 and DeepSeek V4.1 Flash (no 5-hour limit on these); exact limits not published
+    quotaZh: 基础用量，可用 M4、DeepSeek V4.1 Flash 等；M4、H3 系列和 DeepSeek V4.1 Flash 无 5 小时限额；官方未公开具体额度
+    quotaEn: Base usage with M4, DeepSeek V4.1 Flash and more; no 5-hour limit on M4, the H3 family or DeepSeek V4.1 Flash; exact limits not published
     notesZh: 按年付 ¥490/年
     notesEn: Annual ¥490/yr
   - id: minimax-explore

@@ -2,7 +2,7 @@ provider:
   { id: volcengine, nameZh: 火山方舟 Coding Plan, nameEn: Volcano Ark Coding Plan, region: cn }
 currency: CNY
 sourceUrl: https://www.volcengine.com/activity/codingplan
-verifiedAt: 2026-12-19
+verifiedAt: 2026-12-22
 toolsZh: Claude Code、Cursor 等主流编程工具；可在豆包、GLM、DeepSeek、Kimi 等模型间切换或用 Auto
 toolsEn: Claude Code, Cursor and other coding tools; switch between Doubao, GLM, DeepSeek, Kimi and more, or use Auto
 breakEvenModel: bytedance/doubao-seed-evolving

@@ -1,32 +1,44 @@
-provider: { id: cursor, nameZh: Cursor, nameEn: Cursor, region: intl }
+provider: { id: cursor, nameZh: Grok Build（原 Cursor）, nameEn: Grok Build (formerly Cursor), region: intl }
 currency: USD
-sourceUrl: https://cursor.com/pricing
-verifiedAt: 2026-11-20
-toolsZh: Cursor 编辑器与云端智能体（套餐内只含 Grok 模型，第三方模型按 API 标价另计）
-toolsEn: Cursor editor and cloud agents (plans include Grok models only; third-party models billed at API rates)
+sourceUrl: https://grok.com/pricing
+verifiedAt: 2026-12-22
+toolsZh: Grok Build 编辑器（原 Cursor）与 Grok 聊天；套餐用量只含 Grok 系列和 Composer 2.5
+toolsEn: Grok Build editor (formerly Cursor) and Grok Chat; included usage covers Grok models and Composer 2.5 only
 breakEvenModel: x-ai/grok-4.7
 plans:
   - id: cursor-plus
     name: Plus
     monthly: 8
+    annualMonthly: 6.67
     quotaKind: relative
     quotaZh: 基础用量（官方未公开具体额度）
     quotaEn: Base usage (exact limits not published)
+    notesZh: 按年付 $80/年；不能用第三方模型和云端智能体
+    notesEn: Annual $80/yr; no third-party models or cloud agents
   - id: cursor-premium
     name: 高级版 / Premium
     monthly: 30
+    annualMonthly: 25
     quotaKind: relative
     quotaZh: Plus 的 4 倍用量
     quotaEn: 4x Plus usage
+    notesZh: 按年付 $300/年；第三方模型按 API 标价另付
+    notesEn: Annual $300/yr; third-party models billed separately at API rates
   - id: cursor-super
     name: Super
     monthly: 100
+    annualMonthly: 83.33
     quotaKind: relative
     quotaZh: Plus 的 15 倍用量，高峰时段优先
     quotaEn: 15x Plus usage, priority access at peak times
+    notesZh: 按年付 $1,000/年；第三方模型按 API 标价另付
+    notesEn: Annual $1,000/yr; third-party models billed separately at API rates
   - id: cursor-ultra
     name: Ultra
     monthly: 200
+    annualMonthly: 166.67
     quotaKind: relative
     quotaZh: Plus 的 50 倍用量
     quotaEn: 50x Plus usage
+    notesZh: 按年付 $2,000/年；第三方模型按 API 标价另付
+    notesEn: Annual $2,000/yr; third-party models billed separately at API rates
