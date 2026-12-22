@@ -8,7 +8,14 @@ import { t } from "./i18n";
 import { mediaEventHref } from "./media";
 import { formatMediaPrice, formatPct } from "./shared-client";
 import type { Locale } from "./locale";
-import { platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
+import {
+  historyFor,
+  pageSlugOf,
+  platformName,
+  vendorName,
+  type ModelInfo,
+  type SiteModel,
+} from "./site-model";
 
 export interface Option {
   readonly id: string;
@@ -83,7 +90,7 @@ export function toEventView(model: SiteModel, event: ChangeEvent, locale: Locale
     id: event.id,
     type: event.type,
     displayName: event.displayName,
-    modelSlug: event.modelSlug,
+    modelSlug: model.pageSlugs.get(event.offeringId) ?? event.modelSlug,
     vendor: event.vendor,
     vendorName: vendorName(model, event.vendor, locale),
     platformName: platformName(model, event.platform, locale),
@@ -124,7 +131,7 @@ export function calcOfferings(model: SiteModel, locale: Locale): readonly CalcOf
     .filter((o) => (o.input !== null && o.output !== null) || (o.tiers?.length ?? 0) > 0)
     .map((o) => ({
       id: o.id,
-      modelSlug: o.modelSlug,
+      modelSlug: pageSlugOf(model, o),
       displayName: o.displayName,
       vendor: o.vendor,
       vendorName: vendorName(model, o.vendor, locale),
@@ -157,7 +164,7 @@ export function chartOfferings(
   info: ModelInfo,
   locale: Locale,
 ): readonly ChartOffering[] {
-  const series = model.data.histories.get(info.slug)?.series ?? {};
+  const series = historyFor(model, info.slug);
   const withHistory = info.offerings.filter((o) => (series[o.id]?.length ?? 0) > 0);
   // 只有配置里明确标为官方的平台才算官方；未知平台按转售处理
   const isOfficial = (platform: string): boolean =>

@@ -7,7 +7,7 @@ import { formatDateTime, formatDateTimeWithZone, formatShortDateTime, t } from "
 import type { Locale } from "../lib/locale";
 import { formatTokens } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
-import { platformName } from "../lib/site-model";
+import { pageSlugOf, platformName } from "../lib/site-model";
 import { byBlendedUsd, fxNote } from "../lib/views";
 import { correctionUrl, repoFromEnv } from "../lib/feedback";
 import { formatPrice } from "../lib/shared-client";
@@ -43,7 +43,7 @@ const reportHref = (o: PublicOffering): string =>
     platform: platformName(model, o.platform, locale),
     current: currentText(o),
     evidence: o.sourceUrl,
-    page: absoluteUrl(site, pageHref(base, locale, modelPath(o.modelSlug))),
+    page: absoluteUrl(site, pageHref(base, locale, modelPath(pageSlugOf(model, o)))),
   });
 const model = getSiteModel();
 const note = fxNote(model, locale);

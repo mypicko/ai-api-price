@@ -90,21 +90,25 @@ describe("gap：国内外价差", () => {
     const OLD = ["deepseek-v4-pro", "DeepSeek V4 Pro 0423", 0.8] as const;
     const NEW = ["deepseek-v4-pro-0813", "DeepSeek V4 Pro 0813", 1.32] as const;
     const SLUG = "deepseek/deepseek-v4-pro";
+    /** 官方价归到带版本的页面（version-pages.ts），价差也显示在那一页 */
+    const PAGE = "deepseek/deepseek-v4-pro-0813";
 
     it("官方是 0813 时，取 OpenRouter 的 0813，不取同名的 0423", () => {
       const m = withVersions("DeepSeek-V4-Pro-0813", [[...OLD], [...NEW]]);
-      const gap = gapFor(m, SLUG);
+      const gap = gapFor(m, PAGE);
       expect(gap?.openrouter.id).toBe("openrouter:deepseek/deepseek-v4-pro-0813");
-      expect(allGaps(m).find((g) => g.modelSlug === SLUG)?.pct).toBe(gap?.pct);
-      const row = cnIntlRows(m).find((r) => r.modelSlug === SLUG);
+      expect(allGaps(m).find((g) => g.modelSlug === PAGE)?.pct).toBe(gap?.pct);
+      const row = cnIntlRows(m).find((r) => r.modelSlug === PAGE);
       expect(row?.openrouter?.id).toBe("openrouter:deepseek/deepseek-v4-pro-0813");
       expect(row?.openrouterPct).toBe(gap?.pct);
     });
 
     it("OpenRouter 没有同版本时不比较", () => {
       const m = withVersions("DeepSeek-V4-Pro-0813", [[...OLD]]);
-      expect(gapFor(m, SLUG)).toBeNull();
-      expect(cnIntlRows(m).map((r) => r.modelSlug)).not.toContain(SLUG);
+      for (const slug of [SLUG, PAGE]) {
+        expect(gapFor(m, slug)).toBeNull();
+        expect(cnIntlRows(m).map((r) => r.modelSlug)).not.toContain(slug);
+      }
     });
 
     it("官方没写版本、OpenRouter 标了 slug 里没有的版本：无法确认同版本，不比较", () => {
@@ -115,7 +119,8 @@ describe("gap：国内外价差", () => {
       const m = withVersions("DeepSeek-V4.1-Flash-1214", [
         ["deepseek-v4.1-flash-1214", "DeepSeek V4.1 Flash 1214", 1.32],
       ]);
-      expect(gapFor(m, SLUG)?.openrouter.modelSlug).toBe("deepseek/deepseek-v4.1-flash-1214");
+      const page = "deepseek/deepseek-v4.1-flash-1214";
+      expect(gapFor(m, page)?.openrouter.modelSlug).toBe(page);
     });
 
     it("两边都没有版本后缀时按 slug 匹配", () => {

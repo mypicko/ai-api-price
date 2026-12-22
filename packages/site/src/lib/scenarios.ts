@@ -111,6 +111,7 @@ export function cheapestPaid(offerings: readonly PublicOffering[]): PublicOfferi
 }
 
 function rowFor(info: ModelInfo, free: boolean): ScenarioRow | null {
+  if (info.aliasOf !== null) return null;
   const offerings = info.offerings.filter(live);
   if (!isGeneral(info, offerings)) return null;
   const best = free

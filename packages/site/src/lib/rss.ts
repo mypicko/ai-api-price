@@ -26,6 +26,8 @@ export interface RssContext {
   readonly base: string;
   readonly generatedAt: string;
   readonly platformName: (id: string) => string;
+  /** 报价按版本归到别的模型页时，返回那一页的 slug（version-pages.ts） */
+  readonly pageSlug?: (event: ChangeEvent) => string | undefined;
   /** new_model 标题需要当前价格 */
   readonly currentPrices: (
     offeringId: string,
@@ -135,7 +137,11 @@ function rssItem(event: ChangeEvent, ctx: RssContext): XmlElement {
   const mediaPath = ctx.media?.(event)?.path;
   const link = absoluteUrl(
     ctx.site,
-    mediaPath ?? joinBase(ctx.base, localePath(ctx.locale, modelPath(event.modelSlug))),
+    mediaPath ??
+      joinBase(
+        ctx.base,
+        localePath(ctx.locale, modelPath(ctx.pageSlug?.(event) ?? event.modelSlug)),
+      ),
   );
   return el("item", {}, [
     textEl("title", rssTitle(event, ctx)),

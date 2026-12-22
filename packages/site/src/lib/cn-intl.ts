@@ -17,7 +17,7 @@ import {
   type OfferingsBySlug,
 } from "./gap";
 import { sameVersionOffering } from "./same-version";
-import { type SiteModel, vendorName } from "./site-model";
+import { pageSlugOf, type SiteModel, vendorName } from "./site-model";
 
 /** `official:` 平台不是海外价的厂商 */
 const NOT_OVERSEAS_OFFICIAL: ReadonlySet<string> = new Set(["alibaba"]);
@@ -65,7 +65,7 @@ function rowFor(model: SiteModel, slug: string, bySlug: OfferingsBySlug): CnIntl
   const openrouter = blendedUsd(or) !== null ? or : null;
   if (!intl && !openrouter) return null;
   return {
-    modelSlug: slug,
+    modelSlug: pageSlugOf(model, domestic),
     displayName: domestic.displayName,
     vendor: domestic.vendor,
     domestic,

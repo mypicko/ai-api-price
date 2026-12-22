@@ -28,6 +28,7 @@ import {
   PAGE_SIZE,
   ariaSort,
   filterRows,
+  resolveModelSlugs,
   modelOptions,
   nextSort,
   parseTableState,
@@ -361,7 +362,7 @@ export function PriceTable(props: PriceTableProps) {
   const filtered = useMemo(() => {
     const result = filterRows(rows, filters);
     if (!favOnly) return result;
-    const keep = new Set(favorites);
+    const keep = new Set(resolveModelSlugs(rows, favorites));
     return result.filter((r) => keep.has(r.modelSlug));
   }, [rows, filters, favOnly, favorites]);
   const names = useMemo(

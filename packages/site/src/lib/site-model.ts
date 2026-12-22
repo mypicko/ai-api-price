@@ -22,6 +22,7 @@ import {
 } from "./media";
 import type { Locale } from "./locale";
 import type { TableRow } from "./table";
+import { versionPageSlugs, type PageSlugs } from "./version-pages";
 
 export interface ModelInfo {
   readonly slug: string;
@@ -33,6 +34,8 @@ export interface ModelInfo {
   readonly modalities: readonly string[];
   readonly firstSeenAt: string;
   readonly status: OfferingStatus;
+  /** 滚动别名（官方价已归到带版本的页面，这里只为保留旧网址）：带版本的页面 slug；普通模型为 null */
+  readonly aliasOf: string | null;
   /** 含 removed，按平台排序（官方优先） */
   readonly offerings: readonly PublicOffering[];
   readonly rawOfferings: readonly Offering[];
@@ -53,6 +56,8 @@ export interface SiteModel {
   readonly vendors: ReadonlyMap<string, VendorConfig>;
   readonly platforms: ReadonlyMap<string, PlatformConfig>;
   readonly models: readonly ModelInfo[];
+  /** 按版本归到别的模型页的官方报价（version-pages.ts） */
+  readonly pageSlugs: PageSlugs;
   /** 全部事件，detectedAt 倒序 */
   readonly events: readonly ChangeEvent[];
   readonly media: MediaModel;
@@ -97,16 +102,18 @@ function modelStatus(offerings: readonly Offering[]): OfferingStatus {
 }
 
 function buildModel(
+  slug: string,
   raw: readonly Offering[],
   publicById: ReadonlyMap<string, PublicOffering>,
+  aliasOf: string | null,
 ): ModelInfo {
   const sorted = raw.toSorted(compareOfferings);
   const primary = sorted.find((o) => o.status !== "removed") ?? sorted[0];
   if (!primary) throw new Error("buildModel: 空的报价列表");
   return {
-    slug: primary.modelSlug,
+    slug,
     vendor: primary.vendor,
-    model: primary.model,
+    model: slug.slice(primary.vendor.length + 1),
     displayName: primary.displayName,
     contextWindow:
       primary.contextWindow ?? sorted.find((o) => o.contextWindow !== null)?.contextWindow ?? null,
@@ -114,6 +121,7 @@ function buildModel(
     modalities: [...new Set(sorted.flatMap((o) => o.modalities))],
     firstSeenAt: sorted.map((o) => o.firstSeenAt).toSorted()[0] ?? primary.firstSeenAt,
     status: modelStatus(sorted),
+    aliasOf,
     offerings: sorted
       .map((o) => publicById.get(o.id))
       .filter((o): o is PublicOffering => o !== undefined),
@@ -124,11 +132,20 @@ function buildModel(
 export function buildModels(
   offerings: readonly Offering[],
   publicById: ReadonlyMap<string, PublicOffering>,
+  pageSlugs: PageSlugs = new Map(),
 ): readonly ModelInfo[] {
-  const groups = Map.groupBy(offerings, (o) => o.modelSlug);
-  return [...groups.values()]
-    .map((group) => buildModel(group, publicById))
-    .toSorted((a, b) => a.slug.localeCompare(b.slug));
+  const groups = Map.groupBy(offerings, (o) => pageSlugs.get(o.id) ?? o.modelSlug);
+  // 官方价移走后没有别的报价的旧名字：保留页面，已收录的网址不变成 404
+  const aliases = Map.groupBy(
+    offerings.filter((o) => pageSlugs.has(o.id) && !groups.has(o.modelSlug)),
+    (o) => o.modelSlug,
+  );
+  return [
+    ...[...groups].map(([slug, group]) => buildModel(slug, group, publicById, null)),
+    ...[...aliases].map(([slug, group]) =>
+      buildModel(slug, group, publicById, pageSlugs.get(group[0]?.id ?? "") ?? null),
+    ),
+  ].toSorted((a, b) => a.slug.localeCompare(b.slug));
 }
 
 function buildMediaModel(data: SiteData, usdCny: number, dataDate: string): MediaModel {
@@ -155,6 +172,7 @@ export function buildSiteModel(data: SiteData, now: string = new Date().toISOStr
   const raw = latest?.offerings ?? [];
   const allOfferings = raw.map((o) => toPublicOffering(o, ctx));
   const byId = new Map(allOfferings.map((o) => [o.id, o]));
+  const pageSlugs = versionPageSlugs(raw);
   return {
     data,
     hasData: allOfferings.some((o) => o.status !== "removed"),
@@ -167,7 +185,8 @@ export function buildSiteModel(data: SiteData, now: string = new Date().toISOStr
     offeringsById: byId,
     vendors: new Map(data.providers.vendors.map((v) => [v.id, v])),
     platforms: new Map(data.providers.platforms.map((p) => [p.id, p])),
-    models: buildModels(raw, byId),
+    models: buildModels(raw, byId, pageSlugs),
+    pageSlugs,
     events: sortEvents(data.changeMonths.flatMap((m) => m.events)),
     media: buildMediaModel(data, usdCny, dataDate),
   };
@@ -193,8 +212,49 @@ export function findModel(model: SiteModel, slug: string): ModelInfo | undefined
   return model.models.find((m) => m.slug === slug);
 }
 
+/** 报价所在的模型页（官方报价可能按版本归到别的页面） */
+export function pageSlugOf(
+  model: SiteModel,
+  offering: { readonly id: string; readonly modelSlug: string },
+): string {
+  return model.pageSlugs.get(offering.id) ?? offering.modelSlug;
+}
+
+/** 原来属于这个 slug 的官方价移到了哪一页；没有移动时为 null */
+export function movedOfficial(
+  model: SiteModel,
+  slug: string,
+): { readonly slug: string; readonly name: string } | null {
+  for (const [id, target] of model.pageSlugs) {
+    const offering = model.offeringsById.get(id);
+    if (offering?.modelSlug === slug && offering.status !== "removed")
+      return { slug: target, name: offering.displayName };
+  }
+  return null;
+}
+
+/** 模型页的历史序列：历史文件按 modelSlug 存，移走的官方报价跟着报价走 */
 export function historyFor(model: SiteModel, slug: string): HistoryFile["series"] {
-  return model.data.histories.get(slug)?.series ?? {};
+  const own = model.data.histories.get(slug)?.series ?? {};
+  const info = findModel(model, slug);
+  if (!info) return own;
+  const kept = Object.entries(own).filter(
+    ([id]) => info.aliasOf !== null || (model.pageSlugs.get(id) ?? slug) === slug,
+  );
+  const moved = info.offerings.flatMap((o) => {
+    const series = model.data.histories.get(o.modelSlug)?.series[o.id];
+    return o.modelSlug !== slug && series ? [[o.id, series] as const] : [];
+  });
+  return Object.fromEntries([...kept, ...moved]);
+}
+
+/** 模型页的变动记录，规则同 historyFor */
+export function eventsFor(model: SiteModel, slug: string): readonly ChangeEvent[] {
+  const isAlias = (findModel(model, slug)?.aliasOf ?? null) !== null;
+  return model.events.filter((e) => {
+    const page = model.pageSlugs.get(e.offeringId) ?? e.modelSlug;
+    return page === slug || (isAlias && e.modelSlug === slug);
+  });
 }
 
 /** 首页「今日变动」：文本和视频/图像事件合并，按时间倒序；isMedia 按对象判断来自哪条线 */
@@ -250,7 +310,7 @@ export function staleDays(offering: { readonly fetchedAt: string }, nowIso: stri
 export function toTableRow(model: SiteModel, offering: PublicOffering, locale: Locale): TableRow {
   return {
     id: offering.id,
-    modelSlug: offering.modelSlug,
+    modelSlug: pageSlugOf(model, offering),
     model: offering.model,
     displayName: offering.displayName,
     vendor: offering.vendor,
