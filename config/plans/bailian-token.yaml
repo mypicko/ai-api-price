@@ -11,6 +11,10 @@ verifiedAt: 2026-12-21
 toolsZh: 个人版；主流 AI 编程工具，可用千问、DeepSeek、智谱等文本模型，也含图像 / 视频模型；暂不支持退订
 toolsEn: Personal edition; mainstream AI coding tools with Qwen, DeepSeek, GLM and more, plus image/video models; no refunds
 breakEvenModel: alibaba/qwen3.7-plus
+claudeCode: { docUrl: "https://help.aliyun.com/zh/model-studio/claude-code" }
+refund:
+  textZh: 个人版暂不支持退订
+  docUrl: "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
 plans:
   - id: bailian-token-lite
     name: Lite

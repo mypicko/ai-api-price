@@ -5,6 +5,7 @@ verifiedAt: 2026-12-21
 toolsZh: Kimi Code 桌面端、CLI 与 IDE 插件；附带 Kimi 会员其他权益
 toolsEn: Kimi Code desktop, CLI and IDE plugins; includes other Kimi membership benefits
 breakEvenModel: moonshot/kimi-k3
+claudeCode: { docUrl: "https://www.kimi.com/code/docs/" }
 plans:
   - id: kimi-plus
     name: Plus

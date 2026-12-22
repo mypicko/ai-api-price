@@ -1497,3 +1497,23 @@ curl -s ifconfig.me
 - **提醒页** `/alerts/`（`views/AlertsView.astro` + `components/AlertsTool.tsx`）：搜索添加 / 取消关注（就是收藏列表）；列出每个模型的 RSS 地址（主站绝对地址，`canonicalSite`）；一键复制全部地址；下载 OPML（`buildOpml`）导入 RSS 阅读器，或填进 RSS 转邮件 / 群机器人服务实现推送。页脚「价格提醒」、模型详情页「🔔 价格变动提醒」链到这里，进 sitemap。
 - **以后要做邮件订阅**：需要选一个邮件订阅服务（有自己的账号和隐私政策），在 pipeline 里按每日变动生成邮件内容；本节的 prices.json 和变动数据可以直接复用。
 - **测试**：`site/tests/alerts.test.ts`、e2e「价格提醒」。
+
+### 3.38 编程套餐专题页（1.6）
+
+- **页面**：`/plans/under-50/`、`/plans/under-140/`、`/plans/china/`、`/plans/claude-code/`、`/plans/plan-or-api/`。套餐页 `/plans/`（中文）表格上方的「按问题找套餐」链到这 5 页，专题页之间互相链接。构建时渲染（`pages/plans/[topic].astro` + `views/PlanTopicView.astro`），不增加前端脚本；价格固定按原币种显示，美元套餐下面附折合人民币，不跟随币种切换。
+- **收录规则**（`lib/plan-topics.ts`）：
+  - `under-50`：月费 ≤ 50 元。
+  - `under-140`：国内月费 ≤ 140 元，国际月费 ≤ 20 美元（按美元判断，避免汇率上涨时整批消失）。
+  - `china`：国内提供方，每个提供方（同一公司的不同套餐分开算）只列月费最低的一档。
+  - `claude-code`：国内套餐，且套餐文件里有 `claudeCode.docUrl`（官方文档写明支持，不从工具描述推断）。
+  - `plan-or-api`：算得出回本次数的套餐，每个提供方（同一公司的不同套餐分开算）只列月费最低的一档；按回本次数从少到多排，其余专题按月费从低到高。
+- **推荐规则**：最便宜 = 月费最低；公布了额度里最便宜 = 公布了数字额度（credits / points）的套餐里月费最低的（`TopicResult.clearest`）；最容易回本 = 回本次数最少的。同价按名称排序。选不出就不显示该行。收录、排序、推荐都不读推广配置和 `affiliateHref`。
+- **回本次数的说明**：各套餐按各自的计价模型算，模型越贵次数越少，次数少不代表更便宜。页面在「最容易回本」卡片和按量对比结论里写明按哪个模型的官方价，「按情况选」下方给出公式和单次用量（`TOPIC_BREAK_EVEN_NOTE`，数字由 `DEFAULT_ASSUMPTIONS` 生成，常见问题同源）。
+- **如实表述**：结论写「本站收录 N 个 / 种」；价格按原币种显示、美元套餐附折合人民币，表格下方注明。退订说明按提供方去重（`topicRefunds`），有提供方缺说明时注明是还没有整理到；全都没有时不显示该节。
+- **核对日期**：取所列套餐中最早的一个，距数据日期超过 14 天时提示价格可能已变。
+- **空页面**：没有符合条件的套餐时页面照常生成，只保留结论（说明情况）、常见问题、其他专题和全部套餐链接。显示哪些区块由纯函数 `topicSections` 决定（单测覆盖）。
+- **只有中文版**：`BaseLayout` 传 `zhOnlyFallback="plans/"`，不输出 `data-alt-href`（英文偏好的读者不会被跳走）和英文 hreflang，语言按钮指向 `/en/plans/`；sitemap 只列中文网址（`lib/endpoints.ts` 的 `ZH_ONLY_PAGES`）。
+- **来源标记**：专题页的推广链接是 `/go/s-<提供方>/?from=plans-<专题 id>`，用来在访问统计里区分点击来自哪一页；跳转页是静态页面，查询参数不改变推广目标地址。
+- **文案**：标题、说明、常见问题和结论模板在 `lib/plan-topics-copy.ts`（专题没有英文版，不放进 zh.json / en.json）；手写文字不写套餐价格。
+- **新增专题**要改两处：`PLAN_TOPICS`（及 `PlanTopicId`、收录规则 `RULES`）和 `TOPIC_COPY`。
+- **测试**：`site/tests/plan-topics.test.ts`、e2e「编程套餐专题」。

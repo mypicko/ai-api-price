@@ -7,9 +7,11 @@ import { pageHref } from "../lib/url";
 interface Props {
   locale: Locale;
   path: string;
+  /** 语言按钮要去的页面路径，默认与 path 相同；只有中文版的页面另行指定 */
+  altPath?: string;
 }
 
-const { locale, path } = Astro.props;
+const { locale, path, altPath = path } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const other: Locale = locale === "zh" ? "en" : "zh";
 const nav: readonly { path: string; label: MessageKey }[] = [
@@ -55,7 +57,7 @@ const isCurrent = (p: string): boolean => (p === "" ? path === "" || path.starts
       </ul>
     </nav>
     <div class="ml-auto">
-      <HeaderControls client:idle locale={locale} altHref={pageHref(base, other, path)} />
+      <HeaderControls client:idle locale={locale} altHref={pageHref(base, other, altPath)} />
     </div>
   </div>
 </header>

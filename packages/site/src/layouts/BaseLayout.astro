@@ -28,12 +28,16 @@ interface Props {
   feed?: { title: string; href: string };
   /** 分享图路径（含 base），默认是全站分享图 */
   image?: string;
+  /** 本页只有中文版时设置：语言按钮要去的英文页面路径，例如 "plans/" */
+  zhOnlyFallback?: string;
 }
 
-const { locale, path, title, description, noindex = false, feed, image } = Astro.props;
+const { zhOnlyFallback, ...props } = Astro.props;
+const { locale, path, title, description, noindex = false, feed, image } = props;
 const base = import.meta.env.BASE_URL;
 const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
 const other: Locale = locale === "zh" ? "en" : "zh";
+const zhOnly = zhOnlyFallback !== undefined;
 const siteName = t(locale, "site.name");
 const fullTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t(locale, "site.tagline")}`;
 const desc = description ?? t(locale, "site.description");
@@ -51,7 +55,7 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
 <html
   lang={HTML_LANG[locale]}
   data-locale={locale}
-  data-alt-href={pageHref(base, other, path)}
+  data-alt-href={zhOnly ? undefined : pageHref(base, other, path)}
   data-currency={DEFAULT_CURRENCY[locale]}
 >
   <head>
@@ -66,7 +70,7 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={href(locale)} />
     <link rel="alternate" hreflang="zh-CN" href={href("zh")} />
-    <link rel="alternate" hreflang="en" href={href("en")} />
+    {!zhOnly && <link rel="alternate" hreflang="en" href={href("en")} />}
     <link rel="alternate" hreflang="x-default" href={href("zh")} />
     <link rel="alternate" type="application/rss+xml" title={t(locale, "rss.title")} href={pageHref(base, locale, "rss.xml")} />
     {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />}
@@ -94,7 +98,7 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
       class="sr-only z-50 rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >{t(locale, "nav.skip")}</a
     >
-    <SiteHeader locale={locale} path={path} />
+    <SiteHeader locale={locale} path={path} altPath={zhOnlyFallback ?? path} />
     <main id="main" class="page flex-1 py-6 sm:py-10">
       {/* 佣金披露（联盟计划要求放在页面顶部，DEV §3.36） */}
       <AffiliateNotice locale={locale} />

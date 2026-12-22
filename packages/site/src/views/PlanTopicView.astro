@@ -1,0 +1,197 @@
+---
+/**
+ * 编程套餐专题页（DEV §3.38）：/plans/<专题>/。只有中文版，构建时渲染，不增加前端 JS。
+ * 价格固定按原币种显示（美元套餐下面附折合人民币），不跟随全站币种切换。
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StaleNotice from "../components/StaleNotice.astro";
+import { t } from "../lib/i18n";
+import { PLAN_TOPICS, topicAffiliateHref, topicRefunds, topicResult, topicSections, type PlanTopic, type TopicRow } from "../lib/plan-topics";
+import { TOPIC_BREAK_EVEN_NOTE, TOPIC_COPY, topicConclusion, topicMonthly, topicPlanName } from "../lib/plan-topics-copy";
+import { toPlanRows } from "../lib/plans";
+import { formatPrice } from "../lib/shared-client";
+import { getSiteModel } from "../lib/site-data";
+import { pageHref } from "../lib/url";
+import { fxNote } from "../lib/views";
+
+interface Props {
+  topic: PlanTopic;
+}
+
+const { topic } = Astro.props;
+const locale = "zh";
+const base = import.meta.env.BASE_URL;
+const model = getSiteModel();
+const result = topicResult(toPlanRows(model, model.data.plans, locale, base), topic.id, model.dataDate);
+const copy = TOPIC_COPY[topic.id];
+const note = fxNote(model, locale);
+const allHref = pageHref(base, locale, "plans/");
+const others = PLAN_TOPICS.filter((x) => x.id !== topic.id);
+
+const pick = (label: string, x: TopicRow | null, detail: (x: TopicRow) => string) =>
+  x && { label, value: topicPlanName(x), detail: detail(x) };
+const monthlyText = (x: TopicRow): string => `${topicMonthly(x)}/月`;
+const perMonthText = (count: number): string => t(locale, "plans.perMonth", { count: count.toLocaleString("en-US") });
+const picks = [
+  pick("最便宜", result.cheapest, monthlyText),
+  pick("公布了额度里最便宜", result.clearest, (x) => x.row.quota),
+  pick("最容易回本", result.easiest, (x) => `${perMonthText(x.perMonth ?? 0)}（按 ${x.row.model?.displayName} 官方价）`),
+].filter((p) => p !== null);
+
+const refunds = topicRefunds(result);
+const show = topicSections(result);
+const LABEL = "block text-left text-micro text-text-muted sm:hidden";
+const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
+---
+
+<BaseLayout locale={locale} path={topic.path} title={copy.title} description={copy.description} zhOnlyFallback="plans/">
+  <div class="flex flex-col gap-8" data-testid="plan-topic" data-topic={topic.id}>
+    <header class="flex flex-col gap-2">
+      <a class="text-small text-text-muted hover:text-accent hover:underline" href={allHref}>全部套餐</a>
+      <h1 class="text-h1">{copy.title}</h1>
+      <p class="max-w-3xl font-medium" data-testid="topic-conclusion">{topicConclusion(topic.id, result)}</p>
+      {show.date && <p class="text-small text-text-muted tabular">数据核对于 {result.verifiedAt}</p>}
+      {result.stale && <StaleNotice message="部分套餐超过 14 天没有核对，价格可能已变，以官网为准。" />}
+    </header>
+
+    {
+      show.picks && (
+          <section aria-labelledby="topic-picks" class="flex flex-col gap-3" data-testid="topic-picks">
+            <h2 id="topic-picks" class="text-h2">按情况选</h2>
+            <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {picks.map((p) => (
+                <div class="flex flex-col gap-1 rounded-lg border border-border px-4 py-3">
+                  <dt class="text-small text-text-muted">{p.label}</dt>
+                  <dd class="font-semibold">{p.value}</dd>
+                  <dd class="text-small text-text-muted tabular">{p.detail}</dd>
+                </div>
+              ))}
+              {topic.id !== "plan-or-api" && (
+                <div class="flex flex-col gap-1 rounded-lg border border-border px-4 py-3">
+                  <dt class="text-small text-text-muted">用得不多</dt>
+                  <dd>
+                    <a class="link" href={pageHref(base, locale, "plans/plan-or-api/")}>先别急着买，看看买套餐还是按量付费</a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <p class="text-small text-text-muted">最便宜按月费算；公布了额度里最便宜，是在公布了具体额度的套餐里选月费最低的；最容易回本按回本次数算。是否有返佣不影响结果。{TOPIC_BREAK_EVEN_NOTE}</p>
+          </section>
+      )
+    }
+
+    {
+      show.table && (
+        <div class="flex flex-col gap-2">
+          <div class="overflow-x-auto rounded-lg border border-border">
+            <table role="table" class="w-full border-collapse max-sm:block" data-testid="topic-table">
+              <caption class="sr-only">{copy.title}</caption>
+              <thead class="bg-surface text-small text-text-muted max-sm:hidden">
+                <tr>
+                  <th scope="col" class={`${HEAD} text-left`}>套餐</th>
+                  <th scope="col" class={`${HEAD} text-right`}>月费</th>
+                  <th scope="col" class={`${HEAD} text-left`}>额度</th>
+                  <th scope="col" class={`${HEAD} text-right`}>回本次数</th>
+                  <th scope="col" class={`${HEAD} text-right`}>链接</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup" class="max-sm:block">
+                {result.rows.map((x) => {
+                  const { row, perMonth, perRequestUsd } = x;
+                  return (
+                  <tr role="row" class="border-t border-border text-table align-top max-sm:grid max-sm:grid-cols-2 max-sm:py-2" data-id={row.id}>
+                    <th role="rowheader" scope="row" class="px-3 py-2.5 text-left font-medium max-sm:col-span-2 max-sm:py-1.5">
+                      {row.providerName} · {row.name}
+                    </th>
+                    <td role="cell" class="px-3 py-2.5 text-left whitespace-nowrap tabular max-sm:py-1.5 sm:text-right">
+                      <span class={LABEL}>月费</span>
+                      <span class="font-medium">{topicMonthly(x)}</span>
+                      {row.currency === "USD" && (
+                        <div class="text-micro text-text-muted" title={note}>{formatPrice(row.monthly.cny, "CNY", { approx: true })}</div>
+                      )}
+                    </td>
+                    <td role="cell" class="max-w-sm px-3 py-2.5 text-small max-sm:order-1 max-sm:col-span-2 max-sm:max-w-none max-sm:py-1.5">
+                      <span class={LABEL}>额度</span>
+                      {row.quota}
+                      {row.notes && <div class="text-micro text-text-muted">{row.notes}</div>}
+                    </td>
+                    <td role="cell" class="px-3 py-2.5 text-left max-sm:py-1.5 sm:text-right sm:whitespace-nowrap">
+                      <span class={LABEL}>回本次数</span>
+                      {perMonth !== null && row.model ? (
+                        <span title={t(locale, "plans.breakEvenTitle", { model: row.model.displayName, cost: formatPrice(perRequestUsd, "USD") })}>
+                          <span class="block font-medium tabular">{perMonthText(perMonth)}</span>
+                          <span class="block text-micro text-text-muted">{row.model.displayName}</span>
+                        </span>
+                      ) : (
+                        <span class="text-text-faint" title={t(locale, "plans.noModel")}>—</span>
+                      )}
+                    </td>
+                    <td role="cell" class="px-3 py-2.5 text-left text-small whitespace-nowrap max-sm:order-2 max-sm:col-span-2 max-sm:py-1.5 sm:text-right">
+                      <span class={LABEL}>链接</span>
+                      <div class="flex flex-wrap gap-x-4 gap-y-1 sm:flex-col sm:items-end">
+                        {row.affiliateHref && (
+                          <span class="flex items-center gap-1">
+                            <a class="link" href={topicAffiliateHref(row.affiliateHref, topic.id)} target="_blank" rel="noopener nofollow sponsored">{t(locale, "plans.visit")}</a>
+                            <span class="rounded border border-border px-1 text-micro text-text-muted" title={t(locale, "aff.tagTitle")}>{t(locale, "aff.tag")}</span>
+                          </span>
+                        )}
+                        <a class="link" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">{t(locale, "plans.source")}</a>
+                        {topic.id === "claude-code" && row.claudeCodeDoc && (
+                          <a class="link" href={row.claudeCodeDoc} target="_blank" rel="noopener noreferrer">接入文档</a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-micro text-text-muted">价格按原币种显示，美元套餐附折合人民币。</p>
+        </div>
+      )
+    }
+
+    {
+      show.refunds && (
+            <section aria-labelledby="topic-refund" class="flex max-w-3xl flex-col gap-3" data-testid="topic-refund">
+              <h2 id="topic-refund" class="text-h2">买之前要知道</h2>
+              <ul class="flex flex-col gap-2">
+                {refunds.items.map((r) => (
+                  <li class="text-text-muted">
+                    <span class="font-medium text-text">{r.name}</span>：{r.text}（<a class="link" href={r.docUrl} target="_blank" rel="noopener noreferrer">依据</a>）
+                  </li>
+                ))}
+              </ul>
+              {refunds.hasMissing && <p class="text-small text-text-muted">没列出的，是我们还没有整理到官方退订说明。</p>}
+            </section>
+      )
+    }
+
+    <section aria-labelledby="topic-faq" class="flex max-w-3xl flex-col gap-3">
+      <h2 id="topic-faq" class="text-h2">常见问题</h2>
+      {
+        copy.faq.map((item) => (
+          <div class="flex flex-col gap-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p class="text-text-muted">{item.a}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <nav aria-labelledby="topic-others" class="flex flex-col gap-2" data-testid="topic-links">
+      <h2 id="topic-others" class="text-h3">其他专题</h2>
+      <ul class="flex flex-wrap gap-2">
+        {others.map((x) => (
+          <li>
+            <a class="inline-block rounded-md border border-border px-3 py-1.5 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, x.path)}>{TOPIC_COPY[x.id].short}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-small">
+        <a class="link" href={allHref}>查看全部套餐</a>
+      </p>
+    </nav>
+  </div>
+</BaseLayout>

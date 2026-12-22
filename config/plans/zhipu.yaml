@@ -5,6 +5,10 @@ verifiedAt: 2026-12-22
 toolsZh: ZCode、Claude Code、Cursor 等 20+ 指定编程工具（在指定工具外调用不能使用套餐额度）
 toolsEn: ZCode, Claude Code, Cursor and 20+ supported coding tools (plan quota only applies inside supported tools)
 breakEvenModel: zhipu/glm-5.4
+claudeCode: { docUrl: "https://docs.bigmodel.cn/cn/coding-plan/overview" }
+refund:
+  textZh: 不支持退款；取消续订要在下次扣费日至少 3 天前操作
+  docUrl: "https://docs.bigmodel.cn/cn/coding-plan/usage-notes"
 plans:
   - id: glm-lite
     name: Lite

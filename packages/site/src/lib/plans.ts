@@ -41,6 +41,10 @@ export interface PlanRow {
   readonly verifiedAt: string;
   /** 推广跳转页路径（/go/s-<provider>/，含 base）；没有推广链接时为 null */
   readonly affiliateHref: string | null;
+  /** Claude Code 接入文档；官方没写明套餐额度可用于 Claude Code 时为 null */
+  readonly claudeCodeDoc: string | null;
+  /** 退订说明；只有中文，英文行恒为 null */
+  readonly refund: { readonly text: string; readonly docUrl: string } | null;
   /** 用来折算按量费用的模型；数据里没有这个模型时为 null */
   readonly model: PricedModel | null;
 }
@@ -97,6 +101,8 @@ export function toPlanRows(
     .flatMap((file) => {
       const priced = pricedModel(model, file.breakEvenModel, file.provider.region);
       const affiliateHref = planGoHref(model, base, file.provider.id);
+      const refund =
+        zh && file.refund ? { text: file.refund.textZh, docUrl: file.refund.docUrl } : null;
       return file.plans.map((plan) => ({
         id: plan.id,
         providerId: file.provider.id,
@@ -117,6 +123,8 @@ export function toPlanRows(
         sourceUrl: file.sourceUrl,
         verifiedAt: file.verifiedAt,
         affiliateHref,
+        claudeCodeDoc: file.claudeCode?.docUrl ?? null,
+        refund,
         model: priced,
       }));
     })

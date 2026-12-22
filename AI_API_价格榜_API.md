@@ -718,7 +718,7 @@ curl -s https://alice.github.io/ai-api-price/api/v1/changes/2026-11.json
 
 ### 2.9 `GET /api/v1/plans.json` — 编程套餐
 
-返回 `config/plans/*.yaml` 的内容（价格为原币种，人工核对）：`data.providers[]` 每项包含 `provider`、`currency`、`sourceUrl`、`verifiedAt`、`toolsZh/En`、`breakEvenModel` 和 `plans[]`（`id`、`name`、`monthly`、`annualMonthly`、`quotaKind`、`quotaZh/En`、`creditsUsd`、`notesZh/En`）。`meta.count` 为套餐总数。`quotaKind`：`credits` / `points` / `relative` / `unpublished`。
+返回 `config/plans/*.yaml` 的内容（价格为原币种，人工核对）：`data.providers[]` 每项包含 `provider`、`currency`、`sourceUrl`、`verifiedAt`、`toolsZh/En`、`breakEvenModel`、可选的 `claudeCode`（`docUrl`：Claude Code 接入文档，只有官方文档写明套餐额度可用于 Claude Code 才有）、可选的 `refund`（`textZh` 退订 / 退款中文说明，`docUrl` 依据页面）和 `plans[]`（`id`、`name`、`monthly`、`annualMonthly`、`quotaKind`、`quotaZh/En`、`creditsUsd`、`notesZh/En`）。`meta.count` 为套餐总数。`quotaKind`：`credits` / `points` / `relative` / `unpublished`。
 
 ### 2.11 `GET /data/board.json` · `GET /en/data/board.json` — 首页价格榜数据（站内使用）
 
