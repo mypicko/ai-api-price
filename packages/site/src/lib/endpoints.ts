@@ -7,7 +7,14 @@ import { buildRss } from "./rss";
 import { getSiteModel } from "./site-data";
 import { t } from "./i18n";
 import { mediaEventHref } from "./media";
-import { homeEvents, platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
+import {
+  eventsFor,
+  homeEvents,
+  platformName,
+  vendorName,
+  type ModelInfo,
+  type SiteModel,
+} from "./site-model";
 import { PLAN_TOPICS } from "./plan-topics";
 import { SCENARIOS } from "./scenarios";
 import { siteVersus } from "./versus";
@@ -34,6 +41,7 @@ export function rssXml(model: SiteModel, locale: Locale, site: string, base: str
     base,
     generatedAt: model.generatedAt,
     platformName: (id) => platformName(model, id, locale),
+    pageSlug: (event) => model.pageSlugs.get(event.offeringId),
     currentPrices: (id) => model.offeringsById.get(id) ?? mediaById.get(id) ?? null,
     media: (event) => {
       if (!home.isMedia(event)) return null;
@@ -56,19 +64,17 @@ export function modelRssXml(
   site: string,
   base: string,
 ): string {
-  return buildRss(
-    model.events.filter((e) => e.modelSlug === info.slug),
-    {
-      locale,
-      site,
-      base,
-      generatedAt: model.generatedAt,
-      platformName: (id) => platformName(model, id, locale),
-      currentPrices: (id) => model.offeringsById.get(id) ?? null,
-      channelTitle: t(locale, "rss.modelTitle", { name: info.displayName }),
-      channelLink: absoluteUrl(site, pageHref(base, locale, modelPath(info.slug))),
-    },
-  );
+  return buildRss(eventsFor(model, info.slug), {
+    locale,
+    site,
+    base,
+    generatedAt: model.generatedAt,
+    platformName: (id) => platformName(model, id, locale),
+    pageSlug: (event) => model.pageSlugs.get(event.offeringId),
+    currentPrices: (id) => model.offeringsById.get(id) ?? null,
+    channelTitle: t(locale, "rss.modelTitle", { name: info.displayName }),
+    channelLink: absoluteUrl(site, pageHref(base, locale, modelPath(info.slug))),
+  });
 }
 
 export function modelRssResponse(info: ModelInfo, locale: Locale, site: URL | undefined): Response {

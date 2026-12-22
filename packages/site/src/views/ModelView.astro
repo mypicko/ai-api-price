@@ -16,7 +16,7 @@ import { formatDate, t } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
 import { convertCurrency, formatPrice, formatTokens } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
-import { platformName, staleDays, vendorName, type ModelInfo } from "../lib/site-model";
+import { eventsFor, historyFor, movedOfficial, platformName, staleDays, vendorName, type ModelInfo } from "../lib/site-model";
 import { absoluteUrl, joinBase, modelOgPath, modelPath, pageHref } from "../lib/url";
 import { chartOfferings, fxNote, toEventView } from "../lib/views";
 import { pairsFor, siteVersus } from "../lib/versus";
@@ -36,7 +36,7 @@ const vName = vendorName(model, info.vendor, locale);
 const chart = chartOfferings(model, info, locale);
 const unchanged = isUnchanged(chart);
 const firstDate = earliestDate(chart);
-const changes = model.events.filter((e) => e.modelSlug === info.slug);
+const changes = eventsFor(model, info.slug);
 const staleOfferings = info.offerings.filter((o) => o.stale);
 const maxStale = Math.max(0, ...staleOfferings.map((o) => staleDays(o, model.generatedAt)));
 const missing = info.offerings.filter((o) => o.status === "missing");
@@ -44,7 +44,8 @@ const tiered = info.offerings.filter((o) => (o.tiers?.length ?? 0) > 1);
 const note = fxNote(model, locale);
 const tierRange = (min: number, max: number | null): string =>
   max === null ? `≥ ${formatTokens(min)}` : `${formatTokens(min)} – ${formatTokens(max)}`;
-const series = model.data.histories.get(info.slug)?.series ?? {};
+const series = historyFor(model, info.slug);
+const moved = movedOfficial(model, info.slug);
 const gap = gapFor(model, info.slug);
 const rssHref = pageHref(base, locale, modelRssPath(info.slug));
 const versus = pairsFor(siteVersus(model).pairs, info.slug);
@@ -102,6 +103,16 @@ const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgeP
 
     <section aria-labelledby="offerings" class="flex flex-col gap-3">
       <h2 id="offerings" class="text-h2">{t(locale, "model.offerings")}</h2>
+      {
+        moved && (
+          <p class="rounded-lg border border-border bg-surface px-4 py-3 text-small" data-testid="version-note">
+            {t(locale, info.aliasOf === null ? "model.officialMoved" : "model.officialAlias", { model: info.model, version: moved.name })}
+            <a class="link" href={pageHref(base, locale, modelPath(moved.slug))}>
+              {t(locale, "model.officialMovedLink", { version: moved.name })}
+            </a>
+          </p>
+        )
+      }
       {gap && <GapNote locale={locale} gap={gap} />}
       <OfferingCompare locale={locale} offerings={info.offerings} />
     </section>

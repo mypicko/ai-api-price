@@ -1519,3 +1519,11 @@ curl -s ifconfig.me
 - **文案**：标题、说明、常见问题和结论模板在 `lib/plan-topics-copy.ts`（专题没有英文版，不放进 zh.json / en.json）；手写文字不写套餐价格。
 - **新增专题**要改两处：`PLAN_TOPICS`（及 `PlanTopicId`、收录规则 `RULES`）和 `TOPIC_COPY`。
 - **测试**：`site/tests/plan-topics.test.ts`、e2e「编程套餐专题」。
+
+### 3.39 模型页按版本归页（1.6）
+
+- **问题**：DeepSeek 官方模型名是滚动别名，版本只写在展示名里（`deepseek-v4-pro` 现在是 0813，`deepseek-flash` 是 V4.1-Flash-1214）；其他平台每个版本一个 ID（`deepseek-v4-pro` 是 0423）。只按 `modelSlug` 分组时，同一张对比表混了不同版本，带版本的页面又没有官方价。
+- **规则**（`lib/version-pages.ts`）：只看官方报价（`official` / `official-cn`）。展示名写了 ID 里没有的日期版本，并且「带版本的页面已存在」或「同 slug 下别的在售报价标的是另一个版本」时，归到带版本的页面。没写版本的报价无法核实，留在原页。
+- **范围**：模型页、价格榜、场景榜单、热门对比、价格提醒、国内外价差、RSS 和变动链接都用归页后的 slug（`pageSlugOf`）。`data/`、报价 ID、公开接口里报价的 `modelSlug` 不变，不需要迁移。MCP 按接口的 `modelSlug` 分组，还没有按版本区分。
+- **旧网址**：官方价移走后没有别的报价的旧名字（`deepseek-flash`）保留页面、接口、徽章和 RSS（`ModelInfo.aliasOf`），不进场景榜单和热门对比；旧收藏、旧筛选和对比链接用报价 ID 找到现在的页面（`resolveModelSlugs`）。页面上提示官方名字现在是哪个版本，并链接过去。
+- **注意**：官方价历史按报价 ID 存，换版本前的价格点也会显示在新版本的页面上。

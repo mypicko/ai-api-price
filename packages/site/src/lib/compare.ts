@@ -4,7 +4,7 @@
  * 浏览器端运行，不能引入 zod。
  */
 import { OFFICIAL_PLATFORMS, groupByModel } from "./aggregate";
-import type { TableRow } from "./table";
+import { resolveModelSlugs, type TableRow } from "./table";
 
 export const MAX_COMPARE = 4;
 export const MIN_COMPARE = 2;
@@ -94,14 +94,15 @@ export function compareColumns(
   rows: readonly TableRow[],
   slugs: readonly string[],
 ): { readonly columns: readonly CompareColumn[]; readonly missing: readonly string[] } {
-  const wanted = new Set(slugs);
+  const pages = resolveModelSlugs(rows, slugs);
+  const wanted = new Set(pages);
   const groups = new Map(
     groupByModel(rows.filter((r) => wanted.has(r.modelSlug))).map((g) => [g.id, g] as const),
   );
   const columns: CompareColumn[] = [];
   const missing: string[] = [];
-  for (const slug of slugs) {
-    const group = groups.get(slug);
+  for (const [i, slug] of slugs.entries()) {
+    const group = groups.get(pages[i] ?? slug);
     if (!group) {
       missing.push(slug);
       continue;

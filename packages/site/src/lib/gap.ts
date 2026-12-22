@@ -8,9 +8,10 @@
 import type { PublicOffering } from "./derive";
 import { sameVersionOffering } from "./same-version";
 import { lowOutlierFields } from "./shared-client";
-import type { SiteModel } from "./site-model";
+import { pageSlugOf, type SiteModel } from "./site-model";
 
 export interface PriceGap {
+  /** 国内官方价所在的模型页（可能按版本归到别的页面，version-pages.ts） */
   readonly modelSlug: string;
   readonly displayName: string;
   readonly vendor: string;
@@ -54,7 +55,7 @@ function gapWith(model: SiteModel, slug: string, bySlug: OfferingsBySlug): Price
   const b = openrouter?.blended?.usd ?? null;
   if (!domestic || !openrouter || a === null || b === null || a <= 0 || b <= 0) return null;
   return {
-    modelSlug: slug,
+    modelSlug: pageSlugOf(model, domestic),
     displayName: domestic.displayName,
     vendor: domestic.vendor,
     domestic,
@@ -64,7 +65,17 @@ function gapWith(model: SiteModel, slug: string, bySlug: OfferingsBySlug): Price
 }
 
 export function gapFor(model: SiteModel, slug: string): PriceGap | null {
-  return gapWith(model, slug, offeringsBySlug(model));
+  const bySlug = offeringsBySlug(model);
+  // 按版本归到这一页的官方价，原来的 modelSlug 也要查
+  const moved = [...model.pageSlugs].flatMap(([id, page]) => {
+    const offering = page === slug ? model.offeringsById.get(id) : undefined;
+    return offering ? [offering.modelSlug] : [];
+  });
+  for (const candidate of [slug, ...moved]) {
+    const gap = gapWith(model, candidate, bySlug);
+    if (gap?.modelSlug === slug) return gap;
+  }
+  return null;
 }
 
 /** 全部有价差的模型，按价差绝对值降序 */

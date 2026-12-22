@@ -94,7 +94,7 @@ type Candidate = Omit<VersusModel, "key" | "rank">;
  * 不要求官方价和通用模型，数据过期（stale）的报价也算，尽量不让已收录的页面消失
  */
 function candidate(info: ModelInfo, loose = false): Candidate | null {
-  if (info.status === "removed") return null;
+  if (info.status === "removed" || (!loose && info.aliasOf !== null)) return null;
   const offerings = info.offerings.filter((o) => (loose ? o.status === "active" : live(o)));
   if (!loose && !isGeneral(info, offerings)) return null;
   const best = cheapestPaid(offerings);

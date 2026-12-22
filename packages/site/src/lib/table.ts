@@ -179,12 +179,28 @@ function matchesQuery(row: TableRow, q: string): boolean {
   return terms.every((term) => haystack.includes(term));
 }
 
+/**
+ * 收藏、筛选、对比链接里保存的旧 slug → 价格榜上的 slug。官方报价按版本归到别的页面后，
+ * 旧名字可能没有报价了（version-pages.ts）；报价 ID 没变，用它找到现在的页面。找不到时原样返回。
+ */
+export function resolveModelSlugs(
+  rows: readonly TableRow[],
+  slugs: readonly string[],
+): readonly string[] {
+  if (slugs.length === 0) return slugs;
+  const pages = new Set(rows.map((r) => r.modelSlug));
+  return slugs.map((slug) =>
+    pages.has(slug) ? slug : (rows.find((r) => r.id.endsWith(`:${slug}`))?.modelSlug ?? slug),
+  );
+}
+
 export function filterRows(rows: readonly TableRow[], filters: TableFilters): readonly TableRow[] {
+  const models = resolveModelSlugs(rows, filters.models);
   return rows.filter(
     (row) =>
       matchesQuery(row, filters.q) &&
       (filters.vendors.length === 0 || filters.vendors.includes(row.vendor)) &&
-      (filters.models.length === 0 || filters.models.includes(row.modelSlug)) &&
+      (models.length === 0 || models.includes(row.modelSlug)) &&
       (filters.region === "all" || row.region === filters.region) &&
       (filters.platform === "all" || row.platform === filters.platform) &&
       (!filters.freeOnly || row.isFree) &&

@@ -5,7 +5,7 @@ import { formatDateTime, formatDateTimeWithZone, t, type MessageKey } from "../l
 import type { Locale } from "../lib/locale";
 import { formatPrice } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
-import { platformName } from "../lib/site-model";
+import { pageSlugOf, platformName } from "../lib/site-model";
 import { joinBase, pageHref } from "../lib/url";
 import { goTargets } from "../lib/go";
 import { CONTACT_EMAIL, contactMailto, issuesUrl, repoFromEnv } from "../lib/feedback";
@@ -149,7 +149,7 @@ const fieldLabel = (f: string): string => t(locale, `change.field.${f}` as Messa
                     <tr class="border-t border-border align-top">
                       <th scope="row" class="px-3 py-2 text-left font-normal">
                         {offering ? (
-                          <a class="link" href={pageHref(base, locale, `models/${offering.modelSlug}/`)}>
+                          <a class="link" href={pageHref(base, locale, `models/${pageSlugOf(model, offering)}/`)}>
                             {offering.displayName}
                           </a>
                         ) : (

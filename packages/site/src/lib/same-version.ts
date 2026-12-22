@@ -12,7 +12,7 @@ const VERSION_SUFFIX = /-(\d{4}-\d{2}-\d{2}|\d{8}|\d{6}|\d{4})$/;
 const compact = (s: string): string => s.replaceAll("-", "");
 
 /** 展示名写了版本、但模型 ID 里没有时，返回展示名对应的完整型号；否则返回 null */
-function versionedModel(o: PublicOffering): string | null {
+export function versionedModel(o: Pick<PublicOffering, "displayName" | "model">): string | null {
   const name = canonicalModelId(normalizeModelId(o.displayName));
   const version = VERSION_SUFFIX.exec(name)?.[1];
   if (version === undefined || compact(o.model).includes(compact(version))) return null;

@@ -11,7 +11,15 @@ import {
 } from "@aipb/shared";
 import type { PublicOffering } from "./derive";
 import type { PublicMediaOffering } from "./media";
-import { eventsWithinDays, sortEvents, type ModelInfo, type SiteModel } from "./site-model";
+import {
+  eventsFor,
+  eventsWithinDays,
+  historyFor,
+  pageSlugOf,
+  sortEvents,
+  type ModelInfo,
+  type SiteModel,
+} from "./site-model";
 
 export interface ApiMeta {
   readonly schemaVersion: string;
@@ -116,7 +124,7 @@ export function providersPayload(
   model: SiteModel,
 ): ApiEnvelope<{ vendors: readonly PublicVendor[]; platforms: readonly PublicPlatform[] }> {
   const counts = Map.groupBy(
-    new Set(model.offerings.map((o) => `${o.vendor}\u0000${o.modelSlug}`)),
+    new Set(model.offerings.map((o) => `${o.vendor}\u0000${pageSlugOf(model, o)}`)),
     (key) => key.slice(0, key.indexOf("\u0000")),
   );
   const mediaCounts = Map.groupBy(new Set(model.media.offerings.map((o) => o.modelSlug)), (slug) =>
@@ -173,8 +181,8 @@ export function modelPayload(model: SiteModel, info: ModelInfo): ApiEnvelope<Mod
         status: info.status,
       },
       offerings: info.offerings,
-      history: model.data.histories.get(info.slug)?.series ?? {},
-      changes: model.events.filter((e) => e.modelSlug === info.slug),
+      history: historyFor(model, info.slug),
+      changes: eventsFor(model, info.slug),
     },
     baseMeta(model),
   );
