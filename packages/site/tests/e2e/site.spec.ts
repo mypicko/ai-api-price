@@ -178,7 +178,7 @@ test.describe("首页", () => {
 
 test.describe("其他页面", () => {
   test("计算器：修改用量后重新排名，支持 2k / 1m 写法", async ({ page }) => {
-    await page.goto("/calculator/");
+    await gotoHydrated(page, "/calculator/");
     const results = page.getByTestId("calc-results").locator("tbody tr");
     await expect(results).toHaveCount(20);
     await expect(page.getByTestId("calc-usage")).toContainText("6,000 万 tokens");
