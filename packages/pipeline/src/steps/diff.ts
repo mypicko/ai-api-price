@@ -2,6 +2,7 @@
  * Diff（DEV_DOCUMENT §3.7、API 文档 §2.4）：新发布数据 vs 上次 latest.json → ChangeEvent[]。
  * - 一个 Offering 的多个价格字段变化合并成一个事件；有涨有降归为 price_up
  * - 只比较原币种价格（币种不同说明换了数据源，不生成价格事件）
+ * - OpenRouter 分时段价从「抓取时的价」改存「高峰价」的那一次是口径变化，不生成价格事件
  * - 上下文长度变化单独生成 context_change
  * - 事件 ID：<YYYY-MM-DD>-<offeringId>-<序号>，序号在当天内递增（同一天多次运行也不重复）
  */
@@ -12,6 +13,7 @@ import {
   type ChangeType,
   type Offering,
 } from "@aipb/shared";
+import { isTimePricingRebase } from "../sources/openrouter-time-pricing";
 import { changedPriceFields } from "./quarantine";
 
 export interface DiffInput {
@@ -89,6 +91,7 @@ function draftsFor(
 
 function priceDraft(prev: Offering, next: Offering): EventDraft | null {
   if (prev.currency !== next.currency) return null;
+  if (isTimePricingRebase(prev.notes, next.notes)) return null;
   const fields = changedPriceFields(prev, next);
   const type = classifyPriceChange(fields);
   return type ? { type, offering: next, fields } : null;

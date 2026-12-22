@@ -39,6 +39,12 @@ describe("报价备注的英文显示", () => {
     ).toBe("Table shows the 0:00–2:00 / 8:00–24:00 price; 2:00–8:00: input ¥1.5, output ¥4.5");
   });
 
+  it("OpenRouter 分时段价", () => {
+    expect(
+      localizeNote("分时段计价，表中为高峰时段价格；空闲时段：输入 $0.66、输出 $1.98", "en"),
+    ).toBe("Time-of-day pricing; table shows peak price; off-peak: input $0.66, output $1.98");
+  });
+
   it("翻译不了的中文备注在英文页不显示，绝不露出中文", () => {
     expect(localizeNote("某个新的说明", "en")).toBeNull();
     expect(localizeNote("DeepInfra 官方接口（某个新补充）", "en")).toBeNull();

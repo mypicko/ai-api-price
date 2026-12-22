@@ -2,7 +2,7 @@
  * 国内原价 vs 海外价（DEV §3.32，页面 /cn-vs-intl/）：同一模型的国内官方人民币价，分别与
  * 海外官方价（`official:` 平台、美元标价，例如 Kimi、通义千问、MiniMax 的国际站）和 OpenRouter 价比较。
  * - 都按混合价（3:1，换算成美元）比较；价差 = (国内 − 海外) / 海外，负数 = 国内更便宜
- * - 国内价口径与首页价差榜相同（`gap.ts` 的 domesticOffering）；OpenRouter 价异常低时同样不比（V9）
+ * - 国内价口径与首页价差榜相同（`gap.ts` 的 domesticOffering）；海外价只取同一版本（same-version.ts）；OpenRouter 价异常低时同样不比（V9）
  * - 只要有一边可比就列出；有 OpenRouter 价的排前面，按国内便宜多少从多到少，其余按海外官方价差
  * - 阿里的 `official:` 是国际站文档里的北京地域价（美元标价，仍是国内价），不算海外官方价
  * - 2026-11-22 实测：Kimi、MiniMax 国内外官方价换算后只差 0～5%（汇率），差价主要来自 OpenRouter
@@ -10,7 +10,13 @@
 import type { CnIntlData } from "@aipb/shared";
 import { type ApiEnvelope, baseMeta, envelope } from "./api";
 import type { PublicOffering } from "./derive";
-import { domesticOffering, isOpenRouterOutlier } from "./gap";
+import {
+  comparableOpenRouter,
+  domesticOffering,
+  offeringsBySlug,
+  type OfferingsBySlug,
+} from "./gap";
+import { sameVersionOffering } from "./same-version";
 import { type SiteModel, vendorName } from "./site-model";
 
 /** `official:` 平台不是海外价的厂商 */
@@ -43,15 +49,11 @@ function pctAgainst(domestic: number, other: PublicOffering | null): number | nu
   return b === null ? null : (domestic - b) / b;
 }
 
-function rowFor(
-  model: SiteModel,
-  slug: string,
-  sameModel: readonly PublicOffering[],
-): CnIntlRow | null {
+function rowFor(model: SiteModel, slug: string, bySlug: OfferingsBySlug): CnIntlRow | null {
   const domestic = domesticOffering(model, slug);
   const a = blendedUsd(domestic);
   if (!domestic || a === null) return null;
-  const official = model.offeringsById.get(`official:${slug}`) ?? null;
+  const official = sameVersionOffering(model, domestic, "official");
   const intl =
     official &&
     official.currency === "USD" &&
@@ -59,9 +61,8 @@ function rowFor(
     blendedUsd(official) !== null
       ? official
       : null;
-  const or = model.offeringsById.get(`openrouter:${slug}`) ?? null;
-  const openrouter =
-    or && blendedUsd(or) !== null && !isOpenRouterOutlier(or, sameModel) ? or : null;
+  const or = comparableOpenRouter(model, domestic, bySlug);
+  const openrouter = blendedUsd(or) !== null ? or : null;
   if (!intl && !openrouter) return null;
   return {
     modelSlug: slug,
@@ -85,11 +86,10 @@ const order = (x: CnIntlRow, y: CnIntlRow): number => {
 };
 
 export function cnIntlRows(model: SiteModel): readonly CnIntlRow[] {
-  const bySlug = new Map<string, PublicOffering[]>();
-  for (const o of model.offerings) bySlug.set(o.modelSlug, [...(bySlug.get(o.modelSlug) ?? []), o]);
-  return [...bySlug]
-    .flatMap(([slug, sameModel]) => {
-      const row = rowFor(model, slug, sameModel);
+  const bySlug = offeringsBySlug(model);
+  return [...bySlug.keys()]
+    .flatMap((slug) => {
+      const row = rowFor(model, slug, bySlug);
       return row ? [row] : [];
     })
     .toSorted(order);

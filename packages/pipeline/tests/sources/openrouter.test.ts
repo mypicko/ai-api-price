@@ -80,10 +80,69 @@ describe("source/openrouter", () => {
     expect(offerings.find((o) => o.modelName === "claude-sonnet-5.5-batch")).toBeDefined();
   });
 
-  it("有按时段的 overrides 时在 notes 里标注「分时段计价」", async () => {
-    const flash = (await parse()).find((o) => o.modelName === "deepseek-v4.1-flash-1017");
-    expect(flash).toMatchObject({ notes: "分时段计价", input: 0.00000015 });
-    expect((await parse()).find((o) => o.modelName === "kimi-k2")?.notes).toBeUndefined();
+  describe("分时段计价（pricing.overrides）", () => {
+    const peak = {
+      prompt: "0.00000132",
+      completion: "0.00000396",
+      input_cache_read: "0.000000044",
+    };
+    const offPeak = {
+      prompt: "0.00000066",
+      completion: "0.00000198",
+      input_cache_read: "0.000000022",
+    };
+    const schedule = [
+      { utc_days: ["saturday", "sunday"], ...offPeak },
+      { utc_days: ["monday"], utc_start: 100, utc_end: 400, ...peak },
+      { utc_days: ["monday"], utc_start: 400, utc_end: 100, ...offPeak },
+    ];
+    const parseOne = (pricing: Record<string, unknown>) =>
+      parseOpenRouter(
+        { data: [{ id: "deepseek/deepseek-v4-pro-0813", pricing }] },
+        { isKnownVendor: () => true, logger: silentLogger },
+      )[0];
+
+    it("顶层价格是抓取那一刻的价格：不管几点抓，都取高峰时段价，结果完全相同", () => {
+      const atNight = parseOne({ ...offPeak, overrides: schedule });
+      const atPeak = parseOne({ ...peak, overrides: schedule });
+      expect(atNight).toMatchObject({ input: 0.00000132, output: 0.00000396, cacheRead: 4.4e-8 });
+      expect(atNight).toEqual(atPeak);
+    });
+
+    it("空闲时段价格写进 notes", () => {
+      expect(parseOne({ ...offPeak, overrides: schedule })?.notes).toBe(
+        "分时段计价，表中为高峰时段价格；空闲时段：输入 $0.66、输出 $1.98",
+      );
+    });
+
+    it("按输入长度加价（min_prompt_tokens）不是分时段：保留基础价，不标注", () => {
+      const raw = parseOne({ ...offPeak, overrides: [{ min_prompt_tokens: 272000, ...peak }] });
+      expect(raw).toMatchObject({ input: 0.00000066, output: 0.00000198 });
+      expect(raw?.notes).toBeUndefined();
+    });
+
+    it("时段价非法或缺字段时：忽略非法的，缺的字段沿用基础价", () => {
+      const raw = parseOne({
+        ...offPeak,
+        overrides: [
+          { utc_start: 0, utc_end: 100, prompt: "-1", completion: "9" },
+          { utc_start: 100, utc_end: 400, prompt: "0.00000132" },
+        ],
+      });
+      expect(raw).toMatchObject({ input: 0.00000132, output: 0.00000198, cacheRead: 2.2e-8 });
+    });
+
+    it("各时段同价时不标注", () => {
+      const raw = parseOne({ ...peak, overrides: [{ utc_start: 0, utc_end: 100, ...peak }] });
+      expect(raw?.notes).toBeUndefined();
+    });
+
+    it("真实响应：V4.1 Flash 取高峰价", async () => {
+      const flash = (await parse()).find((o) => o.modelName === "deepseek-v4.1-flash-1017");
+      expect(flash).toMatchObject({ input: 0.0000003, output: 0.0000012 });
+      expect(flash?.notes).toMatch(/^分时段计价，/);
+      expect((await parse()).find((o) => o.modelName === "kimi-k2")?.notes).toBeUndefined();
+    });
   });
 
   it("未知厂商在 debug 日志里汇总", async () => {

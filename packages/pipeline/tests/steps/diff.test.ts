@@ -49,6 +49,15 @@ describe("diff", () => {
     });
   });
 
+  it("分时段计价从「抓取时的价」改为「高峰价」的那一次不算涨价，之后照常比较", () => {
+    const peakNote = "分时段计价，表中为高峰时段价格；空闲时段：输入 $0.66、输出 $1.98";
+    const old = makeOffering({ input: 0.66, output: 1.98, notes: "分时段计价" });
+    const next = makeOffering({ input: 1.32, output: 3.96, notes: peakNote });
+    expect(diff({ previous: [old], next: [next] })).toEqual([]);
+    const raised = makeOffering({ input: 2, output: 6, notes: peakNote });
+    expect(diff({ previous: [next], next: [raised] })[0]?.type).toBe("price_up");
+  });
+
   it("多个字段变化合并成一个事件；有涨有降归为 price_up", () => {
     const events = diff({
       previous: [makeOffering({ input: 2, output: 8 })],
