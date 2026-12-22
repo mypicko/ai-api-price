@@ -177,19 +177,28 @@ describe("plan-topics：文案和结论", () => {
   it("按价格的专题：数量、月费最低的套餐和原币种月费", () => {
     for (const id of ["under-50", "under-140", "claude-code"] as const)
       expect(topicConclusion(id, topicResult([at("a", 40), at("b", 50)], id, TODAY))).toBe(
-        `共 2 个，月费最低的是 ${name}，¥40.00/月。`,
+        `共 2 个，月费最低的是${name}，¥40.00/月。`,
       );
   });
 
   it("美元套餐的结论用美元价", () => {
     expect(topicConclusion("under-140", topicResult([copilot], "under-140", TODAY))).toBe(
-      `共 1 个，月费最低的是 ${copilot.providerName} ${copilot.name}，$10.00/月。`,
+      `共 1 个，月费最低的是${copilot.providerName} ${copilot.name}，$10.00/月。`,
     );
   });
 
-  it("国内专题按家计数", () => {
+  it("国内专题按套餐种类计数", () => {
     expect(topicConclusion("china", topicResult(rows, "china", TODAY))).toBe(
-      `共 1 家，最低档里月费最低的是 ${name}，¥49.00/月。`,
+      `共 1 种套餐，各取最低档，月费最低的是${name}，¥49.00/月。`,
+    );
+  });
+
+  it("夹具数据下 china 和 under-50 的完整结论", () => {
+    expect(topicConclusion("china", topicResult(rows, "china", TODAY))).toBe(
+      "共 1 种套餐，各取最低档，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
+    );
+    expect(topicConclusion("under-50", topicResult(rows, "under-50", TODAY))).toBe(
+      "共 1 个，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
     );
   });
 

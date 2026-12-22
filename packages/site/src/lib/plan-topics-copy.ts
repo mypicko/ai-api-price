@@ -50,7 +50,7 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
     description: "国内各家 AI 编程套餐最低档的月费、额度和退订规则对比。",
     faq: [
       {
-        q: "为什么每家只列最低档？",
+        q: "为什么每种套餐只列最低档？",
         a: "方便先比较入门价格。更高的档位在「全部套餐」里。",
       },
       {
@@ -111,9 +111,9 @@ export function topicConclusion(id: PlanTopicId, result: TopicResult): string {
   } else if (cheapest) {
     const lead =
       id === "china"
-        ? `共 ${rows.length} 家，最低档里月费最低的是`
+        ? `共 ${rows.length} 种套餐，各取最低档，月费最低的是`
         : `共 ${rows.length} 个，月费最低的是`;
-    return `${lead} ${topicPlanName(cheapest)}，${topicMonthly(cheapest)}/月。`;
+    return `${lead}${topicPlanName(cheapest)}，${topicMonthly(cheapest)}/月。`;
   }
   return "目前没有符合条件的套餐。";
 }
