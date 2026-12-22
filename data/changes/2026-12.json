@@ -19548,6 +19548,58 @@
       "detectedAt": "2026-12-22T18:31:58Z"
     },
     {
+      "id": "2026-12-23-openrouter:amazon/ergo-1.0-batch-2",
+      "type": "price_up",
+      "offeringId": "openrouter:amazon/ergo-1.0-batch",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0-batch",
+      "displayName": "Amazon Ergo (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.467,
+          "new": 0.47,
+          "pct": 0.006424
+        },
+        {
+          "field": "output",
+          "old": 1.412,
+          "new": 1.467,
+          "pct": 0.03895
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:57:44Z"
+    },
+    {
+      "id": "2026-12-23-openrouter:anthropic/claude-opus-5.6-batch-1",
+      "type": "new_model",
+      "offeringId": "openrouter:anthropic/claude-opus-5.6-batch",
+      "vendor": "anthropic",
+      "modelSlug": "anthropic/claude-opus-5.6-batch",
+      "displayName": "Claude Opus 5.6 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:57:44Z"
+    },
+    {
+      "id": "2026-12-23-openrouter:anthropic/claude-sonnet-5.6-batch-1",
+      "type": "new_model",
+      "offeringId": "openrouter:anthropic/claude-sonnet-5.6-batch",
+      "vendor": "anthropic",
+      "modelSlug": "anthropic/claude-sonnet-5.6-batch",
+      "displayName": "Claude Sonnet 5.6 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:57:44Z"
+    },
+    {
       "id": "2026-12-23-openrouter:deepseek/deepseek-v4-pro-0813-1",
       "type": "price_down",
       "offeringId": "openrouter:deepseek/deepseek-v4-pro-0813",
@@ -19626,6 +19678,32 @@
       "detectedAt": "2026-12-22T18:41:31Z"
     },
     {
+      "id": "2026-12-23-openrouter:deepseek/deepseek-v4-pro-3",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.79444,
+          "new": 0.7843,
+          "pct": -0.01276
+        },
+        {
+          "field": "output",
+          "old": 1.5581,
+          "new": 1.5734,
+          "pct": 0.00982
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:57:44Z"
+    },
+    {
       "id": "2026-12-23-openrouter:deepseek/deepseek-v4.1-flash-1214-1",
       "type": "price_up",
       "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214",
@@ -19676,6 +19754,26 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-22T18:31:58Z"
+    },
+    {
+      "id": "2026-12-23-openrouter:deepseek/deepseek-v4.1-flash-1214-batch-2",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214-batch",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214-batch",
+      "displayName": "DeepSeek V4.1 Flash 1214 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "output",
+          "old": 0.134,
+          "new": 0.147,
+          "pct": 0.09701
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:57:44Z"
     },
     {
       "id": "2026-12-23-openrouter:google/gemma-3-27b-it-1",
