@@ -13,7 +13,7 @@ toolsEn: Personal edition; mainstream AI coding tools with Qwen, DeepSeek, GLM a
 breakEvenModel: alibaba/qwen3.7-plus
 claudeCode: { docUrl: "https://help.aliyun.com/zh/model-studio/claude-code" }
 refund:
-  textZh: 个人版不支持退订
+  textZh: 个人版暂不支持退订
   docUrl: "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
 plans:
   - id: bailian-token-lite
