@@ -19490,6 +19490,26 @@
       "detectedAt": "2026-12-22T18:31:58Z"
     },
     {
+      "id": "2026-12-23-databricks:moonshot/kimi-k3-1",
+      "type": "context_change",
+      "offeringId": "databricks:moonshot/kimi-k3",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3",
+      "displayName": "Kimi K3",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 1000000,
+          "new": 1048576,
+          "pct": 0.04858
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T19:07:12Z"
+    },
+    {
       "id": "2026-12-23-hyperbolic:zhipu/glm-5.3-flash-1",
       "type": "price_up",
       "offeringId": "hyperbolic:zhipu/glm-5.3-flash",
@@ -19800,6 +19820,38 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2026-12-22T18:31:58Z"
+    },
+    {
+      "id": "2026-12-23-openrouter:google/gemma-4-26b-a4b-it-1",
+      "type": "price_down",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.075,
+          "new": 0.06375,
+          "pct": -0.15
+        },
+        {
+          "field": "output",
+          "old": 0.225,
+          "new": 0.19125,
+          "pct": -0.15
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0375,
+          "new": 0.031875,
+          "pct": -0.15
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T19:07:12Z"
     },
     {
       "id": "2026-12-23-openrouter:minimax/minimax-m3.1-flash-1",
