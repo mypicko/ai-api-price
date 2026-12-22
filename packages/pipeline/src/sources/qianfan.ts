@@ -4,13 +4,14 @@
  *   2026-10-18 境外网络连不上；2026-11-20 实测 GitHub 托管运行器可以访问，因此重新注册。
  * 结构要点：
  * - 「<h3>文本生成</h3> <h4>按量后付费</h4> <table>」，另有「深度思考」「视觉理解」两节，同一模型可能重复出现，取第一次
- * - 表头：模型名称 | 版本名称 | 服务内容 | 子项 | 在线推理 | 批量推理… | 单位（元/千tokens）；前三列 rowspan 合并
+ * - 表头：模型名称 | 版本名称 | 服务内容 | 子项 | 在线推理 | 批量推理… | 单位；前三列 rowspan 合并
+ * - 单位逐行读取：2026-12-10 之后页面从「元/千tokens」改成「元/百万tokens」，数值同步乘以 1000
  * - 子项：「输入」「输出」「命中缓存」，括号里是输入长度分档（输入<=32k、32k<输入<=128k）或峰谷时段（高峰时段：8:00-22:00）
- * - 价格单元格可能是「活动价：0.001原价：0.002」，取原价，活动价写进 notes
+ * - 价格单元格可能是「活动价：1原价：2」，取原价，活动价写进 notes
  * - 只收 ERNIE 开头的百度自家模型；千帆上的 DeepSeek、GLM、Kimi 等是转售，不收录
- * 最后核对：2026-11-20
+ * 最后核对：2026-12-23
  */
-import type { RawOffering, RawTier } from "@aipb/shared";
+import type { RawOffering, RawTier, RawUnit } from "@aipb/shared";
 import * as cheerio from "cheerio";
 import { PipelineError } from "../core/errors";
 import type { Logger } from "../core/logger";
@@ -41,6 +42,7 @@ interface PriceCell {
 
 interface ModelRows {
   readonly name: string;
+  readonly unit: RawUnit;
   readonly cells: readonly PriceCell[];
 }
 
@@ -62,7 +64,7 @@ function rangeOf(subItem: string): PriceCell["range"] {
   return open?.[1] ? { min: toTokens(open[1]), max: null } : null;
 }
 
-/** 「活动价：0.001原价：0.002」取原价；普通单元格取第一个数；「-」等返回 null */
+/** 「活动价：1原价：2」取原价；普通单元格取第一个数；「-」等返回 null */
 function priceOf(cell: string): { readonly value: number; readonly promo: boolean } | null {
   const original = /原价[：:]\s*(\d+(?:\.\d+)?)/.exec(cell);
   if (original?.[1]) return { value: Number(original[1]), promo: /活动价/.test(cell) };
@@ -81,7 +83,7 @@ function parseTable(table: TableGrid, logger?: Logger): readonly ModelRows[] {
     unit: /^单位/,
   });
   if (!columns) return [];
-  const byModel = new Map<string, PriceCell[]>();
+  const byModel = new Map<string, ModelRows>();
   for (const row of table.rows) {
     const name = modelIdOf(row[columns.model] ?? "");
     if (!name.startsWith("ERNIE")) continue;
@@ -89,8 +91,10 @@ function parseTable(table: TableGrid, logger?: Logger): readonly ModelRows[] {
     const item = itemOf(subItem);
     const price = priceOf(row[columns.online] ?? "");
     if (!item || !price) continue;
-    if (detectUnit(row[columns.unit] ?? "") !== "per_1k") {
-      logger?.warn("qianfan：单位不是元/千tokens，跳过", {
+    const unit = detectUnit(row[columns.unit] ?? "");
+    const previous = byModel.get(name);
+    if (!unit || (previous && previous.unit !== unit)) {
+      logger?.warn("qianfan：单位无法识别或与同一模型的其他行不一致，跳过", {
         sourceId: SOURCE_ID,
         code: "W2003",
         row: row.join(" | "),
@@ -104,9 +108,9 @@ function parseTable(table: TableGrid, logger?: Logger): readonly ModelRows[] {
       offPeak: /空闲时段/.test(subItem),
       promo: price.promo,
     };
-    byModel.set(name, [...(byModel.get(name) ?? []), cell]);
+    byModel.set(name, { name, unit, cells: [...(previous?.cells ?? []), cell] });
   }
-  return [...byModel.entries()].map(([name, cells]) => ({ name, cells }));
+  return [...byModel.values()];
 }
 
 const pick = (cells: readonly PriceCell[], item: Item): number | null =>
@@ -127,7 +131,7 @@ function buildTiers(cells: readonly PriceCell[]): readonly RawTier[] {
   });
 }
 
-function toOffering({ name, cells }: ModelRows): RawOffering {
+function toOffering({ name, unit, cells }: ModelRows): RawOffering {
   // 峰谷计价：标准价取高峰时段；分档计价：标准价取第一档
   const standard = cells.filter((c) => !c.offPeak);
   const first = standard.filter((c) => !c.range || c.range.min === 0);
@@ -144,7 +148,7 @@ function toOffering({ name, cells }: ModelRows): RawOffering {
     modelName: name,
     displayName: name.replace(/-/g, " "),
     currency: "CNY",
-    unit: "per_1k",
+    unit,
     input: pick(first, "input"),
     output: pick(first, "output"),
     ...(cacheRead === null ? {} : { cacheRead }),

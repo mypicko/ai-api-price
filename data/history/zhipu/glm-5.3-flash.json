@@ -255,6 +255,13 @@
         "cacheRead": 0.016,
         "cacheWrite": null,
         "effectiveDate": "2026-12-19"
+      },
+      {
+        "input": 0.12,
+        "output": 0.4,
+        "cacheRead": 0.024,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-23"
       }
     ],
     "nebius:zhipu/glm-5.3-flash": [

@@ -8,10 +8,13 @@ import { ALL_SOURCES } from "../../src/sources/registry";
 import { sourcePriority } from "../../src/steps/normalize";
 import { createFakeHttp, FIXTURES_DIR, noopBrowser, NOW, ROOT_DIR } from "../helpers";
 
-const loadFixture = (): Promise<string> =>
-  readFile(path.join(FIXTURES_DIR, "qianfan/2026-11-20.html"), "utf8");
-const byName = async (name: string) =>
-  parseQianfanHtml(await loadFixture()).find((o) => o.modelName === name);
+/** 2026-11-20：单位是元/千tokens；2026-12-23：单位改为元/百万tokens，表格结构不变 */
+const PER_1K_PAGE = "2026-11-20";
+const PER_1M_PAGE = "2026-12-23";
+const loadFixture = (date = PER_1M_PAGE): Promise<string> =>
+  readFile(path.join(FIXTURES_DIR, `qianfan/${date}.html`), "utf8");
+const byName = async (name: string, date = PER_1M_PAGE) =>
+  parseQianfanHtml(await loadFixture(date)).find((o) => o.modelName === name);
 
 /** 最小页面：h3 章节 + h4「按量后付费」+ 一张价格表 */
 const page = (h3: string, rows: string) =>
@@ -30,32 +33,53 @@ describe("source/qianfan（百度千帆国内站人民币价）", () => {
       expect(offering).toMatchObject({
         vendorHint: "baidu",
         currency: "CNY",
-        unit: "per_1k",
+        unit: "per_1m",
         sourceUrl: QIANFAN_URL,
       });
       expect(RawOfferingSchema.safeParse(offering).success).toBe(true);
     }
   });
 
-  it("峰谷计价取高峰时段原价，活动价和空闲时段写进备注", async () => {
+  it("峰谷计价取高峰时段价格，空闲时段写进备注", async () => {
     const flash = await byName("ERNIE-5.5-Flash");
-    expect(flash).toMatchObject({ input: 0.002, output: 0.008, cacheRead: 0.0002 });
+    expect(flash).toMatchObject({ unit: "per_1m", input: 2, output: 8, cacheRead: 0.2 });
     expect(flash?.notes).toContain("空闲时段");
-    expect(flash?.notes).toContain("活动价");
   });
 
   it("按输入长度分档的价格生成阶梯价", async () => {
     const ernie51 = await byName("ERNIE-5.1");
-    expect(ernie51).toMatchObject({ displayName: "ERNIE 5.1", input: 0.004, output: 0.018 });
+    expect(ernie51).toMatchObject({ displayName: "ERNIE 5.1", input: 4, output: 18 });
     expect(ernie51?.tiers).toEqual([
-      { minInputTokens: 0, maxInputTokens: 32000, input: 0.004, output: 0.018 },
-      { minInputTokens: 32000, maxInputTokens: 128000, input: 0.006, output: 0.022 },
+      { minInputTokens: 0, maxInputTokens: 32000, input: 4, output: 18 },
+      { minInputTokens: 32000, maxInputTokens: 128000, input: 6, output: 22 },
     ]);
-    expect(await byName("ERNIE-Light-DT")).toMatchObject({
-      input: 0.008,
-      output: 0.028,
-      cacheRead: 0.0008,
+    expect(await byName("ERNIE-Light-DT")).toMatchObject({ input: 8, output: 28, cacheRead: 0.8 });
+  });
+
+  it("单位是元/千tokens 的旧版页面仍能解析，活动价取原价并写进备注", async () => {
+    const flash = await byName("ERNIE-5.5-Flash", PER_1K_PAGE);
+    expect(flash).toMatchObject({
+      unit: "per_1k",
+      input: 0.002,
+      output: 0.008,
+      cacheRead: 0.0002,
     });
+    expect(flash?.notes).toContain("活动价");
+    expect(await byName("ERNIE-5.1", PER_1K_PAGE)).toMatchObject({ unit: "per_1k", input: 0.004 });
+  });
+
+  it("跳过无法识别的单位，以及与同一模型前面各行不一致的单位", () => {
+    const row = (item: string, price: string, unit: string) =>
+      `<tr><td>ERNIE-X</td><td>ERNIE-X</td><td>推理服务</td><td>${item}</td><td>${price}</td><td>-</td><td>${unit}</td></tr>`;
+    const html = page(
+      "文本生成",
+      row("命中缓存", "3", "元/次") +
+        row("输入", "2", "元/百万tokens") +
+        row("输出", "0.008", "元/千tokens"),
+    );
+    const [offering] = parseQianfanHtml(html);
+    expect(offering).toMatchObject({ unit: "per_1m", input: 2, output: null });
+    expect(offering).not.toHaveProperty("cacheRead");
   });
 
   it("同一模型出现在多个章节时只取第一次出现的", () => {

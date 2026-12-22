@@ -261,6 +261,19 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-19T02:18:43Z"
+    },
+    {
+      "id": "2026-12-23-openrouter:bytedance/seedance-2.6-flash-1",
+      "type": "new_model",
+      "offeringId": "openrouter:bytedance/seedance-2.6-flash",
+      "vendor": "bytedance",
+      "modelSlug": "bytedance/seedance-2.6-flash",
+      "displayName": "Seedance 2.6 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:31:58Z"
     }
   ]
 }
