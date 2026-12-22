@@ -6,7 +6,9 @@ import {
   sitemapPaths,
   sitemapResponse,
 } from "../src/lib/endpoints";
+import { PLAN_TOPICS } from "../src/lib/plan-topics";
 import { resetSiteModel } from "../src/lib/site-data";
+import { buildSitemap } from "../src/lib/sitemap";
 import { THEME_SCRIPT } from "../src/lib/theme-script";
 import { siteVersus } from "../src/lib/versus";
 import { FIXTURE_DIR, fixtureModel } from "./helpers";
@@ -123,5 +125,20 @@ describe("endpoints", () => {
     );
     expect(sitemapPaths(model)).not.toContain("media/");
     expect(rssXml(model, "zh", "https://a.io", "/x/")).toContain("https://a.io/x/models/");
+  });
+
+  it("只有中文版的页面：网站地图只列中文网址，不声明英文版", () => {
+    const xml = buildSitemap("https://a.io", "/", ["plans/"], "2026-12-23", ["plans/china/"]);
+    expect(xml).toContain("<loc>https://a.io/plans/china/</loc>");
+    expect(xml).not.toContain("/en/plans/china/");
+    expect(xml).toContain("<loc>https://a.io/en/plans/</loc>");
+  });
+
+  it("5 个专题页都在完整网站地图里", async () => {
+    process.env["DATA_DIR"] = FIXTURE_DIR;
+    const xml = await sitemapResponse(undefined).text();
+    for (const { path } of PLAN_TOPICS) {
+      expect(xml).toContain(`<loc>http://localhost:4321/${path}</loc>`);
+    }
   });
 });

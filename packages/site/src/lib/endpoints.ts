@@ -8,6 +8,7 @@ import { getSiteModel } from "./site-data";
 import { t } from "./i18n";
 import { mediaEventHref } from "./media";
 import { homeEvents, platformName, vendorName, type ModelInfo, type SiteModel } from "./site-model";
+import { PLAN_TOPICS } from "./plan-topics";
 import { SCENARIOS } from "./scenarios";
 import { siteVersus } from "./versus";
 import { buildSitemap } from "./sitemap";
@@ -94,6 +95,9 @@ export const STATIC_PAGES = [
   "about/",
 ] as const;
 
+/** 只有中文版的页面，sitemap 里只列中文网址 */
+export const ZH_ONLY_PAGES: readonly string[] = PLAN_TOPICS.map((topic) => topic.path);
+
 export function sitemapPaths(model: SiteModel): readonly string[] {
   return [
     ...STATIC_PAGES,
@@ -104,7 +108,13 @@ export function sitemapPaths(model: SiteModel): readonly string[] {
 
 export function sitemapResponse(site: URL | undefined): Response {
   const model = getSiteModel();
-  const xml = buildSitemap(siteOrigin(site), currentBase(), sitemapPaths(model), model.generatedAt);
+  const xml = buildSitemap(
+    siteOrigin(site),
+    currentBase(),
+    sitemapPaths(model),
+    model.generatedAt,
+    ZH_ONLY_PAGES,
+  );
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 }
 
