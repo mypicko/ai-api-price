@@ -8,6 +8,8 @@ import { PlansTable } from "../components/PlansTable";
 import { repoFromEnv } from "../lib/feedback";
 import { t, type MessageKey } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
+import { PLAN_TOPICS } from "../lib/plan-topics";
+import { TOPIC_COPY } from "../lib/plan-topics-copy";
 import { toPlanRows, type PlanRow } from "../lib/plans";
 import { planSummary, type PlanPick } from "../lib/plans-summary";
 import { formatPrice } from "../lib/shared-client";
@@ -80,6 +82,21 @@ const faq = [1, 2, 3, 4].map((n) => ({
             </div>
           ))}
         </dl>
+      )
+    }
+
+    {
+      locale === "zh" && (
+        <nav aria-labelledby="plans-topics" class="flex flex-col gap-2" data-testid="topic-links">
+          <h2 id="plans-topics" class="text-h3">按问题找套餐</h2>
+          <ul class="flex flex-wrap gap-2">
+            {PLAN_TOPICS.map((x) => (
+              <li>
+                <a class="inline-block rounded-md border border-border px-3 py-1.5 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, x.path)}>{TOPIC_COPY[x.id].short}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )
     }
 

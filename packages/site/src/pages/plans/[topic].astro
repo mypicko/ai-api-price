@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import PlanTopicView from "../../views/PlanTopicView.astro";
+import { PLAN_TOPICS, type PlanTopic } from "../../lib/plan-topics";
+
+export const getStaticPaths = (() => PLAN_TOPICS.map((topic) => ({ params: { topic: topic.id }, props: { topic } }))) satisfies GetStaticPaths;
+
+interface Props {
+  topic: PlanTopic;
+}
+
+const { topic } = Astro.props;
+---
+
+<PlanTopicView topic={topic} />

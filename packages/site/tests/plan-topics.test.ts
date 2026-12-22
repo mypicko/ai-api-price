@@ -7,6 +7,7 @@ import {
   topicResult,
   type TopicResult,
 } from "../src/lib/plan-topics";
+import { TOPIC_COPY, topicConclusion } from "../src/lib/plan-topics-copy";
 import { toPlanRows, type PlanRow } from "../src/lib/plans";
 import { fixtureModel } from "./helpers";
 
@@ -130,6 +131,74 @@ describe("plan-topics：排序和推荐", () => {
       const all = rows.map((r) => ({ ...r, affiliateHref: "/go/s-x/" }));
       expect(strip(topicResult(all, id, TODAY))).toEqual(strip(topicResult(none, id, TODAY)));
     }
+  });
+});
+
+describe("plan-topics：只有部分套餐有推广链接", () => {
+  const from = (id: string, providerId: string, cny: number): PlanRow => ({
+    ...at(id, cny),
+    providerId,
+  });
+  const list = [from("a", "p1", 10), from("b", "p2", 20), from("c", "p3", 30)];
+
+  it("给原本排最后的套餐加推广链接，收录、顺序和推荐都不变", () => {
+    const summary = (r: TopicResult) => [
+      ids(r),
+      r.cheapest?.row.id,
+      r.clearest?.row.id,
+      r.easiest?.row.id,
+    ];
+    for (const { id } of PLAN_TOPICS) {
+      const none = topicResult(list, id, TODAY);
+      expect(none.rows.length).toBeGreaterThan(1);
+      const last = ids(none).at(-1);
+      const some = list.map((r) => (r.id === last ? { ...r, affiliateHref: "/go/s-x/" } : r));
+      expect(summary(topicResult(some, id, TODAY))).toEqual(summary(none));
+    }
+  });
+});
+
+describe("plan-topics：文案和结论", () => {
+  it("手写文案不含套餐价格", () => {
+    for (const { id } of PLAN_TOPICS) {
+      expect(TOPIC_COPY[id].faq.length).toBeGreaterThanOrEqual(2);
+      for (const { q, a } of TOPIC_COPY[id].faq)
+        expect(q + a).not.toMatch(/[¥$]\s*\d|\d\s*(元|美元)/);
+    }
+  });
+
+  it("没有套餐时结论说明情况", () => {
+    for (const { id } of PLAN_TOPICS)
+      expect(topicConclusion(id, topicResult([], id, TODAY))).toBe("目前没有符合条件的套餐。");
+  });
+
+  const name = `${glm.providerName} ${glm.name}`;
+
+  it("按价格的专题：数量、月费最低的套餐和原币种月费", () => {
+    for (const id of ["under-50", "under-140", "claude-code"] as const)
+      expect(topicConclusion(id, topicResult([at("a", 40), at("b", 50)], id, TODAY))).toBe(
+        `共 2 个，月费最低的是 ${name}，¥40.00/月。`,
+      );
+  });
+
+  it("美元套餐的结论用美元价", () => {
+    expect(topicConclusion("under-140", topicResult([copilot], "under-140", TODAY))).toBe(
+      `共 1 个，月费最低的是 ${copilot.providerName} ${copilot.name}，$10.00/月。`,
+    );
+  });
+
+  it("国内专题按家计数", () => {
+    expect(topicConclusion("china", topicResult(rows, "china", TODAY))).toBe(
+      `共 1 家，最低档里月费最低的是 ${name}，¥49.00/月。`,
+    );
+  });
+
+  it("套餐还是按量：说明最容易回本的套餐和次数", () => {
+    const result = topicResult([glm], "plan-or-api", TODAY);
+    const count = result.easiest?.perMonth?.toLocaleString("en-US");
+    expect(topicConclusion("plan-or-api", result)).toBe(
+      `${name} 最容易回本：每月用到约 ${count} 次，就比按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。`,
+    );
   });
 });
 

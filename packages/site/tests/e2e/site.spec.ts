@@ -706,6 +706,87 @@ test.describe("其他页面", () => {
   });
 });
 
+const TOPIC_PAGES = [
+  ["under-50", "50 元以内的 AI 编程套餐"],
+  ["under-140", "20 美元能买什么 AI 编程套餐"],
+  ["china", "国内 AI 编程套餐买谁家"],
+  ["claude-code", "Claude Code 能接哪些国产套餐"],
+  ["plan-or-api", "AI 编程：买套餐还是按量付费"],
+] as const;
+
+test.describe("编程套餐专题", () => {
+  test("编程套餐专题：套餐页进入，结论、推荐、推广标记和来源", async ({ page, request }) => {
+    await page.goto("/plans/");
+    const links = page.getByTestId("topic-links").getByRole("link");
+    await expect(links).toHaveCount(5);
+    await links.filter({ hasText: "50 元以内" }).click();
+    await expect(page).toHaveURL(/\/plans\/under-50\/$/);
+    const conclusion = page.getByTestId("topic-conclusion");
+    await expect(conclusion).toContainText("共 1 个");
+    await expect(conclusion).toContainText("Lite");
+    await expect(page.getByTestId("topic-picks")).toContainText("最便宜");
+    await expect(page.getByTestId("topic-picks")).toContainText("先别急着买");
+    await expect(page.getByTestId("topic-refund")).toContainText("不支持退款");
+    await expect(page.getByTestId("topic-links").getByRole("link")).toHaveCount(5);
+    const affiliate = page
+      .getByTestId("topic-table")
+      .locator('tr[data-id="glm-lite"]')
+      .getByRole("link", { name: "去官网订阅" });
+    await expect(affiliate).toHaveAttribute("href", "/go/s-zhipu/?from=plans-under-50");
+    await expect(affiliate).toHaveAttribute("rel", /sponsored/);
+    const target = async (url: string) => {
+      const res = await request.get(url);
+      expect(res.status()).toBe(200);
+      return /http-equiv="refresh" content="([^"]+)"/.exec(await res.text())?.[1];
+    };
+    const tagged = await target("/go/s-zhipu/?from=plans-under-50");
+    expect(tagged).toBeDefined();
+    expect(tagged).toBe(await target("/go/s-zhipu/"));
+    await page.goto("/en/plans/");
+    await expect(page.getByTestId("topic-links")).toHaveCount(0);
+  });
+
+  test("编程套餐专题：英文偏好的读者留在中文页", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("aipb.lang", "en"));
+    await gotoHydrated(page, "/plans/china/");
+    await expect(page).toHaveURL(/\/plans\/china\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await expect(page.locator("html")).not.toHaveAttribute("data-alt-href");
+    await expect(page.locator('link[hreflang="en"]')).toHaveCount(0);
+    await expect(page.locator('link[hreflang="zh-CN"]')).toHaveCount(1);
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveCount(1);
+    await expect(page.getByTestId("lang-toggle")).toHaveAttribute("href", "/en/plans/");
+  });
+
+  test.describe("关闭 JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("编程套餐专题：关闭 JavaScript 也能看", async ({ page }) => {
+      for (const [id, title] of TOPIC_PAGES) {
+        const res = await page.goto(`/plans/${id}/`);
+        expect(res?.status()).toBe(200);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+        await expect(page.getByTestId("topic-table")).toBeVisible();
+      }
+    });
+  });
+
+  test("@mobile 编程套餐专题不用横向滚动", async ({ page }) => {
+    for (const [id] of TOPIC_PAGES) {
+      await page.goto(`/plans/${id}/`);
+      const overflow = await page.getByTestId("topic-table").evaluate((el) => {
+        const root = document.documentElement;
+        const box = el.parentElement;
+        return [
+          root.scrollWidth - root.clientWidth,
+          box ? box.scrollWidth - box.clientWidth : -1,
+        ];
+      });
+      expect(overflow).toEqual([0, 0]);
+    }
+  });
+});
+
 test.describe("手机 375px @mobile", () => {
   test("表格第一列固定，其余列横向滚动；筛选收进抽屉 @mobile", async ({ page }) => {
     await gotoHydrated(page, "/");
