@@ -1,0 +1,15 @@
+# 密钥扫描（ci.yml 的 secrets-scan）配置：沿用 gitleaks 默认规则，只加一条例外。
+[extend]
+useDefault = true
+
+# data/versus-pairs.json 的 aKey / bKey 是模型名（如 "claude-opus-5.6"），
+# 字段名带 Key，会被 generic-api-key 误报。文件和整行格式必须同时符合才放过，其他内容照常扫描。
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "两两对比数据里的模型名"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^data/versus-pairs\.json$''']
+regexes = ['''^\s*"[ab]Key": "[a-z][a-z0-9]{0,11}(?:[-.][a-z0-9]{1,12}){0,6}",?\s*$''']
