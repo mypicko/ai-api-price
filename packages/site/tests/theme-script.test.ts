@@ -132,6 +132,9 @@ describe("endpoints", () => {
     expect(xml).toContain("<loc>https://a.io/plans/china/</loc>");
     expect(xml).not.toContain("/en/plans/china/");
     expect(xml).toContain("<loc>https://a.io/en/plans/</loc>");
+    const entry = xml.split("<url>").find((u) => u.includes("<loc>https://a.io/plans/china/</loc>"));
+    expect(entry).toContain('hreflang="zh-CN" href="https://a.io/plans/china/"');
+    expect(entry).toContain('hreflang="x-default" href="https://a.io/plans/china/"');
   });
 
   it("5 个专题页都在完整网站地图里", async () => {
@@ -139,6 +142,7 @@ describe("endpoints", () => {
     const xml = await sitemapResponse(undefined).text();
     for (const { path } of PLAN_TOPICS) {
       expect(xml).toContain(`<loc>http://localhost:4321/${path}</loc>`);
+      expect(xml).not.toContain(`/en/${path}`);
     }
   });
 });

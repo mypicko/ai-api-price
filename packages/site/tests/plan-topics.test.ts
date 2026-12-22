@@ -4,11 +4,13 @@ import { loadPlans } from "../src/lib/load-data";
 import {
   PLAN_TOPICS,
   topicAffiliateHref,
+  topicRefunds,
   topicResult,
+  topicSections,
   type TopicResult,
 } from "../src/lib/plan-topics";
-import { TOPIC_COPY, topicConclusion } from "../src/lib/plan-topics-copy";
-import { toPlanRows, type PlanRow } from "../src/lib/plans";
+import { TOPIC_BREAK_EVEN_NOTE, TOPIC_COPY, topicConclusion } from "../src/lib/plan-topics-copy";
+import { DEFAULT_ASSUMPTIONS, toPlanRows, type PlanRow } from "../src/lib/plans";
 import { fixtureModel } from "./helpers";
 
 const rows = toPlanRows(fixtureModel(), loadPlans(join(__dirname, "fixtures", "plans")), "zh");
@@ -74,7 +76,7 @@ describe("plan-topics：收录规则", () => {
     const noModel = { ...at("a", 50), model: null };
     expect(topicResult([noModel], "plan-or-api", TODAY).rows).toEqual([]);
     expect(topicResult([noModel], "under-50", TODAY).rows).toEqual([
-      { row: noModel, perMonth: null },
+      { row: noModel, perMonth: null, perRequestUsd: null },
     ]);
     expect(topicResult([noModel], "under-50", TODAY).easiest).toBeNull();
   });
@@ -177,28 +179,25 @@ describe("plan-topics：文案和结论", () => {
   it("按价格的专题：数量、月费最低的套餐和原币种月费", () => {
     for (const id of ["under-50", "under-140", "claude-code"] as const)
       expect(topicConclusion(id, topicResult([at("a", 40), at("b", 50)], id, TODAY))).toBe(
-        `共 2 个，月费最低的是${name}，¥40.00/月。`,
+        `本站收录 2 个，月费最低的是${name}，¥40.00/月。`,
       );
   });
 
   it("美元套餐的结论用美元价", () => {
     expect(topicConclusion("under-140", topicResult([copilot], "under-140", TODAY))).toBe(
-      `共 1 个，月费最低的是${copilot.providerName} ${copilot.name}，$10.00/月。`,
+      `本站收录 1 个，月费最低的是${copilot.providerName} ${copilot.name}，$10.00/月。`,
     );
   });
 
-  it("国内专题按套餐种类计数", () => {
+  it("夹具数据下 china、under-50、plan-or-api 的完整结论", () => {
     expect(topicConclusion("china", topicResult(rows, "china", TODAY))).toBe(
-      `共 1 种套餐，各取最低档，月费最低的是${name}，¥49.00/月。`,
-    );
-  });
-
-  it("夹具数据下 china 和 under-50 的完整结论", () => {
-    expect(topicConclusion("china", topicResult(rows, "china", TODAY))).toBe(
-      "共 1 种套餐，各取最低档，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
+      "本站收录 1 种套餐，各取最低档，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
     );
     expect(topicConclusion("under-50", topicResult(rows, "under-50", TODAY))).toBe(
-      "共 1 个，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
+      "本站收录 1 个，月费最低的是智谱 GLM Coding Plan Lite，¥49.00/月。",
+    );
+    expect(topicConclusion("plan-or-api", topicResult(rows, "plan-or-api", TODAY))).toBe(
+      "GitHub Copilot Pro 最容易回本：每月用到约 210 次，就比按 Claude Sonnet 4.5 官方价按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。",
     );
   });
 
@@ -206,8 +205,60 @@ describe("plan-topics：文案和结论", () => {
     const result = topicResult([glm], "plan-or-api", TODAY);
     const count = result.easiest?.perMonth?.toLocaleString("en-US");
     expect(topicConclusion("plan-or-api", result)).toBe(
-      `${name} 最容易回本：每月用到约 ${count} 次，就比按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。`,
+      `${name} 最容易回本：每月用到约 ${count} 次，就比按 ${glm.model?.displayName} 官方价按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。`,
     );
+  });
+});
+
+describe("plan-topics：回本次数说明", () => {
+  it("数字来自 DEFAULT_ASSUMPTIONS", () => {
+    const { inputTokens, outputTokens, cacheHitRate } = DEFAULT_ASSUMPTIONS;
+    const parts = [
+      `输入 ${inputTokens / 10_000} 万 tokens`,
+      `输出 ${outputTokens.toLocaleString("en-US")} tokens`,
+      `缓存命中 ${cacheHitRate * 100}%`,
+    ];
+    const faq = TOPIC_COPY["plan-or-api"].faq.map((x) => x.a).join("");
+    for (const part of parts) {
+      expect(TOPIC_BREAK_EVEN_NOTE).toContain(part);
+      expect(faq).toContain(part);
+    }
+    expect(TOPIC_BREAK_EVEN_NOTE).toContain("次数少不代表更便宜。");
+  });
+});
+
+describe("plan-topics：页面区块", () => {
+  const refund = { text: "不支持退款", docUrl: "https://example.com/refund" };
+
+  it("空专题不显示日期、推荐、表格和退订说明", () => {
+    expect(topicSections(topicResult([], "china", TODAY))).toEqual({
+      date: false,
+      picks: false,
+      table: false,
+      refunds: false,
+    });
+  });
+
+  it("有套餐时显示推荐和表格；没有任何退订说明时不显示该节", () => {
+    const list = [{ ...at("a", 10), refund: null }];
+    expect(topicSections(topicResult(list, "under-50", TODAY))).toEqual({
+      date: true,
+      picks: true,
+      table: true,
+      refunds: false,
+    });
+  });
+
+  it("退订说明按提供方去重，并标出有没有缺失", () => {
+    const list = [
+      { ...at("a", 10), providerId: "p1", refund },
+      { ...at("b", 20), providerId: "p1", refund },
+    ];
+    const full = topicRefunds(topicResult(list, "under-50", TODAY));
+    expect(full.items).toEqual([{ name: glm.providerName, ...refund }]);
+    expect(full.hasMissing).toBe(false);
+    const other = { ...at("c", 30), providerId: "p2", refund: null };
+    expect(topicRefunds(topicResult([...list, other], "under-50", TODAY)).hasMissing).toBe(true);
   });
 });
 

@@ -3,6 +3,7 @@
  * 手写文字里不写套餐价格；价格、数量和推荐结果都在构建时从数据算出。
  */
 import type { PlanTopicId, TopicResult, TopicRow } from "./plan-topics";
+import { DEFAULT_ASSUMPTIONS } from "./plans";
 import { formatPrice } from "./shared-client";
 
 export interface TopicCopy {
@@ -12,6 +13,14 @@ export interface TopicCopy {
   readonly description: string;
   readonly faq: readonly { readonly q: string; readonly a: string }[];
 }
+
+const { inputTokens, outputTokens, cacheHitRate } = DEFAULT_ASSUMPTIONS;
+const INPUT = `输入 ${inputTokens / 10_000} 万 tokens`;
+const OUTPUT = `输出 ${outputTokens.toLocaleString("en-US")} tokens`;
+const CACHE = `缓存命中 ${Math.round(cacheHitRate * 100)}%`;
+
+/** 「按情况选」下方对回本次数的解释 */
+export const TOPIC_BREAK_EVEN_NOTE = `回本次数 = 月费 ÷ 按量付费一次的费用（每次${INPUT}、${OUTPUT}，${CACHE}）。各套餐按各自的模型计价，次数少不代表更便宜。`;
 
 export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
   "under-50": {
@@ -81,7 +90,7 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
     faq: [
       {
         q: "回本次数怎么算？",
-        a: "假设每次请求输入 3 万 tokens、输出 1,500 tokens、缓存命中 80%，按官方价算出一次的费用，再用月费去除。",
+        a: `假设每次请求${INPUT}、${OUTPUT}、${CACHE}，按官方价算出一次的费用，再用月费去除。`,
       },
       {
         q: "超过回本次数就该买吗？",
@@ -106,13 +115,13 @@ export function topicConclusion(id: PlanTopicId, result: TopicResult): string {
   if (id === "plan-or-api") {
     if (easiest?.perMonth != null) {
       const count = easiest.perMonth.toLocaleString("en-US");
-      return `${topicPlanName(easiest)} 最容易回本：每月用到约 ${count} 次，就比按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。`;
+      return `${topicPlanName(easiest)} 最容易回本：每月用到约 ${count} 次，就比按 ${easiest.row.model?.displayName} 官方价按量付费便宜，前提是额度够用。用得比这少，通常先按量付费更合适。`;
     }
   } else if (cheapest) {
     const lead =
       id === "china"
-        ? `共 ${rows.length} 种套餐，各取最低档，月费最低的是`
-        : `共 ${rows.length} 个，月费最低的是`;
+        ? `本站收录 ${rows.length} 种套餐，各取最低档，月费最低的是`
+        : `本站收录 ${rows.length} 个，月费最低的是`;
     return `${lead}${topicPlanName(cheapest)}，${topicMonthly(cheapest)}/月。`;
   }
   return "目前没有符合条件的套餐。";

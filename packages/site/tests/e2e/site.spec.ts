@@ -722,10 +722,11 @@ test.describe("编程套餐专题", () => {
     await links.filter({ hasText: "50 元以内" }).click();
     await expect(page).toHaveURL(/\/plans\/under-50\/$/);
     const conclusion = page.getByTestId("topic-conclusion");
-    await expect(conclusion).toContainText("共 1 个");
+    await expect(conclusion).toContainText("本站收录 1 个");
     await expect(conclusion).toContainText("Lite");
     await expect(page.getByTestId("topic-picks")).toContainText("最便宜");
     await expect(page.getByTestId("topic-picks")).toContainText("先别急着买");
+    await expect(page.getByTestId("topic-picks")).toContainText(/次（按 .+ 官方价）/);
     await expect(page.getByTestId("topic-refund")).toContainText("不支持退款");
     await expect(page.getByTestId("topic-links").getByRole("link")).toHaveCount(5);
     const affiliate = page
@@ -744,6 +745,23 @@ test.describe("编程套餐专题", () => {
     expect(tagged).toBe(await target("/go/s-zhipu/"));
     await page.goto("/en/plans/");
     await expect(page.getByTestId("topic-links")).toHaveCount(0);
+  });
+
+  test("编程套餐专题：接入文档、美元套餐折合价和退订缺失提示", async ({ page }) => {
+    await page.goto("/plans/claude-code/");
+    const glm = page.getByTestId("topic-table").locator('tr[data-id="glm-lite"]');
+    await expect(glm.getByRole("link", { name: "接入文档" })).toHaveAttribute(
+      "href",
+      "https://docs.bigmodel.cn/cn/coding-plan/overview",
+    );
+    const missing = "没列出的，是我们还没有整理到官方退订说明。";
+    await expect(page.getByTestId("topic-refund")).not.toContainText(missing);
+    await page.goto("/plans/under-140/");
+    const copilot = page.getByTestId("topic-table").locator('tr[data-id="copilot-pro"]');
+    await expect(copilot).toContainText("$10.00");
+    await expect(copilot).toContainText(/≈ ¥\d/);
+    await expect(page.getByTestId("topic-refund")).toContainText(missing);
+    await expect(page.getByText("价格按原币种显示，美元套餐附折合人民币。")).toBeVisible();
   });
 
   test("编程套餐专题：英文偏好的读者留在中文页", async ({ page }) => {

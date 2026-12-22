@@ -6,9 +6,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StaleNotice from "../components/StaleNotice.astro";
 import { t } from "../lib/i18n";
-import { PLAN_TOPICS, topicAffiliateHref, topicResult, type PlanTopic, type TopicRow } from "../lib/plan-topics";
-import { TOPIC_COPY, topicConclusion, topicMonthly, topicPlanName } from "../lib/plan-topics-copy";
-import { DEFAULT_ASSUMPTIONS, breakEven, toPlanRows } from "../lib/plans";
+import { PLAN_TOPICS, topicAffiliateHref, topicRefunds, topicResult, topicSections, type PlanTopic, type TopicRow } from "../lib/plan-topics";
+import { TOPIC_BREAK_EVEN_NOTE, TOPIC_COPY, topicConclusion, topicMonthly, topicPlanName } from "../lib/plan-topics-copy";
+import { toPlanRows } from "../lib/plans";
 import { formatPrice } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { pageHref } from "../lib/url";
@@ -31,18 +31,15 @@ const others = PLAN_TOPICS.filter((x) => x.id !== topic.id);
 const pick = (label: string, x: TopicRow | null, detail: (x: TopicRow) => string) =>
   x && { label, value: topicPlanName(x), detail: detail(x) };
 const monthlyText = (x: TopicRow): string => `${topicMonthly(x)}/月`;
+const perMonthText = (count: number): string => t(locale, "plans.perMonth", { count: count.toLocaleString("en-US") });
 const picks = [
   pick("最便宜", result.cheapest, monthlyText),
-  pick("额度写得最清楚", result.clearest, (x) => x.row.quota),
-  pick("最容易回本", result.easiest, (x) => t(locale, "plans.perMonth", { count: (x.perMonth ?? 0).toLocaleString("en-US") })),
+  pick("公布了额度里最便宜", result.clearest, (x) => x.row.quota),
+  pick("最容易回本", result.easiest, (x) => `${perMonthText(x.perMonth ?? 0)}（按 ${x.row.model?.displayName} 官方价）`),
 ].filter((p) => p !== null);
 
-const refunds = result.rows
-  .map((x) => x.row)
-  .filter((row, i, rows) => rows.findIndex((y) => y.providerId === row.providerId) === i)
-  .flatMap((row) => (row.refund ? [{ name: row.providerName, ...row.refund }] : []));
-
-const table = result.rows.map(({ row }) => ({ row, even: breakEven(row, DEFAULT_ASSUMPTIONS) }));
+const refunds = topicRefunds(result);
+const show = topicSections(result);
 const LABEL = "block text-left text-micro text-text-muted sm:hidden";
 const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
 ---
@@ -53,13 +50,12 @@ const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
       <a class="text-small text-text-muted hover:text-accent hover:underline" href={allHref}>全部套餐</a>
       <h1 class="text-h1">{copy.title}</h1>
       <p class="max-w-3xl font-medium" data-testid="topic-conclusion">{topicConclusion(topic.id, result)}</p>
-      {result.verifiedAt && <p class="text-small text-text-muted tabular">数据核对于 {result.verifiedAt}</p>}
+      {show.date && <p class="text-small text-text-muted tabular">数据核对于 {result.verifiedAt}</p>}
       {result.stale && <StaleNotice message="部分套餐超过 14 天没有核对，价格可能已变，以官网为准。" />}
     </header>
 
     {
-      table.length > 0 && (
-        <>
+      show.picks && (
           <section aria-labelledby="topic-picks" class="flex flex-col gap-3" data-testid="topic-picks">
             <h2 id="topic-picks" class="text-h2">按情况选</h2>
             <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -79,9 +75,14 @@ const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
                 </div>
               )}
             </dl>
-            <p class="text-small text-text-muted">最便宜按月费算；额度写得最清楚，是在公布了具体额度的套餐里选月费最低的；最容易回本按回本次数算。是否有返佣不影响结果。</p>
+            <p class="text-small text-text-muted">最便宜按月费算；公布了额度里最便宜，是在公布了具体额度的套餐里选月费最低的；最容易回本按回本次数算。是否有返佣不影响结果。{TOPIC_BREAK_EVEN_NOTE}</p>
           </section>
+      )
+    }
 
+    {
+      show.table && (
+        <div class="flex flex-col gap-2">
           <div class="overflow-x-auto rounded-lg border border-border">
             <table role="table" class="w-full border-collapse max-sm:block" data-testid="topic-table">
               <caption class="sr-only">{copy.title}</caption>
@@ -95,14 +96,16 @@ const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
                 </tr>
               </thead>
               <tbody role="rowgroup" class="max-sm:block">
-                {table.map(({ row, even }) => (
+                {result.rows.map((x) => {
+                  const { row, perMonth, perRequestUsd } = x;
+                  return (
                   <tr role="row" class="border-t border-border text-table align-top max-sm:grid max-sm:grid-cols-2 max-sm:py-2" data-id={row.id}>
                     <th role="rowheader" scope="row" class="px-3 py-2.5 text-left font-medium max-sm:col-span-2 max-sm:py-1.5">
                       {row.providerName} · {row.name}
                     </th>
                     <td role="cell" class="px-3 py-2.5 text-left whitespace-nowrap tabular max-sm:py-1.5 sm:text-right">
                       <span class={LABEL}>月费</span>
-                      <span class="font-medium">{formatPrice(row.currency === "CNY" ? row.monthly.cny : row.monthly.usd, row.currency)}</span>
+                      <span class="font-medium">{topicMonthly(x)}</span>
                       {row.currency === "USD" && (
                         <div class="text-micro text-text-muted" title={note}>{formatPrice(row.monthly.cny, "CNY", { approx: true })}</div>
                       )}
@@ -114,9 +117,9 @@ const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
                     </td>
                     <td role="cell" class="px-3 py-2.5 text-left max-sm:py-1.5 sm:text-right sm:whitespace-nowrap">
                       <span class={LABEL}>回本次数</span>
-                      {even && row.model ? (
-                        <span title={t(locale, "plans.breakEvenTitle", { model: row.model.displayName, cost: formatPrice(even.perRequestUsd, "USD") })}>
-                          <span class="block font-medium tabular">{t(locale, "plans.perMonth", { count: even.perMonth.toLocaleString("en-US") })}</span>
+                      {perMonth !== null && row.model ? (
+                        <span title={t(locale, "plans.breakEvenTitle", { model: row.model.displayName, cost: formatPrice(perRequestUsd, "USD") })}>
+                          <span class="block font-medium tabular">{perMonthText(perMonth)}</span>
                           <span class="block text-micro text-text-muted">{row.model.displayName}</span>
                         </span>
                       ) : (
@@ -139,24 +142,29 @@ const HEAD = "px-3 py-2 font-semibold whitespace-nowrap";
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
+          <p class="text-micro text-text-muted">价格按原币种显示，美元套餐附折合人民币。</p>
+        </div>
+      )
+    }
 
-          {refunds.length > 0 && (
+    {
+      show.refunds && (
             <section aria-labelledby="topic-refund" class="flex max-w-3xl flex-col gap-3" data-testid="topic-refund">
               <h2 id="topic-refund" class="text-h2">买之前要知道</h2>
               <ul class="flex flex-col gap-2">
-                {refunds.map((r) => (
+                {refunds.items.map((r) => (
                   <li class="text-text-muted">
                     <span class="font-medium text-text">{r.name}</span>：{r.text}（<a class="link" href={r.docUrl} target="_blank" rel="noopener noreferrer">依据</a>）
                   </li>
                 ))}
               </ul>
+              {refunds.hasMissing && <p class="text-small text-text-muted">没列出的，是我们还没有整理到官方退订说明。</p>}
             </section>
-          )}
-        </>
       )
     }
 

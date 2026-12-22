@@ -17,6 +17,8 @@ export interface TopicRow {
   readonly row: PlanRow;
   /** 回本次数（每月），算不出时为 null */
   readonly perMonth: number | null;
+  /** 按量付费一次请求的美元费用，与 perMonth 同时为 null */
+  readonly perRequestUsd: number | null;
 }
 
 export interface TopicResult {
@@ -98,11 +100,14 @@ function lowestTierPerProvider(rows: readonly TopicRow[]): readonly TopicRow[] {
   );
 }
 
+function toTopicRow(row: PlanRow): TopicRow {
+  const even = breakEven(row, DEFAULT_ASSUMPTIONS);
+  return { row, perMonth: even?.perMonth ?? null, perRequestUsd: even?.perRequestUsd ?? null };
+}
+
 export function topicResult(rows: readonly PlanRow[], id: PlanTopicId, today: string): TopicResult {
   const rule = RULES[id];
-  const included = rows
-    .map((row) => ({ row, perMonth: breakEven(row, DEFAULT_ASSUMPTIONS)?.perMonth ?? null }))
-    .filter(rule.include);
+  const included = rows.map(toTopicRow).filter(rule.include);
   const listed = (rule.lowestPerProvider ? lowestTierPerProvider(included) : included).toSorted(
     rule.compare,
   );
@@ -117,6 +122,43 @@ export function topicResult(rows: readonly PlanRow[], id: PlanTopicId, today: st
     easiest: listed.filter((x) => x.perMonth !== null).toSorted(byBreakEven)[0] ?? null,
     verifiedAt,
     stale: verifiedAt !== null && daysBetween(verifiedAt, today) > STALE_AFTER_DAYS,
+  };
+}
+
+export interface TopicRefunds {
+  readonly items: readonly {
+    readonly name: string;
+    readonly text: string;
+    readonly docUrl: string;
+  }[];
+  /** 所列套餐里有提供方没有退订说明 */
+  readonly hasMissing: boolean;
+}
+
+/** 按提供方去重的退订说明 */
+export function topicRefunds(result: TopicResult): TopicRefunds {
+  const providers = result.rows
+    .map((x) => x.row)
+    .filter((row, i, all) => all.findIndex((y) => y.providerId === row.providerId) === i);
+  const items = providers.flatMap((row) =>
+    row.refund ? [{ name: row.providerName, ...row.refund }] : [],
+  );
+  return { items, hasMissing: items.length < providers.length };
+}
+
+/** 专题页要显示哪些区块；结论、常见问题和专题链接总是显示 */
+export function topicSections(result: TopicResult): {
+  readonly date: boolean;
+  readonly picks: boolean;
+  readonly table: boolean;
+  readonly refunds: boolean;
+} {
+  const listed = result.rows.length > 0;
+  return {
+    date: result.verifiedAt !== null,
+    picks: listed,
+    table: listed,
+    refunds: topicRefunds(result).items.length > 0,
   };
 }
 
