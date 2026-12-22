@@ -18424,6 +18424,38 @@
       "detectedAt": "2026-12-22T04:00:05Z"
     },
     {
+      "id": "2026-12-22-baseten:deepseek/deepseek-v4.1-flash-1017-2",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.39,
+          "new": 0.231,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 1.56,
+          "new": 0.924,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0091,
+          "new": 0.0054,
+          "pct": -0.4066
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
+    },
+    {
       "id": "2026-12-22-baseten:openai/gpt-oss-120b-1",
       "type": "price_down",
       "offeringId": "baseten:openai/gpt-oss-120b",
@@ -18454,6 +18486,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-22T04:00:05Z"
+    },
+    {
+      "id": "2026-12-22-baseten:openai/gpt-oss-120b-2",
+      "type": "price_up",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.077,
+          "new": 0.13,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.385,
+          "new": 0.65,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.077,
+          "new": 0.13,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
     },
     {
       "id": "2026-12-22-baseten:zhipu/glm-5.3-1",
@@ -18488,6 +18552,38 @@
       "detectedAt": "2026-12-22T04:00:05Z"
     },
     {
+      "id": "2026-12-22-baseten:zhipu/glm-5.3-2",
+      "type": "price_down",
+      "offeringId": "baseten:zhipu/glm-5.3",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3",
+      "displayName": "GLM 5.3",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.82,
+          "new": 1.078,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 5.72,
+          "new": 3.388,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.182,
+          "new": 0.1078,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
+    },
+    {
       "id": "2026-12-22-baseten:zhipu/glm-5.3-flash-1",
       "type": "price_up",
       "offeringId": "baseten:zhipu/glm-5.3-flash",
@@ -18518,6 +18614,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-22T04:00:05Z"
+    },
+    {
+      "id": "2026-12-22-baseten:zhipu/glm-5.3-flash-2",
+      "type": "price_down",
+      "offeringId": "baseten:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.195,
+          "new": 0.1155,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 0.65,
+          "new": 0.385,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.039,
+          "new": 0.0231,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
     },
     {
       "id": "2026-12-22-bedrock:anthropic/claude-opus-5.6-1",
@@ -18577,6 +18705,51 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-22T04:00:05Z"
+    },
+    {
+      "id": "2026-12-22-fireworks:minimax/minimax-m3.1-flash-spot-1",
+      "type": "new_model",
+      "offeringId": "fireworks:minimax/minimax-m3.1-flash-spot",
+      "vendor": "minimax",
+      "modelSlug": "minimax/minimax-m3.1-flash-spot",
+      "displayName": "minimax-m3p1-flash-spot",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
+    },
+    {
+      "id": "2026-12-22-fireworks:zhipu/glm-5.3-flash-ultrafast-1",
+      "type": "price_up",
+      "offeringId": "fireworks:zhipu/glm-5.3-flash-ultrafast",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash-ultrafast",
+      "displayName": "glm-5p3-flash-ultrafast",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.15,
+          "new": 0.375,
+          "pct": 1.5
+        },
+        {
+          "field": "output",
+          "old": 0.5,
+          "new": 1.25,
+          "pct": 1.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.03,
+          "new": 0.075,
+          "pct": 1.5
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2026-12-22T08:00:26Z"
     },
     {
       "id": "2026-12-22-hyperbolic:deepseek/deepseek-v4.1-flash-1214-1",
@@ -18779,6 +18952,32 @@
       "detectedAt": "2026-12-22T04:00:05Z"
     },
     {
+      "id": "2026-12-22-openrouter:amazon/ergo-1.0-batch-2",
+      "type": "price_down",
+      "offeringId": "openrouter:amazon/ergo-1.0-batch",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0-batch",
+      "displayName": "Amazon Ergo (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.45,
+          "new": 0.4,
+          "pct": -0.1111
+        },
+        {
+          "field": "output",
+          "old": 1.35,
+          "new": 1.25,
+          "pct": -0.07407
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
+    },
+    {
       "id": "2026-12-22-openrouter:anthropic/claude-opus-5.6-1",
       "type": "new_model",
       "offeringId": "openrouter:anthropic/claude-opus-5.6",
@@ -18871,6 +19070,26 @@
       "detectedAt": "2026-12-22T04:00:05Z"
     },
     {
+      "id": "2026-12-22-openrouter:deepseek/deepseek-v4.1-flash-1214-batch-2",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214-batch",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214-batch",
+      "displayName": "DeepSeek V4.1 Flash 1214 (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "output",
+          "old": 0.196,
+          "new": 0.171,
+          "pct": -0.1276
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
+    },
+    {
       "id": "2026-12-22-openrouter:google/gemma-3-4b-it-1",
       "type": "price_down",
       "offeringId": "openrouter:google/gemma-3-4b-it",
@@ -18933,6 +19152,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2026-12-22T04:00:05Z"
+    },
+    {
+      "id": "2026-12-22-openrouter:google/gemma-4-26b-a4b-it-2",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.06375,
+          "new": 0.075,
+          "pct": 0.1765
+        },
+        {
+          "field": "output",
+          "old": 0.19125,
+          "new": 0.225,
+          "pct": 0.1765
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.031875,
+          "new": 0.0375,
+          "pct": 0.1765
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T08:00:26Z"
     },
     {
       "id": "2026-12-22-openrouter:moonshot/kimi-k3.1-pro-1",

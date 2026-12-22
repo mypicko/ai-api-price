@@ -1,0 +1,14 @@
+{
+  "modelSlug": "minimax/minimax-m3.1-flash-spot",
+  "series": {
+    "fireworks:minimax/minimax-m3.1-flash-spot": [
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-22"
+      }
+    ]
+  }
+}
