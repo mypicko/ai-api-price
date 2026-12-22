@@ -3,11 +3,11 @@
  * 入口：https://openrouter.ai/api/v1/models（公开，无需 Key）
  * 结构要点：data[].id = "vendor/model[:variant]"，pricing.* 为每 token 的字符串价格。
  * - pricing 里有负数（-1 = 动态路由，例如 openrouter/auto）时跳过
- * - 忽略按时段计价的 pricing.overrides，notes 标注「分时段计价」
+ * - 分时段计价（pricing.overrides）取高峰时段价，空闲时段价写进 notes，见 openrouter-time-pricing.ts
  * - :free / :batch 等变体作为独立模型：model 加 "-<variant>" 后缀
  * - 只保留 vendor 能匹配 providers.yaml 的条目，未知 vendor 汇总数量后丢弃
  * - 视频报价在单独的 /api/v1/videos/models，解析见 openrouter-videos.ts；该接口失败时只返回文本报价
- * 最后核对：2026-10-18
+ * 最后核对：2026-12-23
  */
 import type { RawMediaOffering, RawOffering } from "@aipb/shared";
 import { z } from "zod";
@@ -16,12 +16,12 @@ import { PipelineError } from "../core/errors";
 import type { Logger } from "../core/logger";
 import { createVendorMatcher } from "../steps/normalize";
 import { OPENROUTER_VIDEOS_URL, parseOpenRouterVideos } from "./openrouter-videos";
+import { PricingSchema, standardPricing } from "./openrouter-time-pricing";
 import type { Source, SourceContext } from "./types";
 
 export const OPENROUTER_URL = "https://openrouter.ai/api/v1/models";
-export const TIME_BASED_PRICING_NOTE = "分时段计价";
+export { parsePrice } from "./openrouter-time-pricing";
 
-const PriceString = z.union([z.string(), z.number()]).optional().nullable();
 const ModelSchema = z.object({
   id: z.string().regex(/^[^/\s]+\/[^\s]+$/),
   name: z.string().optional(),
@@ -30,15 +30,7 @@ const ModelSchema = z.object({
     .object({ input_modalities: z.array(z.string()).optional() })
     .loose()
     .optional(),
-  pricing: z
-    .object({
-      prompt: PriceString,
-      completion: PriceString,
-      input_cache_read: PriceString,
-      input_cache_write: PriceString,
-      overrides: z.array(z.unknown()).optional(),
-    })
-    .loose(),
+  pricing: PricingSchema,
   top_provider: z
     .object({ max_completion_tokens: z.number().int().positive().nullable().optional() })
     .loose()
@@ -48,12 +40,6 @@ const ModelSchema = z.object({
 type OpenRouterModel = z.infer<typeof ModelSchema>;
 
 const ResponseSchema = z.object({ data: z.array(z.unknown()) });
-
-/** 字符串价格 → 数字；缺失为 null，非法为 NaN */
-export function parsePrice(value: string | number | null | undefined): number | null {
-  if (value === null || value === undefined || value === "") return null;
-  return typeof value === "number" ? value : Number(value);
-}
 
 export interface ParsedId {
   readonly vendor: string;
@@ -79,34 +65,25 @@ export function cleanDisplayName(name: string | undefined): string | undefined {
 }
 
 function toRaw(model: OpenRouterModel): RawOffering | null {
-  const { pricing } = model;
-  const prices = [
-    pricing.prompt,
-    pricing.completion,
-    pricing.input_cache_read,
-    pricing.input_cache_write,
-  ].map(parsePrice);
-  if (prices.some((p) => p !== null && (!Number.isFinite(p) || p < 0))) return null;
-  const [input = null, output = null, cacheRead = null, cacheWrite = null] = prices;
-  if (input === null && output === null) return null;
+  const standard = standardPricing(model.pricing);
+  if (!standard) return null;
+  const { prices, notes } = standard;
+  if (prices.input === null && prices.output === null) return null;
   const { vendor, model: name, baseId } = parseModelId(model.id);
   const displayName = cleanDisplayName(model.name);
-  const raw: RawOffering = {
+  return {
     vendorHint: vendor,
     modelName: name,
     currency: "USD",
     unit: "per_token",
-    input,
-    output,
-    cacheRead,
-    cacheWrite,
+    ...prices,
     contextWindow: model.context_length ?? null,
     maxOutput: model.top_provider?.max_completion_tokens ?? null,
     modalities: model.architecture?.input_modalities ?? ["text"],
     sourceUrl: `https://openrouter.ai/${baseId}`,
     ...(displayName === undefined ? {} : { displayName }),
+    ...(notes === undefined ? {} : { notes }),
   };
-  return (pricing.overrides?.length ?? 0) > 0 ? { ...raw, notes: TIME_BASED_PRICING_NOTE } : raw;
 }
 
 export interface OpenRouterParseOptions {

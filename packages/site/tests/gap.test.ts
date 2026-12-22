@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { cnIntlRows } from "../src/lib/cn-intl";
 import { allGaps, gapFor } from "../src/lib/gap";
 import { buildSiteModel } from "../src/lib/site-model";
 import { fixtureData, fixtureModel, NOW } from "./helpers";
@@ -54,5 +55,72 @@ describe("gap：国内外价差", () => {
   it("按价差绝对值降序", () => {
     const pcts = allGaps(model).map((g) => Math.abs(g.pct));
     expect(pcts).toEqual(pcts.toSorted((a, b) => b - a));
+  });
+
+  describe("只比较同一版本", () => {
+    /** 官方模型名不带版本号、版本写在展示名里（DeepSeek 的做法） */
+    function withVersions(domesticName: string, openrouter: readonly [string, string, number][]) {
+      const data = fixtureData();
+      const latest = data.latest;
+      const official = latest?.offerings.find((o) => o.id === "official:deepseek/deepseek-chat");
+      const or = latest?.offerings.find((o) => o.id === "openrouter:deepseek/deepseek-chat");
+      if (!latest || !official || !or) throw new Error("fixture");
+      const slug = (m: string) => ({ model: m, modelSlug: `deepseek/${m}` });
+      const added = [
+        {
+          ...official,
+          ...slug("deepseek-v4-pro"),
+          id: "official:deepseek/deepseek-v4-pro",
+          displayName: domesticName,
+          input: 9,
+          output: 27,
+        },
+        ...openrouter.map(([m, displayName, input]) => ({
+          ...or,
+          ...slug(m),
+          id: `openrouter:deepseek/${m}`,
+          displayName,
+          input,
+          output: input * 3,
+        })),
+      ];
+      const offerings = [...latest.offerings, ...added];
+      return buildSiteModel({ ...data, latest: { ...latest, offerings } }, NOW);
+    }
+    const OLD = ["deepseek-v4-pro", "DeepSeek V4 Pro 0423", 0.8] as const;
+    const NEW = ["deepseek-v4-pro-0813", "DeepSeek V4 Pro 0813", 1.32] as const;
+    const SLUG = "deepseek/deepseek-v4-pro";
+
+    it("官方是 0813 时，取 OpenRouter 的 0813，不取同名的 0423", () => {
+      const m = withVersions("DeepSeek-V4-Pro-0813", [[...OLD], [...NEW]]);
+      const gap = gapFor(m, SLUG);
+      expect(gap?.openrouter.id).toBe("openrouter:deepseek/deepseek-v4-pro-0813");
+      expect(allGaps(m).find((g) => g.modelSlug === SLUG)?.pct).toBe(gap?.pct);
+      const row = cnIntlRows(m).find((r) => r.modelSlug === SLUG);
+      expect(row?.openrouter?.id).toBe("openrouter:deepseek/deepseek-v4-pro-0813");
+      expect(row?.openrouterPct).toBe(gap?.pct);
+    });
+
+    it("OpenRouter 没有同版本时不比较", () => {
+      const m = withVersions("DeepSeek-V4-Pro-0813", [[...OLD]]);
+      expect(gapFor(m, SLUG)).toBeNull();
+      expect(cnIntlRows(m).map((r) => r.modelSlug)).not.toContain(SLUG);
+    });
+
+    it("官方没写版本、OpenRouter 标了 slug 里没有的版本：无法确认同版本，不比较", () => {
+      expect(gapFor(withVersions("DeepSeek-V4-Pro", [[...OLD]]), SLUG)).toBeNull();
+    });
+
+    it("官方模型名是滚动别名时，按展示名里的完整型号匹配", () => {
+      const m = withVersions("DeepSeek-V4.1-Flash-1214", [
+        ["deepseek-v4.1-flash-1214", "DeepSeek V4.1 Flash 1214", 1.32],
+      ]);
+      expect(gapFor(m, SLUG)?.openrouter.modelSlug).toBe("deepseek/deepseek-v4.1-flash-1214");
+    });
+
+    it("两边都没有版本后缀时按 slug 匹配", () => {
+      const m = withVersions("DeepSeek-V4-Pro", [["deepseek-v4-pro", "DeepSeek V4 Pro", 1.3]]);
+      expect(gapFor(m, SLUG)?.openrouter.modelSlug).toBe(SLUG);
+    });
   });
 });

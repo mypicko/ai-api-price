@@ -46,6 +46,10 @@ const RULES: readonly Rule[] = [
   [/^(.+?) 官方接口(?:（(.+)）)?$/, withDetail((m) => `${m[1]} official API`, 2)],
   [/^分时段计价$/, () => "Time-of-day pricing"],
   [
+    /^分时段计价，表中为高峰时段价格；空闲时段：输入 (\S+)、输出 (\S+)$/,
+    (m) => `Time-of-day pricing; table shows peak price; off-peak: input ${m[1]}, output ${m[2]}`,
+  ],
+  [
     /^models\.dev 社区数据：硅基流动国内站人民币原价换算为美元，以官网为准$/,
     () =>
       "models.dev community data: SiliconFlow China list price in CNY converted to USD; check the official site",
