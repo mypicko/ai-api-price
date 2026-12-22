@@ -5,6 +5,8 @@ verifiedAt: 2026-10-18
 toolsZh: Claude Code 等指定工具
 toolsEn: Claude Code and other supported tools
 breakEvenModel: zhipu/glm-4.6
+claudeCode: { docUrl: "https://docs.bigmodel.cn/cn/coding-plan/overview" }
+refund: { textZh: 不支持退款, docUrl: "https://docs.bigmodel.cn/cn/coding-plan/usage-notes" }
 plans:
   - {
       id: glm-lite,

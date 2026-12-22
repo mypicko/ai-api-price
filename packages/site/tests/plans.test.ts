@@ -42,6 +42,14 @@ describe("plans：配置与表格行", () => {
     expect(lite?.annualMonthly?.cny).toBe(40);
   });
 
+  it("带出 Claude Code 接入文档和退订说明；没填时为 null", () => {
+    expect(find("glm-lite").claudeCodeDoc).toBe("https://docs.bigmodel.cn/cn/coding-plan/overview");
+    expect(find("glm-lite").refund?.text).toBe("不支持退款");
+    expect(find("copilot-pro").claudeCodeDoc).toBeNull();
+    expect(find("copilot-pro").refund).toBeNull();
+    expect(toPlanRows(model, files, "en").every((r) => r.refund === null)).toBe(true);
+  });
+
   it("计价模型取官方价（美元），没有这个模型时为 null", () => {
     const pro = rows.find((r) => r.id === "copilot-pro");
     expect(pro?.model?.slug).toBe("anthropic/claude-sonnet-4.5");

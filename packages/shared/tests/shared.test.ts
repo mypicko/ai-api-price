@@ -11,6 +11,7 @@ import {
   OfferingSchema,
   parseOfferingId,
   pctChange,
+  PlanFileSchema,
   priceEquals,
   priceSetEquals,
   roundSig,
@@ -159,5 +160,38 @@ describe("schema", () => {
     expect(OfferingSchema.safeParse({ ...base, input: -1 }).success).toBe(false);
     expect(OfferingSchema.safeParse({ ...base, sourceUrl: "http://x.com" }).success).toBe(false);
     expect(OfferingSchema.safeParse({ ...base, vendor: "DeepSeek" }).success).toBe(false);
+  });
+});
+
+describe("套餐文件", () => {
+  const file = {
+    provider: { id: "zhipu", nameZh: "智谱", nameEn: "Zhipu", region: "cn" },
+    currency: "CNY",
+    sourceUrl: "https://example.com/pricing",
+    verifiedAt: "2026-12-23",
+    toolsZh: "Claude Code",
+    toolsEn: "Claude Code",
+    breakEvenModel: "zhipu/glm-5.4",
+    plans: [
+      {
+        id: "glm-lite",
+        name: "Lite",
+        monthly: 49,
+        quotaKind: "unpublished",
+        quotaZh: "未公开",
+        quotaEn: "Not published",
+      },
+    ],
+  };
+  const claudeCode = { docUrl: "https://example.com/claude-code" };
+  const refund = { textZh: "不支持退款", docUrl: "https://example.com/refund" };
+  const ok = (extra: object) => PlanFileSchema.safeParse({ ...file, ...extra }).success;
+
+  it("claudeCode 和 refund 可省略，网址必须是 https", () => {
+    expect(ok({})).toBe(true);
+    expect(ok({ claudeCode, refund })).toBe(true);
+    expect(ok({ claudeCode: { docUrl: "http://example.com/claude-code" } })).toBe(false);
+    expect(ok({ refund: { ...refund, docUrl: "http://example.com/refund" } })).toBe(false);
+    expect(ok({ refund: { ...refund, textZh: "" } })).toBe(false);
   });
 });

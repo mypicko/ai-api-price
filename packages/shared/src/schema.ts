@@ -510,6 +510,12 @@ export const PlanFileSchema = z
     toolsEn: z.string().max(200),
     /** 用来折算「按量付费一次要多少钱」的模型（vendor/model，取其官方价） */
     breakEvenModel: z.string().regex(/^[a-z0-9.-]+\/[a-z0-9.-]+$/),
+    /** 只有官方文档写明套餐额度可用于 Claude Code 时才填 */
+    claudeCode: z.object({ docUrl: z.url({ protocol: /^https$/ }) }).optional(),
+    /** 能否退订 / 退款；只有中文说明 */
+    refund: z
+      .object({ textZh: z.string().min(1).max(100), docUrl: z.url({ protocol: /^https$/ }) })
+      .optional(),
     plans: z.array(PlanSchema).min(1),
   })
   .refine(

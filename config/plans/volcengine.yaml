@@ -6,6 +6,10 @@ verifiedAt: 2026-12-22
 toolsZh: Claude Code、Cursor 等主流编程工具；可在豆包、GLM、DeepSeek、Kimi 等模型间切换或用 Auto
 toolsEn: Claude Code, Cursor and other coding tools; switch between Doubao, GLM, DeepSeek, Kimi and more, or use Auto
 breakEvenModel: bytedance/doubao-seed-evolving
+claudeCode: { docUrl: "https://docs.volcengine.com/docs/82379/1925114" }
+refund:
+  textZh: 可以退订，但不是七天无理由，退款按官方规则计算
+  docUrl: "https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh"
 plans:
   - id: volc-lite
     name: Lite
