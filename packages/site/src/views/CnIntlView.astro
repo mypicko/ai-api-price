@@ -62,33 +62,38 @@ const stats = [
         <caption class="sr-only">{t(locale, "cnIntl.title")}</caption>
         <thead class="bg-surface text-small text-text-muted">
           <tr>
-            <th scope="col" class="px-3 py-2 text-left font-semibold">{t(locale, "cnIntl.colModel")}</th>
-            <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "gap.domestic")}</th>
-            <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">OpenRouter</th>
-            <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "cnIntl.colGap")}</th>
-            <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">{t(locale, "cnIntl.colIntl")}</th>
+            <th scope="col" class="px-3 py-2 max-sm:px-1.5 text-left font-semibold">{t(locale, "cnIntl.colModel")}</th>
+            <th scope="col" class="px-3 py-2 max-sm:px-1.5 text-right font-semibold sm:whitespace-nowrap">{t(locale, "gap.domestic")}</th>
+            <th scope="col" class="px-3 py-2 max-sm:px-1.5 text-right font-semibold sm:whitespace-nowrap">OpenRouter</th>
+            <th scope="col" class="px-3 py-2 max-sm:px-1.5 text-right font-semibold whitespace-nowrap max-sm:hidden">{t(locale, "cnIntl.colGap")}</th>
+            <th scope="col" class="px-3 py-2 max-sm:px-1.5 text-right font-semibold sm:whitespace-nowrap">{t(locale, "cnIntl.colIntl")}</th>
           </tr>
         </thead>
         <tbody>
           {
             rows.map((r) => (
               <tr class="border-t border-border" data-testid="cn-intl-row">
-                <td class="min-w-40 px-3 py-2">
+                <td class="px-3 py-2 max-sm:px-1.5 sm:min-w-40">
                   <a class="font-medium hover:text-accent hover:underline" href={pageHref(base, locale, modelPath(r.modelSlug))}>
                     {r.displayName}
                   </a>
                   <div class="text-micro text-text-muted">{vendorName(model, r.vendor, locale)}</div>
+                  {r.openrouterPct !== null && (
+                    <div class="mt-1 sm:hidden [&>span]:whitespace-normal">
+                      <GapBadge locale={locale} pct={r.openrouterPct} />
+                    </div>
+                  )}
                 </td>
-                <td class="px-3 py-2 text-right whitespace-nowrap">
+                <td class="px-3 py-2 text-right max-sm:px-1.5 max-sm:text-small sm:whitespace-nowrap">
                   <GapPrices locale={locale} offering={r.domestic} fxNote={note} />
                 </td>
-                <td class="px-3 py-2 text-right whitespace-nowrap">
+                <td class="px-3 py-2 text-right max-sm:px-1.5 max-sm:text-small sm:whitespace-nowrap">
                   {r.openrouter ? <GapPrices locale={locale} offering={r.openrouter} fxNote={note} /> : <span class="text-text-faint">—</span>}
                 </td>
-                <td class="px-3 py-2 text-right">
+                <td class="px-3 py-2 max-sm:px-1.5 text-right max-sm:hidden">
                   {r.openrouterPct !== null ? <GapBadge locale={locale} pct={r.openrouterPct} /> : <span class="text-text-faint">—</span>}
                 </td>
-                <td class="px-3 py-2 text-right whitespace-nowrap">
+                <td class="px-3 py-2 text-right max-sm:px-1.5 max-sm:text-small sm:whitespace-nowrap">
                   {r.intl ? (
                     <>
                       <GapPrices locale={locale} offering={r.intl} fxNote={note} />

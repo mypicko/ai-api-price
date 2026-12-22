@@ -488,7 +488,7 @@ test.describe("其他页面", () => {
   test("价格提醒：收藏模型的价格和快照不同时页面顶部提示，点知道了后不再提示；提醒页能添加模型并下载 OPML", async ({
     page,
   }) => {
-    await page.goto("/alerts/");
+    await gotoHydrated(page, "/alerts/");
     await expect(page.getByTestId("alerts-empty")).toBeVisible();
     await page.getByTestId("alerts-search").fill("gpt-5");
     await page.getByTestId("alerts-suggestion").first().click();
@@ -724,5 +724,41 @@ test.describe("手机 375px @mobile", () => {
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(pageOverflow).toBe(false);
+  });
+
+  for (const width of [360, 375]) {
+    for (const [path, testId] of [
+      ["/calculator/", "calc-results"],
+      ["/en/calculator/", "calc-results"],
+      ["/cn-vs-intl/", "cn-intl-table"],
+      ["/en/cn-vs-intl/", "cn-intl-table"],
+      ["/plans/", "plans-table"],
+      ["/en/plans/", "plans-table"],
+    ] as const) {
+      test(`${path} 宽 ${width}px：表格不用横向滚动就能看全 @mobile`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 812 });
+        await page.goto(path);
+        const table = page.getByTestId(testId);
+        await expect(table).toBeVisible();
+        const hidden = await table.evaluate((el) => {
+          const box = el.parentElement;
+          return box ? box.scrollWidth - box.clientWidth : -1;
+        });
+        expect(hidden).toBe(0);
+      });
+    }
+  }
+
+  test("手机端保留关键信息：平台、价差、套餐各项名称 @mobile", async ({ page }) => {
+    await page.goto("/calculator/");
+    const first = page.getByTestId("calc-results").locator("tbody tr").first();
+    await expect(first.locator("th > div")).toBeVisible();
+    await page.goto("/cn-vs-intl/");
+    await expect(page.getByTestId("cn-intl-row").first().getByTestId("gap-badge").first()).toBeVisible();
+    await page.goto("/plans/");
+    const card = page.locator('tr[data-id="copilot-pro"]');
+    for (const label of ["月费", "额度", "回本次数", "额度价值", "来源"]) {
+      await expect(card.getByText(label, { exact: true })).toBeVisible();
+    }
   });
 });
