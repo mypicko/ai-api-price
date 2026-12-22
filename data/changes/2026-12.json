@@ -19606,6 +19606,26 @@
       "detectedAt": "2026-12-22T18:31:58Z"
     },
     {
+      "id": "2026-12-23-openrouter:deepseek/deepseek-v4-pro-2",
+      "type": "price_down",
+      "offeringId": "openrouter:deepseek/deepseek-v4-pro",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro 0423",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.802754,
+          "new": 0.79444,
+          "pct": -0.01036
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2026-12-22T18:41:31Z"
+    },
+    {
       "id": "2026-12-23-openrouter:deepseek/deepseek-v4.1-flash-1214-1",
       "type": "price_up",
       "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214",
