@@ -19,7 +19,10 @@ const { locale, offering, fxNote } = Astro.props;
 const pair = (c: Currency): string => {
   const prices = c === "USD" ? offering.converted.usd : offering.converted.cny;
   const approx = c !== offering.currency;
-  return `${formatPrice(prices.input, c, { locale, approx })} / ${formatPrice(prices.output, c, { locale, approx })}`;
+  // 价格内部用不换行空格，手机端折行时只在「/」后断开，不把 ≈ 和数字拆开
+  const price = (v: number | null): string =>
+    formatPrice(v, c, { locale, approx }).replaceAll(" ", "\u00a0");
+  return `${price(prices.input)}\u00a0/ ${price(prices.output)}`;
 };
 ---
 

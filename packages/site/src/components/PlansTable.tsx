@@ -135,6 +135,11 @@ function PlanFilterBar(props: {
   );
 }
 
+/** 手机端卡片视图里没有表头，每格自带列名 */
+function CellLabel({ children }: { children: string }) {
+  return <span className="block text-left text-micro text-text-muted sm:hidden">{children}</span>;
+}
+
 function BreakEvenCell({
   row,
   a,
@@ -158,7 +163,7 @@ function BreakEvenCell({
     cost: formatPrice(result.perRequestUsd, "USD", { locale }),
   });
   return (
-    <span title={title} className="flex flex-col items-end">
+    <span title={title} className="flex flex-col items-start sm:items-end">
       <span className="font-medium tabular">
         {t("plans.perMonth", { count: result.perMonth.toLocaleString("en-US") })}
       </span>
@@ -169,6 +174,8 @@ function BreakEvenCell({
     </span>
   );
 }
+
+const NUM_CELL = "px-3 py-2.5 text-left max-sm:py-1.5 sm:text-right";
 
 function Row({
   row,
@@ -182,14 +189,23 @@ function Row({
   const t = createT(props.locale);
   const multiple = creditsMultiple(row);
   return (
-    <tr className="border-b border-border text-table align-top" data-id={row.id}>
-      <th scope="row" className="px-3 py-2.5 text-left font-normal">
+    <tr
+      role="row"
+      className="border-b border-border text-table align-top max-sm:grid max-sm:grid-cols-2 max-sm:py-2"
+      data-id={row.id}
+    >
+      <th
+        role="rowheader"
+        scope="row"
+        className="px-3 py-2.5 text-left font-normal max-sm:col-span-2 max-sm:py-1.5"
+      >
         <div className="font-medium">
           {row.providerName} · {row.name}
         </div>
         <div className="mt-0.5 max-w-xs text-micro text-text-muted">{row.tools}</div>
       </th>
-      <td className="px-3 py-2.5 text-right whitespace-nowrap tabular">
+      <td role="cell" className={`${NUM_CELL} whitespace-nowrap tabular`}>
+        <CellLabel>{t("plans.column.monthly")}</CellLabel>
         <DualPrice
           currency={row.currency}
           usd={row.monthly.usd}
@@ -212,14 +228,21 @@ function Row({
           </div>
         )}
       </td>
-      <td className="max-w-sm px-3 py-2.5 text-small" data-quota-kind={row.quotaKind}>
+      <td
+        role="cell"
+        className="max-w-sm px-3 py-2.5 text-small max-sm:order-1 max-sm:col-span-2 max-sm:max-w-none max-sm:py-1.5"
+        data-quota-kind={row.quotaKind}
+      >
+        <CellLabel>{t("plans.column.quota")}</CellLabel>
         {row.quota}
         {row.notes && <div className="text-micro text-text-muted">{row.notes}</div>}
       </td>
-      <td className="px-3 py-2.5 text-right whitespace-nowrap" data-testid="break-even">
+      <td role="cell" className={`${NUM_CELL} sm:whitespace-nowrap`} data-testid="break-even">
+        <CellLabel>{t("plans.column.breakEven")}</CellLabel>
         <BreakEvenCell row={row} a={a} locale={props.locale} />
       </td>
-      <td className="px-3 py-2.5 text-right whitespace-nowrap tabular">
+      <td role="cell" className={`${NUM_CELL} whitespace-nowrap tabular max-sm:order-2`}>
+        <CellLabel>{t("plans.column.credits")}</CellLabel>
         {multiple === null ? (
           <span className="text-text-faint">—</span>
         ) : (
@@ -228,9 +251,10 @@ function Row({
           </span>
         )}
       </td>
-      <td className="px-3 py-2.5 text-right text-small whitespace-nowrap">
+      <td role="cell" className={`${NUM_CELL} text-small whitespace-nowrap max-sm:order-2`}>
+        <CellLabel>{t("plans.column.source")}</CellLabel>
         {row.affiliateHref && (
-          <div className="mb-0.5 flex items-center justify-end gap-1">
+          <div className="mb-0.5 flex items-center gap-1 sm:justify-end">
             <a
               href={row.affiliateHref}
               target="_blank"
@@ -298,9 +322,13 @@ export function PlansTable(props: PlansTableProps) {
         onChange={setFilters}
       />
       <div className="overflow-x-auto rounded-lg border border-border">
-        <table className="w-full border-collapse" data-testid="plans-table">
+        <table
+          role="table"
+          className="w-full border-collapse max-sm:block"
+          data-testid="plans-table"
+        >
           <caption className="sr-only">{t("plans.caption")}</caption>
-          <thead className="bg-surface text-small text-text-muted">
+          <thead className="bg-surface text-small text-text-muted max-sm:hidden">
             <tr>
               <th scope="col" className="px-3 py-2 text-left font-semibold">
                 {t("plans.column.plan")}
@@ -326,7 +354,7 @@ export function PlansTable(props: PlansTableProps) {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className="max-sm:block">
             {rows.map((row) => (
               <Row key={row.id} row={row} a={DEFAULT_ASSUMPTIONS} props={props} />
             ))}

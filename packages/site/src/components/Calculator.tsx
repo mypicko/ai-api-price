@@ -239,16 +239,16 @@ export function Calculator(props: CalculatorProps) {
             <table className="w-full border-collapse text-table" data-testid="calc-results">
               <thead className="bg-surface text-small text-text-muted">
                 <tr>
-                  <th scope="col" className="w-12 px-3 py-2 text-right font-semibold">
+                  <th scope="col" className="w-12 px-3 py-2 text-right font-semibold max-sm:px-2">
                     {t("calc.rank")}
                   </th>
                   <th scope="col" className="px-3 py-2 text-left font-semibold">
                     {t("table.column.model")}
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-semibold">
+                  <th scope="col" className="px-3 py-2 text-left font-semibold max-sm:hidden">
                     {t("table.column.platform")}
                   </th>
-                  <th scope="col" className="px-3 py-2 text-right font-semibold">
+                  <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
                     {t("calc.monthlyCost")}
                   </th>
                 </tr>
@@ -263,9 +263,11 @@ export function Calculator(props: CalculatorProps) {
                     props.usdCny,
                   );
                   return (
-                    <tr key={r.offering.id} className="h-11 border-t border-border">
-                      <td className="px-3 text-right text-text-muted tabular">{i + 1}</td>
-                      <th scope="row" className="px-3 text-left font-normal">
+                    <tr key={r.offering.id} className="h-13 border-t border-border sm:h-11">
+                      <td className="px-3 text-right text-text-muted tabular max-sm:px-2">
+                        {i + 1}
+                      </td>
+                      <th scope="row" className="px-3 text-left font-normal max-sm:py-1.5">
                         <a
                           className="font-medium hover:text-accent hover:underline"
                           href={pageHref(props.base, locale, modelPath(r.offering.modelSlug))}
@@ -280,8 +282,11 @@ export function Calculator(props: CalculatorProps) {
                             {t("calc.tier", { n: r.tierIndex + 1 })}
                           </span>
                         )}
+                        <div className="text-micro text-text-muted sm:hidden">
+                          {r.offering.platformName}
+                        </div>
                       </th>
-                      <td className="px-3 whitespace-nowrap text-text-muted">
+                      <td className="px-3 whitespace-nowrap text-text-muted max-sm:hidden">
                         {r.offering.platformName}
                       </td>
                       <td className="px-3 text-right font-semibold whitespace-nowrap tabular">
