@@ -9,6 +9,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/claude-haiku-5.5-vs-claude-opus-5.6/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "anthropic/claude-opus-5.6",
+      "bKey": "claude-opus-5.6",
+      "firstSeen": "2026-12-22"
+    },
+    {
       "path": "vs/claude-haiku-5.5-vs-claude-sonnet-5.5/",
       "a": "anthropic/claude-haiku-5.5",
       "aKey": "claude-haiku-5.5",
@@ -663,6 +671,278 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-command-r-08-2024/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "cohere/command-r-08-2024",
+      "bKey": "command-r-08-2024",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-command-r-plus-08-2024/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-deepseek-r1/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-deepseek-v3.2/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "deepseek/deepseek-v3.2",
+      "bKey": "deepseek-v3.2",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-deepseek-v4-pro/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "deepseek/deepseek-v4-pro",
+      "bKey": "deepseek-v4-pro",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-doubao-seed-2.0-code/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-doubao-seed-2.1-pro/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gemini-3.8-flash/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gemma-4-26b-a4b-it/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gemma-4-31b-it/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-glm-4.5-air/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-glm-5.3-flash/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-glm-5.4/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-6-luna/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-6.1-terra/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-6.3-astra/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-grok-4.20-0309-reasoning/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-grok-4.7/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-hy4-flash/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-hy4/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-kimi-k2.7-code/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-kimi-k3.1-pro/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-kimi-k3/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-minimax-m3.1-flash/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-minimax-m4/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-mistral-large-4.0/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-mistral-medium-3.5/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-nova-lite-v1/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-nova-pro-v1/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-qwen3.8-27b/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-qwen4-35b-a3b/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-qwen4-max/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-step-3.7-flash/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-step-5/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-22"
     },
     {
       "path": "vs/claude-sonnet-5.5-vs-command-r-08-2024/",

@@ -1,0 +1,32 @@
+{
+  "modelSlug": "openai/gpt-6.2-cyber",
+  "series": {
+    "bedrock:openai/gpt-6.2-cyber": [
+      {
+        "input": 44,
+        "output": 220,
+        "cacheRead": 2.2,
+        "cacheWrite": 55,
+        "effectiveDate": "2026-12-22"
+      }
+    ],
+    "official:openai/gpt-6.2-cyber": [
+      {
+        "input": 40,
+        "output": 200,
+        "cacheRead": 2,
+        "cacheWrite": 50,
+        "effectiveDate": "2026-12-22"
+      }
+    ],
+    "openrouter:openai/gpt-6.2-cyber": [
+      {
+        "input": 40,
+        "output": 200,
+        "cacheRead": 2,
+        "cacheWrite": 50,
+        "effectiveDate": "2026-12-22"
+      }
+    ]
+  }
+}

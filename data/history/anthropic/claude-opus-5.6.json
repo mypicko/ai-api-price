@@ -1,0 +1,41 @@
+{
+  "modelSlug": "anthropic/claude-opus-5.6",
+  "series": {
+    "azure:anthropic/claude-opus-5.6": [
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "effectiveDate": "2026-12-22"
+      }
+    ],
+    "bedrock:anthropic/claude-opus-5.6": [
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "effectiveDate": "2026-12-22"
+      }
+    ],
+    "official:anthropic/claude-opus-5.6": [
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "effectiveDate": "2026-12-22"
+      }
+    ],
+    "openrouter:anthropic/claude-opus-5.6": [
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "effectiveDate": "2026-12-22"
+      }
+    ]
+  }
+}
