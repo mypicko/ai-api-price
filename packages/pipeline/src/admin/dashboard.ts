@@ -22,6 +22,7 @@ import { outlierCheck } from "../steps/cross-check";
 import { monthOf, shanghaiDate } from "../steps/dates";
 import { loadChangesMonth, readJsonFile } from "../steps/state";
 import type { TrafficReport } from "./analytics";
+import type { McpUsage } from "./mcp-usage";
 import {
   changeTrend,
   duplicateGroups,
@@ -44,10 +45,19 @@ export interface AdminData {
   readonly providers: ProvidersConfig;
 }
 
-export type TrafficState =
-  | { readonly kind: "ok"; readonly report: TrafficReport; readonly days: number }
+/** 要连服务器读取的数据：没配置、读取失败时页面其它部分照常显示 */
+type RemoteState<T> =
+  | ({ readonly kind: "ok" } & T)
   | { readonly kind: "unconfigured"; readonly missing: readonly string[] }
   | { readonly kind: "error"; readonly message: string };
+
+export type TrafficState = RemoteState<{ readonly report: TrafficReport; readonly days: number }>;
+export type McpState = RemoteState<{ readonly usage: McpUsage }>;
+
+export interface RemoteData {
+  readonly traffic: TrafficState;
+  readonly mcp: McpState;
+}
 
 export interface WarningGroup {
   readonly code: string;
@@ -80,6 +90,7 @@ export interface Dashboard {
     readonly rawNames: readonly Offering[];
   };
   readonly traffic: TrafficState;
+  readonly mcp: McpState;
   readonly vendorName: (id: string) => string;
   readonly platformName: (id: string) => string;
 }
@@ -132,7 +143,7 @@ function groupWarnings(warnings: readonly Warning[]): readonly WarningGroup[] {
     .toSorted((a, b) => a.code.localeCompare(b.code));
 }
 
-export function buildDashboard(data: AdminData, traffic: TrafficState): Dashboard {
+export function buildDashboard(data: AdminData, remote: RemoteData): Dashboard {
   const offerings = data.latest?.offerings ?? [];
   const byId = new Map(offerings.map((o) => [o.id, o.displayName]));
   const named = (w: Warning): NamedWarning => ({
@@ -165,7 +176,8 @@ export function buildDashboard(data: AdminData, traffic: TrafficState): Dashboar
       duplicates: duplicateGroups(offerings),
       rawNames: rawNameOfferings(offerings),
     },
-    traffic,
+    traffic: remote.traffic,
+    mcp: remote.mcp,
     vendorName: (id) => vendors.get(id) ?? id,
     platformName: (id) => platforms.get(id) ?? id,
   };

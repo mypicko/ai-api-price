@@ -1,12 +1,13 @@
 /**
  * 本地后台服务（`pnpm admin`）：只监听 127.0.0.1，每次请求重新读 data/，只读不写。
- * 访问数据缓存 10 分钟，地址加 ?refresh=1 强制刷新。
+ * 访问数据和 MCP 使用情况缓存 10 分钟，地址加 ?refresh=1 强制刷新。
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { fetchUmamiAnalytics, parseAnalyticsEnv, type QueryRunner } from "./analytics";
-import { buildDashboard, loadAdminData, type TrafficState } from "./dashboard";
+import { fetchUmamiAnalytics, parseAnalyticsEnv, runSsh, type QueryRunner } from "./analytics";
+import { buildDashboard, loadAdminData, type RemoteData } from "./dashboard";
 import { esc } from "./html";
+import { fetchMcpUsage } from "./mcp-usage";
 import { renderDashboard } from "./render";
 
 export const DEFAULT_ADMIN_PORT = 4400;
@@ -24,30 +25,47 @@ export interface AdminServerOptions {
 
 export type AdminHandler = (req: IncomingMessage, res: ServerResponse) => Promise<void>;
 
+async function orError<T>(
+  load: () => Promise<T>,
+): Promise<T | { readonly kind: "error"; readonly message: string }> {
+  try {
+    return await load();
+  } catch (error) {
+    return { kind: "error", message: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 export function createAdminHandler(opts: AdminServerOptions): AdminHandler {
   const now = opts.now ?? (() => new Date());
-  let cache: { readonly at: number; readonly state: TrafficState } | null = null;
+  let cache: { readonly at: number; readonly data: RemoteData } | null = null;
 
-  async function traffic(refresh: boolean): Promise<TrafficState> {
+  async function remoteData(refresh: boolean): Promise<RemoteData> {
     const env = parseAnalyticsEnv(opts.env);
-    if (!env.ok)
-      return "missing" in env
-        ? { kind: "unconfigured", missing: env.missing }
-        : { kind: "error", message: env.invalid };
-    const at = now().getTime();
-    if (!refresh && cache && at - cache.at < TRAFFIC_CACHE_MS) return cache.state;
-    let state: TrafficState;
-    try {
-      const report = await fetchUmamiAnalytics(env.config, {
-        days: TRAFFIC_DAYS,
-        ...(opts.runQuery ? { runQuery: opts.runQuery } : {}),
-      });
-      state = { kind: "ok", report, days: TRAFFIC_DAYS };
-    } catch (error) {
-      state = { kind: "error", message: error instanceof Error ? error.message : String(error) };
+    if (!env.ok) {
+      const state =
+        "missing" in env
+          ? { kind: "unconfigured" as const, missing: env.missing }
+          : { kind: "error" as const, message: env.invalid };
+      return { traffic: state, mcp: state };
     }
-    cache = { at, state };
-    return state;
+    const at = now().getTime();
+    if (!refresh && cache && at - cache.at < TRAFFIC_CACHE_MS) return cache.data;
+    const { config } = env;
+    const run = opts.runQuery ?? runSsh;
+    const [traffic, mcp] = await Promise.all([
+      orError(async () => ({
+        kind: "ok" as const,
+        report: await fetchUmamiAnalytics(config, { days: TRAFFIC_DAYS, runQuery: run }),
+        days: TRAFFIC_DAYS,
+      })),
+      orError(async () => ({
+        kind: "ok" as const,
+        usage: await fetchMcpUsage(config.sshHost, run),
+      })),
+    ]);
+    const data = { traffic, mcp };
+    cache = { at, data };
+    return data;
   }
 
   return async (req, res) => {
@@ -57,11 +75,11 @@ export function createAdminHandler(opts: AdminServerOptions): AdminHandler {
       return;
     }
     try {
-      const [data, trafficState] = await Promise.all([
+      const [data, remote] = await Promise.all([
         loadAdminData(opts.rootDir, opts.dataDir, now()),
-        traffic(url.searchParams.has("refresh")),
+        remoteData(url.searchParams.has("refresh")),
       ]);
-      const html = renderDashboard(buildDashboard(data, trafficState));
+      const html = renderDashboard(buildDashboard(data, remote));
       res
         .writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" })
         .end(html);

@@ -120,14 +120,23 @@ async function writeData(dir: string): Promise<void> {
   ]);
 }
 
-function trafficQuery(result: string | Error) {
+const MCP_USAGE =
+  "day\t2026-10-30\t0\t2\nday\t2026-10-31\t7\t0\nversion\t0.1.3\t7\nsources\t5\t1\n";
+
+function trafficQuery(result: string | Error, mcp: string | Error = MCP_USAGE) {
   let calls = 0;
-  const impl: QueryRunner = async () => {
+  let mcpCalls = 0;
+  const impl: QueryRunner = async (args) => {
+    if (args.at(-1) === "sh -s") {
+      mcpCalls += 1;
+      if (mcp instanceof Error) throw mcp;
+      return mcp;
+    }
     calls += 1;
     if (result instanceof Error) throw result;
     return result;
   };
-  return { impl, calls: () => calls };
+  return { impl, calls: () => calls, mcpCalls: () => mcpCalls };
 }
 
 const UMAMI_ENV = {
@@ -157,12 +166,12 @@ describe("本地后台服务", () => {
     return server;
   };
 
-  it("首页包含六个板块：概览数字、失败的数据源排第一、告警、隔离区、趋势、数据质量", async () => {
+  it("首页包含七个板块：概览数字、失败的数据源排第一、告警、隔离区、趋势、数据质量", async () => {
     const s = await start({});
     const res = await fetch(s.url);
     expect(res.status).toBe(200);
     const html = await res.text();
-    for (const id of ["overview", "traffic", "sources", "warnings", "trend", "quality"])
+    for (const id of ["overview", "traffic", "mcp", "sources", "warnings", "trend", "quality"])
       expect(html).toContain(`id="${id}"`);
     expect(html).toContain("部分失败");
     expect(html.indexOf("moonshot")).toBeLessThan(html.indexOf("litellm"));
@@ -207,6 +216,24 @@ describe("本地后台服务", () => {
     ).text();
     expect(bad).toContain("UMAMI_SSH_HOST 只能是");
     expect(q.calls()).toBe(1);
+  });
+
+  it("MCP 使用情况：显示请求数、来源数、版本；同样缓存；出错时不影响访问数据", async () => {
+    const q = trafficQuery(TRAFFIC);
+    const s = await start(UMAMI_ENV, q.impl);
+    const html = await (await fetch(s.url)).text();
+    expect(html).toContain("MCP 使用情况（近 2 天）");
+    expect(html).toContain("带标识 7，疑似旧版 0");
+    expect(html).toContain("0.1.3");
+    await fetch(s.url);
+    expect(q.mcpCalls()).toBe(1);
+    await fetch(`${s.url}?refresh=1`);
+    expect(q.mcpCalls()).toBe(2);
+    await server?.close();
+    const broken = trafficQuery(TRAFFIC, new Error("读不到 nginx 日志"));
+    const partial = await (await fetch((await start(UMAMI_ENV, broken.impl)).url)).text();
+    expect(partial).toContain("读不到 nginx 日志");
+    expect(partial).toContain("/compare/");
   });
 
   it("data/ 是空的也能打开；其它路径返回 404", async () => {

@@ -1,5 +1,5 @@
 /**
- * 本地后台页面：概览、访问数据、抓取状态、告警和隔离区、变动趋势、数据质量。
+ * 本地后台页面：概览、访问数据、MCP 使用情况、抓取状态、告警和隔离区、变动趋势、数据质量。
  */
 import { formatPct } from "@aipb/shared";
 import type { Dashboard, NamedWarning } from "./dashboard";
@@ -69,9 +69,9 @@ function overview(d: Dashboard): string {
   );
 }
 
-function rankTable(title: string, items: readonly RankItem[]): string {
+function rankTable(title: string, items: readonly RankItem[], unit = "浏览量"): string {
   return `<div><h3>${esc(title)}</h3>${table(
-    ["", "浏览量"],
+    ["", unit],
     items.map((i) => [esc(i.label), num(i.count)]),
   )}</div>`;
 }
@@ -105,6 +105,37 @@ function traffic(d: Dashboard): string {
     "访问数据",
     `<div class="stats">${stats}</div>${chart}${ranks}`,
     "数据来自自建 Umami（经 SSH 只读查询，北京时间），结果缓存 10 分钟；地址后加 ?refresh=1 强制刷新。公众号带来的浏览 = 「阅读原文」落地页 /changes/wechat/ 的浏览量；站外点击 = 经 /go/ 跳转页去各平台官网的次数（只统计浏览量前 500 的页面）。",
+  );
+}
+
+function mcp(d: Dashboard): string {
+  const m = d.mcp;
+  if (m.kind === "unconfigured")
+    return section("mcp", "MCP 使用情况", `<p class="note">配置好上面的访问数据后显示。</p>`);
+  if (m.kind === "error")
+    return section("mcp", "MCP 使用情况", `<p>${badge("获取失败", "bad")} ${esc(m.message)}</p>`);
+  const u = m.usage;
+  const stats = [
+    stat("带标识的请求", u.totals.tagged),
+    stat("带标识的来源（约）", u.sources.tagged),
+    stat("疑似旧版的请求", u.totals.legacy),
+    stat("疑似旧版的来源（约）", u.sources.legacy),
+  ].join("");
+  const chart = barChart(
+    u.daily.map((day) => ({
+      label: day.date,
+      values: { tagged: day.tagged, legacy: day.legacy },
+    })),
+    [
+      { key: "tagged", label: "带标识", color: "#2563eb" },
+      { key: "legacy", label: "疑似旧版", color: "#9ca3af" },
+    ],
+  );
+  return section(
+    "mcp",
+    `MCP 使用情况（近 ${u.daily.length} 天）`,
+    `<div class="stats">${stats}</div>${chart}${rankTable("版本（带标识的请求）", u.versions, "请求数")}`,
+    "数据来自国内站的 nginx 日志，服务器只保留约两周。MCP 每次启动或满 1 小时才重新读一次数据，所以请求数不等于提问次数；来源按不同 IP 估算。0.1.3 起才有专属标识，「疑似旧版」是标识为 node 的请求，可能混有别人的程序。改读 GitHub 镜像的请求看不到，自己测试的请求也算在内。",
   );
 }
 
@@ -262,6 +293,6 @@ export function renderDashboard(d: Dashboard): string {
   return page(
     "AI API 价格榜 · 本地后台",
     meta,
-    [overview(d), traffic(d), sources(d), warnings(d), trend(d), quality(d)].join(""),
+    [overview(d), traffic(d), mcp(d), sources(d), warnings(d), trend(d), quality(d)].join(""),
   );
 }
