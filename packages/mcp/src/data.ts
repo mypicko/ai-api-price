@@ -3,6 +3,7 @@
  * 数据每天更新一次，默认缓存 1 小时；主站读不到时换下一个地址（海外镜像）。
  */
 import { z } from "zod";
+import { USER_AGENT } from "./version.js";
 
 export const DEFAULT_BASES: readonly string[] = [
   "https://promptso.top/",
@@ -73,7 +74,7 @@ export function parseLatest(json: unknown, site: string): PriceData {
 
 type FetchLike = (
   url: string,
-  init?: { signal?: AbortSignal },
+  init?: { signal?: AbortSignal; headers?: Record<string, string> },
 ) => Promise<{
   ok: boolean;
   status: number;
@@ -91,7 +92,10 @@ export async function fetchLatest(
     const site = normalizeSite(raw);
     const url = `${site}api/v1/latest.json`;
     try {
-      const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
+      const res = await fetchImpl(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { "User-Agent": USER_AGENT },
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return parseLatest(await res.json(), site);
     } catch (error) {

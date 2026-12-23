@@ -1466,11 +1466,11 @@ curl -s ifconfig.me
 ### 3.35 MCP 服务与价格徽章（1.6）
 
 - **MCP 服务**（`packages/mcp`，npm 包 `ai-api-price-mcp`，可发布，不依赖其它工作区包）：
-  - `src/data.ts` 读取并用 zod 校验 `/api/v1/latest.json`；默认地址 `https://promptso.top/` → `https://mypicko.github.io/ai-api-price/`，依次尝试（`AIPB_SITE` 覆盖）；单次请求 15 秒超时；内存缓存 1 小时，刷新失败时继续用旧数据。
+  - `src/data.ts` 读取并用 zod 校验 `/api/v1/latest.json`；默认地址 `https://promptso.top/` → `https://mypicko.github.io/ai-api-price/`，依次尝试（`AIPB_SITE` 覆盖）；单次请求 15 秒超时；内存缓存 1 小时，刷新失败时继续用旧数据。请求带 `User-Agent: ai-api-price-mcp/<版本>`（`src/version.ts`，0.1.3 起），用来在 nginx 日志里区分 MCP 访问；Umami 只统计打开网页的访问，不含 MCP。0.1.2 及更早版本的标识是 `node`。
   - `src/query.ts` 纯函数：只看 `status = active` 且 `stale = false` 的报价；按 modelSlug 分组（不用 `Map.groupBy`，要支持 Node 20）；同模型按混合价（6 位有效数字，避免换算误差打乱「同价官方优先」）排序；模糊查找忽略大小写、空格、连字符、点，排序为完整名称 → 前缀 → 新版本优先 → 平台多。
   - `src/server.ts` 注册 5 个只读工具：`search_models`、`get_model_prices`、`find_cheapest`、`compare_models`、`estimate_cost`（参数和返回见 API 文档 §2.13）；工具内部出错返回 `isError` 文本，不抛到协议层。结果是给大模型读的英文短文本，每条附价格单位、数据日期和详情页链接。
   - `src/index.ts` stdio 入口（`bin`）。`pnpm --filter ai-api-price-mcp build` 用 `tsconfig.build.json`（NodeNext）编译到 `dist/`；相对导入统一写 `.js` 后缀。
-  - **发布到 npm**（需要维护者自己的 npm 账号）：`cd packages/mcp && npm publish`（`prepublishOnly` 会先编译）。发布前在 `package.json` 改版本号，`server.ts` 的 `SERVER_VERSION` 同步改。
+  - **发布到 npm**（需要维护者自己的 npm 账号）：`cd packages/mcp && npm publish`（`prepublishOnly` 会先编译）。发布前同步改 `package.json`、`server.json`（两处）和 `src/version.ts` 的版本号，测试会核对是否一致。
   - 关于页「在 AI 助手里查价格（MCP）」给出安装命令。
 - **价格徽章**（`site/src/lib/badge.ts`）：`/badge/<vendor>/<model>.svg`（USD、`/1M`）和 `/badge/cny/<vendor>/<model>.svg`（CNY、`/百万`），已下架模型不生成（2026-12-07 实测 2112 张）。价格口径与场景榜单相同（`cheapestPaid`）；只有免费价显示绿色「免费」，没有在售价显示灰色「暂无报价」。文字宽度按字符估算（全角 = 字号，窄字符 0.35，其它 0.6），模型名超过 40 字截断。模型详情页底部「在你的 README 里展示价格」给出 Markdown 代码（主站绝对地址，用 `canonicalSite`；中文页默认人民币版）。
 - **测试**：`mcp/tests/mcp.test.ts`（含用官方 SDK 的 `InMemoryTransport` + `Client` 调用全部工具）、`site/tests/badge.test.ts`。覆盖率统计包含 `packages/mcp/src/**`（不含入口 `index.ts`）。

@@ -13,9 +13,9 @@ import {
   searchModels,
   type Currency,
 } from "./query.js";
+import { SERVER_VERSION } from "./version.js";
 
 export const SERVER_NAME = "ai-api-price";
-export const SERVER_VERSION = "0.1.2";
 
 const MAX_LIMIT = 50;
 const MAX_TOKENS = 1e12;
