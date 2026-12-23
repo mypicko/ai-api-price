@@ -199,7 +199,7 @@ test.describe("其他页面", () => {
     const errors = collectErrors(page);
     await page.goto("/models/deepseek/deepseek-chat/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("DeepSeek-V3");
-    await expect(page.getByTestId("offering-compare").locator("tbody tr")).toHaveCount(3);
+    await expect(page.getByTestId("offering-row")).toHaveCount(3);
     await page.getByTestId("price-chart").scrollIntoViewIfNeeded();
     await expect(page.locator(".aipb-chart canvas")).toHaveCount(1);
     await expect(page.locator(".aipb-chart .u-legend .u-series")).toHaveCount(7);
@@ -833,6 +833,8 @@ test.describe("手机 375px @mobile", () => {
       ["/en/cn-vs-intl/", "cn-intl-table"],
       ["/plans/", "plans-table"],
       ["/en/plans/", "plans-table"],
+      ["/models/deepseek/deepseek-chat/", "offering-compare"],
+      ["/en/models/deepseek/deepseek-chat/", "offering-compare"],
     ] as const) {
       test(`${path} 宽 ${width}px：表格不用横向滚动就能看全 @mobile`, async ({ page }) => {
         await page.setViewportSize({ width, height: 812 });
@@ -859,5 +861,16 @@ test.describe("手机 375px @mobile", () => {
     for (const label of ["月费", "额度", "回本次数", "额度价值", "来源"]) {
       await expect(card.getByText(label, { exact: true })).toBeVisible();
     }
+  });
+
+  test("模型详情页报价表：手机上每个平台下面有上下文、更新时间、来源和纠错 @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/models/deepseek/deepseek-chat/");
+    const detail = page.getByTestId("offering-detail").first();
+    await expect(detail).toContainText("上下文");
+    await expect(detail.locator("time")).toBeVisible();
+    await expect(detail.getByRole("link", { name: "查看定价页" })).toBeVisible();
+    await expect(detail.getByRole("link", { name: "纠错" })).toBeVisible();
   });
 });
