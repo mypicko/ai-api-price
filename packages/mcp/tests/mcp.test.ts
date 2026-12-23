@@ -19,6 +19,9 @@ import {
   squash,
 } from "../src/query";
 import { createServer } from "../src/server";
+import { SERVER_VERSION, USER_AGENT } from "../src/version";
+import packageJson from "../package.json";
+import serverJson from "../server.json";
 
 const RATE = 7;
 
@@ -185,6 +188,24 @@ describe("数据读取（data.ts）", () => {
     await expect(fetchLatest(["https://down.a", "https://down.b"], fetchImpl)).rejects.toThrow(
       /down\.a.*HTTP 503[\s\S]*down\.b/,
     );
+  });
+
+  it("请求带专属标识，每个地址都带，服务器日志能认出 MCP 访问", async () => {
+    const agents: (string | undefined)[] = [];
+    const fetchImpl = async (url: string, init?: { headers?: Record<string, string> }) => {
+      agents.push(init?.headers?.["User-Agent"]);
+      const ok = !url.startsWith("https://down");
+      return { ok, status: ok ? 200 : 503, json: async () => rawLatest() };
+    };
+    await fetchLatest(["https://down.example", "https://up.example"], fetchImpl);
+    expect(agents).toEqual([USER_AGENT, USER_AGENT]);
+    expect(USER_AGENT).toBe(`ai-api-price-mcp/${SERVER_VERSION}`);
+  });
+
+  it("版本号：代码、package.json、server.json 一致", () => {
+    expect(packageJson.version).toBe(SERVER_VERSION);
+    expect(serverJson.version).toBe(SERVER_VERSION);
+    expect(serverJson.packages.map((p) => p.version)).toEqual([SERVER_VERSION]);
   });
 
   it("缓存：过期前不重复加载，加载失败时继续用旧数据，没有旧数据时抛错", async () => {

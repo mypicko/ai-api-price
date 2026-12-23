@@ -55,7 +55,7 @@ On the [Glama listing](https://glama.ai/mcp/servers/mypicko/ai-api-price) you ca
 | ----------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `AIPB_SITE` | `https://promptso.top/,https://mypicko.github.io/ai-api-price/` | Data sites to try in order (comma separated), e.g. a self-hosted mirror |
 
-Data is cached in memory for one hour (the source updates once a day).
+Data is cached in memory for one hour (the source updates once a day). Requests carry the User-Agent `ai-api-price-mcp/<version>` so the site can count MCP usage; your questions and tool arguments are never sent.
 
 ---
 
