@@ -102,6 +102,7 @@ th{color:var(--muted);font-weight:500;white-space:nowrap}td.num,th.num{text-alig
 const NAV = [
   ["overview", "概览"],
   ["traffic", "访问数据"],
+  ["mcp", "MCP 使用"],
   ["sources", "抓取状态"],
   ["warnings", "告警和隔离区"],
   ["trend", "变动趋势"],

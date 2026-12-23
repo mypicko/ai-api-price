@@ -951,6 +951,8 @@ concurrency: { group: daily, cancel-in-progress: false }
 3. `UMAMI_DIR`（可选）：服务器上 Umami 的 docker compose 目录，默认 `/opt/umami`
 4. 重新打开 `pnpm admin`。连不上或查询出错时，页面会显示 ssh / psql 的第一行错误信息
 
+「MCP 使用情况」板块（`mcp-usage.ts`）用同一个 `UMAMI_SSH_HOST`，不需要另外配置：在服务器上汇总 `/var/log/nginx/access.log*`（登录用户要能读），只传回每天的请求数、不同 IP 的个数和版本，不传回 IP。只算成功读取 `/api/v1/latest.json` 的请求：标识是 `ai-api-price-mcp/<版本>` 的算「带标识」，标识是 `node` 的算「疑似旧版」（§3.35）。日志由 logrotate 保留约两周，看不到更早的数据。
+
 说明：日期按北京时间，含今天；访问次数是 Umami 的 visit（同一访客 30 分钟内算一次）；来源排除本站域名，没有来源的算「直接访问」；GitHub Pages 镜像（路径带 `/ai-api-price/`）和国内站记在同一个网站下，所以热门页面里两种路径都会出现。2026-12-10 之前的数据在 Cloudflare Web Analytics，后台不再读取，原来的 `CF_API_TOKEN` 等三项可以从 `.env` 删掉，并在 Cloudflare 后台作废这个令牌。
 
 ### 8.8 外部数据源
@@ -1355,11 +1357,12 @@ curl -s ifconfig.me
 - **板块**（`packages/pipeline/src/admin/`）：
   - 概览：模型数、在售报价、平台、厂商、已下架、数据源成功数、告警数、隔离区条数；最近一次运行的时间、结果、耗时和汇率
   - 访问数据：近 30 天浏览量和访问次数、公众号带来的浏览（`/changes/wechat/`）、站外点击（`/go/` 跳转页，§3.26）、每日柱状图、热门页面、访问来源、国家/地区（页面排行取前 500 条用来统计这两项，热门页面只显示前 10；2026-12-16 起经 SSH 只读查询自建 Umami 的数据库，之前读 Cloudflare GraphQL；缓存 10 分钟，`?refresh=1` 强制刷新）。没配置时提示要填哪些变量，查询出错或配置不合法时显示错误信息，其它板块照常。配置见 §8.7
+  - MCP 使用情况：日志保留期内（约两周）每天的请求数（带标识 / 疑似旧版）、大约来源数、版本分布；经 SSH 在服务器上汇总 nginx 日志，不传回 IP，和访问数据一起缓存。口径见 §8.7
   - 抓取状态：每个数据源的状态、报价数、耗时、上次成功时间、错误；失败的排最前，连续失败 3 次以上标红
   - 告警和隔离区：`status.json` 的告警按代码分组（附 §9 的中文含义），可展开明细（带模型名）；隔离区条目
   - 变动趋势：近 30 天每天的降价、涨价、新模型、下架（堆叠柱状图，悬停看数字）
   - 数据质量：OpenRouter 异常低价（V9）、过期报价（连续几天没抓到）、疑似重复的模型 ID（同厂商下 2p5/2.5、带不带 -instruct 等归一化后相同，需人工确认后加到 `aliases.yaml`）、展示名是原始 ID 的报价（按厂商汇总）
-- **实现**：`insights.ts` 纯计算，`analytics.ts` Umami 查询（ssh + psql，主机名、目录、网站 ID 都先校验格式再拼进命令），`dashboard.ts` 读数据并组装，`html.ts` / `render.ts` 服务端拼 HTML（内联 SVG 图表，无前端依赖，跟随系统深浅色），`server.ts` 用 `node:http`。所有文字转义；查询只取聚合数据，不查 IP、城市等个人信息。
+- **实现**：`insights.ts` 纯计算，`analytics.ts` Umami 查询（ssh + psql，主机名、目录、网站 ID 都先校验格式再拼进命令），`mcp-usage.ts` MCP 日志统计（ssh + awk），`dashboard.ts` 读数据并组装，`html.ts` / `render.ts` 服务端拼 HTML（内联 SVG 图表，无前端依赖，跟随系统深浅色），`server.ts` 用 `node:http`。所有文字转义；查询只取聚合数据，不查 IP、城市等个人信息。
 
 ### 3.26 站外跳转页与点击统计（1.5）
 
