@@ -214,9 +214,9 @@
         "effectiveDate": "2026-12-22"
       },
       {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": 0.006,
+        "input": 0.034,
+        "output": 0.46,
+        "cacheRead": 0.012,
         "cacheWrite": null,
         "effectiveDate": "2026-12-23"
       }
@@ -228,6 +228,15 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      }
+    ],
+    "siliconflow:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-23"
       }
     ],
     "together:deepseek/deepseek-v4.1-flash-1214": [

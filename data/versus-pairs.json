@@ -73,6 +73,14 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-v4.1-flash-1214/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-23"
+    },
+    {
       "path": "vs/claude-haiku-5.5-vs-doubao-seed-2.0-code/",
       "a": "anthropic/claude-haiku-5.5",
       "aKey": "claude-haiku-5.5",
@@ -713,6 +721,14 @@
       "firstSeen": "2026-12-22"
     },
     {
+      "path": "vs/claude-opus-5.6-vs-deepseek-v4.1-flash-1214/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-23"
+    },
+    {
       "path": "vs/claude-opus-5.6-vs-doubao-seed-2.0-code/",
       "a": "anthropic/claude-opus-5.6",
       "aKey": "claude-opus-5.6",
@@ -1273,6 +1289,14 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "path": "vs/command-r-08-2024-vs-deepseek-v4.1-flash-1214/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-23"
+    },
+    {
       "path": "vs/command-r-08-2024-vs-doubao-seed-2.0-code/",
       "a": "cohere/command-r-08-2024",
       "aKey": "command-r-08-2024",
@@ -1577,6 +1601,14 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-v4.1-flash-1214/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-23"
+    },
+    {
       "path": "vs/command-r-plus-08-2024-vs-doubao-seed-2.0-code/",
       "a": "cohere/command-r-plus-08-2024",
       "aKey": "command-r-plus-08-2024",
@@ -1871,6 +1903,14 @@
       "b": "deepseek/deepseek-v4-pro",
       "bKey": "deepseek-v4-pro",
       "firstSeen": "2026-12-09"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-deepseek-v4.1-flash-1214/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-23"
     },
     {
       "path": "vs/deepseek-r1-vs-doubao-seed-2.0-code/",
@@ -2935,6 +2975,246 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-11"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-glm-5.4/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6.1-terra/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6.3-astra/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-grok-4.7/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-hy4-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-hy4/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-kimi-k3/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-minimax-m4/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-qwen4-max/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-step-3.7-flash/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-step-5/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-23"
     },
     {
       "path": "vs/doubao-seed-2.0-code-vs-doubao-seed-2.1-pro/",
