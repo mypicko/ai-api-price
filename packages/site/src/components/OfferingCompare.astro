@@ -54,6 +54,8 @@ const labels = {
   cacheRead: "table.column.cacheRead",
   cacheWrite: "change.field.cacheWrite",
 } as const;
+/** 手机上不单独成列，放到平台下面的详情行 */
+const DETAIL_COL = "cacheWrite";
 ---
 
 <div class="overflow-x-auto rounded-lg border border-border">
@@ -61,29 +63,30 @@ const labels = {
     <caption class="sr-only">{t(locale, "model.offerings")}</caption>
     <thead class="bg-surface text-small text-text-muted">
       <tr>
-        <th scope="col" class="px-3 py-2 text-left font-semibold">{t(locale, "table.column.platform")}</th>
+        <th scope="col" class="px-3 py-2 text-left font-semibold max-sm:px-1.5">{t(locale, "table.column.platform")}</th>
         {
           priceCols.map((c) => (
-            <th scope="col" class="px-3 py-2 text-right font-semibold whitespace-nowrap">
+            <th scope="col" class:list={["px-3 py-2 text-right font-semibold max-sm:px-1.5 sm:whitespace-nowrap", c === DETAIL_COL && "max-sm:hidden"]}>
               {t(locale, labels[c])}
-              <span class="ml-1 font-normal text-text-faint">
+              <span class="ml-1 font-normal text-text-faint max-sm:block">
                 <span class="cur-USD">$/1M</span>
                 <span class="cur-CNY">¥/1M</span>
               </span>
             </th>
           ))
         }
-        <th scope="col" class="px-3 py-2 text-right font-semibold">{t(locale, "table.column.context")}</th>
-        <th scope="col" class="px-3 py-2 text-right font-semibold">{t(locale, "table.column.updated")}</th>
-        <th scope="col" class="px-3 py-2 text-left font-semibold">{t(locale, "model.source")}</th>
+        <th scope="col" class="px-3 py-2 text-right font-semibold max-sm:hidden">{t(locale, "table.column.context")}</th>
+        <th scope="col" class="px-3 py-2 text-right font-semibold max-sm:hidden">{t(locale, "table.column.updated")}</th>
+        <th scope="col" class="px-3 py-2 text-left font-semibold max-sm:hidden">{t(locale, "model.source")}</th>
       </tr>
     </thead>
     <tbody>
       {
         offerings.map((o) => (
-          <tr class="h-11 border-t border-border align-middle">
-            <th scope="row" class="px-3 py-2 text-left font-medium whitespace-nowrap">
-              <span class="inline-flex items-center gap-2">
+          <>
+          <tr class="h-11 border-t border-border align-middle" data-testid="offering-row">
+            <th scope="row" class="px-3 py-2 text-left font-medium max-sm:px-1.5 max-sm:pb-0 sm:whitespace-nowrap">
+              <span class="inline-flex items-center gap-2 max-sm:flex-wrap max-sm:gap-1">
                 {/* 平台名经站内跳转页去官网，用来统计点击（lib/go.ts） */}
                 {goHref(model, base, o) ? (
                   <a
@@ -108,12 +111,12 @@ const labels = {
               </span>
             </th>
             {priceCols.map((c) => (
-              <td class="px-3 text-right whitespace-nowrap tabular">
+              <td class:list={["px-3 text-right whitespace-nowrap tabular max-sm:px-1.5 max-sm:pt-2 max-sm:text-small", c === DETAIL_COL && "max-sm:hidden"]}>
                 <DualPrice currency={o.currency} usd={o.converted.usd[c]} cny={o.converted.cny[c]} locale={locale} fxNote={note} />
               </td>
             ))}
-            <td class="px-3 text-right tabular">{formatTokens(o.contextWindow)}</td>
-            <td class="px-3 text-right text-small whitespace-nowrap text-text-muted tabular">
+            <td class="px-3 text-right tabular max-sm:hidden">{formatTokens(o.contextWindow)}</td>
+            <td class="px-3 text-right text-small whitespace-nowrap text-text-muted tabular max-sm:hidden">
               {o.stale && (
                 <span class="mr-1 text-warn" title={t(locale, "table.stale", { date: formatDateTime(o.fetchedAt, locale) })}>
                   ⚠
@@ -121,7 +124,7 @@ const labels = {
               )}
               <time datetime={o.fetchedAt} title={formatDateTimeWithZone(o.fetchedAt, locale)}>{formatShortDateTime(o.fetchedAt, locale)}</time>
             </td>
-            <td class="px-3 text-small whitespace-nowrap">
+            <td class="px-3 text-small whitespace-nowrap max-sm:hidden">
               <a class="link" href={o.sourceUrl} rel="noopener noreferrer nofollow" target="_blank">
                 {t(locale, "model.sourceLink")}
               </a>
@@ -138,6 +141,29 @@ const labels = {
               </a>
             </td>
           </tr>
+          <tr class="sm:hidden" data-testid="offering-detail">
+            <td colspan="4" class="px-1.5 pt-1 pb-2 text-micro text-text-muted">
+              <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {o.converted.usd[DETAIL_COL] !== null && (
+                  <span class="tabular">
+                    {t(locale, labels[DETAIL_COL])}{" "}
+                    <DualPrice currency={o.currency} usd={o.converted.usd[DETAIL_COL]} cny={o.converted.cny[DETAIL_COL]} locale={locale} fxNote={note} freeBadge={false} />
+                  </span>
+                )}
+                {o.contextWindow !== null && (
+                  <span class="tabular">{t(locale, "table.column.context")} {formatTokens(o.contextWindow)}</span>
+                )}
+                <span class="tabular">
+                  {o.stale && <span class="mr-1 text-warn" title={t(locale, "table.stale", { date: formatDateTime(o.fetchedAt, locale) })}>⚠</span>}
+                  {t(locale, "table.column.updated")}{" "}
+                  <time datetime={o.fetchedAt} title={formatDateTimeWithZone(o.fetchedAt, locale)}>{formatShortDateTime(o.fetchedAt, locale)}</time>
+                </span>
+                <a class="link" href={o.sourceUrl} rel="noopener noreferrer nofollow" target="_blank">{t(locale, "model.sourceLink")}</a>
+                <a class="link text-text-muted" href={reportHref(o)} rel="noopener noreferrer" target="_blank" title={t(locale, "feedback.reportTitle")}>{t(locale, "feedback.report")}</a>
+              </span>
+            </td>
+          </tr>
+          </>
         ))
       }
     </tbody>

@@ -106,7 +106,7 @@ const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgeP
       {
         moved && (
           <p class="rounded-lg border border-border bg-surface px-4 py-3 text-small" data-testid="version-note">
-            {t(locale, info.aliasOf === null ? "model.officialMoved" : "model.officialAlias", { model: info.model, version: moved.name })}
+            {t(locale, info.aliasOf === null ? "model.officialMoved" : "model.officialAlias", { model: info.model, version: moved.name })}{" "}
             <a class="link" href={pageHref(base, locale, modelPath(moved.slug))}>
               {t(locale, "model.officialMovedLink", { version: moved.name })}
             </a>
