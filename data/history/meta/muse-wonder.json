@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/muse-wonder",
   "series": {
+    "azure:meta/muse-wonder": [
+      {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
+      }
+    ],
     "openrouter:meta/muse-wonder": [
       {
         "input": 4,

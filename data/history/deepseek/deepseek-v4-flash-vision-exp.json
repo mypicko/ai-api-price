@@ -72,6 +72,13 @@
         "cacheRead": 0.00686,
         "cacheWrite": null,
         "effectiveDate": "2026-11-27"
+      },
+      {
+        "input": 0.2156,
+        "output": 0.6468,
+        "cacheRead": 0.0069,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
       }
     ],
     "siliconflow:deepseek/deepseek-v4-flash-vision-exp": [

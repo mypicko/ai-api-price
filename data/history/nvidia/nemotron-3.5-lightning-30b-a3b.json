@@ -1,6 +1,15 @@
 {
   "modelSlug": "nvidia/nemotron-3.5-lightning-30b-a3b",
   "series": {
+    "coreweave:nvidia/nemotron-3.5-lightning-30b-a3b": [
+      {
+        "input": 0.05,
+        "output": 0.16,
+        "cacheRead": 0.01,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
+      }
+    ],
     "crusoe:nvidia/nemotron-3.5-lightning-30b-a3b": [
       {
         "input": 0.05,
@@ -17,6 +26,13 @@
         "cacheRead": 0.04,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 0.05,
+        "output": 0.16,
+        "cacheRead": 0.01,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
       }
     ]
   }

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-helium-cyber-permissive",
+  "series": {
+    "vertex:google/gemini-helium-cyber-permissive": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
+      }
+    ]
+  }
+}

@@ -219,6 +219,13 @@
         "cacheRead": 0.012,
         "cacheWrite": null,
         "effectiveDate": "2026-12-23"
+      },
+      {
+        "input": 0.012,
+        "output": 0.12,
+        "cacheRead": 0.01,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
       }
     ],
     "parasail:deepseek/deepseek-v4.1-flash-1214": [
@@ -228,6 +235,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-15"
+      },
+      {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
       }
     ],
     "siliconflow:deepseek/deepseek-v4.1-flash-1214": [

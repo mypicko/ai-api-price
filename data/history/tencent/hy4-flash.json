@@ -22,6 +22,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-10"
+      },
+      {
+        "input": 0.049,
+        "output": 0.1967,
+        "cacheRead": 0.0021,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
       }
     ],
     "fireworks:tencent/hy4-flash": [

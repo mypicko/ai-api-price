@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "coreweave:nvidia/nemotron-3.5-super-vl-120b-a12b": [
+      {
+        "input": 0.15,
+        "output": 0.47,
+        "cacheRead": 0.02,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-24"
+      }
+    ],
     "wandb:nvidia/nemotron-3.5-super-vl-120b-a12b": [
       {
         "input": 0.15,
