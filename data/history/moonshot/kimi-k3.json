@@ -33,6 +33,13 @@
         "cacheRead": 0.140045,
         "cacheWrite": null,
         "effectiveDate": "2026-12-06"
+      },
+      {
+        "input": 2.3,
+        "output": 12,
+        "cacheRead": 0.17411,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-25"
       }
     ],
     "databricks:moonshot/kimi-k3": [

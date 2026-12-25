@@ -71,6 +71,13 @@
         "cacheRead": 0.039,
         "cacheWrite": null,
         "effectiveDate": "2026-12-23"
+      },
+      {
+        "input": 0.1155,
+        "output": 0.385,
+        "cacheRead": 0.0231,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-25"
       }
     ],
     "coreweave:zhipu/glm-5.3-flash": [

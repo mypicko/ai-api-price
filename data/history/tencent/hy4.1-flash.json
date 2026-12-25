@@ -1,0 +1,23 @@
+{
+  "modelSlug": "tencent/hy4.1-flash",
+  "series": {
+    "deepinfra:tencent/hy4.1-flash": [
+      {
+        "input": 0.056,
+        "output": 0.2248,
+        "cacheRead": 0.0024,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-25"
+      }
+    ],
+    "openrouter:tencent/hy4.1-flash": [
+      {
+        "input": 0.035,
+        "output": 0.1405,
+        "cacheRead": 0.0015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-25"
+      }
+    ]
+  }
+}

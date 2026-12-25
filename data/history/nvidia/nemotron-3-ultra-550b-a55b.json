@@ -141,6 +141,13 @@
         "cacheRead": 0.1,
         "cacheWrite": null,
         "effectiveDate": "2026-12-24"
+      },
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-25"
       }
     ],
     "wandb:nvidia/nemotron-3-ultra-550b-a55b": [
