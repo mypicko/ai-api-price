@@ -35,6 +35,13 @@
         "cacheRead": null,
         "cacheWrite": 0.40625,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 0.325,
+        "output": 1.95,
+        "cacheRead": 0.0325,
+        "cacheWrite": 0.40625,
+        "effectiveDate": "2026-12-26"
       }
     ],
     "together:alibaba/qwen3.6-plus": [

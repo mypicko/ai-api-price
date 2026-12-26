@@ -8,6 +8,13 @@
         "cacheRead": 0.44,
         "cacheWrite": 5.5,
         "effectiveDate": "2026-11-17"
+      },
+      {
+        "input": 5.5,
+        "output": 33,
+        "cacheRead": 0.55,
+        "cacheWrite": 6.875,
+        "effectiveDate": "2026-12-26"
       }
     ]
   }
