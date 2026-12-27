@@ -28,6 +28,15 @@
         "effectiveDate": "2026-11-18"
       }
     ],
+    "chutes:moonshot/kimi-k3.1-pro": [
+      {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ],
     "deepinfra:moonshot/kimi-k3.1-pro": [
       {
         "input": 1.9,

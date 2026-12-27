@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen3-coder-next-tee",
+  "series": {
+    "openrouter:alibaba/qwen3-coder-next-tee": [
+      {
+        "input": 0.11,
+        "output": 0.8,
+        "cacheRead": 0.0495,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ]
+  }
+}

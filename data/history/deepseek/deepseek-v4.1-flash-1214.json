@@ -29,6 +29,13 @@
         "cacheRead": 0.0039,
         "cacheWrite": null,
         "effectiveDate": "2026-12-26"
+      },
+      {
+        "input": 0.325,
+        "output": 1.3,
+        "cacheRead": 0.0065,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
       }
     ],
     "chutes:deepseek/deepseek-v4.1-flash-1214": [
@@ -82,6 +89,13 @@
         "cacheRead": 0,
         "cacheWrite": null,
         "effectiveDate": "2026-12-25"
+      },
+      {
+        "input": 0.125,
+        "output": 0.2,
+        "cacheRead": 0,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
       }
     ],
     "coreweave:deepseek/deepseek-v4.1-flash-1214": [

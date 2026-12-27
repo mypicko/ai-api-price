@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-oss-120b-tee",
+  "series": {
+    "openrouter:openai/gpt-oss-120b-tee": [
+      {
+        "input": 0.09,
+        "output": 0.36,
+        "cacheRead": 0.0315,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ]
+  }
+}

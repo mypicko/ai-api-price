@@ -1,0 +1,14 @@
+{
+  "modelSlug": "mistral/mistral-nemo-tee",
+  "series": {
+    "openrouter:mistral/mistral-nemo-tee": [
+      {
+        "input": 0.03,
+        "output": 0.03,
+        "cacheRead": 0.015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ]
+  }
+}

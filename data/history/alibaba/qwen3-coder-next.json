@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chutes:alibaba/qwen3-coder-next": [
+      {
+        "input": 0.11,
+        "output": 0.8,
+        "cacheRead": 0.0495,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ],
     "novita:alibaba/qwen3-coder-next": [
       {
         "input": 0.2,

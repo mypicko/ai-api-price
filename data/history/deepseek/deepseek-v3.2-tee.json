@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v3.2-tee",
+  "series": {
+    "openrouter:deepseek/deepseek-v3.2-tee": [
+      {
+        "input": 0.26,
+        "output": 0.42,
+        "cacheRead": 0.13,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ]
+  }
+}

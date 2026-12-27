@@ -1,6 +1,15 @@
 {
   "modelSlug": "mistral/mistral-nemo",
   "series": {
+    "chutes:mistral/mistral-nemo": [
+      {
+        "input": 0.03,
+        "output": 0.03,
+        "cacheRead": 0.015,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-27"
+      }
+    ],
     "deepinfra:mistral/mistral-nemo": [
       {
         "input": 0.029,
