@@ -2201,6 +2201,14 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "path": "vs/deepseek-v3.2-vs-deepseek-v4.1-flash-1214/",
+      "a": "deepseek/deepseek-v3.2",
+      "aKey": "deepseek-v3.2",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-28"
+    },
+    {
       "path": "vs/deepseek-v3.2-vs-doubao-seed-2.0-code/",
       "a": "deepseek/deepseek-v3.2",
       "aKey": "deepseek-v3.2",
@@ -3111,6 +3119,14 @@
       "b": "tencent/hy4",
       "bKey": "hy4",
       "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-kimi-k2.7-code/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "moonshot/kimi-k2.7-code",
+      "bKey": "kimi-k2.7-code",
+      "firstSeen": "2026-12-28"
     },
     {
       "path": "vs/deepseek-v4.1-flash-1214-vs-kimi-k3.1-pro/",

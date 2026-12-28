@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/muse-glimmer-1.5-tee",
+  "series": {
+    "openrouter:meta/muse-glimmer-1.5-tee": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.039,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
+      }
+    ]
+  }
+}

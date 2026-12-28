@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/muse-glimmer-1.5",
   "series": {
+    "chutes:meta/muse-glimmer-1.5": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.039,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
+      }
+    ],
     "deepinfra:meta/muse-glimmer-1.5": [
       {
         "input": 0.3,
@@ -17,6 +26,13 @@
         "cacheRead": 0.04,
         "cacheWrite": null,
         "effectiveDate": "2026-12-19"
+      },
+      {
+        "input": 0.29,
+        "output": 1.2,
+        "cacheRead": 0.039,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
       }
     ]
   }

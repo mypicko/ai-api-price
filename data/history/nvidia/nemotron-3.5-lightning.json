@@ -156,6 +156,13 @@
         "cacheRead": 0.005,
         "cacheWrite": null,
         "effectiveDate": "2026-12-21"
+      },
+      {
+        "input": 0.05,
+        "output": 0.16,
+        "cacheRead": 0.01,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
       }
     ]
   }

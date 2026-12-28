@@ -8,6 +8,13 @@
         "cacheRead": 0.015,
         "cacheWrite": null,
         "effectiveDate": "2026-12-27"
+      },
+      {
+        "input": 0.6,
+        "output": 2.4,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
       }
     ],
     "deepinfra:tencent/hy4.1-flash": [

@@ -35,6 +35,13 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-12-27"
+      },
+      {
+        "input": 2.7,
+        "output": 13.5,
+        "cacheRead": 0.27,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
       }
     ],
     "deepinfra:moonshot/kimi-k3.1-pro": [

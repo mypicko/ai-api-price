@@ -100,6 +100,13 @@
         "cacheRead": 0.0315,
         "cacheWrite": null,
         "effectiveDate": "2026-12-27"
+      },
+      {
+        "input": 0.12,
+        "output": 0.5,
+        "cacheRead": 0.042,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-28"
       }
     ],
     "cloudflare:openai/gpt-oss-120b": [
