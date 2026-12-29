@@ -1,36 +1,3 @@
 {
-  "entries": [
-    {
-      "offeringId": "openrouter:google/gemma-4-31b-it",
-      "fields": [
-        {
-          "field": "input",
-          "old": 0.2,
-          "new": 0.047,
-          "pct": -0.765
-        },
-        {
-          "field": "output",
-          "old": 0.4,
-          "new": 0.078,
-          "pct": -0.805
-        },
-        {
-          "field": "cacheRead",
-          "old": null,
-          "new": 0.023,
-          "pct": null
-        }
-      ],
-      "candidate": {
-        "input": 0.047,
-        "output": 0.078,
-        "cacheRead": 0.023,
-        "cacheWrite": null
-      },
-      "firstSeenAt": "2026-12-28T02:55:19Z",
-      "lastSeenAt": "2026-12-28T02:55:19Z",
-      "confirmations": 1
-    }
-  ]
+  "entries": []
 }

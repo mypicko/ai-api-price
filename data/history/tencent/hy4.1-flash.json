@@ -34,6 +34,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-25"
       }
+    ],
+    "siliconflow-cn:tencent/hy4.1-flash": [
+      {
+        "input": 0.5,
+        "output": 2,
+        "cacheRead": 0.02,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }
