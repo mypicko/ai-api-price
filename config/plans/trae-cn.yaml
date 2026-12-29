@@ -1,0 +1,44 @@
+provider: { id: trae-cn, nameZh: TRAE 国内版, nameEn: TRAE China, region: cn }
+currency: CNY
+sourceUrl: https://docs.trae.cn/ide_plans-and-billing
+verifiedAt: 2026-12-29
+toolsZh: TRAE 编程工具及云端任务，会员使用 Seed-2.1-Turbo 和 Seed-Code 按 2.5 折计费
+toolsEn: TRAE and cloud tasks. Members pay 25% of the usual rate for Seed-2.1-Turbo and Seed-Code.
+breakEvenModel: bytedance/doubao-seed-2.1-turbo
+plans:
+  - id: trae-cn-lite
+    name: Lite
+    monthly: 49
+    annualMonthly: 40.83
+    quotaKind: points
+    quotaZh: 每 31 天 2,000 积分，最多并行 2 个云端任务
+    quotaEn: 2,000 credits per 31 days, up to 2 concurrent cloud tasks
+    notesZh: 连续包月 ¥45，年付 ¥490（372 天）
+    notesEn: Auto-renewal ¥45 per month, annual plan ¥490 for 372 days
+  - id: trae-cn-pro
+    name: Pro
+    monthly: 99
+    annualMonthly: 82.5
+    quotaKind: points
+    quotaZh: 每 31 天 4,000 积分，最多并行 10 个云端任务
+    quotaEn: 4,000 credits per 31 days, up to 10 concurrent cloud tasks
+    notesZh: 连续包月 ¥89，年付 ¥990（372 天）
+    notesEn: Auto-renewal ¥89 per month, annual plan ¥990 for 372 days
+  - id: trae-cn-pro-plus
+    name: Pro+
+    monthly: 239
+    annualMonthly: 199.17
+    quotaKind: points
+    quotaZh: 每 31 天 12,000 积分，最多并行 10 个云端任务
+    quotaEn: 12,000 credits per 31 days, up to 10 concurrent cloud tasks
+    notesZh: 连续包月 ¥219，年付 ¥2390（372 天）
+    notesEn: Auto-renewal ¥219 per month, annual plan ¥2390 for 372 days
+  - id: trae-cn-ultra
+    name: Ultra
+    monthly: 699
+    annualMonthly: 582.5
+    quotaKind: points
+    quotaZh: 每 31 天 40,000 积分，最多并行 20 个云端任务
+    quotaEn: 40,000 credits per 31 days, up to 20 concurrent cloud tasks
+    notesZh: 连续包月 ¥629，年付 ¥6990（372 天）
+    notesEn: Auto-renewal ¥629 per month, annual plan ¥6990 for 372 days

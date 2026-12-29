@@ -1,0 +1,30 @@
+provider: { id: opencode, nameZh: OpenCode, nameEn: OpenCode, region: intl }
+currency: USD
+sourceUrl: https://opencode.ai/console/go
+verifiedAt: 2026-12-29
+toolsZh: OpenCode、Claude Code、Codex 和 Pi 等工具，多个模型共用额度
+toolsEn: Shared model limits across OpenCode, Claude Code, Codex and Pi
+breakEvenModel: moonshot/kimi-k3
+claudeCode: { docUrl: https://opencode.ai/docs/console/go/ }
+refund:
+  textZh: 所有者或管理员可随时取消，已付费时段内仍可使用
+  docUrl: https://opencode.ai/console/go
+plans:
+  - id: opencode-go
+    name: Go
+    monthly: 10
+    annualMonthly: 9
+    quotaKind: points
+    quotaZh: 仅用 Kimi K3 时月上限为 $15，切换模型后按各模型费率折算
+    quotaEn: $15/month if using Kimi K3 only. Limits vary by model.
+    notesZh: 每 5 小时最多用月额度的 20%，每周最多用 50%
+    notesEn: Up to 20% of the monthly allowance per 5 hours and 50% per week
+  - id: opencode-go-plus
+    name: Go Plus
+    monthly: 40
+    annualMonthly: 36
+    quotaKind: points
+    quotaZh: 仅用 Kimi K3 时月上限为 $60，切换模型后按各模型费率折算
+    quotaEn: $60/month if using Kimi K3 only. Limits vary by model.
+    notesZh: 每 5 小时最多用月额度的 20%，每周最多用 50%
+    notesEn: Up to 20% of the monthly allowance per 5 hours and 50% per week

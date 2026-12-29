@@ -1,0 +1,34 @@
+provider:
+  { id: tencent-token, nameZh: 腾讯云 Token Plan, nameEn: Tencent Cloud Token Plan, region: cn }
+currency: CNY
+sourceUrl: https://cloud.tencent.com/act/pro/tokenplan
+verifiedAt: 2026-12-29
+toolsZh: 个人版，支持 WorkBuddy、CodeBuddy、Claude Code 和 OpenClaw 等工具
+toolsEn: Personal plan for WorkBuddy, CodeBuddy, Claude Code and OpenClaw
+breakEvenModel: minimax/minimax-m4
+claudeCode: { docUrl: https://cloud.tencent.com/act/pro/tokenplan }
+plans:
+  - id: tencent-token-lite
+    name: Lite
+    monthly: 39
+    quotaKind: points
+    quotaZh: 每个订阅月 780 积分
+    quotaEn: 780 points per subscription month
+  - id: tencent-token-standard
+    name: Standard
+    monthly: 99
+    quotaKind: points
+    quotaZh: 每个订阅月 1,980 积分
+    quotaEn: 1,980 points per subscription month
+  - id: tencent-token-pro
+    name: Pro
+    monthly: 299
+    quotaKind: points
+    quotaZh: 每个订阅月 5,980 积分
+    quotaEn: 5,980 points per subscription month
+  - id: tencent-token-max
+    name: Max
+    monthly: 599
+    quotaKind: points
+    quotaZh: 每个订阅月 11,980 积分
+    quotaEn: 11,980 points per subscription month

@@ -1,0 +1,24 @@
+provider: { id: devin, nameZh: Devin, nameEn: Devin, region: intl }
+currency: USD
+sourceUrl: https://devin.ai/pricing
+verifiedAt: 2026-12-29
+toolsZh: Devin Desktop、CLI 和云端智能体，额度消耗取决于模型和任务复杂度
+toolsEn: Devin Desktop, CLI and cloud agents. Usage depends on the model and task complexity.
+breakEvenModel: anthropic/claude-sonnet-5.5
+plans:
+  - id: devin-pro
+    name: Pro
+    monthly: 20
+    quotaKind: unpublished
+    quotaZh: 按日和按周刷新，官方未公开具体额度
+    quotaEn: Daily and weekly resets, exact limits not published
+    notesZh: 超额可按 API 价格增购用量
+    notesEn: Extra usage is available at API rates
+  - id: devin-max
+    name: Max
+    monthly: 200
+    quotaKind: unpublished
+    quotaZh: 额度高于 Pro，按周刷新，官方未公开具体额度
+    quotaEn: Higher weekly allowance than Pro, exact limits not published
+    notesZh: 包含 Devin Bots
+    notesEn: Includes Devin Bots
