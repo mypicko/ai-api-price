@@ -65,6 +65,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/claude-haiku-5.5-vs-deepseek-v4-pro-0813/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "deepseek/deepseek-v4-pro-0813",
+      "bKey": "deepseek-v4-pro-0813",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/claude-haiku-5.5-vs-deepseek-v4-pro/",
       "a": "anthropic/claude-haiku-5.5",
       "aKey": "claude-haiku-5.5",
@@ -159,6 +167,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gpt-4o/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-haiku-5.5-vs-gpt-5.6/",
+      "a": "anthropic/claude-haiku-5.5",
+      "aKey": "claude-haiku-5.5",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/claude-haiku-5.5-vs-gpt-6-luna/",
@@ -713,6 +737,14 @@
       "firstSeen": "2026-12-22"
     },
     {
+      "path": "vs/claude-opus-5.6-vs-deepseek-v4-pro-0813/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "deepseek/deepseek-v4-pro-0813",
+      "bKey": "deepseek-v4-pro-0813",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/claude-opus-5.6-vs-deepseek-v4-pro/",
       "a": "anthropic/claude-opus-5.6",
       "aKey": "claude-opus-5.6",
@@ -807,6 +839,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-4o/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-5.6/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/claude-opus-5.6-vs-gpt-6-luna/",
@@ -1281,6 +1329,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/command-r-08-2024-vs-deepseek-v4-pro-0813/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "deepseek/deepseek-v4-pro-0813",
+      "bKey": "deepseek-v4-pro-0813",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/command-r-08-2024-vs-deepseek-v4-pro/",
       "a": "cohere/command-r-08-2024",
       "aKey": "command-r-08-2024",
@@ -1375,6 +1431,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-4o/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gpt-5.6/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/command-r-08-2024-vs-gpt-6-luna/",
@@ -1593,6 +1665,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/command-r-plus-08-2024-vs-deepseek-v4-pro-0813/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "deepseek/deepseek-v4-pro-0813",
+      "bKey": "deepseek-v4-pro-0813",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/command-r-plus-08-2024-vs-deepseek-v4-pro/",
       "a": "cohere/command-r-plus-08-2024",
       "aKey": "command-r-plus-08-2024",
@@ -1687,6 +1767,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-4o/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gpt-5.6/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/command-r-plus-08-2024-vs-gpt-6-luna/",
@@ -2713,6 +2809,254 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/deepseek-v4-pro-0813-vs-deepseek-v4.1-flash-1214/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-doubao-seed-2.0-code/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-doubao-seed-2.1-pro/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-ernie-5.5-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-ernie-light-dt/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gemini-3.8-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "google/gemini-3.8-flash",
+      "bKey": "gemini-3.8-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gemma-4-26b-a4b-it/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gemma-4-31b-it/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-glm-4.5-air/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-glm-5.3-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-glm-5.4/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gpt-4o/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gpt-5.6/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gpt-6-luna/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-grok-4.20-0309-reasoning/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-grok-4.7/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-hy4-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-hy4/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-kimi-k3.1-pro/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-kimi-k3/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-minimax-m3.1-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-minimax-m4/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-mistral-large-4.0/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-mistral-medium-3.5/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-nova-lite-v1/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-nova-pro-v1/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-qwen3.8-27b/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-qwen4-35b-a3b/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-qwen4-max/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-step-3.7-flash/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-step-5/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/deepseek-v4-pro-vs-doubao-seed-2.0-code/",
       "a": "deepseek/deepseek-v4-pro",
       "aKey": "deepseek-v4-pro",
@@ -3065,6 +3409,22 @@
       "firstSeen": "2026-12-23"
     },
     {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-4o/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-5.6/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6-luna/",
       "a": "deepseek/deepseek-v4.1-flash-1214",
       "aKey": "deepseek-v4.1-flash-1214",
@@ -3303,6 +3663,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-4o/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gpt-5.6/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/doubao-seed-2.0-code-vs-gpt-6-luna/",
@@ -3561,6 +3937,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-4o/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/doubao-seed-2.1-pro-vs-gpt-5.6/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/doubao-seed-2.1-pro-vs-gpt-6-luna/",
       "a": "bytedance/doubao-seed-2.1-pro",
       "aKey": "doubao-seed-2.1-pro",
@@ -3809,6 +4201,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/ernie-5.5-flash-vs-gpt-4o/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/ernie-5.5-flash-vs-gpt-5.6/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/ernie-5.5-flash-vs-gpt-6-luna/",
       "a": "baidu/ernie-5.5-flash",
       "aKey": "ernie-5.5-flash",
@@ -4033,6 +4441,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/ernie-light-dt-vs-gpt-4o/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gpt-5.6/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/ernie-light-dt-vs-gpt-6-luna/",
       "a": "baidu/ernie-light-dt",
       "aKey": "ernie-light-dt",
@@ -4247,6 +4671,22 @@
       "b": "zhipu/glm-5.4",
       "bKey": "glm-5.4",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gpt-4o/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-3.8-flash-vs-gpt-5.6/",
+      "a": "google/gemini-3.8-flash",
+      "aKey": "gemini-3.8-flash",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/gemini-3.8-flash-vs-gpt-6-luna/",
@@ -4473,6 +4913,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-4o/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemma-4-26b-a4b-it-vs-gpt-5.6/",
+      "a": "google/gemma-4-26b-a4b-it",
+      "aKey": "gemma-4-26b-a4b-it",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/gemma-4-26b-a4b-it-vs-gpt-6-luna/",
       "a": "google/gemma-4-26b-a4b-it",
       "aKey": "gemma-4-26b-a4b-it",
@@ -4689,6 +5145,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/gemma-4-31b-it-vs-gpt-4o/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemma-4-31b-it-vs-gpt-5.6/",
+      "a": "google/gemma-4-31b-it",
+      "aKey": "gemma-4-31b-it",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/gemma-4-31b-it-vs-gpt-6-luna/",
       "a": "google/gemma-4-31b-it",
       "aKey": "gemma-4-31b-it",
@@ -4897,6 +5369,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-4.5-air-vs-gpt-4o/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/glm-4.5-air-vs-gpt-5.6/",
+      "a": "zhipu/glm-4.5-air",
+      "aKey": "glm-4.5-air",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/glm-4.5-air-vs-gpt-6-luna/",
       "a": "zhipu/glm-4.5-air",
       "aKey": "glm-4.5-air",
@@ -5097,6 +5585,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-5.3-flash-vs-gpt-4o/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/glm-5.3-flash-vs-gpt-5.6/",
+      "a": "zhipu/glm-5.3-flash",
+      "aKey": "glm-5.3-flash",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/glm-5.3-flash-vs-gpt-6-luna/",
       "a": "zhipu/glm-5.3-flash",
       "aKey": "glm-5.3-flash",
@@ -5289,6 +5793,22 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/glm-5.4-vs-gpt-4o/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-4o",
+      "bKey": "gpt-4o",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/glm-5.4-vs-gpt-5.6/",
+      "a": "zhipu/glm-5.4",
+      "aKey": "glm-5.4",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/glm-5.4-vs-gpt-6-luna/",
       "a": "zhipu/glm-5.4",
       "aKey": "glm-5.4",
@@ -5479,6 +5999,302 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-4o-vs-gpt-5.6/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-gpt-6-luna/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-grok-4.7/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-hy4-flash/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-hy4/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-kimi-k3/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-minimax-m4/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-mistral-large-4.0/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-nova-lite-v1/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-nova-pro-v1/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-qwen3.8-27b/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-qwen4-max/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-step-3.7-flash/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-4o-vs-step-5/",
+      "a": "openai/gpt-4o",
+      "aKey": "gpt-4o",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-gpt-6-luna/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "openai/gpt-6-luna",
+      "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-grok-4.20-0309-reasoning/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-grok-4.7/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-hy4-flash/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-hy4/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-kimi-k3.1-pro/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-kimi-k3/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-minimax-m3.1-flash/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-minimax-m4/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-mistral-large-4.0/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-mistral-medium-3.5/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-nova-lite-v1/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-nova-pro-v1/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-qwen3.8-27b/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-qwen4-35b-a3b/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-qwen4-max/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-step-3.7-flash/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-step-5/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/gpt-6-luna-vs-gpt-6.1-terra/",

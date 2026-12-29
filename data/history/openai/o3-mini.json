@@ -35,6 +35,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:openai/o3-mini": [
+      {
+        "input": 4.4,
+        "output": 17.6,
+        "cacheRead": 2.2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vercel:openai/o3-mini": [
       {
         "input": 1.1,

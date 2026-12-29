@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:google/gemini-omni-flash-preview": [
+      {
+        "input": 7.5,
+        "output": 45,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:google/gemini-omni-flash-preview": [
       {
         "input": 1.5,

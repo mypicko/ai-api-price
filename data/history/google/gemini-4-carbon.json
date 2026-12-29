@@ -72,6 +72,15 @@
         "effectiveDate": "2026-12-19"
       }
     ],
+    "qingyuntop:google/gemini-4-carbon": [
+      {
+        "input": 5.2,
+        "output": 26,
+        "cacheRead": 0.26,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:google/gemini-4-carbon": [
       {
         "input": 2,

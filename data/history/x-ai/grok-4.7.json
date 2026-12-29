@@ -60,6 +60,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:x-ai/grok-4.7": [
+      {
+        "input": 0.72,
+        "output": 2.16,
+        "cacheRead": 0.18,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:x-ai/grok-4.7": [
       {
         "input": 2,

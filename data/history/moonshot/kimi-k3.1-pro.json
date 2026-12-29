@@ -246,6 +246,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "qingyuntop:moonshot/kimi-k3.1-pro": [
+      {
+        "input": 4.68,
+        "output": 24.48,
+        "cacheRead": 0.468,
+        "cacheWrite": 4.68,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow:moonshot/kimi-k3.1-pro": [
       {
         "input": 2,

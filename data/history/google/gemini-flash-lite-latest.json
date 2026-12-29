@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:google/gemini-flash-lite-latest": [
+      {
+        "input": 0.5,
+        "output": 2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

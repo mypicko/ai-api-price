@@ -303,6 +303,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "qingyuntop:deepseek/deepseek-v4-pro-0813": [
+      {
+        "input": 6.3,
+        "output": 18.9,
+        "cacheRead": 0.21,
+        "cacheWrite": 6.3,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow:deepseek/deepseek-v4-pro-0813": [
       {
         "input": 1.32,

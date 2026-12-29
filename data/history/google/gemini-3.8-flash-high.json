@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-3.8-flash-high",
+  "series": {
+    "qingyuntop:google/gemini-3.8-flash-high": [
+      {
+        "input": 0.27,
+        "output": 1.35,
+        "cacheRead": 0.027,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

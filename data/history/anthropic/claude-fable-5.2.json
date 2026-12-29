@@ -53,6 +53,15 @@
         "effectiveDate": "2026-11-10"
       }
     ],
+    "qingyuntop:anthropic/claude-fable-5.2": [
+      {
+        "input": 2.88,
+        "output": 14.4,
+        "cacheRead": 0.072,
+        "cacheWrite": 3.6,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:anthropic/claude-fable-5.2": [
       {
         "input": 8,

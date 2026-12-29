@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "qingyuntop:meta/llama-2-70b": [
+      {
+        "input": 1.4,
+        "output": 1.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

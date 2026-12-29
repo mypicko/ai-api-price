@@ -178,6 +178,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "qingyuntop:moonshot/kimi-k2.6": [
+      {
+        "input": 3.5,
+        "output": 14,
+        "cacheRead": 0.875,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow:moonshot/kimi-k2.6": [
       {
         "input": 0.77,

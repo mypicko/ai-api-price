@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-opus-5-thinking",
+  "series": {
+    "qingyuntop:anthropic/claude-opus-5-thinking": [
+      {
+        "input": 1.8,
+        "output": 9,
+        "cacheRead": 0.18,
+        "cacheWrite": 2.25,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

@@ -479,6 +479,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "qingyuntop:deepseek/deepseek-v4.1-flash": [
+      {
+        "input": 0.72,
+        "output": 2.88,
+        "cacheRead": 0.0144,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow-cn:deepseek/deepseek-v4.1-flash": [
       {
         "input": 2,

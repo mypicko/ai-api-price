@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-fable-5.1-thinking",
+  "series": {
+    "qingyuntop:anthropic/claude-fable-5.1-thinking": [
+      {
+        "input": 40,
+        "output": 200,
+        "cacheRead": 4,
+        "cacheWrite": 50,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:google/gemini-robotics-er-2-preview": [
+      {
+        "input": 5,
+        "output": 25,
+        "cacheRead": 0.5,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:google/gemini-robotics-er-2-preview": [
       {
         "input": 1,

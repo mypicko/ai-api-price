@@ -27,6 +27,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:openai/gpt-4o-mini-2024-07-18": [
+      {
+        "input": 0.6,
+        "output": 2.4,
+        "cacheRead": 0.3,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

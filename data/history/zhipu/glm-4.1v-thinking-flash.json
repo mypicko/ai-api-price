@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:zhipu/glm-4.1v-thinking-flash": [
+      {
+        "input": 52.5,
+        "output": 52.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:openai/o3-mini-2025-01-31": [
+      {
+        "input": 4.4,
+        "output": 17.6,
+        "cacheRead": 2.2,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

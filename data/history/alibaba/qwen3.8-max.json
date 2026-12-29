@@ -54,6 +54,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:alibaba/qwen3.8-max": [
+      {
+        "input": 8.4,
+        "output": 25.2,
+        "cacheRead": 0.7,
+        "cacheWrite": 10.5,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:openai/gpt-4o-mini": [
+      {
+        "input": 0.12,
+        "output": 0.48,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vercel:openai/gpt-4o-mini": [
       {
         "input": 0.15,

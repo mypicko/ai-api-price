@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-3.5-flash-thinking",
+  "series": {
+    "qingyuntop:google/gemini-3.5-flash-thinking": [
+      {
+        "input": 7.5,
+        "output": 45,
+        "cacheRead": 0.75,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

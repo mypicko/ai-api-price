@@ -9,6 +9,15 @@
         "cacheWrite": 0.62503,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "qingyuntop:google/gemini-3-flash": [
+      {
+        "input": 0.18,
+        "output": 1.08,
+        "cacheRead": 0.018,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

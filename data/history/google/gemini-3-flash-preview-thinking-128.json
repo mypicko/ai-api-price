@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-3-flash-preview-thinking-128",
+  "series": {
+    "qingyuntop:google/gemini-3-flash-preview-thinking-128": [
+      {
+        "input": 2.5,
+        "output": 15,
+        "cacheRead": 0.25,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

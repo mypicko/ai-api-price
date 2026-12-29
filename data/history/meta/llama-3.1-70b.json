@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "qingyuntop:meta/llama-3.1-70b": [
+      {
+        "input": 2.8,
+        "output": 5.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vercel:meta/llama-3.1-70b": [
       {
         "input": 0.72,

@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "fireworks:minimax/minimax-m2.1": [
+      {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.03,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
+      }
+    ],
     "gmi:minimax/minimax-m2.1": [
       {
         "input": 0.3,
@@ -55,13 +64,13 @@
         "effectiveDate": "2026-10-18"
       }
     ],
-    "fireworks:minimax/minimax-m2.1": [
+    "qingyuntop:minimax/minimax-m2.1": [
       {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": 0.03,
+        "input": 0.756,
+        "output": 3.024,
+        "cacheRead": null,
         "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
+        "effectiveDate": "2026-12-29"
       }
     ]
   }

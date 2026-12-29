@@ -85,6 +85,15 @@
         "effectiveDate": "2026-12-19"
       }
     ],
+    "qingyuntop:zhipu/glm-5": [
+      {
+        "input": 2.16,
+        "output": 7.92,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow:zhipu/glm-5": [
       {
         "input": 0.95,

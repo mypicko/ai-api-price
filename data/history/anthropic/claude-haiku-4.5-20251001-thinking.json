@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-haiku-4.5-20251001-thinking",
+  "series": {
+    "qingyuntop:anthropic/claude-haiku-4.5-20251001-thinking": [
+      {
+        "input": 0.36,
+        "output": 1.8,
+        "cacheRead": 0.036,
+        "cacheWrite": 0.45,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

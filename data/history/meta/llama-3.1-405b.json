@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/llama-3.1-405b",
+  "series": {
+    "qingyuntop:meta/llama-3.1-405b": [
+      {
+        "input": 4.2,
+        "output": 8.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ]
+  }
+}

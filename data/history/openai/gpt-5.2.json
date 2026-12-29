@@ -45,6 +45,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "qingyuntop:openai/gpt-5.2": [
+      {
+        "input": 7,
+        "output": 56,
+        "cacheRead": 0.7,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
     ]
   }
 }

@@ -26,6 +26,15 @@
         "effectiveDate": "2026-12-19"
       }
     ],
+    "qingyuntop:google/gemini-4-neon": [
+      {
+        "input": 3.9,
+        "output": 19.5,
+        "cacheRead": null,
+        "cacheWrite": 0.195,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:google/gemini-4-neon": [
       {
         "input": 3,

@@ -55,6 +55,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:anthropic/claude-opus-4.8": [
+      {
+        "input": 1.8,
+        "output": 9,
+        "cacheRead": 0.18,
+        "cacheWrite": 2.25,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:anthropic/claude-opus-4.8": [
       {
         "input": 5,

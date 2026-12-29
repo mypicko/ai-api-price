@@ -46,6 +46,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:google/gemini-3.7-flash": [
+      {
+        "input": 3.75,
+        "output": 18.75,
+        "cacheRead": null,
+        "cacheWrite": 0.375,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "vertex:google/gemini-3.7-flash": [
       {
         "input": 0.75,

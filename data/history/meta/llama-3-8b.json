@@ -1,19 +1,28 @@
 {
   "modelSlug": "meta/llama-3-8b",
   "series": {
-    "vercel:meta/llama-3-8b": [
+    "fireworks:meta/llama-3-8b": [
       {
-        "input": 0.05,
-        "output": 0.08,
+        "input": 0.2,
+        "output": 0.2,
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
     ],
-    "fireworks:meta/llama-3-8b": [
+    "qingyuntop:meta/llama-3-8b": [
       {
-        "input": 0.2,
-        "output": 0.2,
+        "input": 1.4,
+        "output": 1.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
+    "vercel:meta/llama-3-8b": [
+      {
+        "input": 0.05,
+        "output": 0.08,
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"

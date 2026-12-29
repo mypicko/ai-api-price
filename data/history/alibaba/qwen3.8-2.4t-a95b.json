@@ -55,6 +55,15 @@
         "effectiveDate": "2026-10-18"
       }
     ],
+    "qingyuntop:alibaba/qwen3.8-2.4t-a95b": [
+      {
+        "input": 8.4,
+        "output": 25.2,
+        "cacheRead": 1.05,
+        "cacheWrite": 10.5,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "siliconflow:alibaba/qwen3.8-2.4t-a95b": [
       {
         "input": 2,

@@ -128,6 +128,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "qingyuntop:minimax/minimax-m3": [
+      {
+        "input": 1.47,
+        "output": 5.88,
+        "cacheRead": 0.294,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "sambanova:minimax/minimax-m3": [
       {
         "input": 0.6,
