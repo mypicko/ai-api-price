@@ -1,0 +1,24 @@
+provider: { id: youware, nameZh: YouWare, nameEn: YouWare, region: intl }
+currency: USD
+sourceUrl: https://www.youware.com/subscription
+verifiedAt: 2026-12-30
+toolsZh: YouWare 编程智能体与 YouBase 后端，支持自定义域名、下载和编辑代码。回本次数以 GPT-5.2 的 API 价格为参考。
+toolsEn: YouWare Coding Agent and YouBase backend, with custom domains, code downloads and editing. Break-even uses GPT-5.2 API rates as a benchmark.
+breakEvenModel: openai/gpt-5.2
+plans:
+  - id: youware-pro
+    name: Pro
+    monthly: 20
+    quotaKind: points
+    quotaZh: 每月 4,000 积分
+    quotaEn: 4,000 credits per month
+    notesZh: 首单优惠为首月 $16 或年付折合每月 $14，以结账页为准
+    notesEn: First purchase offer of $16 for the first month or $14/month billed annually. Check eligibility at checkout.
+  - id: youware-ultra
+    name: Ultra
+    monthly: 60
+    quotaKind: points
+    quotaZh: 每月 12,000 积分，另加 1,200 积分，共 13,200 积分
+    quotaEn: 12,000 base credits plus 1,200 bonus credits per month (13,200 total)
+    notesZh: 支持私有访问。首单优惠为首月 $48 或年付折合每月 $42，以结账页为准
+    notesEn: Private access included. First purchase offer of $48 for the first month or $42/month billed annually, subject to eligibility.
