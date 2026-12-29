@@ -1,0 +1,52 @@
+provider: { id: atoms, nameZh: Atoms（原 MGX）, nameEn: Atoms (formerly MGX), region: intl }
+currency: USD
+sourceUrl: https://atoms.dev/pricing
+verifiedAt: 2026-12-29
+toolsZh: Atoms 在线全栈应用和网站开发。回本次数以 Claude Sonnet 4.6 的 API 价格为参考。年付月均价按续费价计算，不含首年优惠。
+toolsEn: Atoms for full-stack web apps and websites. Break-even uses Claude Sonnet 4.6 API rates. Annual equivalents use renewal prices and exclude first-year discounts.
+breakEvenModel: anthropic/claude-sonnet-4.6
+plans:
+  - id: atoms-basic
+    name: Basic
+    monthly: 20
+    quotaKind: points
+    quotaZh: 每月 100 积分，2 个工作区
+    quotaEn: 100 credits per month, 2 workspaces
+    notesZh: 支持私有项目和项目下载
+    notesEn: Includes private projects and project downloads
+  - id: atoms-pro
+    name: Pro
+    monthly: 50
+    annualMonthly: 41
+    quotaKind: points
+    quotaZh: 每月 250 积分，5 个工作区
+    quotaEn: 250 credits per month, 5 workspaces
+    notesZh: 支持自定义域名，年付续费 $492
+    notesEn: Custom domains included. Annual renewal is $492.
+  - id: atoms-max-500
+    name: Max · 500
+    monthly: 100
+    annualMonthly: 79
+    quotaKind: points
+    quotaZh: 每月 500 积分
+    quotaEn: "500 credits per month"
+    notesZh: 年付续费 $948。Max 可选 500 至 40,000 积分/月，榜单列出三档
+    notesEn: Annual renewal is $948. Three tiers shown from the Max range of 500 to 40,000 credits per month.
+  - id: atoms-max-1000
+    name: Max · 1,000
+    monthly: 200
+    annualMonthly: 164
+    quotaKind: points
+    quotaZh: 每月 1,000 积分
+    quotaEn: "1,000 credits per month"
+    notesZh: 年付续费 $1,968。Max 可选 500 至 40,000 积分/月，榜单列出三档
+    notesEn: Annual renewal is $1,968. Three tiers shown from the Max range of 500 to 40,000 credits per month.
+  - id: atoms-max-2500
+    name: Max · 2,500
+    monthly: 500
+    annualMonthly: 410
+    quotaKind: points
+    quotaZh: 每月 2,500 积分
+    quotaEn: "2,500 credits per month"
+    notesZh: 年付续费 $4,920。Max 可选 500 至 40,000 积分/月，榜单列出三档
+    notesEn: Annual renewal is $4,920. Three tiers shown from the Max range of 500 to 40,000 credits per month.
