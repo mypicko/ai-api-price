@@ -874,3 +874,25 @@ test.describe("手机 375px @mobile", () => {
     await expect(detail.getByRole("link", { name: "纠错" })).toBeVisible();
   });
 });
+
+for (const device of ["桌面", "手机 @mobile"]) {
+  test(`顶部导航：编程套餐紧跟价格榜并保持高亮 · ${device}`, async ({ page }) => {
+    await page.goto("/");
+    const links = page.locator("header nav a");
+    const plans = links.nth(1);
+    await expect(links.first()).toHaveText("价格榜");
+    await expect(links.first()).toHaveAttribute("aria-current", "page");
+    await expect(plans).toHaveText("编程套餐");
+    await expect(plans).toBeInViewport({ ratio: 1 });
+    for (const theme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      await expect(plans).toHaveCSS(
+        "background-color",
+        theme === "dark" ? "rgb(23, 37, 84)" : "rgb(239, 246, 255)",
+      );
+    }
+    await plans.click();
+    await expect(plans).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("header nav [aria-current=page]")).toHaveCount(1);
+  });
+}

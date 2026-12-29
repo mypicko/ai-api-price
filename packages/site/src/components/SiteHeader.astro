@@ -16,11 +16,11 @@ const base = import.meta.env.BASE_URL;
 const other: Locale = locale === "zh" ? "en" : "zh";
 const nav: readonly { path: string; label: MessageKey }[] = [
   { path: "", label: "nav.home" },
+  { path: "plans/", label: "nav.plans" },
   { path: "calculator/", label: "nav.calculator" },
   { path: "changes/", label: "nav.changes" },
   { path: "compare/", label: "nav.compare" },
   { path: "best/", label: "nav.best" },
-  { path: "plans/", label: "nav.plans" },
   { path: "cn-vs-intl/", label: "nav.cnIntl" },
   { path: "about/", label: "nav.about" },
 ];
@@ -47,7 +47,12 @@ const isCurrent = (p: string): boolean => (p === "" ? path === "" || path.starts
               <a
                 href={pageHref(base, locale, item.path)}
                 aria-current={isCurrent(item.path) ? "page" : undefined}
-                class="inline-flex h-9 items-center rounded-md px-3 text-table whitespace-nowrap text-text-muted hover:bg-surface-hover hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-text"
+                class:list={[
+                  "inline-flex h-9 items-center rounded-md px-3 text-table whitespace-nowrap",
+                  item.label === "nav.plans"
+                    ? "bg-accent-soft font-semibold text-accent hover:bg-accent/15 aria-[current=page]:ring-1 aria-[current=page]:ring-inset aria-[current=page]:ring-accent"
+                    : "text-text-muted hover:bg-surface-hover hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-text",
+                ]}
               >
                 {t(locale, item.label)}
               </a>
