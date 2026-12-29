@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-fable-5.2",
   "series": {
+    "airoute-core:anthropic/claude-fable-5.2": [
+      {
+        "input": 2.8,
+        "output": 14,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "azure:anthropic/claude-fable-5.2": [
       {
         "input": 8,

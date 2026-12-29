@@ -705,6 +705,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/claude-opus-5.6-vs-claude-sonnet-5.6/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "anthropic/claude-sonnet-5.6",
+      "bKey": "claude-sonnet-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/claude-opus-5.6-vs-command-r-08-2024/",
       "a": "anthropic/claude-opus-5.6",
       "aKey": "claude-opus-5.6",
@@ -801,6 +809,14 @@
       "firstSeen": "2026-12-22"
     },
     {
+      "path": "vs/claude-opus-5.6-vs-gemini-4-carbon/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/claude-opus-5.6-vs-gemma-4-26b-a4b-it/",
       "a": "anthropic/claude-opus-5.6",
       "aKey": "claude-opus-5.6",
@@ -871,6 +887,14 @@
       "b": "openai/gpt-6.1-terra",
       "bKey": "gpt-6.1-terra",
       "firstSeen": "2026-12-22"
+    },
+    {
+      "path": "vs/claude-opus-5.6-vs-gpt-6.2-sol/",
+      "a": "anthropic/claude-opus-5.6",
+      "aKey": "claude-opus-5.6",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/claude-opus-5.6-vs-gpt-6.3-astra/",
@@ -1297,6 +1321,278 @@
       "firstSeen": "2026-12-13"
     },
     {
+      "path": "vs/claude-sonnet-5.6-vs-command-r-08-2024/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "cohere/command-r-08-2024",
+      "bKey": "command-r-08-2024",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-command-r-plus-08-2024/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "cohere/command-r-plus-08-2024",
+      "bKey": "command-r-plus-08-2024",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-deepseek-v4-pro-0813/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "deepseek/deepseek-v4-pro-0813",
+      "bKey": "deepseek-v4-pro-0813",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-deepseek-v4.1-flash-1214/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "deepseek/deepseek-v4.1-flash-1214",
+      "bKey": "deepseek-v4.1-flash-1214",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-doubao-seed-2.0-code/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "bytedance/doubao-seed-2.0-code",
+      "bKey": "doubao-seed-2.0-code",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-doubao-seed-2.1-pro/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "bytedance/doubao-seed-2.1-pro",
+      "bKey": "doubao-seed-2.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-ernie-5.5-flash/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "baidu/ernie-5.5-flash",
+      "bKey": "ernie-5.5-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-ernie-light-dt/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "baidu/ernie-light-dt",
+      "bKey": "ernie-light-dt",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gemini-4-carbon/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gemma-4-26b-a4b-it/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gemma-4-31b-it/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-glm-4.5-air/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-glm-5.3-flash/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-glm-5.4/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gpt-5.6/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gpt-6.2-sol/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gpt-6.3-astra/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-grok-4.20-0309-reasoning/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-grok-4.7/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-hy4-flash/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-hy4/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-kimi-k3.1-pro/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-kimi-k3/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-minimax-m3.1-flash/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-minimax-m4/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-mistral-large-4.0/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-mistral-medium-3.5/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-nova-lite-v1/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-nova-pro-v1/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-qwen3.8-27b/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-qwen4-35b-a3b/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-qwen4-max/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-step-3.7-flash/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-step-5/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/command-r-08-2024-vs-command-r-plus-08-2024/",
       "a": "cohere/command-r-08-2024",
       "aKey": "command-r-08-2024",
@@ -1391,6 +1687,14 @@
       "b": "google/gemini-3.8-flash",
       "bKey": "gemini-3.8-flash",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-08-2024-vs-gemini-4-carbon/",
+      "a": "cohere/command-r-08-2024",
+      "aKey": "command-r-08-2024",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/command-r-08-2024-vs-gemma-4-26b-a4b-it/",
@@ -1727,6 +2031,14 @@
       "b": "google/gemini-3.8-flash",
       "bKey": "gemini-3.8-flash",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/command-r-plus-08-2024-vs-gemini-4-carbon/",
+      "a": "cohere/command-r-plus-08-2024",
+      "aKey": "command-r-plus-08-2024",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/command-r-plus-08-2024-vs-gemma-4-26b-a4b-it/",
@@ -2857,6 +3169,14 @@
       "firstSeen": "2026-12-29"
     },
     {
+      "path": "vs/deepseek-v4-pro-0813-vs-gemini-4-carbon/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/deepseek-v4-pro-0813-vs-gemma-4-26b-a4b-it/",
       "a": "deepseek/deepseek-v4-pro-0813",
       "aKey": "deepseek-v4-pro-0813",
@@ -2918,6 +3238,22 @@
       "aKey": "deepseek-v4-pro-0813",
       "b": "openai/gpt-6-luna",
       "bKey": "gpt-6-luna",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/deepseek-v4-pro-0813-vs-gpt-6.3-astra/",
+      "a": "deepseek/deepseek-v4-pro-0813",
+      "aKey": "deepseek-v4-pro-0813",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
       "firstSeen": "2026-12-29"
     },
     {
@@ -3369,6 +3705,14 @@
       "firstSeen": "2026-12-23"
     },
     {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gemini-4-carbon/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/deepseek-v4.1-flash-1214-vs-gemma-4-26b-a4b-it/",
       "a": "deepseek/deepseek-v4.1-flash-1214",
       "aKey": "deepseek-v4.1-flash-1214",
@@ -3439,6 +3783,14 @@
       "b": "openai/gpt-6.1-terra",
       "bKey": "gpt-6.1-terra",
       "firstSeen": "2026-12-23"
+    },
+    {
+      "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6.2-sol/",
+      "a": "deepseek/deepseek-v4.1-flash-1214",
+      "aKey": "deepseek-v4.1-flash-1214",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/deepseek-v4.1-flash-1214-vs-gpt-6.3-astra/",
@@ -3623,6 +3975,14 @@
       "b": "google/gemini-3.8-flash",
       "bKey": "gemini-3.8-flash",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/doubao-seed-2.0-code-vs-gemini-4-carbon/",
+      "a": "bytedance/doubao-seed-2.0-code",
+      "aKey": "doubao-seed-2.0-code",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/doubao-seed-2.0-code-vs-gemma-4-26b-a4b-it/",
@@ -3897,6 +4257,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/doubao-seed-2.1-pro-vs-gemini-4-carbon/",
+      "a": "bytedance/doubao-seed-2.1-pro",
+      "aKey": "doubao-seed-2.1-pro",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/doubao-seed-2.1-pro-vs-gemma-4-26b-a4b-it/",
       "a": "bytedance/doubao-seed-2.1-pro",
       "aKey": "doubao-seed-2.1-pro",
@@ -4161,6 +4529,14 @@
       "firstSeen": "2026-12-07"
     },
     {
+      "path": "vs/ernie-5.5-flash-vs-gemini-4-carbon/",
+      "a": "baidu/ernie-5.5-flash",
+      "aKey": "ernie-5.5-flash",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/ernie-5.5-flash-vs-gemma-4-26b-a4b-it/",
       "a": "baidu/ernie-5.5-flash",
       "aKey": "ernie-5.5-flash",
@@ -4399,6 +4775,14 @@
       "b": "google/gemini-3.8-flash",
       "bKey": "gemini-3.8-flash",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/ernie-light-dt-vs-gemini-4-carbon/",
+      "a": "baidu/ernie-light-dt",
+      "aKey": "ernie-light-dt",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/ernie-light-dt-vs-gemma-4-26b-a4b-it/",
@@ -4879,6 +5263,206 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gemma-4-26b-a4b-it/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "google/gemma-4-26b-a4b-it",
+      "bKey": "gemma-4-26b-a4b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gemma-4-31b-it/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "google/gemma-4-31b-it",
+      "bKey": "gemma-4-31b-it",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-glm-4.5-air/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "zhipu/glm-4.5-air",
+      "bKey": "glm-4.5-air",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-glm-5.3-flash/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "zhipu/glm-5.3-flash",
+      "bKey": "glm-5.3-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-glm-5.4/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "zhipu/glm-5.4",
+      "bKey": "glm-5.4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gpt-5.6/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "openai/gpt-5.6",
+      "bKey": "gpt-5.6",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gpt-6.2-sol/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gpt-6.3-astra/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-grok-4.20-0309-reasoning/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "x-ai/grok-4.20-0309-reasoning",
+      "bKey": "grok-4.20-0309-reasoning",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-grok-4.7/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "x-ai/grok-4.7",
+      "bKey": "grok-4.7",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-hy4-flash/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "tencent/hy4-flash",
+      "bKey": "hy4-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-hy4/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "tencent/hy4",
+      "bKey": "hy4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-kimi-k3.1-pro/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "moonshot/kimi-k3.1-pro",
+      "bKey": "kimi-k3.1-pro",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-kimi-k3/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "moonshot/kimi-k3",
+      "bKey": "kimi-k3",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-minimax-m3.1-flash/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "minimax/minimax-m3.1-flash",
+      "bKey": "minimax-m3.1-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-minimax-m4/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "minimax/minimax-m4",
+      "bKey": "minimax-m4",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-mistral-large-4.0/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "mistral/mistral-large-4.0",
+      "bKey": "mistral-large-4.0",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-mistral-medium-3.5/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "mistral/mistral-medium-3.5",
+      "bKey": "mistral-medium-3.5",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-nova-lite-v1/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "amazon/nova-lite-v1",
+      "bKey": "nova-lite-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-nova-pro-v1/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "amazon/nova-pro-v1",
+      "bKey": "nova-pro-v1",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-qwen3.8-27b/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "alibaba/qwen3.8-27b",
+      "bKey": "qwen3.8-27b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-qwen4-35b-a3b/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "alibaba/qwen4-35b-a3b",
+      "bKey": "qwen4-35b-a3b",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-qwen4-max/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "alibaba/qwen4-max",
+      "bKey": "qwen4-max",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-step-3.7-flash/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "stepfun/step-3.7-flash",
+      "bKey": "step-3.7-flash",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-step-5/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "stepfun/step-5",
+      "bKey": "step-5",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/gemma-4-26b-a4b-it-vs-gemma-4-31b-it/",
@@ -6161,6 +6745,22 @@
       "firstSeen": "2026-12-29"
     },
     {
+      "path": "vs/gpt-5.6-vs-gpt-6.2-sol/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "openai/gpt-6.2-sol",
+      "bKey": "gpt-6.2-sol",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gpt-5.6-vs-gpt-6.3-astra/",
+      "a": "openai/gpt-5.6",
+      "aKey": "gpt-5.6",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "path": "vs/gpt-5.6-vs-grok-4.20-0309-reasoning/",
       "a": "openai/gpt-5.6",
       "aKey": "gpt-5.6",
@@ -6655,6 +7255,14 @@
       "b": "stepfun/step-5",
       "bKey": "step-5",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/gpt-6.2-sol-vs-gpt-6.3-astra/",
+      "a": "openai/gpt-6.2-sol",
+      "aKey": "gpt-6.2-sol",
+      "b": "openai/gpt-6.3-astra",
+      "bKey": "gpt-6.3-astra",
+      "firstSeen": "2026-12-29"
     },
     {
       "path": "vs/gpt-6.2-sol-vs-grok-4.20-0309-non-reasoning/",

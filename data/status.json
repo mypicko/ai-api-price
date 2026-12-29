@@ -1,12 +1,24 @@
 {
   "run": {
-    "id": "52476915413",
-    "startedAt": "2026-12-29T07:56:10Z",
-    "finishedAt": "2026-12-29T07:56:12Z",
-    "durationMs": 2199,
+    "id": "52534109012",
+    "startedAt": "2026-12-29T13:48:11Z",
+    "finishedAt": "2026-12-29T13:48:13Z",
+    "durationMs": 1593,
     "result": "success"
   },
   "sources": [
+    {
+      "id": "airoute",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 22,
+      "mediaOfferingCount": 2,
+      "durationMs": 670,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2026-12-29T13:48:11Z",
+      "consecutiveFailures": 0
+    },
     {
       "id": "aliyun",
       "kind": "html",

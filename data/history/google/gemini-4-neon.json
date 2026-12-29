@@ -1,6 +1,24 @@
 {
   "modelSlug": "google/gemini-4-neon",
   "series": {
+    "airoute-core:google/gemini-4-neon": [
+      {
+        "input": 3,
+        "output": 15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
+    "airoute-eco:google/gemini-4-neon": [
+      {
+        "input": 0.66,
+        "output": 3.3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "official:google/gemini-4-neon": [
       {
         "input": 3,

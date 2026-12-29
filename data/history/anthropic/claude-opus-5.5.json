@@ -1,6 +1,24 @@
 {
   "modelSlug": "anthropic/claude-opus-5.5",
   "series": {
+    "airoute-core:anthropic/claude-opus-5.5": [
+      {
+        "input": 1.4,
+        "output": 7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
+    "airoute-eco:anthropic/claude-opus-5.5": [
+      {
+        "input": 0.6,
+        "output": 3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "azure:anthropic/claude-opus-5.5": [
       {
         "input": 4,

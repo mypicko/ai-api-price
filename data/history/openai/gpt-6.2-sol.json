@@ -1,6 +1,33 @@
 {
   "modelSlug": "openai/gpt-6.2-sol",
   "series": {
+    "airoute-core:openai/gpt-6.2-sol": [
+      {
+        "input": 0.4,
+        "output": 2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
+    "airoute-eco:openai/gpt-6.2-sol": [
+      {
+        "input": 0.2,
+        "output": 1,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
+    "airoute-prime:openai/gpt-6.2-sol": [
+      {
+        "input": 1.6,
+        "output": 8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-29"
+      }
+    ],
     "azure:openai/gpt-6.2-sol": [
       {
         "input": 2,
