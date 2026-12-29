@@ -620,3 +620,43 @@ platforms:
       matchers: [qingyuntop],
       allowedSourceDomains: [top.qingyuntop.ai],
     }
+  - {
+      id: airoute-eco,
+      nameZh: "AIRoute Eco",
+      nameEn: "AIRoute Eco",
+      website: "https://airoute.pro/",
+      pricingUrl: "https://airoute.pro/pricing",
+      category: aggregator,
+      matchers: [airoute-eco],
+      allowedSourceDomains: [airoute.pro],
+    }
+  - {
+      id: airoute-core,
+      nameZh: "AIRoute Core",
+      nameEn: "AIRoute Core",
+      website: "https://airoute.pro/",
+      pricingUrl: "https://airoute.pro/pricing",
+      category: aggregator,
+      matchers: [airoute-core],
+      allowedSourceDomains: [airoute.pro],
+    }
+  - {
+      id: airoute-prime,
+      nameZh: "AIRoute Prime",
+      nameEn: "AIRoute Prime",
+      website: "https://airoute.pro/",
+      pricingUrl: "https://airoute.pro/pricing",
+      category: aggregator,
+      matchers: [airoute-prime],
+      allowedSourceDomains: [airoute.pro],
+    }
+  - {
+      id: airoute-image,
+      nameZh: "AIRoute Image",
+      nameEn: "AIRoute Image",
+      website: "https://airoute.pro/",
+      pricingUrl: "https://airoute.pro/pricing",
+      category: aggregator,
+      matchers: [airoute-image],
+      allowedSourceDomains: [airoute.pro],
+    }

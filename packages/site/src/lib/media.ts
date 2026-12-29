@@ -116,6 +116,7 @@ export interface MediaTierCell {
 
 /** MediaTable 的一行（可序列化） */
 export interface MediaRow {
+  readonly affiliateHref?: string;
   readonly id: string;
   readonly kind: MediaKind;
   readonly unit: MediaUnit;

@@ -1,3 +1,4 @@
+import { goHref, goTarget } from "./go";
 /**
  * 首页价格榜数据（DEV §3.19）：全量数据单独生成 data/board.json，首页 HTML 只内嵌首屏需要的部分。
  * 首屏 = 默认视图（按模型聚合、混合价升序）下前 PAGE_SIZE 个模型的全部报价，展开平台明细也不缺数据。
@@ -34,7 +35,13 @@ export function boardTableRows(model: SiteModel, locale: Locale): readonly Table
 }
 
 export function boardData(model: SiteModel, locale: Locale, base = "/"): BoardData {
-  const mediaRows = model.media.offerings.map((o) => toMediaTableRow(model, o, locale));
+  const mediaRows = model.media.offerings.map((o) => {
+    const row = toMediaTableRow(model, o, locale);
+    const target = goTarget(model, o);
+    const affiliateHref =
+      target?.sponsored && target.key.startsWith("p-") ? goHref(model, base, o) : null;
+    return affiliateHref ? { ...row, affiliateHref } : row;
+  });
   return {
     packedRows: packRows(boardTableRows(model, locale)),
     mediaRows,

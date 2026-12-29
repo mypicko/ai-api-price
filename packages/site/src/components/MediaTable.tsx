@@ -192,6 +192,17 @@ function Row({ row, props }: { row: MediaRow; props: MediaTableProps }) {
           >
             {row.displayName}
           </a>
+          {row.affiliateHref && (
+            <a
+              href={row.affiliateHref}
+              target="_blank"
+              rel="noopener nofollow sponsored"
+              title={t("aff.tagTitle")}
+              className="shrink-0 text-micro text-accent hover:underline"
+            >
+              {t("aff.tag")}
+            </a>
+          )}
           {row.status === "missing" && <StatusBadge kind="missing" locale={props.locale} />}
         </div>
         <div className="hidden truncate font-mono text-micro text-text-faint sm:block">
