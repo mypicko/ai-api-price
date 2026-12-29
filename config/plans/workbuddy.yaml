@@ -1,0 +1,26 @@
+provider: { id: workbuddy, nameZh: 腾讯云 WorkBuddy, nameEn: Tencent Cloud WorkBuddy, region: cn }
+currency: CNY
+sourceUrl: https://cloud.tencent.com/document/product/1831/134333
+verifiedAt: 2026-12-29
+toolsZh: WorkBuddy 企业版与 WorkBuddy Code，价格按单席位计算。回本次数以 DeepSeek V4 Pro 为参考，实际可用模型以企业控制台为准。
+toolsEn: WorkBuddy Enterprise and WorkBuddy Code. Prices are per seat. Break-even uses DeepSeek V4 Pro as a reference. Model availability depends on the enterprise console.
+breakEvenModel: deepseek/deepseek-v4-pro
+plans:
+  - id: workbuddy-flagship
+    name: 团队旗舰版 / Team Flagship
+    monthly: 198
+    annualMonthly: 198
+    quotaKind: points
+    quotaZh: 每人每月 2,000 积分，团队共享
+    quotaEn: 2,000 credits per seat per month, pooled across the team
+    notesZh: 1 席起购，每席年付 ¥2,376
+    notesEn: Minimum 1 seat, ¥2,376 per seat per year
+  - id: workbuddy-dedicated
+    name: 企业专享版 / Enterprise Dedicated
+    monthly: 316
+    annualMonthly: 316
+    quotaKind: points
+    quotaZh: 每人每月 2,000 积分，团队共享
+    quotaEn: 2,000 credits per seat per month, pooled across the team
+    notesZh: 100 席起购，合计每月最低 ¥31,600。每席年付 ¥3,792，含专享 VPC
+    notesEn: Minimum 100 seats (¥31,600/month total). ¥3,792 per seat per year. Includes a dedicated VPC.
