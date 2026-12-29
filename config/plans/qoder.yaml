@@ -1,0 +1,23 @@
+provider:
+  {
+    id: qoder,
+    nameZh: Qoder 国际版（阿里云市场）,
+    nameEn: Qoder International (Alibaba Cloud Marketplace),
+    region: intl,
+  }
+currency: CNY
+sourceUrl: https://www.aliyun.com/product/qoder
+verifiedAt: 2026-12-29
+toolsZh: Qoder 国际版 Teams，按阿里云市场人民币单席位报价。回本次数以千问 3.7 Plus 的 API 价格为参考。
+toolsEn: Qoder Teams via Alibaba Cloud Marketplace, priced in CNY per seat. Break-even uses Qwen 3.7 Plus API rates as a benchmark.
+breakEvenModel: alibaba/qwen3.7-plus
+plans:
+  - id: qoder-teams
+    name: Teams
+    monthly: 300
+    annualMonthly: 255
+    quotaKind: points
+    quotaZh: 每席每月 3,000 积分，年付分 12 期发放
+    quotaEn: 3,000 credits per seat per month. Annual plans receive 12 monthly allocations.
+    notesZh: 每席年付 ¥3,060，较逐月付费节省 15%
+    notesEn: ¥3,060 per seat per year, 15% less than monthly billing

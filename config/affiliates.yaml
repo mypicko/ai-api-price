@@ -32,6 +32,12 @@ affiliates:
   - key: s-bailian
     url: https://www.aliyun.com/product/bailian?userCode=zasf4wdb
     program: 阿里云云大使
+  - key: s-qoder-cn
+    url: https://www.aliyun.com/product/lingma?userCode=zasf4wdb
+    program: 阿里云云大使（Qoder）
+  - key: s-qoder
+    url: https://www.aliyun.com/product/qoder?userCode=zasf4wdb
+    program: 阿里云云大使（Qoder）
   - key: s-workbuddy
     url: https://cloud.tencent.com/act/cps/redirect?redirect=38387&cps_key=25e9584450884b0f17777f3c587ca49f
     program: 腾讯云推广大使
