@@ -610,3 +610,13 @@ platforms:
       matchers: ["vercel_ai_gateway"],
       allowedSourceDomains: [vercel.com, openrouter.ai],
     }
+  - {
+      id: qingyuntop,
+      nameZh: "青云 TOP API（国际站）",
+      nameEn: "Qingyun TOP API (International)",
+      website: "https://top.qingyuntop.ai/",
+      pricingUrl: "https://top.qingyuntop.ai/pricing",
+      category: aggregator,
+      matchers: [qingyuntop],
+      allowedSourceDomains: [top.qingyuntop.ai],
+    }

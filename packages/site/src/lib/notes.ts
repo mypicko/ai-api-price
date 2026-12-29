@@ -40,6 +40,18 @@ const withDetail =
 
 const RULES: readonly Rule[] = [
   [
+    /^青云国际站最低倍率分组「(.+)」×([\d.]+)，不向中国大陆提供服务$/,
+    (m) => {
+      const group = (m[1] ?? "")
+        .replace("限时特价", "Limited-time offer")
+        .replace("国内模型", "Chinese models")
+        .replace("特价", " discount")
+        .replace("官转", " upstream")
+        .replace("渠道", " ");
+      return `Lowest group multiplier (${group.trim()}, ${m[2]}×). Unavailable in mainland China.`;
+    },
+  ],
+  [
     /^经 OpenRouter 的服务商报价(?:（(.+)）)?$/,
     withDetail(() => "Provider price via OpenRouter", 1),
   ],

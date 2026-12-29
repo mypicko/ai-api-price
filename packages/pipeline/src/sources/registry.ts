@@ -11,6 +11,7 @@ import { moonshotCnSource, moonshotSource } from "./moonshot";
 import { novitaSource } from "./novita";
 import { openrouterSource } from "./openrouter";
 import { openrouterEndpointsSource } from "./openrouter-endpoints";
+import { qingyuntopSource } from "./qingyuntop";
 import { qianfanSource } from "./qianfan";
 import { siliconflowSource } from "./siliconflow";
 import { siliconflowCnSource } from "./siliconflow-cn";
@@ -29,6 +30,7 @@ export const ALL_SOURCES: readonly Source[] = [
   openrouterEndpointsSource,
   deepinfraSource,
   novitaSource,
+  qingyuntopSource,
   deepseekSource,
   aliyunSource,
   aliyunCnSource,

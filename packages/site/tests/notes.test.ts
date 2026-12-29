@@ -50,3 +50,9 @@ describe("报价备注的英文显示", () => {
     expect(localizeNote("DeepInfra 官方接口（某个新补充）", "en")).toBeNull();
   });
 });
+
+it("青云国际站在英文页标明最低倍率及地区限制", () => {
+  expect(localizeNote("青云国际站最低倍率分组「限时特价」×0.36，不向中国大陆提供服务", "en")).toBe(
+    "Lowest group multiplier (Limited-time offer, 0.36×). Unavailable in mainland China.",
+  );
+});

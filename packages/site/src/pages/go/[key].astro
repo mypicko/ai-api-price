@@ -17,6 +17,7 @@ interface Props {
 }
 
 const { target } = Astro.props;
+const restricted = target.key === "p-qingyuntop";
 const analytics = analyticsScript(parseAnalyticsConfig(process.env));
 ---
 
@@ -27,15 +28,26 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer-when-downgrade" />
-    <meta http-equiv="refresh" content={`1;url=${target.url}`} />
+    {!restricted && <meta http-equiv="refresh" content={`1;url=${target.url}`} />}
     <title>正在前往 {target.nameZh} · Going to {target.nameEn}</title>
     {analytics && <script is:inline defer src={analytics.src} {...analytics.attrs} />}
   </head>
   <body class="flex min-h-dvh items-center justify-center bg-bg p-6 text-text">
     <main class="flex flex-col items-center gap-3 text-center">
-      <p class="text-h3">正在前往 {target.nameZh} 官网…</p>
-      <p class="text-small text-text-muted">Going to {target.nameEn}…</p>
-      <a class="link text-small" href={target.url} rel={`noopener nofollow${target.sponsored ? " sponsored" : ""}`}>{target.url}</a>
+      {restricted ? (
+        <>
+          <h1 class="text-h3">{target.nameZh} · {target.nameEn}</h1>
+          <p>国际站不向中国大陆提供服务。请确认符合地区要求后再点击下方链接。</p>
+          <p class="text-small text-text-muted">Unavailable in mainland China. Check eligibility before continuing.</p>
+          <a class="link" href="https://topdocs.qingyuntop.ai/zh-CN/resources/policies" rel="noopener nofollow">服务条款 · Terms</a>
+        </>
+      ) : (
+        <>
+          <p class="text-h3">正在前往 {target.nameZh} 官网…</p>
+          <p class="text-small text-text-muted">Going to {target.nameEn}…</p>
+        </>
+      )}
+      <a class="link text-small" href={target.url} rel={`noopener nofollow${target.sponsored ? " sponsored" : ""}`}>{restricted && target.sponsored ? "前往青云注册 · Register with Qingyun" : target.url}</a>
       {
         target.sponsored && (
           <p class="max-w-md text-micro text-text-muted" data-testid="go-sponsored">
