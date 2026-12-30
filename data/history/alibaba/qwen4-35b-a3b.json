@@ -54,6 +54,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-11"
+      },
+      {
+        "input": 0.048,
+        "output": 0.288,
+        "cacheRead": 0.0024,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-30"
       }
     ],
     "novita:alibaba/qwen4-35b-a3b": [
@@ -104,6 +111,13 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-17"
+      },
+      {
+        "input": 0.06,
+        "output": 0.36,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-30"
       }
     ],
     "wandb:alibaba/qwen4-35b-a3b": [

@@ -389,6 +389,13 @@
         "cacheRead": 0.21,
         "cacheWrite": 18.9,
         "effectiveDate": "2026-12-29"
+      },
+      {
+        "input": 3.24,
+        "output": 9.72,
+        "cacheRead": 0.108,
+        "cacheWrite": 9.72,
+        "effectiveDate": "2026-12-30"
       }
     ],
     "siliconflow-cn:deepseek/deepseek-v4-pro": [

@@ -205,6 +205,13 @@
         "cacheRead": 0.14,
         "cacheWrite": null,
         "effectiveDate": "2026-12-13"
+      },
+      {
+        "input": 0.065,
+        "output": 5.2,
+        "cacheRead": 0.055,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-30"
       }
     ],
     "parasail:zhipu/glm-5.2": [
