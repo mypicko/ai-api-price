@@ -44,6 +44,15 @@
         "effectiveDate": "2026-10-23"
       }
     ],
+    "fireworks:nvidia/nemotron-3.5-super-vl": [
+      {
+        "input": 0.2,
+        "output": 0.5,
+        "cacheRead": 0.04,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-31"
+      }
+    ],
     "nebius:nvidia/nemotron-3.5-super-vl": [
       {
         "input": 0.3,

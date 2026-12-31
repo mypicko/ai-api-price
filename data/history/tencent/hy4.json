@@ -61,6 +61,13 @@
         "cacheRead": 0.021,
         "cacheWrite": null,
         "effectiveDate": "2026-11-06"
+      },
+      {
+        "input": 0.834,
+        "output": 2.501,
+        "cacheRead": 0.042,
+        "cacheWrite": null,
+        "effectiveDate": "2026-12-31"
       }
     ],
     "official-cn:tencent/hy4": [
