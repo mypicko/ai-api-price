@@ -229,6 +229,15 @@
         "effectiveDate": "2026-12-09"
       }
     ],
+    "foyton:zhipu/glm-5.3": [
+      {
+        "input": 0.7,
+        "output": 2.2,
+        "cacheRead": 0.13,
+        "cacheWrite": 0,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:zhipu/glm-5.3": [
       {
         "input": 0.98,

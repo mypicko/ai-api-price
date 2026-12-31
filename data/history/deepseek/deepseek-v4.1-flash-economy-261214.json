@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v4.1-flash-economy-261214",
+  "series": {
+    "foyton:deepseek/deepseek-v4.1-flash-economy-261214": [
+      {
+        "input": 75,
+        "output": 75,
+        "cacheRead": null,
+        "cacheWrite": 93.75,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-29"
       }
     ],
+    "foyton:google/gemini-3.8-flash": [
+      {
+        "input": 0.375,
+        "output": 1.875,
+        "cacheRead": 0.0375,
+        "cacheWrite": 0.375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:google/gemini-3.8-flash": [
       {
         "input": 0.75,

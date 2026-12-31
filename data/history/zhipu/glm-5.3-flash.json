@@ -225,6 +225,15 @@
         "effectiveDate": "2026-12-10"
       }
     ],
+    "foyton:zhipu/glm-5.3-flash": [
+      {
+        "input": 0.075,
+        "output": 0.25,
+        "cacheRead": 0.015,
+        "cacheWrite": 0.09375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:zhipu/glm-5.3-flash": [
       {
         "input": 0.09,

@@ -19,6 +19,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "foyton:google/gemini-4-neon": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": null,
+        "cacheWrite": 1.875,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:google/gemini-4-neon": [
       {
         "input": 3,

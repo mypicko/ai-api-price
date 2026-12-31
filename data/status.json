@@ -1,9 +1,9 @@
 {
   "run": {
-    "id": "52896000059",
-    "startedAt": "2026-12-31T03:44:59Z",
-    "finishedAt": "2026-12-31T03:46:03Z",
-    "durationMs": 63641,
+    "id": "53026119654",
+    "startedAt": "2026-12-31T19:34:11Z",
+    "finishedAt": "2026-12-31T19:34:13Z",
+    "durationMs": 2444,
     "result": "success"
   },
   "sources": [
@@ -61,6 +61,17 @@
       "errorCode": null,
       "errorMessage": null,
       "lastSuccessAt": "2026-12-31T03:44:59Z",
+      "consecutiveFailures": 0
+    },
+    {
+      "id": "foyton",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 31,
+      "durationMs": 1741,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2026-12-31T19:34:11Z",
       "consecutiveFailures": 0
     },
     {
@@ -289,48 +300,6 @@
   "quarantine": [],
   "warnings": [
     {
-      "code": "W2003",
-      "sourceId": "litellm",
-      "offeringId": null,
-      "message": "厂商无法识别，已跳过：mistral 转售的 deepseek-v4.1-flash-1017, mistral 转售的 glm-5-latest, mistral 转售的 zai-glm-5, mistral 转售的 zai-glm-5.3, mistral 转售的 zai-glm-5.3-flash, mistral 转售的 zai-glm-5.4, mistral 转售的 zai-glm-latest"
-    },
-    {
-      "code": "W2003",
-      "sourceId": "litellm-resellers",
-      "offeringId": null,
-      "message": "厂商无法识别，已跳过：nvidia 转售的 llama-3.1-nemotron-70b-instruct, nvidia 转售的 llama-3.1-nemotron-70b-instruct-fp8, nvidia 转售的 llama-3.1-nemotron-ultra-253b-v1, nvidia 转售的 llama-3.3-nemotron-super-49b-v1, nvidia 转售的 llama-3.3-nemotron-super-49b-v1.5"
-    },
-    {
-      "code": "W2003",
-      "sourceId": "modelsdev-cn",
-      "offeringId": null,
-      "message": "厂商无法识别，已跳过：minimax 转售的 deepseek-flash, stepfun 转售的 deepseek-v4.1-flash"
-    },
-    {
-      "code": "W2004",
-      "sourceId": "manual",
-      "offeringId": null,
-      "message": "手动价格 bailian-cn.yaml 已 41 天未核对（verifiedAt = 2026-11-20）"
-    },
-    {
-      "code": "W2004",
-      "sourceId": "manual",
-      "offeringId": null,
-      "message": "手动价格 hunyuan-legacy-cn.yaml 已 41 天未核对（verifiedAt = 2026-11-20）"
-    },
-    {
-      "code": "W2004",
-      "sourceId": "manual",
-      "offeringId": null,
-      "message": "手动价格 hunyuan-tokenhub-cn.yaml 已 41 天未核对（verifiedAt = 2026-11-20）"
-    },
-    {
-      "code": "W2004",
-      "sourceId": "manual",
-      "offeringId": null,
-      "message": "手动价格 kimi-cn.yaml 已 41 天未核对（verifiedAt = 2026-11-20）"
-    },
-    {
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:alibaba/qwen-plus",
@@ -442,7 +411,7 @@
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:zhipu/glm-4.5-air",
-      "message": "官方价与 OpenRouter 价差过大：input 67%，output 266%"
+      "message": "官方价与 OpenRouter 价差过大：input 67%，output 267%"
     },
     {
       "code": "W3007",
@@ -478,97 +447,13 @@
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:zhipu/glm-5.3-flash",
-      "message": "官方价与 OpenRouter 价差过大：input 38%，output 41%"
+      "message": "官方价与 OpenRouter 价差过大：input 38%，output 40%"
     },
     {
       "code": "W3007",
       "sourceId": null,
       "offeringId": "official:zhipu/glm-5v-turbo",
       "message": "官方价与 OpenRouter 价差过大：input 60%"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "deepinfra:alibaba/qwen3.8-27b",
-      "message": "接口复核一致，突变价格已直接发布：Qwen3.8-27B"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "deepinfra:meta/llama-3.3-70b-instruct",
-      "message": "接口复核一致，突变价格已直接发布：Llama-3.3-70B-Instruct"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:deepseek/deepseek-v4.1-flash",
-      "message": "接口复核一致，突变价格已直接发布：deepseek-v4p1-flash"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:deepseek/deepseek-v4.1-flash-1017",
-      "message": "接口复核一致，突变价格已直接发布：deepseek-v4p1-flash-1017"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:deepseek/deepseek-v4.1-flash-1214",
-      "message": "接口复核一致，突变价格已直接发布：deepseek-v4p1-flash-1214"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:moonshot/kimi-k3",
-      "message": "接口复核一致，突变价格已直接发布：kimi-k3"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:moonshot/kimi-k3.1-pro",
-      "message": "接口复核一致，突变价格已直接发布：kimi-k3p1-pro"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:zhipu/glm-5.3",
-      "message": "接口复核一致，突变价格已直接发布：glm-5p3"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "fireworks:zhipu/glm-5.3-flash",
-      "message": "接口复核一致，突变价格已直接发布：glm-5p3-flash"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "litellm-resellers",
-      "offeringId": "together:deepseek/deepseek-v4.1-flash-1214",
-      "message": "接口复核一致，突变价格已直接发布：DeepSeek-V4.1-Flash-1214"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "novita",
-      "offeringId": "novita:tencent/hy4",
-      "message": "接口复核一致，突变价格已直接发布：Hy4"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "openrouter",
-      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214",
-      "message": "接口复核一致，突变价格已直接发布：DeepSeek V4.1 Flash 1214"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "openrouter",
-      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash-1214-batch",
-      "message": "接口复核一致，突变价格已直接发布：DeepSeek V4.1 Flash 1214 (batch)"
-    },
-    {
-      "code": "W3008",
-      "sourceId": "openrouter",
-      "offeringId": "openrouter:google/gemma-4-31b-it",
-      "message": "接口复核一致，突变价格已直接发布：Gemma 4 31B"
     },
     {
       "code": "W3009",

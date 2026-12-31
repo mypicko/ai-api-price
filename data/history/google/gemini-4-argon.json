@@ -17,6 +17,15 @@
         "effectiveDate": "2026-12-03"
       }
     ],
+    "foyton:google/gemini-4-argon": [
+      {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.05,
+        "cacheWrite": 1.25,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:google/gemini-4-argon": [
       {
         "input": 2,

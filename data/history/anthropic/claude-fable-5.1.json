@@ -35,6 +35,15 @@
         "effectiveDate": "2026-10-29"
       }
     ],
+    "foyton:anthropic/claude-fable-5.1": [
+      {
+        "input": 6,
+        "output": 30,
+        "cacheRead": 0.15,
+        "cacheWrite": 7.5,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:anthropic/claude-fable-5.1": [
       {
         "input": 10,

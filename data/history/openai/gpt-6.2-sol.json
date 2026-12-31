@@ -46,6 +46,15 @@
         "effectiveDate": "2026-11-18"
       }
     ],
+    "foyton:openai/gpt-6.2-sol": [
+      {
+        "input": 0.4,
+        "output": 2,
+        "cacheRead": 0.02,
+        "cacheWrite": 0.02,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:openai/gpt-6.2-sol": [
       {
         "input": 2,

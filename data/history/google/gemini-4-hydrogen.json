@@ -19,6 +19,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "foyton:google/gemini-4-hydrogen": [
+      {
+        "input": 0.75,
+        "output": 3.75,
+        "cacheRead": 0.0375,
+        "cacheWrite": 0.9375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:google/gemini-4-hydrogen": [
       {
         "input": 1.5,

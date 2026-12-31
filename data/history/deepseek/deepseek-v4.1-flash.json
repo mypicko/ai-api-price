@@ -187,6 +187,15 @@
         "effectiveDate": "2026-11-20"
       }
     ],
+    "foyton:deepseek/deepseek-v4.1-flash": [
+      {
+        "input": 0.0766656,
+        "output": 0.383328,
+        "cacheRead": 0.00383328,
+        "cacheWrite": 0.095832,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "gmi:deepseek/deepseek-v4.1-flash": [
       {
         "input": 0.18,

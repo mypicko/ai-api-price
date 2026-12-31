@@ -19,6 +19,15 @@
         "effectiveDate": "2026-11-25"
       }
     ],
+    "foyton:alibaba/qwen4-max": [
+      {
+        "input": 0.75,
+        "output": 2.25,
+        "cacheRead": 0.0375,
+        "cacheWrite": 0.9375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "novita:alibaba/qwen4-max": [
       {
         "input": 1.413,

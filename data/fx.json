@@ -1,10 +1,10 @@
 {
   "latest": {
-    "date": "2026-12-30",
-    "usdCny": 6.6621,
+    "date": "2026-12-31",
+    "usdCny": 6.6665,
     "provider": "frankfurter"
   },
-  "lastSuccessAt": "2026-12-31T03:44:59Z",
+  "lastSuccessAt": "2026-12-31T19:34:11Z",
   "history": [
     {
       "date": "2026-10-16",
@@ -264,6 +264,11 @@
     {
       "date": "2026-12-30",
       "usdCny": 6.6621,
+      "provider": "frankfurter"
+    },
+    {
+      "date": "2026-12-31",
+      "usdCny": 6.6665,
       "provider": "frankfurter"
     }
   ]

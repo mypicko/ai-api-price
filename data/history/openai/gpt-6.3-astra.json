@@ -46,6 +46,15 @@
         "effectiveDate": "2026-12-12"
       }
     ],
+    "foyton:openai/gpt-6.3-astra": [
+      {
+        "input": 1.6,
+        "output": 8,
+        "cacheRead": 0.08,
+        "cacheWrite": 2,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:openai/gpt-6.3-astra": [
       {
         "input": 8,
