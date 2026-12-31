@@ -1,6 +1,15 @@
 {
   "modelSlug": "x-ai/grok-4.6",
   "series": {
+    "88api:x-ai/grok-4.6": [
+      {
+        "input": 2.8,
+        "output": 8.4,
+        "cacheRead": 0.7,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:x-ai/grok-4.6": [
       {
         "input": 2,

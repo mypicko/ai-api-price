@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/gpt-6.2-astra",
   "series": {
+    "88api:openai/gpt-6.2-astra": [
+      {
+        "input": 2.8,
+        "output": 14,
+        "cacheRead": 0.14,
+        "cacheWrite": 3.5,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "airoute-core:openai/gpt-6.2-astra": [
       {
         "input": 1.6,

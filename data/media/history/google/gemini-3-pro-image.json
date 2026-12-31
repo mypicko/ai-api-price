@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3-pro-image",
   "series": {
+    "88api:google/gemini-3-pro-image": [
+      {
+        "input": null,
+        "output": 0.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:google/gemini-3-pro-image": [
       {
         "input": 0.0011,

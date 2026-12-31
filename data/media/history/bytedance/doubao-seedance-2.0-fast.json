@@ -1,0 +1,14 @@
+{
+  "modelSlug": "bytedance/doubao-seedance-2.0-fast",
+  "series": {
+    "88api:bytedance/doubao-seedance-2.0-fast": [
+      {
+        "input": null,
+        "output": 0.21,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

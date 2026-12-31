@@ -1,0 +1,14 @@
+{
+  "modelSlug": "minimax/minimax-h3-evo",
+  "series": {
+    "88api:minimax/minimax-h3-evo": [
+      {
+        "input": null,
+        "output": 0.12,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

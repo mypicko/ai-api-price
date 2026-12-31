@@ -1,8 +1,767 @@
 {
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-12-29T13:48:11Z",
-  "dataDate": "2026-12-29",
+  "generatedAt": "2026-12-31T20:05:09Z",
+  "dataDate": "2027-01-01",
   "offerings": [
+    {
+      "id": "88api:bytedance/doubao-seedance-2.0-fast",
+      "vendor": "bytedance",
+      "model": "doubao-seedance-2.0-fast",
+      "modelSlug": "bytedance/doubao-seedance-2.0-fast",
+      "displayName": "doubao-seedance-2.0-fast",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.21,
+      "tiers": [
+        {
+          "label": "480p",
+          "output": 0.21
+        },
+        {
+          "label": "720p",
+          "output": 0.45
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:bytedance/doubao-seedance-2.0-mini",
+      "vendor": "bytedance",
+      "model": "doubao-seedance-2.0-mini",
+      "modelSlug": "bytedance/doubao-seedance-2.0-mini",
+      "displayName": "doubao-seedance-2.0-mini",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.13,
+      "tiers": [
+        {
+          "label": "480p",
+          "output": 0.13
+        },
+        {
+          "label": "720p",
+          "output": 0.28
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:bytedance/doubao-seedream-5.0-flash",
+      "vendor": "bytedance",
+      "model": "doubao-seedream-5.0-flash",
+      "modelSlug": "bytedance/doubao-seedream-5.0-flash",
+      "displayName": "doubao-seedream-5-0-flash",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.12,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「Seedream」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:google/gemini-3-pro-image",
+      "vendor": "google",
+      "model": "gemini-3-pro-image",
+      "modelSlug": "google/gemini-3-pro-image",
+      "displayName": "gemini-3-pro-image",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.2,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:google/gemini-3.1-flash-image",
+      "vendor": "google",
+      "model": "gemini-3.1-flash-image",
+      "modelSlug": "google/gemini-3.1-flash-image",
+      "displayName": "gemini-3.1-flash-image",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.15,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:google/gemini-nano-banana-2.1",
+      "vendor": "google",
+      "model": "gemini-nano-banana-2.1",
+      "modelSlug": "google/gemini-nano-banana-2.1",
+      "displayName": "gemini-nano-banana-2.1",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.16,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:kling/kling-3.0",
+      "vendor": "kling",
+      "model": "kling-3.0",
+      "modelSlug": "kling/kling-3.0",
+      "displayName": "kling-3.0",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.4,
+      "tiers": [
+        {
+          "label": "720P",
+          "output": 0.4
+        },
+        {
+          "label": "1080P",
+          "output": 0.6
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:kling/kling-3.0-omni",
+      "vendor": "kling",
+      "model": "kling-3.0-omni",
+      "modelSlug": "kling/kling-3.0-omni",
+      "displayName": "kling-3.0-omni",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.5,
+      "tiers": [
+        {
+          "label": "1080P",
+          "output": 0.5
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:kling/kling-4.0",
+      "vendor": "kling",
+      "model": "kling-4.0",
+      "modelSlug": "kling/kling-4.0",
+      "displayName": "kling-4.0",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.5,
+      "tiers": [
+        {
+          "label": "720P",
+          "output": 0.5
+        },
+        {
+          "label": "1080P",
+          "output": 0.8
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:kling/kling-4.0-flash",
+      "vendor": "kling",
+      "model": "kling-4.0-flash",
+      "modelSlug": "kling/kling-4.0-flash",
+      "displayName": "kling-4.0-flash",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.3,
+      "tiers": [
+        {
+          "label": "720P",
+          "output": 0.3
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:kling/kling-4.5",
+      "vendor": "kling",
+      "model": "kling-4.5",
+      "modelSlug": "kling/kling-4.5",
+      "displayName": "kling-4.5",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.45,
+      "tiers": [
+        {
+          "label": "480P",
+          "output": 0.45
+        },
+        {
+          "label": "1080P",
+          "output": 1.6
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:minimax/minimax-h3",
+      "vendor": "minimax",
+      "model": "minimax-h3",
+      "modelSlug": "minimax/minimax-h3",
+      "displayName": "H3",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.075,
+      "tiers": [
+        {
+          "label": "480p",
+          "output": 0.075
+        },
+        {
+          "label": "768p",
+          "output": 0.15
+        },
+        {
+          "label": "1080p",
+          "output": 0.2
+        },
+        {
+          "label": "2k",
+          "output": 0.25
+        },
+        {
+          "label": "4k",
+          "output": 0.3
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:minimax/minimax-h3-evo",
+      "vendor": "minimax",
+      "model": "minimax-h3-evo",
+      "modelSlug": "minimax/minimax-h3-evo",
+      "displayName": "minimax-h3-evo",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.12,
+      "tiers": [
+        {
+          "label": "480p",
+          "output": 0.12
+        },
+        {
+          "label": "768p",
+          "output": 0.18
+        },
+        {
+          "label": "1080p",
+          "output": 0.3
+        },
+        {
+          "label": "2k",
+          "output": 0.36
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:openai/gpt-image-2",
+      "vendor": "openai",
+      "model": "gpt-image-2",
+      "modelSlug": "openai/gpt-image-2",
+      "displayName": "gpt-image-2",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.2,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「GPT-Adobe生图」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:openai/gpt-image-2.5-flare",
+      "vendor": "openai",
+      "model": "gpt-image-2.5-flare",
+      "modelSlug": "openai/gpt-image-2.5-flare",
+      "displayName": "gpt-image-2.5-flare",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.25,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「GPT-Adobe生图」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:openai/gpt-image-2.5-sunburst",
+      "vendor": "openai",
+      "model": "gpt-image-2.5-sunburst",
+      "modelSlug": "openai/gpt-image-2.5-sunburst",
+      "displayName": "gpt-image-2.5-sunburst",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.25,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「GPT-Adobe生图」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:openai/gpt-image-2.6-flare",
+      "vendor": "openai",
+      "model": "gpt-image-2.6-flare",
+      "modelSlug": "openai/gpt-image-2.6-flare",
+      "displayName": "GPT-Image 2.6 Flare",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.25,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「GPT-Adobe生图」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:openai/gpt-image-2.6-sunburst",
+      "vendor": "openai",
+      "model": "gpt-image-2.6-sunburst",
+      "modelSlug": "openai/gpt-image-2.6-sunburst",
+      "displayName": "GPT-Image 2.6 Sunburst",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.25,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「GPT-Adobe生图」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-edit",
+      "vendor": "x-ai",
+      "model": "grok-imagine-edit",
+      "modelSlug": "x-ai/grok-imagine-edit",
+      "displayName": "grok-imagine-edit",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.2,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-image",
+      "vendor": "x-ai",
+      "model": "grok-imagine-image",
+      "modelSlug": "x-ai/grok-imagine-image",
+      "displayName": "grok-imagine-image",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.2,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-image-2.0",
+      "vendor": "x-ai",
+      "model": "grok-imagine-image-2.0",
+      "modelSlug": "x-ai/grok-imagine-image-2.0",
+      "displayName": "grok-imagine-image-2.0",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.2,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-image-quality",
+      "vendor": "x-ai",
+      "model": "grok-imagine-image-quality",
+      "modelSlug": "x-ai/grok-imagine-image-quality",
+      "displayName": "grok-imagine-image-quality",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "image",
+      "unit": "per_image",
+      "input": null,
+      "output": 0.22,
+      "tiers": null,
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「生图模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-video",
+      "vendor": "x-ai",
+      "model": "grok-imagine-video",
+      "modelSlug": "x-ai/grok-imagine-video",
+      "displayName": "Grok Imagine Video",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.15,
+      "tiers": [
+        {
+          "label": "base",
+          "output": 0.15
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
+    {
+      "id": "88api:x-ai/grok-imagine-video-1.5",
+      "vendor": "x-ai",
+      "model": "grok-imagine-video-1.5",
+      "modelSlug": "x-ai/grok-imagine-video-1.5",
+      "displayName": "Grok Imagine Video 1.5",
+      "platform": "88api",
+      "source": "88api",
+      "currency": "CNY",
+      "kind": "video",
+      "unit": "per_second",
+      "input": null,
+      "output": 0.12,
+      "tiers": [
+        {
+          "label": "480p",
+          "output": 0.12
+        },
+        {
+          "label": "720p",
+          "output": 0.24
+        },
+        {
+          "label": "1080p",
+          "output": 0.33
+        }
+      ],
+      "modalities": [
+        "text"
+      ],
+      "isFree": false,
+      "stale": false,
+      "status": "active",
+      "missingDays": 0,
+      "sourceUrl": "https://88api.net/pricing",
+      "notes": "88API 最低倍率分组「视频模型」×1",
+      "firstSeenAt": "2027-01-01",
+      "fetchedAt": "2026-12-31T20:05:09Z",
+      "publishedAt": "2026-12-31T20:05:09Z"
+    },
     {
       "id": "airoute-image:openai/gpt-image-2.6-flare",
       "vendor": "openai",

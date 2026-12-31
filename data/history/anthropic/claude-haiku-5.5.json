@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-haiku-5.5",
   "series": {
+    "88api:anthropic/claude-haiku-5.5": [
+      {
+        "input": 0.14,
+        "output": 0.7,
+        "cacheRead": 0.014,
+        "cacheWrite": 0.175,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:anthropic/claude-haiku-5.5": [
       {
         "input": 0.1,

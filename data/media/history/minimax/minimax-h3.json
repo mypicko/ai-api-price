@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-h3",
   "series": {
+    "88api:minimax/minimax-h3": [
+      {
+        "input": null,
+        "output": 0.075,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:minimax/minimax-h3": [
       {
         "input": 0.04,

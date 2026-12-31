@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m2.7",
   "series": {
+    "88api:minimax/minimax-m2.7": [
+      {
+        "input": 1.05,
+        "output": 4.2,
+        "cacheRead": 0.21,
+        "cacheWrite": 1.3125,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "deepinfra:minimax/minimax-m2.7": [
       {
         "input": 0.25,

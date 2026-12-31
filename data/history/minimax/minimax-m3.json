@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m3",
   "series": {
+    "88api:minimax/minimax-m3": [
+      {
+        "input": 1.05,
+        "output": 4.2,
+        "cacheRead": 0.21,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "coreweave:minimax/minimax-m3": [
       {
         "input": 0.23,

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "kling/kling-3.0",
+  "series": {
+    "88api:kling/kling-3.0": [
+      {
+        "input": null,
+        "output": 0.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

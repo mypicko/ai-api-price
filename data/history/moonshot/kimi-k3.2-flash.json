@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k3.2-flash",
   "series": {
+    "88api:moonshot/kimi-k3.2-flash": [
+      {
+        "input": 1,
+        "output": 4,
+        "cacheRead": 0.02,
+        "cacheWrite": 1,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "fireworks:moonshot/kimi-k3.2-flash": [
       {
         "input": 0.3,

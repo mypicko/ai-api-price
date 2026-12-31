@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-4.7",
   "series": {
+    "88api:anthropic/claude-opus-4.7": [
+      {
+        "input": 3.5,
+        "output": 17.5,
+        "cacheRead": 0.35,
+        "cacheWrite": 4.375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:anthropic/claude-opus-4.7": [
       {
         "input": 5,

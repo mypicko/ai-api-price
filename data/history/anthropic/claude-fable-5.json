@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-fable-5",
   "series": {
+    "88api:anthropic/claude-fable-5": [
+      {
+        "input": 14,
+        "output": 70,
+        "cacheRead": 1.4,
+        "cacheWrite": 17.5,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:anthropic/claude-fable-5": [
       {
         "input": 10,

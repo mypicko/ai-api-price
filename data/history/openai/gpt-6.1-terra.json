@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/gpt-6.1-terra",
   "series": {
+    "88api:openai/gpt-6.1-terra": [
+      {
+        "input": 0.35,
+        "output": 1.75,
+        "cacheRead": 0.0175,
+        "cacheWrite": 0.4375,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:openai/gpt-6.1-terra": [
       {
         "input": 1.2,

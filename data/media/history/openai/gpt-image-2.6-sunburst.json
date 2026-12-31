@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/gpt-image-2.6-sunburst",
   "series": {
+    "88api:openai/gpt-image-2.6-sunburst": [
+      {
+        "input": null,
+        "output": 0.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "airoute-image:openai/gpt-image-2.6-sunburst": [
       {
         "input": null,

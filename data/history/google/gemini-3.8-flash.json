@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3.8-flash",
   "series": {
+    "88api:google/gemini-3.8-flash": [
+      {
+        "input": 1.575,
+        "output": 7.875,
+        "cacheRead": 0.1575,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "databricks:google/gemini-3.8-flash": [
       {
         "input": 0.74998,

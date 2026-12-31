@@ -1,6 +1,15 @@
 {
   "modelSlug": "zhipu/glm-5.3-flash",
   "series": {
+    "88api:zhipu/glm-5.3-flash": [
+      {
+        "input": 0.4,
+        "output": 1.4,
+        "cacheRead": 0.115,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "baseten:zhipu/glm-5.3-flash": [
       {
         "input": 0.15,

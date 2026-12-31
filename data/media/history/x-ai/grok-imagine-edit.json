@@ -1,0 +1,14 @@
+{
+  "modelSlug": "x-ai/grok-imagine-edit",
+  "series": {
+    "88api:x-ai/grok-imagine-edit": [
+      {
+        "input": null,
+        "output": 0.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

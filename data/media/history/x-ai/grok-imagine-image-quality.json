@@ -1,6 +1,15 @@
 {
   "modelSlug": "x-ai/grok-imagine-image-quality",
   "series": {
+    "88api:x-ai/grok-imagine-image-quality": [
+      {
+        "input": null,
+        "output": 0.22,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:x-ai/grok-imagine-image-quality": [
       {
         "input": null,

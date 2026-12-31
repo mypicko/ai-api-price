@@ -1,6 +1,15 @@
 {
   "modelSlug": "x-ai/grok-imagine-video",
   "series": {
+    "88api:x-ai/grok-imagine-video": [
+      {
+        "input": null,
+        "output": 0.15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "official:x-ai/grok-imagine-video": [
       {
         "input": 0.002,

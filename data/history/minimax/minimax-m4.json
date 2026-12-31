@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m4",
   "series": {
+    "88api:minimax/minimax-m4": [
+      {
+        "input": 2.8,
+        "output": 10.85,
+        "cacheRead": 0.175,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "fireworks:minimax/minimax-m4": [
       {
         "input": 0.8,

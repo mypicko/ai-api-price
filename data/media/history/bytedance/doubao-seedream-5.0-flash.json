@@ -1,0 +1,14 @@
+{
+  "modelSlug": "bytedance/doubao-seedream-5.0-flash",
+  "series": {
+    "88api:bytedance/doubao-seedream-5.0-flash": [
+      {
+        "input": null,
+        "output": 0.12,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

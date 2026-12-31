@@ -1,0 +1,14 @@
+{
+  "modelSlug": "kling/kling-4.0-flash",
+  "series": {
+    "88api:kling/kling-4.0-flash": [
+      {
+        "input": null,
+        "output": 0.3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}

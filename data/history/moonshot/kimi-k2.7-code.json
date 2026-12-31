@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k2.7-code",
   "series": {
+    "88api:moonshot/kimi-k2.7-code": [
+      {
+        "input": 5.85,
+        "output": 24.3,
+        "cacheRead": 1.17,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:moonshot/kimi-k2.7-code": [
       {
         "input": 0.95,

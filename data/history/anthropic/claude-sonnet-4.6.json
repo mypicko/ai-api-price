@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-sonnet-4.6",
   "series": {
+    "88api:anthropic/claude-sonnet-4.6": [
+      {
+        "input": 2.1,
+        "output": 10.5,
+        "cacheRead": 0.21,
+        "cacheWrite": 2.625,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "azure:anthropic/claude-sonnet-4.6": [
       {
         "input": 3,

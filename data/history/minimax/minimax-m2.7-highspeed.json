@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m2.7-highspeed",
   "series": {
+    "88api:minimax/minimax-m2.7-highspeed": [
+      {
+        "input": 2.1,
+        "output": 8.4,
+        "cacheRead": 0.21,
+        "cacheWrite": 1.3125,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "novita:minimax/minimax-m2.7-highspeed": [
       {
         "input": 0.6,

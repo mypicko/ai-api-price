@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-4-hydrogen",
   "series": {
+    "88api:google/gemini-4-hydrogen": [
+      {
+        "input": 3.15,
+        "output": 15.75,
+        "cacheRead": 0.1575,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "airoute-core:google/gemini-4-hydrogen": [
       {
         "input": 1.5,

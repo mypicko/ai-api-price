@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/codex-auto-review",
   "series": {
+    "88api:openai/codex-auto-review": [
+      {
+        "input": 1.75,
+        "output": 10.5,
+        "cacheRead": 0.175,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "qingyuntop:openai/codex-auto-review": [
       {
         "input": 0.072,
