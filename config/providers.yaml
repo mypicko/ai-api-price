@@ -621,6 +621,16 @@ platforms:
       allowedSourceDomains: [top.qingyuntop.ai],
     }
   - {
+      id: foyton,
+      nameZh: "Foyton API",
+      nameEn: "Foyton API",
+      website: "https://www.fytapi.com/",
+      pricingUrl: "https://www.fytapi.com/models",
+      category: aggregator,
+      matchers: [foyton],
+      allowedSourceDomains: [www.fytapi.com],
+    }
+  - {
       id: airoute-eco,
       nameZh: "AIRoute Eco",
       nameEn: "AIRoute Eco",

@@ -2,6 +2,7 @@ import { airouteSource } from "./airoute";
 import { aliyunCnSource, aliyunSource } from "./aliyun";
 import { deepinfraSource } from "./deepinfra";
 import { deepseekSource } from "./deepseek";
+import { foytonSource } from "./foyton";
 import { hunyuanSource } from "./hunyuan";
 import { litellmSource } from "./litellm";
 import { litellmResellersSource } from "./litellm-resellers";
@@ -31,6 +32,7 @@ export const ALL_SOURCES: readonly Source[] = [
   openrouterEndpointsSource,
   deepinfraSource,
   novitaSource,
+  foytonSource,
   airouteSource,
   qingyuntopSource,
   deepseekSource,
