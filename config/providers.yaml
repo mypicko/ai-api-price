@@ -621,6 +621,16 @@ platforms:
       allowedSourceDomains: [top.qingyuntop.ai],
     }
   - {
+      id: 88api,
+      nameZh: "88API",
+      nameEn: "88API",
+      website: "https://88api.net/",
+      pricingUrl: "https://88api.net/pricing",
+      category: aggregator,
+      matchers: [88api],
+      allowedSourceDomains: [88api.net],
+    }
+  - {
       id: foyton,
       nameZh: "Foyton API",
       nameEn: "Foyton API",
