@@ -2,6 +2,38 @@
   "month": "2027-01",
   "events": [
     {
+      "id": "2027-01-01-88api:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "88api:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "88api",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.575,
+          "new": 3.15,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 7.875,
+          "new": 15.75,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1575,
+          "new": 0.315,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-azure:openai/gpt-5.6-1",
       "type": "price_up",
       "offeringId": "azure:openai/gpt-5.6",
@@ -78,6 +110,38 @@
       "detectedAt": "2027-01-01T03:51:06Z"
     },
     {
+      "id": "2027-01-01-baseten:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.39,
+          "new": 0.231,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 1.56,
+          "new": 0.924,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0091,
+          "new": 0.0054,
+          "pct": -0.4066
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-baseten:deepseek/deepseek-v4.1-flash-1214-1",
       "type": "price_down",
       "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1214",
@@ -108,6 +172,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-baseten:deepseek/deepseek-v4.1-flash-1214-2",
+      "type": "price_up",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1925,
+          "new": 0.325,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.77,
+          "new": 1.3,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0039,
+          "new": 0.0065,
+          "pct": 0.6667
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
       "id": "2027-01-01-baseten:openai/gpt-oss-120b-1",
@@ -142,6 +238,102 @@
       "detectedAt": "2027-01-01T03:51:06Z"
     },
     {
+      "id": "2027-01-01-baseten:openai/gpt-oss-120b-2",
+      "type": "price_up",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.077,
+          "new": 0.13,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.385,
+          "new": 0.65,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.077,
+          "new": 0.13,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-baseten:zhipu/glm-5.3-1",
+      "type": "price_up",
+      "offeringId": "baseten:zhipu/glm-5.3",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3",
+      "displayName": "GLM 5.3",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.078,
+          "new": 1.82,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 3.388,
+          "new": 5.72,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1078,
+          "new": 0.182,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-baseten:zhipu/glm-5.3-flash-1",
+      "type": "price_down",
+      "offeringId": "baseten:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.195,
+          "new": 0.1155,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 0.65,
+          "new": 0.385,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.039,
+          "new": 0.0231,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-bedrock:moonshot/kimi-k3.2-flash-1",
       "type": "new_model",
       "offeringId": "bedrock:moonshot/kimi-k3.2-flash",
@@ -166,6 +358,82 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-databricks:google/gemini-3.7-flash-1",
+      "type": "price_up",
+      "offeringId": "databricks:google/gemini-3.7-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.74998,
+          "new": 1.49996,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.74997,
+          "new": 7.49994,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.07497,
+          "new": 0.14994,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.74998,
+          "new": 1.49996,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-databricks:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "databricks:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "databricks",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.74998,
+          "new": 1.49996,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.74997,
+          "new": 7.49994,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.07497,
+          "new": 0.14994,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.74998,
+          "new": 1.49996,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
       "id": "2027-01-01-deepinfra:google/gemini-3.7-flash-1",
@@ -227,6 +495,26 @@
       "detectedAt": "2027-01-01T03:51:06Z"
     },
     {
+      "id": "2027-01-01-digitalocean:zhipu/glm-5.2-2",
+      "type": "context_change",
+      "offeringId": "digitalocean:zhipu/glm-5.2",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.2",
+      "displayName": "GLM 5.2",
+      "platform": "digitalocean",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 262144,
+          "new": 1048576,
+          "pct": 3
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-fireworks:moonshot/kimi-k3.1-pro-flex-1",
       "type": "new_model",
       "offeringId": "fireworks:moonshot/kimi-k3.1-pro-flex",
@@ -277,6 +565,160 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-official:google/gemini-3.6-flash-1",
+      "type": "price_up",
+      "offeringId": "official:google/gemini-3.6-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.6-flash",
+      "displayName": "Gemini 3.6 Flash",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-official:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "official:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-official:google/gemini-flash-latest-1",
+      "type": "price_up",
+      "offeringId": "official:google/gemini-flash-latest",
+      "vendor": "google",
+      "modelSlug": "google/gemini-flash-latest",
+      "displayName": "gemini-flash-latest",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-official:google/gemini-robotics-er-2-preview-1",
+      "type": "price_up",
+      "offeringId": "official:google/gemini-robotics-er-2-preview",
+      "vendor": "google",
+      "modelSlug": "google/gemini-robotics-er-2-preview",
+      "displayName": "gemini-robotics-er-2-preview",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1,
+          "new": 2,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 5,
+          "new": 10,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1,
+          "new": 0.2,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-official:google/gemini-robotics-er-2-streaming-preview-1",
+      "type": "price_up",
+      "offeringId": "official:google/gemini-robotics-er-2-streaming-preview",
+      "vendor": "google",
+      "modelSlug": "google/gemini-robotics-er-2-streaming-preview",
+      "displayName": "gemini-robotics-er-2-streaming-preview",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1,
+          "new": 2,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 5,
+          "new": 10,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
       "id": "2027-01-01-official:x-ai/grok-5-beta-1",
@@ -402,6 +844,32 @@
       "detectedAt": "2027-01-01T03:51:06Z"
     },
     {
+      "id": "2027-01-01-openrouter:amazon/ergo-1.0-batch-2",
+      "type": "price_down",
+      "offeringId": "openrouter:amazon/ergo-1.0-batch",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0-batch",
+      "displayName": "Amazon Ergo (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.44,
+          "new": 0.409,
+          "pct": -0.07045
+        },
+        {
+          "field": "output",
+          "old": 1.317,
+          "new": 1.226,
+          "pct": -0.0691
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-openrouter:deepseek/deepseek-v4.1-flash-1",
       "type": "price_up",
       "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
@@ -432,6 +900,266 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.6-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.6-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.6-flash",
+      "displayName": "Gemini 3.6 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.6-flash-batch-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.6-flash-batch",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.6-flash-batch",
+      "displayName": "Gemini 3.6 Flash (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.375,
+          "new": 0.75,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 1.875,
+          "new": 3.75,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0375,
+          "new": 0.075,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.7-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.7-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.7-flash-batch-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.7-flash-batch",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash-batch",
+      "displayName": "Gemini 3.7 Flash (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.375,
+          "new": 0.75,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 1.875,
+          "new": 3.75,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0375,
+          "new": 0.075,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.825,
+          "new": 1.65,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 4.125,
+          "new": 8.25,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0825,
+          "new": 0.165,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemini-3.8-flash-batch-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemini-3.8-flash-batch",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash-batch",
+      "displayName": "Gemini 3.8 Flash (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.375,
+          "new": 0.75,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 1.875,
+          "new": 3.75,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0375,
+          "new": 0.075,
+          "pct": 1
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0416667,
+          "new": 0.0833333,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemma-4-26b-a4b-it-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.032878,
+          "new": 0.0455,
+          "pct": 0.3839
+        },
+        {
+          "field": "output",
+          "old": 0.120553,
+          "new": 0.221,
+          "pct": 0.8332
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.009225,
+          "new": 0.02275,
+          "pct": 1.466
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
       "id": "2027-01-01-openrouter:google/gemma-4-31b-it-1",
@@ -466,6 +1194,38 @@
       "detectedAt": "2027-01-01T03:51:06Z"
     },
     {
+      "id": "2027-01-01-openrouter:google/gemma-4-31b-it-2",
+      "type": "price_down",
+      "offeringId": "openrouter:google/gemma-4-31b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it",
+      "displayName": "Gemma 4 31B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.079,
+          "new": 0.041,
+          "pct": -0.481
+        },
+        {
+          "field": "output",
+          "old": 0.132,
+          "new": 0.069,
+          "pct": -0.4773
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.039,
+          "new": 0.021,
+          "pct": -0.4615
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
       "id": "2027-01-01-openrouter:meta/llama-3.1-8b-instruct-1",
       "type": "price_up",
       "offeringId": "openrouter:meta/llama-3.1-8b-instruct",
@@ -496,6 +1256,70 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:meta/llama-3.1-8b-instruct-2",
+      "type": "price_down",
+      "offeringId": "openrouter:meta/llama-3.1-8b-instruct",
+      "vendor": "meta",
+      "modelSlug": "meta/llama-3.1-8b-instruct",
+      "displayName": "Llama 3.1 8B Instruct",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.05,
+          "new": 0.02,
+          "pct": -0.6
+        },
+        {
+          "field": "output",
+          "old": 0.08,
+          "new": 0.04,
+          "pct": -0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.025,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:openai/gpt-oss-safeguard-20b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:openai/gpt-oss-safeguard-20b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-safeguard-20b",
+      "displayName": "gpt-oss-safeguard-20b",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.17,
+          "new": 0.07,
+          "pct": -0.5882
+        },
+        {
+          "field": "output",
+          "old": 0.36,
+          "new": 0.2,
+          "pct": -0.4444
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.09,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
       "id": "2027-01-01-openrouter:zhipu/glm-5.4-tee-1",
@@ -606,6 +1430,134 @@
       "fields": [],
       "confirmedFromQuarantine": false,
       "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-vertex:google/gemini-3.6-flash-1",
+      "type": "price_up",
+      "offeringId": "vertex:google/gemini-3.6-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.6-flash",
+      "displayName": "Gemini 3.6 Flash",
+      "platform": "vertex",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-vertex:google/gemini-3.7-flash-1",
+      "type": "price_up",
+      "offeringId": "vertex:google/gemini-3.7-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "platform": "vertex",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-vertex:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "vertex:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "vertex",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.075,
+          "new": 0.15,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-01-vertex:google/gemini-robotics-er-2-preview-1",
+      "type": "price_up",
+      "offeringId": "vertex:google/gemini-robotics-er-2-preview",
+      "vendor": "google",
+      "modelSlug": "google/gemini-robotics-er-2-preview",
+      "displayName": "gemini-robotics-er-2-preview",
+      "platform": "vertex",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1,
+          "new": 2,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 5,
+          "new": 10,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1,
+          "new": 0.2,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T15:43:52Z"
     }
   ]
 }

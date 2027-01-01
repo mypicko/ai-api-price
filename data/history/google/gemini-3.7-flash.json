@@ -8,6 +8,13 @@
         "cacheRead": 0.07497,
         "cacheWrite": 0.74998,
         "effectiveDate": "2026-10-29"
+      },
+      {
+        "input": 1.49996,
+        "output": 7.49994,
+        "cacheRead": 0.14994,
+        "cacheWrite": 1.49996,
+        "effectiveDate": "2027-01-01"
       }
     ],
     "deepinfra:google/gemini-3.7-flash": [
@@ -51,6 +58,13 @@
         "cacheRead": 0.075,
         "cacheWrite": 0.0416667,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": 0.0833333,
+        "effectiveDate": "2027-01-01"
       }
     ],
     "qingyuntop:google/gemini-3.7-flash": [
@@ -69,6 +83,13 @@
         "cacheRead": 0.075,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      },
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
       }
     ]
   }
