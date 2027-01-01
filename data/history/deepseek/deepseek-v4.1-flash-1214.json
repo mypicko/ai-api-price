@@ -50,6 +50,13 @@
         "cacheRead": 0.0065,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      },
+      {
+        "input": 0.1925,
+        "output": 0.77,
+        "cacheRead": 0.0039,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "chutes:deepseek/deepseek-v4.1-flash-1214": [

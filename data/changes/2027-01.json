@@ -1558,6 +1558,262 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2027-01-01T15:43:52Z"
+    },
+    {
+      "id": "2027-01-02-baseten:deepseek/deepseek-v4.1-flash-1017-1",
+      "type": "price_up",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.231,
+          "new": 0.39,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.924,
+          "new": 1.56,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0054,
+          "new": 0.0091,
+          "pct": 0.6852
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-baseten:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.325,
+          "new": 0.1925,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 1.3,
+          "new": 0.77,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0065,
+          "new": 0.0039,
+          "pct": -0.4
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-baseten:openai/gpt-oss-120b-1",
+      "type": "price_down",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 0.65,
+          "new": 0.385,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-baseten:zhipu/glm-5.3-1",
+      "type": "price_down",
+      "offeringId": "baseten:zhipu/glm-5.3",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3",
+      "displayName": "GLM 5.3",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 1.82,
+          "new": 1.078,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 5.72,
+          "new": 3.388,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.182,
+          "new": 0.1078,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-baseten:zhipu/glm-5.3-flash-1",
+      "type": "price_up",
+      "offeringId": "baseten:zhipu/glm-5.3-flash",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.1155,
+          "new": 0.195,
+          "pct": 0.6883
+        },
+        {
+          "field": "output",
+          "old": 0.385,
+          "new": 0.65,
+          "pct": 0.6883
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0231,
+          "new": 0.039,
+          "pct": 0.6883
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-openrouter:google/gemma-4-31b-it-1",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-31b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it",
+      "displayName": "Gemma 4 31B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.041,
+          "new": 0.079,
+          "pct": 0.9268
+        },
+        {
+          "field": "output",
+          "old": 0.069,
+          "new": 0.132,
+          "pct": 0.913
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.021,
+          "new": 0.039,
+          "pct": 0.8571
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-openrouter:mistral/mistral-5-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:mistral/mistral-5-flash",
+      "vendor": "mistral",
+      "modelSlug": "mistral/mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.084,
+          "new": 0.168,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 0.24,
+          "new": 0.48,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.01,
+          "new": 0.02,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T18:10:55Z"
+    },
+    {
+      "id": "2027-01-02-openrouter:mistral/mistral-5-nano-1",
+      "type": "price_up",
+      "offeringId": "openrouter:mistral/mistral-5-nano",
+      "vendor": "mistral",
+      "modelSlug": "mistral/mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.042,
+          "new": 0.084,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 0.12,
+          "new": 0.24,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.005,
+          "new": 0.01,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T18:10:55Z"
     }
   ]
 }
