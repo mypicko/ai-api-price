@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import {guides} from "../lib/guides";import BaseLayout from "../layouts/BaseLayout.astro";
 import { PriceBoard } from "../components/PriceBoard";
 import TodayChanges from "../components/TodayChanges.astro";
 import GapBoard from "../components/GapBoard.astro";
@@ -41,7 +41,7 @@ const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plan
           </p>
         )
       }
-    </header>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-small"><a class="link" href={pageHref(base,locale,"platforms/")}>{locale==="zh"?"平台选购指南":"Provider guides"} →</a>{locale==="zh"&&<a class="link" href="#buying-guides">按需求选 API ↓</a>}</nav></header>
     {
       model.hasData ? (
         <>
@@ -76,4 +76,4 @@ const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plan
       )
     }
   </div>
-</BaseLayout>
+{locale==="zh"&&<section class="mt-10" id="buying-guides"><h2 class="text-h2 mb-4">按需求选 API</h2><div class="grid gap-3 sm:grid-cols-2">{guides.map(g=><a class="link" href={pageHref(base,locale,"guides/"+g.slug+"/")}>{g.title} →</a>)}</div></section>}</BaseLayout>

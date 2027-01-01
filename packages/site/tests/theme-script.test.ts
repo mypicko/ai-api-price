@@ -1,3 +1,4 @@
+import { providers } from "../src/lib/guides";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   robotsResponse,
@@ -116,7 +117,7 @@ describe("endpoints", () => {
     );
     const model = fixtureModel();
     expect(sitemapPaths(model)).toHaveLength(
-      14 + model.models.length + siteVersus(model).pairs.length,
+      15 + providers(model).length + model.models.length + siteVersus(model).pairs.length,
     );
     expect(sitemapPaths(model)).toContain("cn-vs-intl/");
     expect(sitemapPaths(model)).toContain("plans/");
@@ -132,7 +133,9 @@ describe("endpoints", () => {
     expect(xml).toContain("<loc>https://a.io/plans/china/</loc>");
     expect(xml).not.toContain("/en/plans/china/");
     expect(xml).toContain("<loc>https://a.io/en/plans/</loc>");
-    const entry = xml.split("<url>").find((u) => u.includes("<loc>https://a.io/plans/china/</loc>"));
+    const entry = xml
+      .split("<url>")
+      .find((u) => u.includes("<loc>https://a.io/plans/china/</loc>"));
     expect(entry).toContain('hreflang="zh-CN" href="https://a.io/plans/china/"');
     expect(entry).toContain('hreflang="x-default" href="https://a.io/plans/china/"');
   });

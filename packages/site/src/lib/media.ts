@@ -117,6 +117,8 @@ export interface MediaTierCell {
 /** MediaTable 的一行（可序列化） */
 export interface MediaRow {
   readonly affiliateHref?: string;
+  readonly notes?: string | null;
+  readonly slug?: string;
   readonly id: string;
   readonly kind: MediaKind;
   readonly unit: MediaUnit;
@@ -146,6 +148,8 @@ export function toMediaRow(o: PublicMediaOffering, names: RowNames): MediaRow {
   const { usd, cny } = o.converted;
   return {
     id: o.id,
+    notes: o.notes,
+    slug: o.modelSlug,
     kind: o.kind,
     unit: o.unit,
     displayName: o.displayName,

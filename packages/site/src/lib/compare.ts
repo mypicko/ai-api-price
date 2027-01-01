@@ -1,3 +1,4 @@
+import { eligible } from "./eligibility";
 /**
  * 收藏与并排对比（DEV §3.20）：收藏、对比列表都是 modelSlug 数组，只存在浏览器 localStorage 里。
  * 对比链接 compare/?m=vendor/a,vendor/b 可以直接分享，不需要后端。
@@ -97,7 +98,9 @@ export function compareColumns(
   const pages = resolveModelSlugs(rows, slugs);
   const wanted = new Set(pages);
   const groups = new Map(
-    groupByModel(rows.filter((r) => wanted.has(r.modelSlug))).map((g) => [g.id, g] as const),
+    groupByModel(rows.filter((r) => eligible(r) && wanted.has(r.modelSlug))).map(
+      (g) => [g.id, g] as const,
+    ),
   );
   const columns: CompareColumn[] = [];
   const missing: string[] = [];

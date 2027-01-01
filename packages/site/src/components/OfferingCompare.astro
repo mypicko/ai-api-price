@@ -22,7 +22,8 @@ interface Props {
 
 const { locale } = Astro.props;
 // 平台多时最便宜的排前面，方便比价
-const offerings = Astro.props.offerings.toSorted(byBlendedUsd);
+const model=getSiteModel();const valid=(o:PublicOffering)=>o.status==="active"&&!o.stale&&!model.outliers.has(o.id)
+const offerings=Astro.props.offerings.toSorted((a,b)=>Number(valid(b))-Number(valid(a))||byBlendedUsd(a,b));
 // 表格下方的备注：英文页翻成英文，翻不了的中文备注不显示（lib/notes.ts）
 const notes = offerings.flatMap((o) => {
   const note = localizeNote(o.notes, locale);
@@ -45,7 +46,7 @@ const reportHref = (o: PublicOffering): string =>
     evidence: o.sourceUrl,
     page: absoluteUrl(site, pageHref(base, locale, modelPath(pageSlugOf(model, o)))),
   });
-const model = getSiteModel();
+
 const note = fxNote(model, locale);
 const priceCols = ["input", "output", "cacheRead", "cacheWrite"] as const;
 const labels = {
@@ -59,7 +60,8 @@ const DETAIL_COL = "cacheWrite";
 ---
 
 <div class="overflow-x-auto rounded-lg border border-border">
-  <table class="w-full border-collapse text-table" data-testid="offering-compare">
+  {!offerings.some(valid)&&<p class="text-warn">{locale==="zh"?"暂无最新报价，以下仅供参考":"No verified current prices"}</p>}
+<table class="w-full border-collapse text-table" data-testid="offering-compare">
     <caption class="sr-only">{t(locale, "model.offerings")}</caption>
     <thead class="bg-surface text-small text-text-muted">
       <tr>
@@ -107,7 +109,9 @@ const DETAIL_COL = "cacheWrite";
                     {t(locale, "aff.tag")}
                   </span>
                 )}
-                {o.status !== "active" && <StatusBadge kind={o.status === "removed" ? "removed" : "missing"} locale={locale} />}
+                {goTarget(model,o)&&<a class="link text-micro" href={pageHref(base,locale,"platforms/"+goTarget(model,o)?.key+"/")}>{locale==="zh"?"选购说明":"Guide"}</a>}
+{model.outliers.has(o.id)&&<span class="text-warn text-micro">{locale==="zh"?"异常低价，核对分组":"Low outlier · check tier"}</span>}
+{o.status !== "active" && <StatusBadge kind={o.status === "removed" ? "removed" : "missing"} locale={locale} />}
               </span>
             </th>
             {priceCols.map((c) => (

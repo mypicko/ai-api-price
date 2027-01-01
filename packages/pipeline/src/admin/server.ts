@@ -2,6 +2,7 @@
  * 本地后台服务（`pnpm admin`）：只监听 127.0.0.1，每次请求重新读 data/，只读不写。
  * 访问数据和 MCP 使用情况缓存 10 分钟，地址加 ?refresh=1 强制刷新。
  */
+import { loadConversions } from "./conversions";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { fetchUmamiAnalytics, parseAnalyticsEnv, runSsh, type QueryRunner } from "./analytics";
@@ -55,7 +56,10 @@ export function createAdminHandler(opts: AdminServerOptions): AdminHandler {
     const [traffic, mcp] = await Promise.all([
       orError(async () => ({
         kind: "ok" as const,
-        report: await fetchUmamiAnalytics(config, { days: TRAFFIC_DAYS, runQuery: run }),
+        report: await loadConversions(
+          opts.rootDir,
+          await fetchUmamiAnalytics(config, { days: TRAFFIC_DAYS, runQuery: run }),
+        ),
         days: TRAFFIC_DAYS,
       })),
       orError(async () => ({

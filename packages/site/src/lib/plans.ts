@@ -78,7 +78,7 @@ function toDual(amount: number, currency: Currency, usdCny: number): DualAmount 
 function pricedModel(model: SiteModel, slug: string, region: Region): PricedModel | null {
   const offering = officialPlatforms(region)
     .map((p) => model.offeringsById.get(`${p}:${slug}`))
-    .find((o) => o !== undefined);
+    .find((o) => o !== undefined && o.status === "active" && !o.stale && !model.outliers.has(o.id));
   if (!offering) return null;
   const usd = offering.converted.usd;
   return {

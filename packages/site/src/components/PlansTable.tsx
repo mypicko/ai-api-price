@@ -1,3 +1,4 @@
+import { PlanAdvisor } from "./Buying";
 /**
  * 编程套餐表（DEV §3.15）：月费、额度说明、回本次数、额度价值。
  * 回本次数 = 月费 ÷ 计价模型按量付费一次的费用，单次用量固定为 DEFAULT_ASSUMPTIONS（编程 Agent 的典型用量）。
@@ -307,6 +308,7 @@ export function PlansTable(props: PlansTableProps) {
   );
   return (
     <div className="flex flex-col gap-4">
+      <PlanAdvisor rows={props.rows} locale={props.locale} />
       <p className="max-w-3xl text-small text-text-muted">{t("plans.lead")}</p>
       {props.fullPageHref && (
         <p className="text-small">

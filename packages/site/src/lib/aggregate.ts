@@ -1,3 +1,4 @@
+import { eligible } from "./eligibility";
 /**
  * 价格榜按模型聚合（DEV §3.10）：同一个模型在官方、聚合平台、云平台、推理服务商的多条报价合成一行，
  * 显示最低价（按混合价，免费和未知排在最后）及其平台，以及平台数；展开后列出全部平台。
@@ -21,6 +22,7 @@ export const OFFICIAL_PLATFORMS: ReadonlySet<string> = new Set(["official", "off
 
 function officialFirstOnTies(sorted: readonly TableRow[]): readonly TableRow[] {
   return sorted.toSorted((a, b) => {
+    if (eligible(a) !== eligible(b)) return eligible(a) ? -1 : 1;
     if (a.blendedUsd !== b.blendedUsd || a.isFree !== b.isFree) return 0;
     return Number(OFFICIAL_PLATFORMS.has(b.platform)) - Number(OFFICIAL_PLATFORMS.has(a.platform));
   });
@@ -35,8 +37,21 @@ export function groupByModel(rows: readonly TableRow[]): readonly ModelGroup[] {
   }
   return [...buckets.entries()].flatMap(([id, bucket]) => {
     const offerings = officialFirstOnTies(sortRows(bucket, DEFAULT_SORT));
-    const best = offerings[0];
-    if (!best) return [];
+    const first = offerings[0];
+    if (!first) return [];
+    const best: TableRow = eligible(first)
+      ? first
+      : {
+          ...first,
+          input: null,
+          output: null,
+          cacheRead: null,
+          usd: [null, null, null],
+          cny: [null, null, null],
+          blendedUsd: null,
+          change7d: null,
+          target: null,
+        };
     const platformCount = new Set(offerings.map((o) => o.platform)).size;
     return [{ id, best, offerings, platformCount }];
   });

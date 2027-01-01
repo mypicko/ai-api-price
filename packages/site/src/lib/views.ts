@@ -1,3 +1,5 @@
+import { goTarget } from "./go";
+import { eligible } from "./eligibility";
 /**
  * 页面传给交互组件的 props（必须可序列化，STYLE §7.2）。构建时运行。
  */
@@ -128,9 +130,12 @@ export function toMediaEventView(
 /** 计算器可用的报价：在售，且输入价和输出价都已知（或有阶梯价） */
 export function calcOfferings(model: SiteModel, locale: Locale): readonly CalcOffering[] {
   return model.offerings
+    .filter((o) => eligible(o) && !model.outliers.has(o.id))
     .filter((o) => (o.input !== null && o.output !== null) || (o.tiers?.length ?? 0) > 0)
     .map((o) => ({
       id: o.id,
+      target: goTarget(model, o)?.key ?? null,
+      sponsored: goTarget(model, o)?.sponsored ?? false,
       modelSlug: pageSlugOf(model, o),
       displayName: o.displayName,
       vendor: o.vendor,

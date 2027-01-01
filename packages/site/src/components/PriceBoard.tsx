@@ -1,3 +1,4 @@
+import { VideoBudget } from "./Buying";
 /**
  * 首页价格榜：文本模型 / 视频 / 图像三个标签在同一位置切换（DEV §3.10）。
  * 计价单位不同（每百万 tokens / 每秒 / 每张），所以各自一张表，不混排。
@@ -157,6 +158,7 @@ export function PriceBoard(props: PriceBoardProps) {
     <div className="flex flex-col gap-4">
       <TabList tab={tab} counts={counts} locale={props.locale} onChange={(next) => select(next)} />
       <div id="board-panel" role="tabpanel" aria-labelledby={`board-tab-${tab}`}>
+        {tab === "video" && full && <VideoBudget rows={full.mediaRows} locale={props.locale} />}
         {tab === "text" ? (
           <PriceTable {...tableProps} onSelectMedia={onSelectMedia} />
         ) : !full ? (

@@ -146,3 +146,29 @@ describe("访问数据（自建 Umami）", () => {
     ).rejects.toThrow(/Permission denied/);
   });
 });
+
+it("groups exposures and clicks by entry", () => {
+  const r = parseUmamiOutput(
+    output({
+      events: [
+        { label: "offer:view:video:p-demo", n: 10 },
+        { label: "offer:click:video:p-demo", n: 2 },
+      ],
+    }),
+  );
+  expect(r.funnel).toEqual([{ key: "p-demo", source: "video", views: 10, clicks: 2 }]);
+});
+
+it("同周期收益保留零值，异期不合并", async () => {
+  const { withConversions } = await import("../../src/admin/conversions");
+  const report = parseUmamiOutput(output());
+  const data = {
+    start: "2026-10-30",
+    end: "2026-10-31",
+    platforms: { "p-demo": { registrations: 0, commissionCny: 1.5 } },
+  };
+  expect(withConversions(report, data).conversions?.get("p-demo")).toEqual(
+    data.platforms["p-demo"],
+  );
+  expect(withConversions(report, { ...data, start: "2026-09-01" }).conversions).toBeUndefined();
+});

@@ -49,7 +49,11 @@ describe("views", () => {
   it("计算器跳过输出价缺失的报价", () => {
     const list = calcOfferings(model, "zh");
     expect(list.some((o) => o.id === "official:amazon/nova-micro")).toBe(false);
-    expect(list.length).toBe(model.offerings.length - 1);
+    expect(list.length).toBe(29);
+    for (const r of list) {
+      expect(model.offeringsById.get(r.id)).toMatchObject({ status: "active", stale: false });
+      expect(model.outliers.has(r.id)).toBe(false);
+    }
   });
 
   it("走势图最多 MAX_CHART_SERIES 条线：官方优先，其余按价格", () => {

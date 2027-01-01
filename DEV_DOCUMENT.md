@@ -951,6 +951,20 @@ concurrency: { group: daily, cancel-in-progress: false }
 3. `UMAMI_DIR`（可选）：服务器上 Umami 的 docker compose 目录，默认 `/opt/umami`
 4. 重新打开 `pnpm admin`。连不上或查询出错时，页面会显示 ssh / psql 的第一行错误信息
 
+「访问数据」里的「平台转化」按平台汇总推广入口的曝光、点击和点击率：站内脚本（`offer-events.ts`）在链接可见一半时记一次 `offer:view:<入口>:<平台key>`，点击时再记 `offer:click:<入口>:<平台key>`，同一页面同一入口只在首次记一次。入口包括首页、视频、图像、套餐、计算器、模型页、专题页等，按 `data-entry` 或路径判断。注册数和佣金是私有数据，不交给 Umami，也不提交进仓库：把同周期（默认最近 30 天，含今天，北京时间）的汇总写到 `.admin-local/conversions.json`（已在 `.gitignore` 中），后台会自动合并，没有文件或日期不一致时显示「—」：
+
+```json
+{
+  "start": "2027-01-01",
+  "end": "2027-01-30",
+  "platforms": {
+    "88api": { "registrations": 12, "commissionCny": 345.6 }
+  }
+}
+```
+
+`start` / `end` 必须和后台查询出的日期区间完全一致，`platforms` 的键是 `/go/` 跳转的平台 key（如 `88api`、`s-zhipu`）；`registrations`、`commissionCny` 都可省略。每点击收益 = 周期佣金 ÷ 周期点击，只做参考。
+
 「MCP 使用情况」板块（`mcp-usage.ts`）用同一个 `UMAMI_SSH_HOST`，不需要另外配置：在服务器上汇总 `/var/log/nginx/access.log*`（登录用户要能读），只传回每天的请求数、不同 IP 的个数和版本，不传回 IP。只算成功读取 `/api/v1/latest.json` 的请求：标识是 `ai-api-price-mcp/<版本>` 的算「带标识」，标识是 `node` 的算「疑似旧版」（§3.35）。日志由 logrotate 保留约两周，看不到更早的数据。
 
 说明：日期按北京时间，含今天；访问次数是 Umami 的 visit（同一访客 30 分钟内算一次）；来源排除本站域名，没有来源的算「直接访问」；GitHub Pages 镜像（路径带 `/ai-api-price/`）和国内站记在同一个网站下，所以热门页面里两种路径都会出现。2026-12-10 之前的数据在 Cloudflare Web Analytics，后台不再读取，原来的 `CF_API_TOKEN` 等三项可以从 `.env` 删掉，并在 Cloudflare 后台作废这个令牌。

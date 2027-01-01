@@ -4,7 +4,7 @@
 import { formatPct } from "@aipb/shared";
 import type { Dashboard, NamedWarning } from "./dashboard";
 import { badge, barChart, esc, page, section, stat, table, type Tone } from "./html";
-import type { RankItem } from "./analytics";
+import type { RankItem, TrafficReport } from "./analytics";
 
 /** 详细列表最多显示的行数，其余折叠 */
 export const MAX_DETAIL_ROWS = 50;
@@ -76,6 +76,45 @@ function rankTable(title: string, items: readonly RankItem[], unit = "浏览量"
   )}</div>`;
 }
 
+function funnel(r: TrafficReport) {
+  const totals = new Map<string, { views: number; clicks: number }>();
+  for (const row of r.funnel ?? []) {
+    const x = totals.get(row.key) ?? { views: 0, clicks: 0 };
+    x.views += row.views;
+    x.clicks += row.clicks;
+    totals.set(row.key, x);
+  }
+  for (const key of r.conversions?.keys() ?? [])
+    if (!totals.has(key)) totals.set(key, { views: 0, clicks: 0 });
+  const stats = (x: { views: number; clicks: number }) => [
+    num(x.views),
+    num(x.clicks),
+    x.views ? ((100 * x.clicks) / x.views).toFixed(1) + "%" : "—",
+  ];
+  const byProvider = table(
+    ["平台", "曝光", "点击", "点击率", "注册", "佣金（元）", "每点击收益（元）"],
+    [...totals].map(([key, x]) => {
+      const c = r.conversions?.get(key);
+      return [
+        esc(key),
+        ...(x.views || x.clicks ? stats(x) : ["—", "—", "—"]),
+        String(c?.registrations ?? "—"),
+        c?.commissionCny?.toFixed(2) ?? "—",
+        x.clicks && c?.commissionCny !== undefined ? (c.commissionCny / x.clicks).toFixed(3) : "—",
+      ];
+    }),
+  );
+  return (
+    '<h3>平台转化</h3><p class="note">同一页面每个入口、平台各计一次曝光和点击。链接可见至少一半或被点击时计曝光。注册与佣金取自同周期私有汇总，缺失显示 —，每点击收益为周期估算。</p>' +
+    byProvider +
+    "<details><summary>按入口查看</summary>" +
+    table(
+      ["平台", "入口", "曝光", "点击", "点击率"],
+      (r.funnel ?? []).map((x) => [esc(x.key), esc(x.source), ...stats(x)]),
+    ) +
+    "</details>"
+  );
+}
 function traffic(d: Dashboard): string {
   const t = d.traffic;
   if (t.kind === "unconfigured") {
@@ -103,8 +142,8 @@ function traffic(d: Dashboard): string {
   return section(
     "traffic",
     "访问数据",
-    `<div class="stats">${stats}</div>${chart}${ranks}`,
-    "数据来自自建 Umami（经 SSH 只读查询，北京时间），结果缓存 10 分钟；地址后加 ?refresh=1 强制刷新。公众号带来的浏览 = 「阅读原文」落地页 /changes/wechat/ 的浏览量；站外点击 = 经 /go/ 跳转页去各平台官网的次数（只统计浏览量前 500 的页面）。",
+    `<div class="stats">${stats}</div>${chart}${funnel(r)}${ranks}`,
+    "数据来自自建 Umami（经 SSH 只读查询，北京时间），结果缓存 10 分钟；地址后加 ?refresh=1 强制刷新。公众号带来的浏览 = 「阅读原文」落地页 /changes/wechat/ 的浏览量；站外点击 = 经 /go/ 跳转页去各平台官网的次数（含长尾页面）。",
   );
 }
 

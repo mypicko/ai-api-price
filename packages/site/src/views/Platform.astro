@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Locale } from "../lib/locale";
+import { getSiteModel } from "../lib/site-data";
+import { providers, facts } from "../lib/guides";
+import { goKey, goRel } from "../lib/go";
+import { pageHref, joinBase, modelPath } from "../lib/url";
+import { localizeNote } from "../lib/notes";
+import { pageSlugOf } from "../lib/site-model";
+import { eligible } from "../lib/eligibility";
+interface Props {
+  locale: Locale;
+  provider: string | undefined;
+}
+const { locale, provider } = Astro.props,
+  zh = locale === "zh",
+  base = import.meta.env.BASE_URL;
+const m = getSiteModel(),
+  all = providers(m),
+  target = all.find((t) => t.key === provider);
+const index = pageHref(base, locale, "platforms/");
+const name = target ? (zh ? target.nameZh : target.nameEn) : "";
+const title = name + (zh ? " API 平台选购指南" : " API buying guide");
+const rows = m.offerings.filter((r) => goKey(r) === provider);
+const active = rows.filter((r) => eligible(r) && !m.outliers.has(r.id));
+const media = m.media.offerings.filter((r) => eligible(r) && goKey(r) === provider);
+const f = provider ? facts[provider] : undefined,
+  i = zh ? 0 : 1;
+const details = [
+  [zh ? "最低充值" : "Minimum", f?.minimum?.[i]],
+  [zh ? "支付方式" : "Payment", f?.payment?.[i]],
+  [zh ? "兼容接口" : "Compatibility", f?.sdk],
+  [zh ? "新用户优惠" : "Welcome offer", undefined],
+  [zh ? "国内访问与稳定性" : "Access from China and uptime", zh ? "尚未实测" : "Untested"],
+];
+const desc = target
+  ? zh
+    ? name + " 的充值条件、接口兼容性和 " + active.length + " 条有效文本报价。"
+    : "Payment, compatibility and " + active.length + " current text quotes for " + name
+  : zh
+    ? "查询各平台充值、支付与接口信息，核对价格适用条件。"
+    : "Compare payment methods, API compatibility and pricing terms.";
+---
+
+<BaseLayout
+  locale={locale}
+  path={"platforms/" + (provider ? provider + "/" : "")}
+  title={title.trim()}
+  description={desc}
+  noindex={!!provider && !active.length && !media.length && !f}
+>
+  <article class="flex flex-col gap-5" data-entry="platform">
+    {target && (
+      <a class="link" href={index}>
+        {zh ? "← 全部平台" : "← All providers"}
+      </a>
+    )}
+    <h1 class="text-display">{title}</h1>
+    <p class="text-text-muted">{desc}</p>
+    {target ? (
+      <>
+        <section class="buyer">
+          <div class="buyer-result">
+            <strong>
+              {m.dataDate} · {media.length} {zh ? "条视频及图片报价" : "media prices"}
+            </strong>
+            <a
+              class="link"
+              href={joinBase(base, "go/" + target.key + "/")}
+              target="_blank"
+              rel={goRel(target)}
+            >
+              {target.sponsored
+                ? zh
+                  ? "前往注册 · 推广"
+                  : "Visit · Ad"
+                : zh
+                  ? "前往官网"
+                  : "Visit provider"}
+            </a>
+          </div>
+          {details.map(([k, v]) => (
+            <div class="buyer-result">
+              <strong>{k}</strong>
+              <div>{v ?? (zh ? "待核实" : "Unverified")}</div>
+            </div>
+          ))}
+          {f && (
+            <a class="link" href={f.source}>
+              {zh ? "核验依据 · 官方文档" : "Official documentation"} · 2027-01-01
+            </a>
+          )}
+        </section>
+        <h2 class="text-h2">{zh ? "报价与适用条件" : "Prices and terms"}</h2>
+        <p>
+          {zh
+            ? "文本为人民币 / 百万 Token，依次为输入和输出。请在充值前核实账号分组、地区和额度。"
+            : "Text prices in USD per million tokens, input / output. Confirm account tier, region and quota."}
+        </p>
+        {!active.length && !media.length && <p>{zh ? "暂无最新报价" : "No current quotes"}</p>}
+        <div>
+          {active.map((r) => {
+            const price = zh ? r.converted.cny : r.converted.usd;
+            return (
+              <div class="buyer-result">
+                <div>
+                  <a class="link" href={pageHref(base, locale, modelPath(pageSlugOf(m, r)))}>
+                    {r.displayName}
+                  </a>
+                  <p>{localizeNote(r.notes, locale)}</p>
+                </div>
+                <strong>
+                  {price.input ?? "—"} / {price.output ?? "—"}
+                </strong>
+                <a class="link text-small" href={r.sourceUrl}>
+                  {r.fetchedAt.slice(0, 10)} UTC ↗
+                </a>
+              </div>
+            );
+          })}
+          {media.map((r) => (
+            <div class="buyer-result">
+              <div>
+                {r.displayName}
+                <p>{localizeNote(r.notes, locale)}</p>
+              </div>
+              <a
+                class="link"
+                href={
+                  pageHref(base, locale) + "?kind=" + r.kind + "&q=" + encodeURIComponent(r.model)
+                }
+              >
+                {zh ? "查看档位" : "Tiers"} →
+              </a>
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {all.map((t) => (
+          <a
+            href={index + t.key + "/"}
+            class="rounded-lg border border-border bg-surface p-4 hover:border-accent"
+          >
+            <strong>{zh ? t.nameZh : t.nameEn} →</strong>
+            <p class="text-small text-text-muted">
+              {facts[t.key]?.payment?.[i] ??
+                (t.key.startsWith("v-")
+                  ? zh
+                    ? "厂商官方"
+                    : "Official"
+                  : zh
+                    ? "第三方平台"
+                    : "Third party")}
+            </p>
+          </a>
+        ))}
+      </div>
+    )}
+  </article>
+</BaseLayout>

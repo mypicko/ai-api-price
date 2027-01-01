@@ -5,6 +5,8 @@ import type { Currency, PriceSet, Tier } from "@aipb/shared";
 import { convertCurrency } from "./shared-client";
 
 export interface CalcOffering extends PriceSet {
+  readonly target?: string | null;
+  readonly sponsored?: boolean;
   readonly id: string;
   readonly modelSlug: string;
   readonly displayName: string;

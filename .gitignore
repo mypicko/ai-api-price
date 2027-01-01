@@ -18,3 +18,5 @@ packages/site/playwright-report/
 AFFILIATE_APPLY.md
 推广链接填写表.xlsx
 ~$*.xlsx
+
+.admin-local/

@@ -73,7 +73,8 @@ export function CurrencyToggle({ locale }: { readonly locale: Locale }) {
 export function ThemeToggle({ locale }: { readonly locale: Locale }) {
   const t = createT(locale);
   const stored = useStore($theme);
-  const theme: ThemePref = useHydrated() ? stored : "system";
+  const hydrated = useHydrated();
+  const theme: ThemePref = hydrated ? stored : "system";
   useEffect(() => {
     if (theme !== "system") return undefined;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -91,6 +92,7 @@ export function ThemeToggle({ locale }: { readonly locale: Locale }) {
       {THEMES.map((item) => (
         <button
           key={item.id}
+          disabled={!hydrated}
           type="button"
           aria-pressed={theme === item.id}
           aria-label={t(item.label)}

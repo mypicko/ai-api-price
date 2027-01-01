@@ -12,7 +12,7 @@ const TOP_LIMIT = 10;
 /** 页面排行多取一些，用来从长尾里统计公众号落地页和 /go/ 跳转页 */
 const PATH_LIMIT = 500;
 const WECHAT_PATH = /\/changes\/wechat\/$/;
-const GO_PATH = /\/go\/([\w-]+)\/$/;
+const GO_PATH = /\/go\/([\w.-]+)\/$/;
 const TIMEOUT_MS = 30_000;
 const DEFAULT_DIR = "/opt/umami";
 /** 主机名只允许 ssh_config 别名或 user@host 这类字符，防止拼进命令行时被注入 */
@@ -42,7 +42,19 @@ export interface RankItem {
   readonly count: number;
 }
 
+export interface Funnel {
+  key: string;
+  source: string;
+  views: number;
+  clicks: number;
+}
 export interface TrafficReport {
+  readonly funnel?: readonly Funnel[];
+  readonly conversions?: ReadonlyMap<
+    string,
+    { registrations?: number | undefined; commissionCny?: number | undefined }
+  >;
+
   readonly daily: readonly DailyTraffic[];
   readonly totals: { readonly pageViews: number; readonly visits: number };
   readonly topPaths: readonly RankItem[];
@@ -91,6 +103,12 @@ ev as (
     and e.created_at >= ((select start_day from b)::timestamp at time zone 'Asia/Shanghai')
 )
 select json_build_object(
+  'events', (select coalesce(json_agg(json_build_object('label', k, 'n', n)), '[]')
+    from (select event_name k,count(*) n from website_event
+      where website_id = (:'site')::uuid and event_type = 2 and event_name like 'offer:%'
+      and created_at >= ((select start_day from b)::timestamp at time zone 'Asia/Shanghai') group by event_name) x),
+  'outbound', (select coalesce(json_agg(json_build_object('label', k, 'n', n)), '[]')
+    from (select url_path k,count(*) n from ev where url_path like '%/go/%' group by url_path) x),
   'daily', (select coalesce(json_agg(json_build_object('date', to_char(d.day, 'YYYY-MM-DD'), 'pv', coalesce(x.pv, 0), 'visits', coalesce(x.v, 0)) order by d.day), '[]')
             from generate_series((select start_day from b), (select start_day from b) + (:'days')::int - 1, interval '1 day') as d(day)
             left join (select day, count(*) pv, count(distinct visit_id) v from ev group by day) x on x.day = d.day::date),
@@ -112,6 +130,8 @@ const OutputSchema = z.object({
   daily: z.array(z.object({ date: z.string(), pv: z.number(), visits: z.number() })),
   visits: z.number(),
   paths: z.array(RankRowSchema),
+  events: z.array(RankRowSchema).optional(),
+  outbound: z.array(RankRowSchema).optional(),
   referers: z.array(RankRowSchema),
   countries: z.array(RankRowSchema),
 });
@@ -148,6 +168,19 @@ function pathStats(rows: readonly RankRow[]): Pick<TrafficReport, "wechatVisits"
 }
 
 /** 解析查询输出（psql 打印的一行 JSON） */
+function parseEvents(events: RankRow[]) {
+  const groups = new Map<string, Funnel>();
+  for (const e of events) {
+    const [, kind, source, key] =
+      /^offer:(view|click):([a-z]+):([\w.-]+)$/.exec(e.label ?? "") ?? [];
+    if (!source || !key) continue;
+    const id = source + ":" + key;
+    const row = groups.get(id) ?? { key, source, clicks: 0, views: 0 };
+    row[kind === "view" ? "views" : "clicks"] += e.n;
+    groups.set(id, row);
+  }
+  return [...groups.values()].sort((a, b) => b.clicks - a.clicks || b.views - a.views);
+}
 export function parseUmamiOutput(stdout: string): TrafficReport {
   let json: unknown;
   try {
@@ -166,6 +199,8 @@ export function parseUmamiOutput(stdout: string): TrafficReport {
     topReferers: rank(out.referers, "直接访问"),
     topCountries: out.countries.map((r) => ({ label: countryName(r.label ?? ""), count: r.n })),
     ...pathStats(out.paths),
+    ...(out.outbound ? { outbound: pathStats(out.outbound).outbound } : {}),
+    ...(out.events ? { funnel: parseEvents(out.events) } : {}),
   };
 }
 

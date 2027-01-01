@@ -1,0 +1,185 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { guides, facts, providers } from "../../lib/guides";
+import { getSiteModel } from "../../lib/site-data";
+import { pageHref, modelPath, joinBase } from "../../lib/url";
+import { boardData, boardTableRows } from "../../lib/board-data";
+import { groupByModel } from "../../lib/aggregate";
+import { eligible } from "../../lib/eligibility";
+import { VideoBudget, PlanAdvisor } from "../../components/Buying";
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug } }));
+}
+const g = guides.find((x) => x.slug === Astro.params.slug)!;
+const base = import.meta.env.BASE_URL,
+  m = getSiteModel(),
+  data = boardData(m, "zh", base);
+const href = (path: string) => pageHref(base, "zh", path);
+const claude = g.slug === "claude-api",
+  alt = g.slug === "openrouter-alternatives";
+const videos = data.mediaRows.filter(
+  (r) =>
+    r.kind === "video" &&
+    eligible(r) &&
+    (g.slug === "minimax-h3"
+      ? r.model.startsWith("minimax-h3")
+      : g.slug === "seedance" && r.model.includes("seedance-2.0")),
+);
+const groups =
+  claude || alt
+    ? groupByModel(
+        boardTableRows(m, "zh").filter(
+          (r) =>
+            eligible(r) &&
+            !r.isFree &&
+            r.blendedUsd !== null &&
+            r.blendedUsd > 0 &&
+            (claude
+              ? r.vendor === "anthropic" && r.model.includes("claude")
+              : !r.platform.startsWith("official")),
+        ),
+      )
+        .flatMap((group) => {
+          const a = alt ? group.offerings.find((r) => r.platform === "openrouter") : group.best;
+          const b = group.offerings.find((r) => r.platform !== a?.platform);
+          return a && b ? [{ a, b, diff: (a.blendedUsd ?? 0) - (b.blendedUsd ?? 0) }] : [];
+        })
+        .sort((a, b) => (alt ? b.diff - a.diff : a.a.displayName.localeCompare(b.a.displayName)))
+        .slice(0, 30)
+    : [];
+const plans = data.planRows
+  .filter((p) => p.monthly.cny <= 100)
+  .sort((a, b) => a.monthly.cny - b.monthly.cny);
+---
+
+<BaseLayout
+  locale="zh"
+  path={"guides/" + g.slug + "/"}
+  title={g.title}
+  description={g.desc}
+  zhOnlyFallback=""
+>
+  <article class="flex flex-col gap-5" data-entry="guide">
+    <a class="link" href={href("") + "#buying-guides"}>
+      ← 按需求选 API
+    </a>
+    <h1 class="text-display">{g.title}</h1>
+    <p class="text-text-muted">
+      {m.dataDate} · {g.desc}
+    </p>
+    {(claude || alt) && (
+      <>
+        <h2 class="text-h2">
+          {claude ? "各版本报价最低的两个平台" : "OpenRouter 与其他渠道最低价"}
+        </h2>
+        {!groups.length && <p>暂无可比较的同版本报价。</p>}
+        {groups.map(({ a, b }) => (
+          <section class="buyer">
+            <a class="link font-medium" href={href(modelPath(a.modelSlug))}>
+              {a.displayName} →
+            </a>
+            {[a, b].map((r) => (
+              <div class="buyer-result">
+                <div>
+                  {r.platformName}
+                  <p>{m.offeringsById.get(r.id)?.notes}</p>
+                </div>
+                <strong>¥{Number(((r.blendedUsd ?? 0) * m.usdCny).toPrecision(5))}</strong>
+                {r.target && (
+                  <a
+                    class="link"
+                    href={joinBase(base, "go/" + r.target + "/")}
+                    rel={r.sponsored ? "sponsored nofollow noopener" : "nofollow noopener"}
+                    target="_blank"
+                  >
+                    {r.sponsored ? "前往平台 · 推广" : "官网"}
+                  </a>
+                )}
+              </div>
+            ))}
+          </section>
+        ))}
+      </>
+    )}
+    {(g.slug === "minimax-h3" || g.slug === "seedance") && (
+      <>
+        <VideoBudget locale="zh" rows={videos} client:load />
+        <h2 class="text-h2">10 秒视频预算 · 各档位</h2>
+        {!videos.length && <p>暂无最新报价</p>}
+        {videos.map((r) => (
+          <div class="buyer-result">
+            <div>
+              <strong>
+                {r.displayName} · {r.platformName}
+              </strong>
+              <p>
+                {(r.tiers.length ? r.tiers : [{ label: "基础价", cny: r.cny[0] }])
+                  .filter((t) => t.cny !== null)
+                  .map((t) => t.label + " ¥" + Number(((t.cny ?? 0) * 10).toPrecision(5)))
+                  .join("　")}
+              </p>
+              <p>{r.notes}</p>
+            </div>
+            <a
+              class="link"
+              href={r.affiliateHref ?? r.sourceUrl}
+              rel={r.affiliateHref ? "nofollow sponsored" : "nofollow"}
+            >
+              {r.affiliateHref ? "前往平台 · 推广" : "核对报价"}
+            </a>
+          </div>
+        ))}
+      </>
+    )}
+    {g.slug === "coding-100" && (
+      <>
+        <PlanAdvisor client:load rows={data.planRows} locale="zh" />
+        <h2 class="text-h2">月付不超过 100 元的 {plans.length} 个套餐</h2>
+        {plans.map((p) => (
+          <div class="buyer-result">
+            <div>
+              <strong>
+                {p.providerName} · {p.name}
+              </strong>
+              <p>
+                {p.quota} · {p.tools}
+              </p>
+            </div>
+            <strong>¥{p.monthly.cny.toFixed(2)}</strong>
+            <a
+              class="link"
+              href={p.affiliateHref ?? p.sourceUrl}
+              rel={p.affiliateHref ? "sponsored nofollow" : "nofollow"}
+            >
+              {p.affiliateHref ? "前往平台 · 推广" : "官网"}
+            </a>
+          </div>
+        ))}
+      </>
+    )}
+    {g.slug === "alipay" &&
+      providers(m)
+        .filter((p) => facts[p.key]?.payment?.[0].includes("支付宝"))
+        .map((p) => (
+          <section class="buyer">
+            <h2 class="text-h2">{p.nameZh}</h2>
+            <p>{facts[p.key]?.payment?.[0]}</p>
+            <a class="link" href={href("platforms/" + p.key + "/")}>
+              查看报价与选购说明 →
+            </a>{" "}
+            ·{" "}
+            <a class="link" href={facts[p.key]?.source}>
+              官方支付说明
+            </a>
+          </section>
+        ))}
+    <h2 class="text-h2">其他选购指南</h2>
+    {guides
+      .filter((x) => x !== g)
+      .map((x) => (
+        <a class="link" href={href("guides/" + x.slug + "/")}>
+          {x.title}
+        </a>
+      ))}
+  </article>
+</BaseLayout>

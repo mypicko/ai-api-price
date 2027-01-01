@@ -18,6 +18,7 @@ import {
 import { PLAN_TOPICS } from "./plan-topics";
 import { SCENARIOS } from "./scenarios";
 import { siteVersus } from "./versus";
+import { providers, guides } from "./guides";
 import { buildSitemap } from "./sitemap";
 import { absoluteUrl, joinBase, modelPath, normalizeBase, pageHref } from "./url";
 
@@ -91,6 +92,7 @@ export function rssResponse(locale: Locale, site: URL | undefined): Response {
 export const STATIC_PAGES = [
   "",
   "calculator/",
+  "platforms/",
   "changes/",
   "cn-vs-intl/",
   "best/",
@@ -102,11 +104,15 @@ export const STATIC_PAGES = [
 ] as const;
 
 /** 只有中文版的页面，sitemap 里只列中文网址 */
-export const ZH_ONLY_PAGES: readonly string[] = PLAN_TOPICS.map((topic) => topic.path);
+export const ZH_ONLY_PAGES: readonly string[] = [
+  ...PLAN_TOPICS.map((topic) => topic.path),
+  ...guides.map((g) => "guides/" + g.slug + "/"),
+];
 
 export function sitemapPaths(model: SiteModel): readonly string[] {
   return [
     ...STATIC_PAGES,
+    ...providers(model).map((p) => "platforms/" + p.key + "/"),
     ...model.models.map((m) => modelPath(m.slug)),
     ...siteVersus(model).pairs.map((p) => p.path),
   ];

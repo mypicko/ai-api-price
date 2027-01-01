@@ -1,0 +1,12 @@
+---
+import Platform from "../../views/Platform.astro";
+import { providers } from "../../lib/guides";
+import { getSiteModel } from "../../lib/site-data";
+export function getStaticPaths() {
+  return [undefined, ...providers(getSiteModel()).map((t) => t.key)].map((key) => ({
+    params: { key },
+  }));
+}
+---
+
+<Platform locale="zh" provider={Astro.params.key} />

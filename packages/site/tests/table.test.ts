@@ -23,7 +23,9 @@ const rows: readonly TableRow[] = model.offerings.map((o) => toTableRow(model, o
 describe("table 排序", () => {
   it("默认按混合价升序，免费和空值排在付费模型之后", () => {
     const sorted = sortRows(rows, DEFAULT_SORT);
-    const paid = sorted.filter((r) => !r.isFree && r.blendedUsd !== null);
+    const paid = sorted.filter(
+      (r) => !r.stale && r.status === "active" && !r.outlier && !r.isFree && r.blendedUsd !== null,
+    );
     const values = paid.map((r) => r.blendedUsd ?? 0);
     expect(values).toEqual(values.toSorted((a, b) => a - b));
     expect(sorted.slice(0, paid.length)).toEqual(paid);

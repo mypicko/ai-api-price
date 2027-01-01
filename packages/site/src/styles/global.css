@@ -321,3 +321,55 @@ html[data-currency="CNY"] .cur-USD {
 .aipb-chart .u-legend .u-off {
   opacity: 0.35;
 }
+
+.buyer {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 24px);
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.buyer summary {
+  cursor: pointer;
+  color: var(--color-accent);
+}
+.buyer p,
+.buyer label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-block: 0.4rem;
+}
+.buyer-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0.65rem;
+  margin-block: 0.7rem;
+}
+.buyer select,
+.buyer input {
+  display: block;
+  border: 1px solid var(--color-border);
+  padding: 0.45rem;
+  border-radius: 7px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-width: 0;
+}
+.buyer label :is(select, input) {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.buyer-result {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-border);
+  padding: 0.8rem 0;
+}
+.buyer-result > div {
+  flex: 1 1 60%;
+  min-width: 0;
+}

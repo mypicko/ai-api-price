@@ -1,3 +1,4 @@
+import { joinBase } from "../lib/url";
 /**
  * 成本计算器（DEV §3.11、STYLE §7.3）。计算全部在浏览器本地完成。
  * 结果同时渲染 USD/CNY 两份（按所选币种显示）；换算是线性的，所以两种币种的排名一致。
@@ -283,11 +284,43 @@ export function Calculator(props: CalculatorProps) {
                           </span>
                         )}
                         <div className="text-micro text-text-muted sm:hidden">
-                          {r.offering.platformName}
+                          {r.offering.target ? (
+                            <a
+                              className="link"
+                              href={joinBase(props.base, "go/" + r.offering.target + "/")}
+                              target="_blank"
+                              rel={
+                                r.offering.sponsored
+                                  ? "noopener nofollow sponsored"
+                                  : "noopener nofollow"
+                              }
+                            >
+                              {r.offering.platformName}
+                              {r.offering.sponsored ? " · " + t("aff.tag") : ""}
+                            </a>
+                          ) : (
+                            r.offering.platformName
+                          )}
                         </div>
                       </th>
                       <td className="px-3 whitespace-nowrap text-text-muted max-sm:hidden">
-                        {r.offering.platformName}
+                        {r.offering.target ? (
+                          <a
+                            className="link"
+                            href={joinBase(props.base, "go/" + r.offering.target + "/")}
+                            target="_blank"
+                            rel={
+                              r.offering.sponsored
+                                ? "noopener nofollow sponsored"
+                                : "noopener nofollow"
+                            }
+                          >
+                            {r.offering.platformName}
+                            {r.offering.sponsored ? " · " + t("aff.tag") : ""}
+                          </a>
+                        ) : (
+                          r.offering.platformName
+                        )}
                       </td>
                       <td className="px-3 text-right font-semibold whitespace-nowrap tabular">
                         <DualPrice

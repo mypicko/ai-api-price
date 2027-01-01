@@ -1,3 +1,5 @@
+import { eligible } from "../lib/eligibility";
+import { joinBase } from "../lib/url";
 /**
  * 价格总榜（STYLE §8）。首屏在构建时渲染成 HTML，水合后启用排序、筛选和 URL 同步。
  * 默认按模型聚合（每个模型一行：最低价 + 平台数，可展开各平台报价），也可切到逐条报价；
@@ -232,7 +234,38 @@ function Row({ row, props, nested = false, platformExtra }: RowProps) {
       <td className="px-3 whitespace-nowrap max-sm:hidden">{nested ? "" : row.vendorName}</td>
       <td className="px-3 whitespace-nowrap text-text-muted">
         <div className="flex items-center gap-2">
-          {nested ? null : <span>{row.platformName}</span>}
+          {row.target ? (
+            <>
+              <a
+                className="link"
+                href={pageHref(props.base, props.locale, "platforms/" + row.target + "/")}
+              >
+                {nested ? (props.locale === "zh" ? "选购说明" : "Guide") : row.platformName}
+              </a>
+              {row.sponsored && eligible(row) && (
+                <a
+                  className="link text-micro"
+                  rel="sponsored nofollow noopener"
+                  target="_blank"
+                  href={joinBase(props.base, "go/" + row.target + "/")}
+                >
+                  {props.locale === "zh" ? "注册 · 推广" : "Join · Ad"}
+                </a>
+              )}
+            </>
+          ) : nested ? null : (
+            <span>{row.platformName}</span>
+          )}
+          {row.outlier && (
+            <span className="text-warn text-micro">
+              {props.locale === "zh" ? "异常低价" : "Low outlier"}
+            </span>
+          )}
+          {!nested && !eligible(row) && row.blendedUsd === null && (
+            <span className="text-warn text-micro">
+              {props.locale === "zh" ? "暂无最新报价" : "No current quote"}
+            </span>
+          )}
           {platformExtra}
         </div>
       </td>
@@ -326,7 +359,7 @@ function GroupRows(props: {
   const t = createT(table.locale);
   const count = group.platformCount;
   const toggle =
-    group.offerings.length > 1 ? (
+    group.offerings.length > 1 || !eligible(group.best) ? (
       <button
         type="button"
         className="shrink-0 rounded-sm border border-border px-1.5 text-micro whitespace-nowrap text-text-muted hover:border-accent hover:text-accent"

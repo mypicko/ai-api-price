@@ -1,3 +1,4 @@
+import { eligible } from "./eligibility";
 /**
  * 价格总榜的筛选、排序和 URL 参数同步（DEV §3.10、STYLE §8）。浏览器端运行，不能引入 zod。
  */
@@ -28,6 +29,9 @@ export interface TableRow {
   readonly change7d: number | null;
   readonly isFree: boolean;
   readonly stale: boolean;
+  readonly outlier?: boolean;
+  readonly target?: string | null;
+  readonly sponsored?: boolean;
   readonly status: OfferingStatus;
   readonly fetchedAt: string;
   readonly hasTiers: boolean;
@@ -157,9 +161,12 @@ export function sortRows(rows: readonly TableRow[], sort: TableSort): readonly T
   return rows.toSorted((a, b) => {
     const va = sortValue(a, sort.key);
     const vb = sortValue(b, sort.key);
+    if (sort.key === "blended" && eligible(a) !== eligible(b)) return eligible(a) ? -1 : 1;
     if (va === null && vb === null) return a.id.localeCompare(b.id);
     if (va === null) return 1;
     if (vb === null) return -1;
+    if (["input", "output", "cacheRead"].includes(sort.key) && eligible(a) !== eligible(b))
+      return eligible(a) ? -1 : 1;
     return compareValues(va, vb) * factor || a.id.localeCompare(b.id);
   });
 }

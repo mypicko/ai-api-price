@@ -1,3 +1,5 @@
+import { lowOutlierFields } from "./shared-client";
+import { goTarget } from "./go";
 /**
  * 把 SiteData 整理成页面需要的视图模型（构建时运行）。
  */
@@ -52,6 +54,7 @@ export interface SiteModel {
   readonly allOfferings: readonly PublicOffering[];
   /** 公开（不含 removed） */
   readonly offerings: readonly PublicOffering[];
+  readonly outliers: ReadonlySet<string>;
   readonly offeringsById: ReadonlyMap<string, PublicOffering>;
   readonly vendors: ReadonlyMap<string, VendorConfig>;
   readonly platforms: ReadonlyMap<string, PlatformConfig>;
@@ -173,6 +176,21 @@ export function buildSiteModel(data: SiteData, now: string = new Date().toISOStr
   const allOfferings = raw.map((o) => toPublicOffering(o, ctx));
   const byId = new Map(allOfferings.map((o) => [o.id, o]));
   const pageSlugs = versionPageSlugs(raw);
+  const models = buildModels(raw, byId, pageSlugs);
+  const outliers = new Set<string>();
+  for (const m of models) {
+    const peers = m.offerings.filter(
+      (o) => o.status === "active" && !o.stale && !o.isFree && (o.blended?.usd ?? 0) > 0,
+    );
+    for (const o of peers)
+      if (
+        lowOutlierFields(
+          o.converted.usd,
+          peers.filter((p) => p.id !== o.id).map((p) => p.converted.usd),
+        ).length
+      )
+        outliers.add(o.id);
+  }
   return {
     data,
     hasData: allOfferings.some((o) => o.status !== "removed"),
@@ -185,7 +203,8 @@ export function buildSiteModel(data: SiteData, now: string = new Date().toISOStr
     offeringsById: byId,
     vendors: new Map(data.providers.vendors.map((v) => [v.id, v])),
     platforms: new Map(data.providers.platforms.map((p) => [p.id, p])),
-    models: buildModels(raw, byId, pageSlugs),
+    models,
+    outliers,
     pageSlugs,
     events: sortEvents(data.changeMonths.flatMap((m) => m.events)),
     media: buildMediaModel(data, usdCny, dataDate),
@@ -337,6 +356,9 @@ export function toTableRow(model: SiteModel, offering: PublicOffering, locale: L
     change7d: primaryChange(offering.change7d),
     isFree: offering.isFree,
     stale: offering.stale,
+    outlier: model.outliers.has(offering.id),
+    target: goTarget(model, offering)?.key ?? null,
+    sponsored: goTarget(model, offering)?.sponsored ?? false,
     status: offering.status,
     fetchedAt: offering.fetchedAt,
     hasTiers: (offering.tiers?.length ?? 0) > 1,

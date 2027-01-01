@@ -107,5 +107,9 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
       <slot />
     </main>
     <SiteFooter locale={locale} />
-  </body>
+  <script>
+import {observeOffers} from "../lib/offer-events"
+function start(){const tracker=(window as Window & {umami?:Parameters<typeof observeOffers>[0]}).umami;if(tracker?.track)observeOffers(tracker)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start()
+</script></body>
 </html>
