@@ -963,7 +963,7 @@ concurrency: { group: daily, cancel-in-progress: false }
 }
 ```
 
-`start` / `end` 必须和后台查询出的日期区间完全一致，`platforms` 的键是 `/go/` 跳转的平台 key（如 `88api`、`s-zhipu`）；`registrations`、`commissionCny` 都可省略。每点击收益 = 周期佣金 ÷ 周期点击，只做参考。
+`start` / `end` 填写汇总实际覆盖的日期；后台默认窗口每天向前滚动，只要汇总区间与当前 30 天窗口有重叠就会合并，并在表头注明汇总覆盖的区间（与访问数据不同区间时提示每点击收益仅供参考），完全不重叠或日期格式不对时忽略并显示「—」。`platforms` 的键是 `/go/` 跳转的平台 key（如 `p-88api`、`v-alibaba`）；`registrations`、`commissionCny` 都可省略。每点击收益 = 汇总佣金 ÷ 当前窗口点击，只做参考。
 
 「MCP 使用情况」板块（`mcp-usage.ts`）用同一个 `UMAMI_SSH_HOST`，不需要另外配置：在服务器上汇总 `/var/log/nginx/access.log*`（登录用户要能读），只传回每天的请求数、不同 IP 的个数和版本，不传回 IP。只算成功读取 `/api/v1/latest.json` 的请求：标识是 `ai-api-price-mcp/<版本>` 的算「带标识」，标识是 `node` 的算「疑似旧版」（§3.35）。日志由 logrotate 保留约两周，看不到更早的数据。
 

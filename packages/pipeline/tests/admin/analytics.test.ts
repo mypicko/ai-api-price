@@ -159,7 +159,7 @@ it("groups exposures and clicks by entry", () => {
   expect(r.funnel).toEqual([{ key: "p-demo", source: "video", views: 10, clicks: 2 }]);
 });
 
-it("同周期收益保留零值，异期不合并", async () => {
+it("收益汇总保留零值，区间重叠即合并并记录区间，不重叠才忽略", async () => {
   const { withConversions } = await import("../../src/admin/conversions");
   const report = parseUmamiOutput(output());
   const data = {
@@ -167,8 +167,16 @@ it("同周期收益保留零值，异期不合并", async () => {
     end: "2026-10-31",
     platforms: { "p-demo": { registrations: 0, commissionCny: 1.5 } },
   };
-  expect(withConversions(report, data).conversions?.get("p-demo")).toEqual(
-    data.platforms["p-demo"],
-  );
-  expect(withConversions(report, { ...data, start: "2026-09-01" }).conversions).toBeUndefined();
+  const merged = withConversions(report, data);
+  expect(merged.conversions?.get("p-demo")).toEqual(data.platforms["p-demo"]);
+  expect(merged.conversionsPeriod).toEqual({ start: "2026-10-30", end: "2026-10-31" });
+  const shifted = withConversions(report, { ...data, start: "2026-10-31", end: "2026-11-05" });
+  expect(shifted.conversions?.get("p-demo")).toEqual(data.platforms["p-demo"]);
+  expect(shifted.conversionsPeriod).toEqual({ start: "2026-10-31", end: "2026-11-05" });
+  expect(
+    withConversions(report, { ...data, start: "2026-08-01", end: "2026-09-30" }).conversions,
+  ).toBeUndefined();
+  expect(
+    withConversions(report, { ...data, start: "2026-10-31", end: "2026-10-01" }).conversions,
+  ).toBeUndefined();
 });

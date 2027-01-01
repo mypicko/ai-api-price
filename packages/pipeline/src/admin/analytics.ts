@@ -54,6 +54,8 @@ export interface TrafficReport {
     string,
     { registrations?: number | undefined; commissionCny?: number | undefined }
   >;
+  /** 注册与佣金手工汇总覆盖的日期区间（见 conversions.ts） */
+  readonly conversionsPeriod?: { readonly start: string; readonly end: string };
 
   readonly daily: readonly DailyTraffic[];
   readonly totals: { readonly pageViews: number; readonly visits: number };

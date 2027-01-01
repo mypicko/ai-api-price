@@ -104,8 +104,19 @@ function funnel(r: TrafficReport) {
       ];
     }),
   );
+  const from = r.daily[0]?.date ?? "";
+  const to = r.daily.at(-1)?.date ?? "";
+  const p = r.conversionsPeriod;
+  const convNote = p
+    ? `注册与佣金为手工汇总（${esc(p.start)}～${esc(p.end)}）` +
+      (p.start === from && p.end === to
+        ? "，与访问数据同周期"
+        : `，与访问数据区间（${esc(from)}～${esc(to)}）不同，每点击收益仅供参考`) +
+      "；"
+    : "注册与佣金尚未提供，缺失显示 —；";
   return (
-    '<h3>平台转化</h3><p class="note">同一页面每个入口、平台各计一次曝光和点击。链接可见至少一半或被点击时计曝光。注册与佣金取自同周期私有汇总，缺失显示 —，每点击收益为周期估算。</p>' +
+    "<h3>平台转化</h3>" +
+    `<p class="note">同一页面每个入口、平台各计一次曝光和点击。链接可见至少一半或被点击时计曝光。${convNote}每点击收益为周期估算。</p>` +
     byProvider +
     "<details><summary>按入口查看</summary>" +
     table(

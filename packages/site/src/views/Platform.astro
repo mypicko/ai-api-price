@@ -30,9 +30,11 @@ const details = [
   [zh ? "最低充值" : "Minimum", f?.minimum?.[i]],
   [zh ? "支付方式" : "Payment", f?.payment?.[i]],
   [zh ? "兼容接口" : "Compatibility", f?.sdk],
-  [zh ? "新用户优惠" : "Welcome offer", undefined],
+  [zh ? "新用户优惠" : "Welcome offer", f?.welcome?.[i]],
+  [zh ? "其他条件" : "Other terms", f?.terms?.[i]],
   [zh ? "国内访问与稳定性" : "Access from China and uptime", zh ? "尚未实测" : "Untested"],
 ];
+const verifiedOn = f?.verified ?? "2027-01-01";
 const desc = target
   ? zh
     ? name + " 的充值条件、接口兼容性和 " + active.length + " 条有效文本报价。"
@@ -87,7 +89,7 @@ const desc = target
           ))}
           {f && (
             <a class="link" href={f.source}>
-              {zh ? "核验依据 · 官方文档" : "Official documentation"} · 2027-01-01
+              {zh ? "核验依据 · 官方文档" : "Official documentation"} · {verifiedOn}
             </a>
           )}
         </section>
