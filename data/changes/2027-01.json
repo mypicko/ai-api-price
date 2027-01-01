@@ -1,0 +1,611 @@
+{
+  "month": "2027-01",
+  "events": [
+    {
+      "id": "2027-01-01-azure:openai/gpt-5.6-1",
+      "type": "price_up",
+      "offeringId": "azure:openai/gpt-5.6",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.6",
+      "displayName": "gpt-5.6",
+      "platform": "azure",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 4,
+          "new": 5,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 20,
+          "new": 30,
+          "pct": 0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.4,
+          "new": 0.5,
+          "pct": 0.25
+        },
+        {
+          "field": "cacheWrite",
+          "old": 5,
+          "new": 6.25,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-azure:openai/gpt-5.6-sol-2026-07-09-1",
+      "type": "price_up",
+      "offeringId": "azure:openai/gpt-5.6-sol-2026-07-09",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.6-sol-2026-07-09",
+      "displayName": "gpt-5.6-sol-2026-07-09",
+      "platform": "azure",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 4,
+          "new": 5,
+          "pct": 0.25
+        },
+        {
+          "field": "output",
+          "old": 20,
+          "new": 30,
+          "pct": 0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.4,
+          "new": 0.5,
+          "pct": 0.25
+        },
+        {
+          "field": "cacheWrite",
+          "old": 5,
+          "new": 6.25,
+          "pct": 0.25
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-baseten:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_down",
+      "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.325,
+          "new": 0.1925,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 1.3,
+          "new": 0.77,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.0065,
+          "new": 0.0039,
+          "pct": -0.4
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-baseten:openai/gpt-oss-120b-1",
+      "type": "price_down",
+      "offeringId": "baseten:openai/gpt-oss-120b",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-oss-120b",
+      "displayName": "OpenAI GPT OSS 120B",
+      "platform": "baseten",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        },
+        {
+          "field": "output",
+          "old": 0.65,
+          "new": 0.385,
+          "pct": -0.4077
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.13,
+          "new": 0.077,
+          "pct": -0.4077
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-bedrock:moonshot/kimi-k3.2-flash-1",
+      "type": "new_model",
+      "offeringId": "bedrock:moonshot/kimi-k3.2-flash",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.2-flash",
+      "displayName": "Kimi K3.2 Flash",
+      "platform": "bedrock",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-chutes:zhipu/glm-5.4-1",
+      "type": "new_model",
+      "offeringId": "chutes:zhipu/glm-5.4",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.4",
+      "displayName": "GLM 5.4",
+      "platform": "chutes",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-deepinfra:google/gemini-3.7-flash-1",
+      "type": "price_up",
+      "offeringId": "deepinfra:google/gemini-3.7-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "platform": "deepinfra",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.75,
+          "new": 1.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-digitalocean:moonshot/kimi-k3.2-flash-1",
+      "type": "new_model",
+      "offeringId": "digitalocean:moonshot/kimi-k3.2-flash",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.2-flash",
+      "displayName": "Kimi K3.2 Flash",
+      "platform": "digitalocean",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-digitalocean:zhipu/glm-5.2-1",
+      "type": "context_change",
+      "offeringId": "digitalocean:zhipu/glm-5.2",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.2",
+      "displayName": "GLM 5.2",
+      "platform": "digitalocean",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "contextWindow",
+          "old": 1048576,
+          "new": 262144,
+          "pct": -0.75
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-fireworks:moonshot/kimi-k3.1-pro-flex-1",
+      "type": "new_model",
+      "offeringId": "fireworks:moonshot/kimi-k3.1-pro-flex",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.1-pro-flex",
+      "displayName": "kimi-k3p1-pro-flex",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-fireworks:moonshot/kimi-k3.2-flash-flex-1",
+      "type": "new_model",
+      "offeringId": "fireworks:moonshot/kimi-k3.2-flash-flex",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.2-flash-flex",
+      "displayName": "kimi-k3p2-flash-flex",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-fireworks:moonshot/kimi-k3.2-flash-spot-1",
+      "type": "new_model",
+      "offeringId": "fireworks:moonshot/kimi-k3.2-flash-spot",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.2-flash-spot",
+      "displayName": "kimi-k3p2-flash-spot",
+      "platform": "fireworks",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-nebius:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "new_model",
+      "offeringId": "nebius:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek-V4.1-Flash-1214",
+      "platform": "nebius",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-official:x-ai/grok-5-beta-1",
+      "type": "new_model",
+      "offeringId": "official:x-ai/grok-5-beta",
+      "vendor": "x-ai",
+      "modelSlug": "x-ai/grok-5-beta",
+      "displayName": "grok-5-beta",
+      "platform": "official",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:alibaba/qwen3.5-27b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.5-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.5-27b",
+      "displayName": "Qwen3.5-27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.26,
+          "new": 0.195,
+          "pct": -0.25
+        },
+        {
+          "field": "output",
+          "old": 2.6,
+          "new": 1.56,
+          "pct": -0.4
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:alibaba/qwen3.6-27b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen3.6-27b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen3.6-27b",
+      "displayName": "Qwen3.6 27B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.45,
+          "new": 0.32,
+          "pct": -0.2889
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.1,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:alibaba/qwen4-35b-a3b-1",
+      "type": "price_down",
+      "offeringId": "openrouter:alibaba/qwen4-35b-a3b",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen4-35b-a3b",
+      "displayName": "Qwen4 35B A3B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.06,
+          "new": 0.02,
+          "pct": -0.6667
+        },
+        {
+          "field": "output",
+          "old": 0.36,
+          "new": 0.15,
+          "pct": -0.5833
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.003,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:amazon/ergo-1.0-batch-1",
+      "type": "price_down",
+      "offeringId": "openrouter:amazon/ergo-1.0-batch",
+      "vendor": "amazon",
+      "modelSlug": "amazon/ergo-1.0-batch",
+      "displayName": "Amazon Ergo (batch)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.458,
+          "new": 0.44,
+          "pct": -0.0393
+        },
+        {
+          "field": "output",
+          "old": 1.338,
+          "new": 1.317,
+          "pct": -0.0157
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:deepseek/deepseek-v4.1-flash-1",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash",
+      "displayName": "DeepSeek V4.1 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.05,
+          "new": 0.13,
+          "pct": 1.6
+        },
+        {
+          "field": "output",
+          "old": 0.24,
+          "new": 0.59,
+          "pct": 1.458
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.024,
+          "new": 0.002,
+          "pct": -0.9167
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:google/gemma-4-31b-it-1",
+      "type": "price_down",
+      "offeringId": "openrouter:google/gemma-4-31b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it",
+      "displayName": "Gemma 4 31B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.107,
+          "new": 0.079,
+          "pct": -0.2617
+        },
+        {
+          "field": "output",
+          "old": 0.18,
+          "new": 0.132,
+          "pct": -0.2667
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.054,
+          "new": 0.039,
+          "pct": -0.2778
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:meta/llama-3.1-8b-instruct-1",
+      "type": "price_up",
+      "offeringId": "openrouter:meta/llama-3.1-8b-instruct",
+      "vendor": "meta",
+      "modelSlug": "meta/llama-3.1-8b-instruct",
+      "displayName": "Llama 3.1 8B Instruct",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.02,
+          "new": 0.05,
+          "pct": 1.5
+        },
+        {
+          "field": "output",
+          "old": 0.04,
+          "new": 0.08,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": null,
+          "new": 0.025,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-openrouter:zhipu/glm-5.4-tee-1",
+      "type": "new_model",
+      "offeringId": "openrouter:zhipu/glm-5.4-tee",
+      "vendor": "zhipu",
+      "modelSlug": "zhipu/glm-5.4-tee",
+      "displayName": "GLM 5.4 (TEE)",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-together:deepseek/deepseek-v4.1-flash-1214-1",
+      "type": "price_up",
+      "offeringId": "together:deepseek/deepseek-v4.1-flash-1214",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "platform": "together",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.075,
+          "new": 0.09,
+          "pct": 0.2
+        },
+        {
+          "field": "output",
+          "old": 0.3,
+          "new": 0.36,
+          "pct": 0.2
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-together:deepseek/deepseek-v4.1-flash-1214-spot-1",
+      "type": "price_up",
+      "offeringId": "together:deepseek/deepseek-v4.1-flash-1214-spot",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash-1214-spot",
+      "displayName": "DeepSeek-V4.1-Flash-1214-spot",
+      "platform": "together",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.075,
+          "new": 0.09,
+          "pct": 0.2
+        },
+        {
+          "field": "output",
+          "old": 0.3,
+          "new": 0.36,
+          "pct": 0.2
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-together:moonshot/kimi-k3.1-pro-1",
+      "type": "price_down",
+      "offeringId": "together:moonshot/kimi-k3.1-pro",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.1-pro",
+      "displayName": "Kimi K3.1 Pro",
+      "platform": "together",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 2,
+          "new": 1,
+          "pct": -0.5
+        },
+        {
+          "field": "output",
+          "old": 10,
+          "new": 5,
+          "pct": -0.5
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.2,
+          "new": 0.1,
+          "pct": -0.5
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    },
+    {
+      "id": "2027-01-01-together:moonshot/kimi-k3.1-pro-spot-1",
+      "type": "new_model",
+      "offeringId": "together:moonshot/kimi-k3.1-pro-spot",
+      "vendor": "moonshot",
+      "modelSlug": "moonshot/kimi-k3.1-pro-spot",
+      "displayName": "Kimi-K3.1-Pro-spot",
+      "platform": "together",
+      "currency": "USD",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-01T03:51:06Z"
+    }
+  ]
+}

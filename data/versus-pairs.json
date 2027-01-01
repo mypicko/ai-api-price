@@ -1337,6 +1337,14 @@
       "firstSeen": "2026-12-29"
     },
     {
+      "path": "vs/claude-sonnet-5.6-vs-deepseek-r1/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "deepseek/deepseek-r1",
+      "bKey": "deepseek-r1",
+      "firstSeen": "2027-01-01"
+    },
+    {
       "path": "vs/claude-sonnet-5.6-vs-deepseek-v4-pro-0813/",
       "a": "anthropic/claude-sonnet-5.6",
       "aKey": "claude-sonnet-5.6",
@@ -1439,6 +1447,14 @@
       "b": "openai/gpt-5.6",
       "bKey": "gpt-5.6",
       "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/claude-sonnet-5.6-vs-gpt-6.1-terra/",
+      "a": "anthropic/claude-sonnet-5.6",
+      "aKey": "claude-sonnet-5.6",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2027-01-01"
     },
     {
       "path": "vs/claude-sonnet-5.6-vs-gpt-6.2-sol/",
@@ -2359,6 +2375,14 @@
       "b": "google/gemini-3.8-flash",
       "bKey": "gemini-3.8-flash",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "path": "vs/deepseek-r1-vs-gemini-4-carbon/",
+      "a": "deepseek/deepseek-r1",
+      "aKey": "deepseek-r1",
+      "b": "google/gemini-4-carbon",
+      "bKey": "gemini-4-carbon",
+      "firstSeen": "2027-01-01"
     },
     {
       "path": "vs/deepseek-r1-vs-gemma-4-26b-a4b-it/",
@@ -5311,6 +5335,14 @@
       "b": "openai/gpt-5.6",
       "bKey": "gpt-5.6",
       "firstSeen": "2026-12-29"
+    },
+    {
+      "path": "vs/gemini-4-carbon-vs-gpt-6.1-terra/",
+      "a": "google/gemini-4-carbon",
+      "aKey": "gemini-4-carbon",
+      "b": "openai/gpt-6.1-terra",
+      "bKey": "gpt-6.1-terra",
+      "firstSeen": "2027-01-01"
     },
     {
       "path": "vs/gemini-4-carbon-vs-gpt-6.2-sol/",

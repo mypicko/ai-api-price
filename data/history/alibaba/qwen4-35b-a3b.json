@@ -118,6 +118,13 @@
         "cacheRead": 0.003,
         "cacheWrite": null,
         "effectiveDate": "2026-12-30"
+      },
+      {
+        "input": 0.02,
+        "output": 0.15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
       }
     ],
     "wandb:alibaba/qwen4-35b-a3b": [

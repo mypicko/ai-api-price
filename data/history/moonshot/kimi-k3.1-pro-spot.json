@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-10"
       }
+    ],
+    "together:moonshot/kimi-k3.1-pro-spot": [
+      {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
     ]
   }
 }

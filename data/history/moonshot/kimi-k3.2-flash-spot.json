@@ -1,0 +1,14 @@
+{
+  "modelSlug": "moonshot/kimi-k3.2-flash-spot",
+  "series": {
+    "fireworks:moonshot/kimi-k3.2-flash-spot": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ]
+  }
+}
