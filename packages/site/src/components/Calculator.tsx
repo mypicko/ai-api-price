@@ -3,7 +3,7 @@ import { joinBase } from "../lib/url";
  * 成本计算器（DEV §3.11、STYLE §7.3）。计算全部在浏览器本地完成。
  * 结果同时渲染 USD/CNY 两份（按所选币种显示）；换算是线性的，所以两种币种的排名一致。
  */
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import type { Locale } from "../lib/locale";
 import {
   DEFAULT_INPUTS,
@@ -22,7 +22,8 @@ import { DualPrice } from "./DualPrice";
 import type { Option } from "../lib/views";
 
 export interface CalculatorProps {
-  readonly offerings: readonly CalcOffering[];
+  /** 报价数据地址（data/calculator.json）：不内嵌进 HTML，挂载后按需取，避免首屏多背 1MB */
+  readonly dataUrl: string;
   readonly vendors: readonly Option[];
   readonly locale: Locale;
   readonly base: string;
@@ -136,12 +137,49 @@ export function Calculator(props: CalculatorProps) {
   const [mode, setMode] = useState<CalcMode>("perRequest");
   const [text, setText] = useState<Readonly<Record<TextField, string>>>(DEFAULT_TEXT);
   const [vendors, setVendors] = useState<readonly string[]>([]);
+  // 默认只看付费的通用模型：否则榜单会被免费报价和非对话模型（音乐、LoRA 等）占满
+  const [commonOnly, setCommonOnly] = useState(true);
+  // 移动端默认收起筛选表单，让结果紧跟在标题下面（桌面端始终展开）
+  const [formOpen, setFormOpen] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 1023px)").matches) setFormOpen(false);
+  }, []);
+  // 报价数据按需从静态 JSON 取（见 CalculatorProps.dataUrl）
+  const [all, setAll] = useState<readonly CalcOffering[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(props.dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<unknown>;
+      })
+      .then((body) => {
+        const list = (body as { offerings?: unknown } | null)?.offerings;
+        if (!Array.isArray(list)) throw new Error("计算器数据格式不正确");
+        if (!cancelled) setAll(list as readonly CalcOffering[]);
+      })
+      .catch((error: unknown) => {
+        console.error("计算器数据加载失败", error);
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.dataUrl]);
+  const offerings = useMemo(
+    () => (all === null ? null : commonOnly ? all.filter((o) => o.general && !o.free) : all),
+    [all, commonOnly],
+  );
   const inputs = toInputs(mode, text);
   const usage = computeUsage(inputs);
   const results = useMemo(
-    () => rankOfferings(props.offerings, usage, { currency: "USD", usdCny: props.usdCny, vendors }),
+    () =>
+      offerings === null
+        ? null
+        : rankOfferings(offerings, usage, { currency: "USD", usdCny: props.usdCny, vendors }),
     [
-      props.offerings,
+      offerings,
       props.usdCny,
       usage.monthlyInput,
       usage.monthlyOutput,
@@ -158,9 +196,19 @@ export function Calculator(props: CalculatorProps) {
     setVendors(vendors.includes(id) ? vendors.filter((v) => v !== id) : [...vendors, id]);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[320px_1fr]" data-testid="calculator">
+    <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[320px_1fr] lg:gap-8" data-testid="calculator">
+      <button
+        type="button"
+        className="btn self-start lg:hidden"
+        aria-expanded={formOpen}
+        aria-controls="calc-form"
+        onClick={() => setFormOpen(!formOpen)}
+      >
+        {t("calc.filters.toggle")} {formOpen ? "▴" : "▾"}
+      </button>
       <form
-        className="flex flex-col gap-4"
+        id="calc-form"
+        className={`${formOpen ? "flex" : "hidden"} flex-col gap-4 lg:flex`}
         onSubmit={(e) => e.preventDefault()}
         aria-label={t("calc.title")}
       >
@@ -181,6 +229,15 @@ export function Calculator(props: CalculatorProps) {
           />
         ))}
         <p className="text-micro text-text-muted">{t("calc.hint.tokens")}</p>
+        <label className="flex cursor-pointer items-center gap-2 text-small">
+          <input
+            type="checkbox"
+            className="cmp-check"
+            checked={commonOnly}
+            onChange={(e) => setCommonOnly(e.target.checked)}
+          />
+          {t("calc.commonOnly")}
+        </label>
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-small font-medium text-text-muted">
             {t("calc.vendors")}
@@ -213,6 +270,7 @@ export function Calculator(props: CalculatorProps) {
             setText(DEFAULT_TEXT);
             setVendors([]);
             setMode("perRequest");
+            setCommonOnly(true);
           }}
         >
           {t("calc.reset")}
@@ -222,7 +280,7 @@ export function Calculator(props: CalculatorProps) {
       <section aria-labelledby="calc-results" className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h2 id="calc-results" className="text-h2">
-            {t("calc.results", { count: results.length })}
+            {results === null ? t("board.loading") : t("calc.results", { count: results.length })}
           </h2>
           <p className="text-small text-text-muted tabular" data-testid="calc-usage">
             {t("calc.usage", {
@@ -231,7 +289,11 @@ export function Calculator(props: CalculatorProps) {
             })}
           </p>
         </div>
-        {results.length === 0 ? (
+        {failed ? (
+          <p className="text-warn">{t("board.loadError")}</p>
+        ) : results === null ? (
+          <p className="text-text-muted">{t("board.loading")}</p>
+        ) : results.length === 0 ? (
           <p className="rounded-lg border border-border p-8 text-center text-text-muted">
             {t("calc.noResults")}
           </p>

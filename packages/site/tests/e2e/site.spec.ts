@@ -187,7 +187,7 @@ test.describe("其他页面", () => {
     await page.getByLabel("每次请求输入 token").fill("abc");
     await expect(page.getByText("请输入有效的非负数字")).toBeVisible();
     await page.getByLabel("每次请求输入 token").fill("2k");
-    await page.getByText("Anthropic", { exact: true }).click();
+    await page.getByRole("form", { name: "成本计算器" }).getByText("Anthropic", { exact: true }).click();
     await expect(results).toHaveCount(4);
     // Claude Sonnet 4.5：60M × $3 + 15M × $15 = $405
     await page.getByTestId("currency-toggle").getByRole("button", { name: /USD/ }).click();
@@ -208,7 +208,8 @@ test.describe("其他页面", () => {
     await page.goto("/models/alibaba/qwen3-max/");
     await expect(page.getByTestId("tier-table")).toHaveCount(1);
     await page.goto("/models/bytedance/doubao-seed-1.6/");
-    await expect(page.getByRole("status").first()).toContainText("8 天前更新");
+    await expect(page.getByRole("status").first()).toContainText("官方（8 天前）");
+    await expect(page.getByTestId("offering-row").first().getByTestId("stale-tag")).toHaveText("缓存价");
     await page.goto("/models/openai/gpt-5/");
     await expect(page.getByTestId("chart-unchanged")).toBeVisible();
     expect(errors).toEqual([]);

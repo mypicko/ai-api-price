@@ -22,6 +22,8 @@ import { chartOfferings, fxNote, toEventView } from "../lib/views";
 import { pairsFor, siteVersus } from "../lib/versus";
 import { badgePath } from "../lib/badge";
 import { canonicalSite } from "../lib/seo";
+import { eligible } from "../lib/eligibility";
+import { breadcrumbJsonLd, modelProductJsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -38,7 +40,13 @@ const unchanged = isUnchanged(chart);
 const firstDate = earliestDate(chart);
 const changes = eventsFor(model, info.slug);
 const staleOfferings = info.offerings.filter((o) => o.stale);
-const maxStale = Math.max(0, ...staleOfferings.map((o) => staleDays(o, model.generatedAt)));
+// 只点名过期的平台（其余平台是最新价），每个平台带各自的天数
+const staleText = [...new Set(staleOfferings.map((o) => o.platform))]
+  .map((platform) => {
+    const days = Math.max(0, ...staleOfferings.filter((o) => o.platform === platform).map((o) => staleDays(o, model.generatedAt)));
+    return t(locale, "stale.platformItem", { platform: platformName(model, platform, locale), days });
+  })
+  .join(locale === "zh" ? "、" : ", ");
 const missing = info.offerings.filter((o) => o.status === "missing");
 const tiered = info.offerings.filter((o) => (o.tiers?.length ?? 0) > 1);
 const note = fxNote(model, locale);
@@ -57,6 +65,53 @@ const badgeUrl = absoluteUrl(canonical.origin, joinBase(canonical.base, badgePat
 const pageUrl = absoluteUrl(canonical.origin, pageHref(canonical.base, locale, modelPath(info.slug)));
 const badgeMarkdown = `[![${info.displayName}](${badgeUrl})](${pageUrl})`;
 const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgePath(info.slug, badgeCurrency === "CNY" ? "USD" : "CNY")));
+// JSON-LD：价格区间取在售、非异常低价的报价混合价（USD/百万 tokens）
+const priced = info.offerings.filter((o) => eligible(o) && (o.blended?.usd ?? 0) > 0);
+const blendedValues = priced.map((o) => o.blended?.usd ?? 0);
+// meta description / JSON-LD 摘要：厂商 + 平台数 + 最低输入/输出价 + 上下文（用读者所在币种）
+const descCurrency = locale === "zh" ? "CNY" : "USD";
+let minInput: { value: number; approx: boolean } | null = null;
+let minOutput: { value: number; approx: boolean } | null = null;
+for (const o of info.offerings) {
+  if (!eligible(o) || o.input === null || o.output === null) continue;
+  const input = convertCurrency(o.input, o.currency, descCurrency, model.usdCny);
+  const output = convertCurrency(o.output, o.currency, descCurrency, model.usdCny);
+  const approx = o.currency !== descCurrency;
+  if (input !== null && (minInput === null || input < minInput.value)) minInput = { value: input, approx };
+  if (output !== null && (minOutput === null || output < minOutput.value)) minOutput = { value: output, approx };
+}
+const descPlatforms = new Set(info.offerings.filter(eligible).map((o) => o.platform)).size;
+const descPrice = (p: { value: number; approx: boolean }): string =>
+  formatPrice(p.value, descCurrency, { locale, approx: p.approx });
+const descParts = [
+  descPlatforms > 0
+    ? t(locale, "seo.modelDesc.base", { name: info.displayName, vendor: vName, platforms: descPlatforms })
+    : t(locale, "seo.modelDesc.baseNoPlatforms", { name: info.displayName, vendor: vName }),
+];
+if (minInput !== null && minOutput !== null) {
+  descParts.push(t(locale, "seo.modelDesc.price", { input: descPrice(minInput), output: descPrice(minOutput) }));
+}
+if (info.contextWindow !== null) {
+  descParts.push(t(locale, "seo.modelDesc.context", { context: formatTokens(info.contextWindow) }));
+}
+const modelDescription = `${descParts.join("")}${t(locale, "seo.modelDesc.tail")}`;
+const jsonLd = [
+  modelProductJsonLd({
+    name: info.displayName,
+    description: modelDescription,
+    vendorName: vName,
+    url: pageUrl,
+    summary: {
+      low: blendedValues.length > 0 ? Math.min(...blendedValues) : null,
+      high: blendedValues.length > 0 ? Math.max(...blendedValues) : null,
+      offerCount: priced.length,
+    },
+  }),
+  breadcrumbJsonLd([
+    { name: t(locale, "nav.home"), url: absoluteUrl(canonical.origin, pageHref(canonical.base, locale, "")) },
+    { name: info.displayName, url: pageUrl },
+  ]),
+].filter((x) => x !== null);
 ---
 
 <BaseLayout
@@ -65,7 +120,8 @@ const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgeP
   feed={{ title: t(locale, "rss.modelTitle", { name: info.displayName }), href: rssHref }}
   image={pageHref(base, locale, modelOgPath(info.slug))}
   title={`${info.displayName} · ${vName}`}
-  description={`${info.displayName} API ${t(locale, "price.perMillion")}`}
+  description={modelDescription}
+  jsonLd={jsonLd}
 >
   <article class="flex flex-col gap-10">
     <header class="flex flex-col gap-3">
@@ -91,7 +147,7 @@ const badgeOther = absoluteUrl(canonical.origin, joinBase(canonical.base, badgeP
       </p>
       <ModelActions client:idle slug={info.slug} locale={locale} base={base} />
       {info.status === "removed" && <StaleNotice message={t(locale, "model.status.removed")} />}
-      {staleOfferings.length > 0 && <StaleNotice message={t(locale, "stale.notice", { days: maxStale })} />}
+      {staleOfferings.length > 0 && <StaleNotice message={t(locale, "stale.partial", { platforms: staleText })} />}
       {
         missing.map((o) => (
           <StaleNotice

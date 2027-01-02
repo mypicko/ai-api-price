@@ -8,7 +8,7 @@ import type { CalcOffering } from "./calculator";
 import type { ChartOffering } from "./chart";
 import { t } from "./i18n";
 import { mediaEventHref } from "./media";
-import { formatMediaPrice, formatPct } from "./shared-client";
+import { isGeneral, live } from "./scenarios";
 import type { Locale } from "./locale";
 import {
   historyFor,
@@ -43,6 +43,10 @@ export interface EventView {
   readonly unit?: MediaUnit;
   /** 视频/图像没有详情页，链接到价格榜对应标签并带上关键字 */
   readonly href?: string;
+  /** 汇率（USD→CNY）：页面按顶部币种切换显示，原币种不换算、另一币种加 ≈ */
+  readonly usdCny: number;
+  /** 「按 1 USD = 7.10 CNY 换算（2026-10-18）」 */
+  readonly fxNote: string;
 }
 
 /** 「按 1 USD = 7.10 CNY 换算（2026-10-18）」 */
@@ -104,6 +108,8 @@ export function toEventView(model: SiteModel, event: ChangeEvent, locale: Locale
       event.type === "new_model" && offering
         ? { input: offering.input, output: offering.output }
         : null,
+    usdCny: model.usdCny,
+    fxNote: fxNote(model, locale),
   };
 }
 
@@ -129,6 +135,9 @@ export function toMediaEventView(
 
 /** 计算器可用的报价：在售，且输入价和输出价都已知（或有阶梯价） */
 export function calcOfferings(model: SiteModel, locale: Locale): readonly CalcOffering[] {
+  const generalSlugs = new Set(
+    model.models.filter((info) => isGeneral(info, info.offerings.filter(live))).map((i) => i.slug),
+  );
   return model.offerings
     .filter((o) => eligible(o) && !model.outliers.has(o.id))
     .filter((o) => (o.input !== null && o.output !== null) || (o.tiers?.length ?? 0) > 0)
@@ -148,6 +157,8 @@ export function calcOfferings(model: SiteModel, locale: Locale): readonly CalcOf
       cacheRead: o.cacheRead,
       cacheWrite: o.cacheWrite,
       tiers: o.tiers,
+      general: generalSlugs.has(o.modelSlug),
+      free: o.isFree,
     }));
 }
 
@@ -184,6 +195,15 @@ export function chartOfferings(
   }));
 }
 
+export interface MediaEventField {
+  readonly field: ChangeField["field"];
+  readonly old: number | null;
+  readonly new: number | null;
+  readonly pct: number | null;
+  /** 输入参考图总是按张计价，其余按事件单位 */
+  readonly unit: MediaUnit;
+}
+
 export interface MediaEventView {
   readonly id: string;
   readonly type: ChangeEvent["type"];
@@ -191,22 +211,13 @@ export interface MediaEventView {
   readonly vendorName: string;
   readonly detectedAt: string;
   readonly confirmedFromQuarantine: boolean;
-  /** 已格式化：「生成价 $0.100/秒 → $0.0800/秒（-20%）」 */
-  readonly fields: readonly string[];
-}
-
-function mediaField(
-  field: ChangeField,
-  unit: MediaUnit,
-  event: ChangeEvent,
-  locale: Locale,
-): string {
-  // 输入参考图总是按张计价
-  const fieldUnit: MediaUnit = field.field === "input" ? "per_image" : unit;
-  const fmt = (v: number | null): string =>
-    formatMediaPrice(v, event.currency, fieldUnit, { locale });
-  const label = t(locale, field.field === "input" ? "media.field.input" : "media.field.output");
-  return `${label} ${fmt(field.old)} → ${fmt(field.new)}（${formatPct(field.pct)}）`;
+  /** 原币种 */
+  readonly currency: ChangeEvent["currency"];
+  /** 汇率（USD→CNY），页面按顶部币种切换显示 */
+  readonly usdCny: number;
+  /** 「按 1 USD = 7.10 CNY 换算（2026-10-18）」 */
+  readonly fxNote: string;
+  readonly fields: readonly MediaEventField[];
 }
 
 /** 视频/图像变动（不含 context_change），最多 limit 条 */
@@ -228,7 +239,17 @@ export function mediaEventViews(
         vendorName: vendorName(model, e.vendor, locale),
         detectedAt: e.detectedAt,
         confirmedFromQuarantine: e.confirmedFromQuarantine,
-        fields: e.fields.map((f) => mediaField(f, unit, e, locale)),
+        currency: e.currency,
+        usdCny: model.usdCny,
+        fxNote: fxNote(model, locale),
+        fields: e.fields.map((f) => ({
+          field: f.field,
+          old: f.old,
+          new: f.new,
+          pct: f.pct,
+          // 输入参考图总是按张计价
+          unit: f.field === "input" ? ("per_image" as const) : unit,
+        })),
       };
     });
 }

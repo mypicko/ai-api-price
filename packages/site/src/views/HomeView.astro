@@ -11,6 +11,8 @@ import { repoFromEnv } from "../lib/feedback";
 import { packRows } from "../lib/pack";
 import { absoluteUrl, pageHref } from "../lib/url";
 import { fxNote, platformOptions, vendorOptions } from "../lib/views";
+import { canonicalSite } from "../lib/seo";
+import { websiteJsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -27,9 +29,12 @@ const counts = boardCounts(boardData(model, locale, import.meta.env.BASE_URL));
 const repo = repoFromEnv(process.env);
 const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
 const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plans`;
+const canonical = canonicalSite(process.env, { origin: site, base });
+const homeUrl = absoluteUrl(canonical.origin, pageHref(canonical.base, locale, ""));
+const jsonLd = [websiteJsonLd(locale, homeUrl, t(locale, "site.description"))];
 ---
 
-<BaseLayout locale={locale} path="">
+<BaseLayout locale={locale} path="" jsonLd={jsonLd}>
   <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-2">
       <h1 class="text-display tracking-tight">{t(locale, "home.title")}</h1>
@@ -41,7 +46,7 @@ const plansPageUrl = `${absoluteUrl(site, pageHref(base, locale, ""))}?kind=plan
           </p>
         )
       }
-    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-small"><a class="link" href={pageHref(base,locale,"platforms/")}>{locale==="zh"?"平台选购指南":"Provider guides"} →</a>{locale==="zh"&&<a class="link" href="#buying-guides">按需求选 API ↓</a>}</nav></header>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-small"><a class="link" href={pageHref(base,locale,"platforms/")}>{locale==="zh"?"平台选购指南":"Provider guides"} →</a><a class="link" href="#price-board">{t(locale, "home.jumpPrices")}</a>{locale==="zh"&&<a class="link" href="#buying-guides">按需求选 API ↓</a>}</nav></header>
     {
       model.hasData ? (
         <>

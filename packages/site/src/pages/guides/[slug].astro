@@ -2,7 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { guides, facts, providers } from "../../lib/guides";
 import { getSiteModel } from "../../lib/site-data";
-import { pageHref, modelPath, joinBase } from "../../lib/url";
+import { absoluteUrl, pageHref, modelPath, joinBase } from "../../lib/url";
+import { t } from "../../lib/i18n";
+import { canonicalSite } from "../../lib/seo";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/structured-data";
 import { boardData, boardTableRows } from "../../lib/board-data";
 import { groupByModel } from "../../lib/aggregate";
 import { eligible } from "../../lib/eligibility";
@@ -50,14 +53,32 @@ const groups =
 const plans = data.planRows
   .filter((p) => p.monthly.cny <= 100)
   .sort((a, b) => a.monthly.cny - b.monthly.cny);
+const guidePath = "guides/" + g.slug + "/";
+const origin = canonicalSite(process.env, { origin: (Astro.site ?? new URL("http://localhost:4321")).origin, base });
+const abs = (path: string): string => absoluteUrl(origin.origin, pageHref(origin.base, "zh", path));
+const jsonLd = [
+  articleJsonLd({
+    headline: g.title,
+    description: g.desc,
+    url: abs(guidePath),
+    locale: "zh",
+    dateModified: m.generatedAt,
+    siteName: t("zh", "site.name"),
+  }),
+  breadcrumbJsonLd([
+    { name: t("zh", "nav.home"), url: abs("") },
+    { name: g.title, url: abs(guidePath) },
+  ]),
+];
 ---
 
 <BaseLayout
   locale="zh"
-  path={"guides/" + g.slug + "/"}
+  path={guidePath}
   title={g.title}
   description={g.desc}
   zhOnlyFallback=""
+  jsonLd={jsonLd}
 >
   <article class="flex flex-col gap-5" data-entry="guide">
     <a class="link" href={href("") + "#buying-guides"}>

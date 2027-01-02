@@ -5,6 +5,9 @@ import { t } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
 import { getSiteModel } from "../lib/site-data";
 import { calcOfferings, fxNote, vendorOptions } from "../lib/views";
+import { canonicalSite } from "../lib/seo";
+import { breadcrumbJsonLd, webApplicationJsonLd } from "../lib/structured-data";
+import { absoluteUrl, pageHref } from "../lib/url";
 
 interface Props {
   locale: Locale;
@@ -13,9 +16,19 @@ interface Props {
 const { locale } = Astro.props;
 const model = getSiteModel();
 const offerings = calcOfferings(model, locale);
+const base = import.meta.env.BASE_URL;
+const origin = canonicalSite(process.env, { origin: (Astro.site ?? new URL("http://localhost:4321")).origin, base });
+const abs = (path: string): string => absoluteUrl(origin.origin, pageHref(origin.base, locale, path));
+const jsonLd = [
+  webApplicationJsonLd({ name: t(locale, "calc.title"), description: t(locale, "calc.lead"), url: abs("calculator/"), locale }),
+  breadcrumbJsonLd([
+    { name: t(locale, "nav.home"), url: abs("") },
+    { name: t(locale, "nav.calculator"), url: abs("calculator/") },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} path="calculator/" title={t(locale, "calc.title")} description={t(locale, "calc.lead")}>
+<BaseLayout locale={locale} path="calculator/" title={t(locale, "calc.title")} description={t(locale, "calc.lead")} jsonLd={jsonLd}>
   <div class="flex flex-col gap-8">
     <header class="flex flex-col gap-2">
       <h1 class="text-h1">{t(locale, "calc.title")}</h1>
@@ -23,7 +36,7 @@ const offerings = calcOfferings(model, locale);
     </header>
     <Calculator
       client:load
-      offerings={offerings}
+      dataUrl={pageHref(base, locale, "data/calculator.json")}
       vendors={vendorOptions(model, locale, offerings.map((o) => o.vendor))}
       locale={locale}
       base={import.meta.env.BASE_URL}

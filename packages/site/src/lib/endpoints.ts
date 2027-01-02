@@ -1,6 +1,7 @@
 /** RSS / sitemap / robots 的静态端点实现（页面文件只负责转发） */
 import type { Locale } from "./locale";
 import { boardData, boardTableRows } from "./board-data";
+import { changeEventViews } from "./changes-data";
 import { modelCardNode, ogModelCard, pngResponse, renderPng, siteCardNode } from "./og";
 import type { TableRow } from "./table";
 import { buildRss } from "./rss";
@@ -21,6 +22,7 @@ import { siteVersus } from "./versus";
 import { providers, guides } from "./guides";
 import { buildSitemap } from "./sitemap";
 import { absoluteUrl, joinBase, modelPath, normalizeBase, pageHref } from "./url";
+import { calcOfferings } from "./views";
 
 const DEFAULT_SITE = "http://localhost:4321";
 
@@ -118,13 +120,41 @@ export function sitemapPaths(model: SiteModel): readonly string[] {
   ];
 }
 
+/**
+ * 每个网址的 lastmod：模型页 = 该模型最近一次价格变动的日期（没变过就是首次收录日），
+ * 对比页 = 两个模型中较新的那个；其余数据页 = 全站最近一次变动的日期。
+ * 不再每天把所有网址都标成构建当天（那样搜索引擎会忽略 lastmod）。
+ */
+export function sitemapLastmod(model: SiteModel): (path: string) => string {
+  const day = (iso: string | undefined): string | undefined => iso?.slice(0, 10);
+  const latestEvent = day(model.events[0]?.detectedAt) ?? day(model.generatedAt) ?? "";
+  const modelDay = new Map<string, string>();
+  for (const info of model.models) {
+    const last = eventsFor(model, info.slug)[0]?.detectedAt ?? info.firstSeenAt;
+    modelDay.set(info.slug, day(last) ?? latestEvent);
+  }
+  const pairDay = new Map<string, string>();
+  for (const pair of siteVersus(model).pairs) {
+    const a = modelDay.get(pair.a.info.slug) ?? latestEvent;
+    const b = modelDay.get(pair.b.info.slug) ?? latestEvent;
+    pairDay.set(pair.path, a > b ? a : b);
+  }
+  return (path: string): string => {
+    if (path.startsWith("models/")) {
+      return modelDay.get(path.slice("models/".length).replace(/\/$/, "")) ?? latestEvent;
+    }
+    if (path.startsWith("vs/")) return pairDay.get(path) ?? latestEvent;
+    return latestEvent;
+  };
+}
+
 export function sitemapResponse(site: URL | undefined): Response {
   const model = getSiteModel();
   const xml = buildSitemap(
     siteOrigin(site),
     currentBase(),
     sitemapPaths(model),
-    model.generatedAt,
+    sitemapLastmod(model),
     ZH_ONLY_PAGES,
   );
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
@@ -147,6 +177,20 @@ export function robotsResponse(site: URL | undefined): Response {
 /** 首页价格榜全量数据（不缩进，减小体积） */
 export function boardDataResponse(locale: Locale): Response {
   return new Response(JSON.stringify(boardData(getSiteModel(), locale, import.meta.env.BASE_URL)), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+/** 计算器报价数据（不内嵌进 HTML，改由浏览器按需取）：这些报价字段多、体积上 MB */
+export function calculatorDataResponse(locale: Locale): Response {
+  return new Response(JSON.stringify({ offerings: calcOfferings(getSiteModel(), locale) }), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+/** 变动页全量事件视图（不缩进，减小体积）：首屏 HTML 只内嵌前 100 条，其余由 ChangeLog 按需取 */
+export function changesDataResponse(locale: Locale): Response {
+  return new Response(JSON.stringify({ events: changeEventViews(getSiteModel(), locale) }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
 }

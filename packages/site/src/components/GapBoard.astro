@@ -34,9 +34,9 @@ const note = fxNote(model, locale);
         </div>
         <p class="text-small text-text-muted">{t(locale, "gap.boardLead")}</p>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 max-sm:contain-layout sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {gaps.map((g) => (
-          <li class="flex flex-col gap-1.5 rounded-lg border border-border px-4 py-3">
+          <li class="flex w-[85%] shrink-0 snap-start flex-col gap-1.5 rounded-lg border border-border px-4 py-3 sm:w-auto">
             <div class="flex items-center justify-between gap-2">
               <a class="truncate font-medium hover:text-accent hover:underline" href={pageHref(base, locale, modelPath(g.modelSlug))}>
                 {g.displayName}

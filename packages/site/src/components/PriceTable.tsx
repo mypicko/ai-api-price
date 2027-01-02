@@ -122,7 +122,7 @@ function SortHeader({
     <th
       scope="col"
       aria-sort={state}
-      className={`sticky top-0 z-20 border-b border-border bg-surface px-3 py-2 text-small font-semibold whitespace-nowrap text-text-muted ${
+      className={`sticky top-0 z-20 border-b border-border bg-surface px-2 py-2 text-small font-semibold whitespace-nowrap text-text-muted ${
         column.numeric ? "text-right" : "text-left"
       } ${column.hideMd ? HIDE_MD : ""} ${column.hideSm ? "max-sm:hidden" : ""} ${first ? "left-0 z-30" : ""}`}
     >
@@ -183,7 +183,7 @@ interface RowProps {
 
 function NestedModelCell({ row }: { row: TableRow }) {
   return (
-    <th scope="row" className={`${STICKY} pr-3 pl-7 text-text-muted`}>
+    <th scope="row" className={`${STICKY} pr-2 pl-6 text-text-muted`}>
       <span aria-hidden="true" className="mr-1 text-text-faint">
         └
       </span>
@@ -210,7 +210,7 @@ function Row({ row, props, nested = false, platformExtra }: RowProps) {
       {nested ? (
         <NestedModelCell row={row} />
       ) : (
-        <th scope="row" className={`${STICKY} px-3`}>
+        <th scope="row" className={`${STICKY} px-2`}>
           <div className="flex items-center gap-1.5">
             <CompareCheck slug={row.modelSlug} name={row.displayName} locale={props.locale} />
             <FavoriteStar slug={row.modelSlug} name={row.displayName} locale={props.locale} />
@@ -231,8 +231,8 @@ function Row({ row, props, nested = false, platformExtra }: RowProps) {
           <div className="pt-sub text-text-muted sm:hidden">{row.vendorName}</div>
         </th>
       )}
-      <td className="px-3 whitespace-nowrap max-sm:hidden">{nested ? "" : row.vendorName}</td>
-      <td className="px-3 whitespace-nowrap text-text-muted">
+      <td className="px-2 whitespace-nowrap max-sm:hidden">{nested ? "" : row.vendorName}</td>
+      <td className="px-2 whitespace-nowrap text-text-muted">
         <div className="flex items-center gap-2">
           {row.target ? (
             <>

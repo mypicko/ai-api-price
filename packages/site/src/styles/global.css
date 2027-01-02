@@ -168,7 +168,7 @@ html[data-currency="CNY"] .cur-USD {
   @apply sticky left-0 z-10 max-w-[148px] bg-bg py-1.5 text-left font-normal group-hover:bg-surface-hover sm:max-w-none;
 }
 @utility pt-num {
-  @apply px-3 text-right whitespace-nowrap tabular-nums;
+  @apply px-2 text-right whitespace-nowrap tabular-nums;
 }
 @utility pt-sub {
   @apply truncate text-micro font-normal;

@@ -1,0 +1,133 @@
+---
+/**
+ * 头部的三个切换（STYLE §7.1）：币种 / 语言 / 主题。
+ * 纯 Astro 标记 + 小脚本，不引入 React：没有交互组件的页面因此不再加载 React 运行时。
+ * 状态仍写入 stores/prefs（nanostores），价格走势图等 React 组件照常订阅。
+ */
+import { DEFAULT_CURRENCY, HTML_LANG, type Locale } from "../lib/locale";
+import { t } from "../lib/i18n";
+
+export interface Props {
+  readonly locale: Locale;
+  /** 另一种语言的同一页面（含 base） */
+  readonly altHref: string;
+}
+
+const { locale, altHref } = Astro.props;
+const target: Locale = locale === "zh" ? "en" : "zh";
+const defaultCurrency = DEFAULT_CURRENCY[locale];
+const CURRENCIES = [
+  { id: "CNY", label: "¥ CNY" },
+  { id: "USD", label: "$ USD" },
+] as const;
+const THEMES = [
+  { id: "light", icon: "☀", key: "toggle.theme.light" },
+  { id: "dark", icon: "☾", key: "toggle.theme.dark" },
+  { id: "system", icon: "◐", key: "toggle.theme.system" },
+] as const;
+---
+
+<div class="flex flex-wrap items-center gap-2" data-header-controls data-alt-href={altHref}>
+  <div
+    role="group"
+    aria-label={t(locale, "toggle.currency")}
+    class="segmented"
+    data-testid="currency-toggle"
+  >
+    {
+      CURRENCIES.map((c) => (
+        <button
+          type="button"
+          data-currency-option={c.id}
+          aria-pressed={defaultCurrency === c.id ? "true" : "false"}
+        >
+          {c.label}
+        </button>
+      ))
+    }
+  </div>
+  <div role="group" aria-label={t(locale, "toggle.theme")} class="segmented" data-testid="theme-toggle">
+    {
+      THEMES.map((item) => (
+        <button
+          type="button"
+          data-theme-option={item.id}
+          aria-pressed={item.id === "system" ? "true" : "false"}
+          aria-label={t(locale, item.key)}
+          title={t(locale, item.key)}
+        >
+          <span aria-hidden="true">{item.icon}</span>
+        </button>
+      ))
+    }
+  </div>
+  <a
+    href={altHref}
+    hreflang={HTML_LANG[target]}
+    lang={HTML_LANG[target]}
+    class="btn h-8 px-3 text-small"
+    aria-label={`${t(locale, "toggle.language")}: ${t(locale, "toggle.lang.switchTo")}`}
+    data-testid="lang-toggle"
+    data-lang-toggle
+    data-lang-target={target}
+  >
+    {t(locale, "toggle.lang.switchTo")}
+  </a>
+</div>
+
+<script>
+  import type { Currency } from "@aipb/shared";
+  import type { Locale } from "../lib/locale";
+  import {
+    $currency,
+    $theme,
+    applyTheme,
+    setCurrency,
+    setLangPref,
+    setTheme,
+    type ThemePref,
+  } from "../stores/prefs";
+
+  const root = document.querySelector<HTMLElement>("[data-header-controls]");
+  if (root) {
+    const currencyButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-currency-option]")];
+    const themeButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-theme-option]")];
+    const langLink = root.querySelector<HTMLAnchorElement>("[data-lang-toggle]");
+    const altHref = root.dataset["altHref"] ?? "";
+
+    const syncCurrency = (): void => {
+      const current = $currency.get();
+      for (const button of currencyButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset["currencyOption"] === current));
+      }
+    };
+    const syncTheme = (): void => {
+      const current = $theme.get();
+      for (const button of themeButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset["themeOption"] === current));
+      }
+    };
+
+    for (const button of currencyButtons) {
+      button.addEventListener("click", () =>
+        setCurrency(button.dataset["currencyOption"] as Currency),
+      );
+    }
+    for (const button of themeButtons) {
+      button.addEventListener("click", () => setTheme(button.dataset["themeOption"] as ThemePref));
+    }
+    $currency.subscribe(syncCurrency);
+    $theme.subscribe(syncTheme);
+    // 跟随系统时，系统切换深浅色要实时生效（与旧版 React 组件行为一致）
+    window
+      .matchMedia?.("(prefers-color-scheme: dark)")
+      .addEventListener("change", () => {
+        if ($theme.get() === "system") applyTheme("system");
+      });
+
+    langLink?.addEventListener("click", () => {
+      setLangPref(langLink.dataset["langTarget"] as Locale);
+      langLink.href = `${altHref}${window.location.search}`;
+    });
+  }
+</script>

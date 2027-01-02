@@ -109,6 +109,11 @@ const DETAIL_COL = "cacheWrite";
                     {t(locale, "aff.tag")}
                   </span>
                 )}
+                {o.stale && (
+                  <span class="rounded border border-warn/30 bg-warn-bg px-1 text-micro text-warn" title={t(locale, "table.stale", { date: formatDateTime(o.fetchedAt, locale) })} data-testid="stale-tag">
+                    {t(locale, "table.staleBadge")}
+                  </span>
+                )}
                 {goTarget(model,o)&&<a class="link text-micro" href={pageHref(base,locale,"platforms/"+goTarget(model,o)?.key+"/")}>{locale==="zh"?"选购说明":"Guide"}</a>}
 {model.outliers.has(o.id)&&<span class="text-warn text-micro">{locale==="zh"?"异常低价，核对分组":"Low outlier · check tier"}</span>}
 {o.status !== "active" && <StatusBadge kind={o.status === "removed" ? "removed" : "missing"} locale={locale} />}

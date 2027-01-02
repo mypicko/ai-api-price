@@ -16,6 +16,10 @@ export interface CalcOffering extends PriceSet {
   readonly platformName: string;
   readonly currency: Currency;
   readonly tiers: readonly Tier[] | null;
+  /** 通用对话模型（与场景榜单 isGeneral 同一口径） */
+  readonly general: boolean;
+  /** 免费报价（输入、输出均为 0） */
+  readonly free: boolean;
 }
 
 export type CalcMode = "perRequest" | "monthly";

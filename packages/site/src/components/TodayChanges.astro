@@ -33,9 +33,9 @@ const view = (e: (typeof items)[number]) =>
         {t(locale, "home.todayChanges.empty")}
       </p>
     ) : (
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 max-sm:contain-layout sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {items.map((event) => (
-          <li>
+          <li class="w-[85%] shrink-0 snap-start sm:w-auto">
             <EventItem event={view(event)} locale={locale} base={base} variant="card" />
           </li>
         ))}

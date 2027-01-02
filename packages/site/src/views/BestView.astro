@@ -11,8 +11,10 @@ import { SCENARIOS, scenarioRows, type Scenario } from "../lib/scenarios";
 import { formatTokens } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { platformName, vendorName } from "../lib/site-model";
-import { modelPath, pageHref } from "../lib/url";
+import { absoluteUrl, modelPath, pageHref } from "../lib/url";
 import { fxNote } from "../lib/views";
+import { canonicalSite } from "../lib/seo";
+import { breadcrumbJsonLd, itemListJsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -29,9 +31,19 @@ const key = (suffix: string) => `best.${scenario.msg}.${suffix}` as MessageKey;
 const title = t(locale, key("title"));
 const lead = t(locale, key("lead"));
 const others = SCENARIOS.filter((s) => s.id !== scenario.id);
+const origin = canonicalSite(process.env, { origin: (Astro.site ?? new URL("http://localhost:4321")).origin, base });
+const abs = (path: string): string => absoluteUrl(origin.origin, pageHref(origin.base, locale, path));
+const jsonLd = [
+  itemListJsonLd(title, rows.map((r) => ({ name: r.info.displayName, url: abs(modelPath(r.info.slug)) }))),
+  breadcrumbJsonLd([
+    { name: t(locale, "nav.home"), url: abs("") },
+    { name: t(locale, "nav.best"), url: abs("best/") },
+    { name: title, url: abs(scenario.path) },
+  ]),
+].filter((x) => x !== null);
 ---
 
-<BaseLayout locale={locale} path={scenario.path} title={title} description={lead}>
+<BaseLayout locale={locale} path={scenario.path} title={title} description={lead} jsonLd={jsonLd}>
   <div class="flex flex-col gap-6" data-testid="best" data-scenario={scenario.id}>
     <header class="flex flex-col gap-2">
       <a class="text-small text-text-muted hover:text-accent hover:underline" href={pageHref(base, locale, "best/")}>{t(locale, "best.hubTitle")}</a>

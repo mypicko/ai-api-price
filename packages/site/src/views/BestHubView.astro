@@ -7,8 +7,10 @@ import type { Locale } from "../lib/locale";
 import { SCENARIOS, scenarioRows } from "../lib/scenarios";
 import { getSiteModel } from "../lib/site-data";
 import { vendorName } from "../lib/site-model";
-import { modelPath, pageHref } from "../lib/url";
+import { absoluteUrl, modelPath, pageHref } from "../lib/url";
 import { fxNote } from "../lib/views";
+import { canonicalSite } from "../lib/seo";
+import { itemListJsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -20,9 +22,19 @@ const base = import.meta.env.BASE_URL;
 const model = getSiteModel();
 const note = fxNote(model, locale);
 const cards = SCENARIOS.map((s) => ({ scenario: s, top: scenarioRows(model, s.id, PREVIEW) }));
+const origin = canonicalSite(process.env, { origin: (Astro.site ?? new URL("http://localhost:4321")).origin, base });
+const jsonLd = [
+  itemListJsonLd(
+    t(locale, "best.hubTitle"),
+    SCENARIOS.map((s) => ({
+      name: t(locale, `best.${s.msg}.title` as MessageKey),
+      url: absoluteUrl(origin.origin, pageHref(origin.base, locale, s.path)),
+    })),
+  ),
+].filter((x) => x !== null);
 ---
 
-<BaseLayout locale={locale} path="best/" title={t(locale, "best.hubTitle")} description={t(locale, "best.hubLead")}>
+<BaseLayout locale={locale} path="best/" title={t(locale, "best.hubTitle")} description={t(locale, "best.hubLead")} jsonLd={jsonLd}>
   <div class="flex flex-col gap-6" data-testid="best-hub">
     <header class="flex flex-col gap-2">
       <h1 class="text-h1">{t(locale, "best.hubTitle")}</h1>

@@ -1,11 +1,13 @@
 ---
 /**
  * 视频/图像的最近变动 + 开放接口链接。显示在「变动」页文本变动的下方（DEV §3.10）。
+ * 价格同时渲染 USD / CNY 两份，跟随顶部币种切换（与 EventItem 一致）。
  */
 import { TypeBadge } from "./ChangeBadge";
 import { RECENT_CHANGES_DAYS } from "../lib/api";
 import { formatDateTime, t } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
+import { convertCurrency, formatMediaPrice, formatPct } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { eventsWithinDays } from "../lib/site-model";
 import { joinBase } from "../lib/url";
@@ -23,6 +25,7 @@ const events = mediaEventViews(
   eventsWithinDays(model.media.events, model.generatedAt, RECENT_CHANGES_DAYS),
   locale,
 );
+const CURRENCIES = ["USD", "CNY"] as const;
 ---
 
 <div class="flex flex-col gap-3">
@@ -38,7 +41,38 @@ const events = mediaEventViews(
             <TypeBadge type={e.type} locale={locale} />
             <span class="font-medium">{e.displayName}</span>
             <span class="text-small text-text-muted">{e.vendorName}</span>
-            {e.fields.length > 0 && <span class="tabular">{e.fields.join(t(locale, "rss.fieldSeparator"))}</span>}
+            {e.fields.length > 0 && (
+              <span class="tabular">
+                {e.fields.map((f) => (
+                  <span class="mr-2 inline-block whitespace-nowrap">
+                    {t(locale, f.field === "input" ? "media.field.input" : "media.field.output")}{" "}
+                    {CURRENCIES.map((c) => (
+                      <span class={`cur-${c}`}>
+                        {formatMediaPrice(
+                          convertCurrency(f.old, e.currency, c, e.usdCny),
+                          c,
+                          f.unit,
+                          { locale, approx: c !== e.currency && f.old !== null && f.old !== 0 },
+                        )}
+                      </span>
+                    ))}
+                    <span aria-hidden="true"> → </span>
+                    <span class="sr-only"> → </span>
+                    {CURRENCIES.map((c) => (
+                      <span class={`cur-${c}`}>
+                        {formatMediaPrice(
+                          convertCurrency(f.new, e.currency, c, e.usdCny),
+                          c,
+                          f.unit,
+                          { locale, approx: c !== e.currency && f.new !== null && f.new !== 0 },
+                        )}
+                      </span>
+                    ))}
+                    （{formatPct(f.pct)}）
+                  </span>
+                ))}
+              </span>
+            )}
             {e.confirmedFromQuarantine && <span class="text-small text-text-muted">{t(locale, "change.fromQuarantine")}</span>}
             <time class="ml-auto text-small text-text-muted tabular" datetime={e.detectedAt}>
               {formatDateTime(e.detectedAt, locale)}

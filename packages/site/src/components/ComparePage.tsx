@@ -3,9 +3,10 @@
  * 模型来自 ?m=（可分享的链接），没有时用本机的对比列表；数据读 data/board.json，不需要后端。
  */
 import { useStore } from "@nanostores/react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { fetchBoardData } from "../lib/board-client";
 import {
+  MAX_COMPARE,
   MIN_COMPARE,
   compareColumns,
   compareSearch,
@@ -194,15 +195,115 @@ function CopyLink({ locale }: { locale: Locale }) {
   );
 }
 
-function Empty({ props }: { props: ComparePageProps }) {
+/** 直接在本页搜索模型加入对比，不用先去价格榜勾选 */
+function ModelPicker({
+  rows,
+  slugs,
+  onAdd,
+  props,
+}: {
+  readonly rows: readonly TableRow[];
+  readonly slugs: readonly string[];
+  readonly onAdd: (slug: string) => void;
+  readonly props: ComparePageProps;
+}) {
+  const t = createT(props.locale);
+  const inputId = useId();
+  const [query, setQuery] = useState("");
+  // 同一模型在按报价视图里会有多行，这里按模型去重（取第一行做显示名）
+  const options = useMemo(() => {
+    const seen = new Map<string, { slug: string; name: string; vendor: string }>();
+    for (const row of rows) {
+      if (!seen.has(row.modelSlug)) {
+        seen.set(row.modelSlug, {
+          slug: row.modelSlug,
+          name: row.displayName,
+          vendor: row.vendorName,
+        });
+      }
+    }
+    return [...seen.values()].toSorted((a, b) => a.name.localeCompare(b.name));
+  }, [rows]);
+  const full = slugs.length >= MAX_COMPARE;
+  const term = query.trim().toLowerCase();
+  const matches = term
+    ? options
+        .filter(
+          (o) => o.name.toLowerCase().includes(term) || o.slug.toLowerCase().includes(term),
+        )
+        .slice(0, 8)
+    : [];
+  return (
+    <div className="flex flex-col gap-2" data-testid="compare-picker">
+      <label htmlFor={inputId} className="text-small font-medium text-text-muted">
+        {t("compare.pick")}
+      </label>
+      <input
+        id={inputId}
+        type="search"
+        autoComplete="off"
+        className="input-base w-full max-w-sm"
+        placeholder={t("compare.pickPlaceholder")}
+        value={query}
+        disabled={full}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      {full && <span className="text-small text-text-muted">{t("compare.full", { max: MAX_COMPARE })}</span>}
+      {term && matches.length === 0 && (
+        <p className="text-small text-text-muted">{t("compare.noMatch")}</p>
+      )}
+      {matches.length > 0 && (
+        <ul className="flex max-w-sm flex-col divide-y divide-border rounded-lg border border-border">
+          {matches.map((o) => {
+            const added = slugs.includes(o.slug);
+            return (
+              <li key={o.slug}>
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-table hover:bg-surface-hover disabled:cursor-default disabled:opacity-60"
+                  disabled={added || full}
+                  onClick={() => {
+                    onAdd(o.slug);
+                    setQuery("");
+                  }}
+                >
+                  <span className="min-w-0">
+                    <span className="font-medium">{o.name}</span>{" "}
+                    <span className="text-small text-text-muted">{o.vendor}</span>
+                  </span>
+                  <span className="shrink-0 text-small text-accent">
+                    {added ? t("compare.added") : `+ ${t("compare.addModel")}`}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Empty({
+  props,
+  rows,
+  slugs,
+  onAdd,
+}: {
+  readonly props: ComparePageProps;
+  readonly rows: readonly TableRow[];
+  readonly slugs: readonly string[];
+  readonly onAdd: (slug: string) => void;
+}) {
   const t = createT(props.locale);
   return (
     <div
-      className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-12 text-center text-text-muted"
+      className="flex flex-col gap-4 rounded-lg border border-dashed border-border px-6 py-10 text-text-muted"
       data-testid="compare-empty"
     >
       <p>{t("compare.empty")}</p>
-      <a className="btn btn-primary" href={pageHref(props.base, props.locale, "")}>
+      <ModelPicker rows={rows} slugs={slugs} onAdd={onAdd} props={props} />
+      <a className="btn self-start" href={pageHref(props.base, props.locale, "")}>
         {t("compare.backToBoard")}
       </a>
     </div>
@@ -219,7 +320,15 @@ export function ComparePage(props: ComparePageProps) {
   );
   if (load.state === "error") return <p className="text-warn">{t("board.loadError")}</p>;
   if (!result || slugs === null) return <p className="text-text-muted">{t("board.loading")}</p>;
-  if (result.columns.length === 0 && result.missing.length === 0) return <Empty props={props} />;
+  const rows = load.state === "done" ? load.rows : [];
+  const add = (slug: string): void => {
+    if (slugs.includes(slug) || slugs.length >= MAX_COMPARE) return;
+    setSlugs([...slugs, slug]);
+    if (!$compare.get().includes(slug)) toggleCompare(slug);
+  };
+  if (result.columns.length === 0 && result.missing.length === 0) {
+    return <Empty props={props} rows={rows} slugs={slugs} onAdd={add} />;
+  }
   const remove = (slug: string): void => {
     setSlugs(slugs.filter((s) => s !== slug));
     if ($compare.get().includes(slug)) toggleCompare(slug);
@@ -236,6 +345,9 @@ export function ComparePage(props: ComparePageProps) {
         <p className="text-small text-warn" data-testid="compare-missing">
           {t("compare.missing", { slugs: result.missing.join(", ") })}
         </p>
+      )}
+      {result.columns.length < MAX_COMPARE && (
+        <ModelPicker rows={rows} slugs={slugs} onAdd={add} props={props} />
       )}
       <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full border-collapse text-table" data-testid="compare-table">

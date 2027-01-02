@@ -1,0 +1,185 @@
+---
+/**
+ * 价格变动提醒横幅（DEV §3.37）：有收藏时才取 data/prices.json，和上次的快照对比，
+ * 收藏的模型价格变了就在页面顶部提示；点「知道了」更新快照。没有收藏时什么都不做（不发请求）。
+ * 纯 Astro 标记 + 小脚本，不引入 React：这是每页都有的组件，用 React 会让全站都加载 React 运行时。
+ */
+import { createT } from "../lib/i18n";
+import type { Locale } from "../lib/locale";
+
+export interface Props {
+  readonly locale: Locale;
+  /** data/prices.json（含 base） */
+  readonly pricesUrl: string;
+  /** 提醒页（含 base 和语言前缀） */
+  readonly alertsHref: string;
+}
+
+const { locale, pricesUrl, alertsHref } = Astro.props;
+const t = createT(locale);
+---
+
+<div
+  data-price-alert-root
+  data-prices-url={pricesUrl}
+  data-alerts-href={alertsHref}
+  data-msg-banner={t("alerts.banner", { count: "{count}" })}
+  data-msg-more={t("alerts.more", { count: "{count}" })}
+  data-msg-view={t("alerts.view")}
+  data-msg-dismiss={t("alerts.dismiss")}
+  data-sep={locale === "zh" ? "，" : ", "}
+>
+</div>
+
+<script>
+  import {
+    ALERT_SNAPSHOT_KEY,
+    diffPrices,
+    needsBackfill,
+    nextSnapshot,
+    parseSnapshot,
+    type AlertPrices,
+    type PriceChange,
+  } from "../lib/alerts";
+  import { loadAlertPrices } from "../lib/alert-client";
+  import { whenIdle } from "../lib/board-client";
+  import { formatPct } from "../lib/shared-client";
+  import { $favorites, initCollections } from "../stores/collections";
+
+  const SHOWN = 3;
+
+  const root = document.querySelector<HTMLElement>("[data-price-alert-root]");
+  if (root) {
+    const pricesUrl = root.dataset["pricesUrl"] ?? "";
+    const alertsHref = root.dataset["alertsHref"] ?? "";
+    const msg = {
+      banner: root.dataset["msgBanner"] ?? "{count}",
+      more: root.dataset["msgMore"] ?? "",
+      view: root.dataset["msgView"] ?? "",
+      dismiss: root.dataset["msgDismiss"] ?? "",
+    };
+    const sep = root.dataset["sep"] ?? ", ";
+    let current: AlertPrices = {};
+    let changes: readonly PriceChange[] = [];
+    let lastKey: string | null = null;
+
+    const readSnapshot = () => {
+      try {
+        return parseSnapshot(window.localStorage.getItem(ALERT_SNAPSHOT_KEY));
+      } catch {
+        return null;
+      }
+    };
+    const writeSnapshot = (value: unknown): void => {
+      try {
+        window.localStorage.setItem(ALERT_SNAPSHOT_KEY, JSON.stringify(value));
+      } catch (error) {
+        console.warn("保存价格快照失败", error);
+      }
+    };
+    const span = (className: string, text?: string): HTMLSpanElement => {
+      const node = document.createElement("span");
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const dismiss = (): void => {
+      writeSnapshot(
+        nextSnapshot(readSnapshot(), current, $favorites.get(), new Date().toISOString()),
+      );
+      changes = [];
+      render();
+    };
+
+    function render(): void {
+      root!.replaceChildren();
+      if (changes.length === 0) return;
+      const box = document.createElement("div");
+      box.setAttribute("role", "status");
+      box.className =
+        "mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-accent bg-accent-soft px-4 py-3 text-small";
+      box.dataset["testid"] = "price-alert";
+      box.append(
+        span("font-medium", `🔔 ${msg.banner.replace("{count}", String(changes.length))}`),
+      );
+
+      const list = span("tabular");
+      changes.slice(0, SHOWN).forEach((change, index) => {
+        const item = span("");
+        if (index > 0) item.append(sep);
+        item.append(`${change.name} `);
+        item.append(
+          span(
+            change.pct < 0 ? "text-down" : "text-up",
+            `${change.pct < 0 ? "↓" : "↑"}${formatPct(Math.abs(change.pct)).replace("+", "")}`,
+          ),
+        );
+        list.append(item);
+      });
+      if (changes.length > SHOWN) list.append(msg.more.replace("{count}", String(changes.length)));
+      box.append(list);
+
+      const actions = span("ml-auto flex gap-3");
+      const link = document.createElement("a");
+      link.className = "link";
+      link.href = alertsHref;
+      link.textContent = msg.view;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "link";
+      button.dataset["testid"] = "price-alert-dismiss";
+      button.textContent = msg.dismiss;
+      button.addEventListener("click", dismiss);
+      actions.append(link, button);
+      box.append(actions);
+      root!.append(box);
+    }
+
+    function check(key: string): void {
+      const favorites = $favorites.get();
+      if (favorites.length === 0) return;
+      whenIdle(() => {
+        loadAlertPrices(pricesUrl)
+          .then((prices) => {
+            if ($favorites.get().join(",") !== key) return;
+            const now = new Date().toISOString();
+            const snapshot = readSnapshot();
+            if (!snapshot) {
+              writeSnapshot(nextSnapshot(null, prices, favorites, now));
+              return;
+            }
+            const found = diffPrices(snapshot, prices, favorites);
+            // 新收藏的模型静默补进快照（保留已变动模型的旧价，横幅关掉前不丢失）
+            if (needsBackfill(snapshot, prices, favorites)) {
+              const changed = new Set(found.map((c) => c.slug));
+              const filled = nextSnapshot(snapshot, prices, favorites, snapshot.at);
+              const kept = Object.fromEntries(
+                Object.entries(filled.prices).map(([slug, price]) => [
+                  slug,
+                  changed.has(slug) ? (snapshot.prices[slug] ?? price) : price,
+                ]),
+              );
+              writeSnapshot({ prices: kept, at: snapshot.at });
+            }
+            current = prices;
+            changes = found;
+            render();
+          })
+          .catch((error: unknown) => console.warn("价格提醒数据加载失败", error));
+      });
+    }
+
+    initCollections();
+    $favorites.subscribe((favorites) => {
+      const key = favorites.join(",");
+      if (key === lastKey) return;
+      lastKey = key;
+      if (changes.length > 0) {
+        changes = [];
+        render();
+      }
+      check(key);
+    });
+  }
+</script>

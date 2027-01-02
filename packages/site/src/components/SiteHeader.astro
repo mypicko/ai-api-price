@@ -1,5 +1,5 @@
 ---
-import { HeaderControls } from "./HeaderControls";
+import HeaderControls from "./HeaderControls.astro";
 import { t, type MessageKey } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
 import { pageHref } from "../lib/url";
@@ -39,8 +39,8 @@ const isCurrent = (p: string): boolean => (p === "" ? path === "" || path.starts
       >
       <span>{t(locale, "site.name")}</span>
     </a>
-    <nav aria-label={t(locale, "nav.primary")} class="order-3 -mx-2 w-full overflow-x-auto md:order-none md:w-auto">
-      <ul class="flex gap-1 px-2 md:px-0">
+    <nav aria-label={t(locale, "nav.primary")} class="order-3 -mx-2 w-full md:order-none md:mx-0 md:w-auto">
+      <ul class="flex flex-wrap gap-x-1 gap-y-1 px-2 md:flex-nowrap md:px-0">
         {
           nav.map((item) => (
             <li>
@@ -48,7 +48,7 @@ const isCurrent = (p: string): boolean => (p === "" ? path === "" || path.starts
                 href={pageHref(base, locale, item.path)}
                 aria-current={isCurrent(item.path) ? "page" : undefined}
                 class:list={[
-                  "inline-flex h-9 items-center rounded-md px-3 text-table whitespace-nowrap",
+                  "inline-flex h-8 items-center rounded-md px-3 text-table whitespace-nowrap sm:h-9",
                   item.label === "nav.plans"
                     ? "bg-accent-soft font-semibold text-accent hover:bg-accent/15 aria-[current=page]:ring-1 aria-[current=page]:ring-inset aria-[current=page]:ring-accent"
                     : "text-text-muted hover:bg-surface-hover hover:text-text aria-[current=page]:font-semibold aria-[current=page]:text-text",
@@ -62,7 +62,7 @@ const isCurrent = (p: string): boolean => (p === "" ? path === "" || path.starts
       </ul>
     </nav>
     <div class="ml-auto">
-      <HeaderControls client:idle locale={locale} altHref={pageHref(base, other, altPath)} />
+      <HeaderControls locale={locale} altHref={pageHref(base, other, altPath)} />
     </div>
   </div>
 </header>

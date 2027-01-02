@@ -2,7 +2,7 @@
  * 一条变动事件的展示（今日变动卡片、变动日志、模型详情页共用）。
  * 抓来的文本（模型名等）只作为纯文本渲染（安全项 S5）。
  */
-import type { ChangeField } from "@aipb/shared";
+import type { ChangeField, Currency } from "@aipb/shared";
 import type { EventView } from "../lib/views";
 import type { Locale } from "../lib/locale";
 import {
@@ -13,23 +13,62 @@ import {
   t,
   type MessageKey,
 } from "../lib/i18n";
-import { formatMediaPrice, formatPct, formatPrice, formatTokens } from "../lib/shared-client";
+import {
+  convertCurrency,
+  formatMediaPrice,
+  formatPct,
+  formatPrice,
+  formatTokens,
+} from "../lib/shared-client";
 import { modelPath, pageHref } from "../lib/url";
 import { PctBadge, TypeBadge } from "./ChangeBadge";
 
 export type { EventView };
 
-function fieldText(
-  field: ChangeField,
-  value: number | null,
-  event: EventView,
-  locale: Locale,
-): string {
-  if (field.field === "contextWindow") return formatTokens(value);
-  if (!event.unit) return formatPrice(value, event.currency, { locale });
-  // 视频/图像：输入参考图总是按张计价
-  const unit = field.field === "input" ? "per_image" : event.unit;
-  return formatMediaPrice(value, event.currency, unit, { locale });
+const CURRENCIES: readonly Currency[] = ["USD", "CNY"];
+
+/**
+ * 价格数值：同时渲染 USD / CNY 两份，由 <html data-currency> 决定显示哪份（跟随顶部币种切换）。
+ * 原币种不换算、不加 ≈；换算的那份加 ≈ 并悬停提示汇率（STYLE §10.1）。
+ */
+function DualValue({
+  field,
+  value,
+  event,
+  locale,
+}: {
+  readonly field: ChangeField;
+  readonly value: number | null;
+  readonly event: EventView;
+  readonly locale: Locale;
+}) {
+  if (field.field === "contextWindow") return <>{formatTokens(value)}</>;
+  return (
+    <>
+      {CURRENCIES.map((currency) => {
+        const converted = convertCurrency(value, event.currency, currency, event.usdCny);
+        const approx = currency !== event.currency && converted !== null && converted !== 0;
+        const text = event.unit
+          ? // 视频/图像：输入参考图总是按张计价
+            formatMediaPrice(
+              converted,
+              currency,
+              field.field === "input" ? "per_image" : event.unit,
+              { locale, approx },
+            )
+          : formatPrice(converted, currency, { locale, approx });
+        return (
+          <span
+            key={currency}
+            className={`cur-${currency} tabular`}
+            title={approx ? event.fxNote : undefined}
+          >
+            {text}
+          </span>
+        );
+      })}
+    </>
+  );
 }
 
 function fieldLabel(field: ChangeField["field"], event: EventView): MessageKey {
@@ -53,16 +92,21 @@ export function EventDetail({
         {event.unit ? (
           <>
             {t(locale, fieldLabel("output", event))}{" "}
-            {fieldText(OUTPUT, event.current.output, event, locale)}
-            {event.current.input !== null &&
-              ` · ${t(locale, fieldLabel("input", event))} ${fieldText(INPUT, event.current.input, event, locale)}`}
+            <DualValue field={OUTPUT} value={event.current.output} event={event} locale={locale} />
+            {event.current.input !== null && (
+              <>
+                {" · "}
+                {t(locale, fieldLabel("input", event))}{" "}
+                <DualValue field={INPUT} value={event.current.input} event={event} locale={locale} />
+              </>
+            )}
           </>
         ) : (
           <>
             {t(locale, "change.field.input")}{" "}
-            {formatPrice(event.current.input, event.currency, { locale })} ·{" "}
+            <DualValue field={INPUT} value={event.current.input} event={event} locale={locale} /> ·{" "}
             {t(locale, "change.field.output")}{" "}
-            {formatPrice(event.current.output, event.currency, { locale })}
+            <DualValue field={OUTPUT} value={event.current.output} event={event} locale={locale} />
           </>
         )}
       </span>
@@ -76,13 +120,15 @@ export function EventDetail({
           <span className="text-text-muted">{t(locale, fieldLabel(f.field, event))}</span>
           <span>
             <span className="text-text-muted line-through decoration-text-faint">
-              {fieldText(f, f.old, event, locale)}
+              <DualValue field={f} value={f.old} event={event} locale={locale} />
             </span>
             <span aria-hidden="true" className="px-1 text-text-faint">
               →
             </span>
             <span className="sr-only"> → </span>
-            <span className="font-medium">{fieldText(f, f.new, event, locale)}</span>
+            <span className="font-medium">
+              <DualValue field={f} value={f.new} event={event} locale={locale} />
+            </span>
           </span>
           {f.field !== "contextWindow" && <PctBadge pct={f.pct} locale={locale} />}
           {f.field === "contextWindow" && f.pct !== null && (

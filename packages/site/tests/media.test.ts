@@ -56,7 +56,10 @@ describe("site/media 数据", () => {
     expect(model.media.units.get("official:openai/sora-2")).toBe("per_second");
     const views = mediaEventViews(model, model.media.events, "zh");
     const h3 = views.find((v) => v.id.includes("minimax-h3") && v.type === "price_down");
-    expect(h3?.fields).toEqual(["生成价 $0.100/秒 → $0.0800/秒（-20%）"]);
+    // 字段保留数值与单位，由页面同时渲染 USD/CNY 两份跟随币种切换
+    expect(h3?.fields).toEqual([{ field: "output", old: 0.1, new: 0.08, pct: -0.2, unit: "per_second" }]);
+    expect(h3?.currency).toBe("USD");
+    expect(h3?.usdCny).toBe(model.usdCny);
     const en = mediaEventViews(model, model.media.events, "en", 1);
     expect(en).toHaveLength(1);
   });
@@ -70,7 +73,7 @@ describe("site/media 数据", () => {
       fields: [{ field: "input" as const, old: 0.01, new: 0.02, pct: 1 }],
     };
     expect(mediaEventViews(model, [event], "en")[0]?.fields).toEqual([
-      "Input image $0.0100/image → $0.0200/image（+100%）",
+      { field: "input", old: 0.01, new: 0.02, pct: 1, unit: "per_image" },
     ]);
   });
 

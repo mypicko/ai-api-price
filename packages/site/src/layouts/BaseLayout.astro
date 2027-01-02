@@ -8,7 +8,7 @@ import { analyticsScript, parseAnalyticsConfig } from "../lib/analytics";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import AffiliateNotice from "../components/AffiliateNotice.astro";
-import { PriceAlertBanner } from "../components/PriceAlertBanner";
+import PriceAlertBanner from "../components/PriceAlertBanner.astro";
 import { ALERT_PRICES_PATH } from "../lib/alerts";
 import { t } from "../lib/i18n";
 import { DEFAULT_CURRENCY, HTML_LANG, type Locale } from "../lib/locale";
@@ -16,6 +16,7 @@ import { THEME_SCRIPT } from "../lib/theme-script";
 import { SITE_OG_PATH, absoluteUrl, joinBase, pageHref } from "../lib/url";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og";
 import { canonicalSite, siteVerificationMeta } from "../lib/seo";
+import type { JsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -30,9 +31,11 @@ interface Props {
   image?: string;
   /** 本页只有中文版时设置：语言按钮要去的英文页面路径，例如 "plans/" */
   zhOnlyFallback?: string;
+  /** JSON-LD 结构化数据（见 lib/structured-data.ts）；用 @graph 合并输出到 <head> */
+  jsonLd?: readonly JsonLd[];
 }
 
-const { zhOnlyFallback, ...props } = Astro.props;
+const { zhOnlyFallback, jsonLd = [], ...props } = Astro.props;
 const { locale, path, title, description, noindex = false, feed, image } = props;
 const base = import.meta.env.BASE_URL;
 const site = (Astro.site ?? new URL("http://localhost:4321")).origin;
@@ -49,6 +52,10 @@ const imageUrl = absoluteUrl(site, image ?? pageHref(base, locale, SITE_OG_PATH)
 const verification = siteVerificationMeta(process.env);
 // 可选访问统计（不使用 Cookie），由 ANALYTICS_* 环境变量开启，见 lib/analytics.ts
 const analytics = analyticsScript(parseAnalyticsConfig(process.env));
+// 结构化数据：转义 < 防止数据里的字符串提前闭合 </script>
+const ldJson = jsonLd.length > 0
+  ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }).replace(/</g, "\\u003c")
+  : null;
 ---
 
 <!doctype html>
@@ -91,6 +98,7 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
     <meta name="twitter:image" content={imageUrl} />
     {verification.map((v) => <meta name={v.name} content={v.content} />)}
     {analytics && <script is:inline defer src={analytics.src} {...analytics.attrs} />}
+    {ldJson && <script type="application/ld+json" is:inline set:html={ldJson} />}
   </head>
   <body class="flex min-h-dvh flex-col bg-bg text-text">
     <a
@@ -103,7 +111,7 @@ const analytics = analyticsScript(parseAnalyticsConfig(process.env));
       {/* 佣金披露（联盟计划要求放在页面顶部，DEV §3.36） */}
       <AffiliateNotice locale={locale} />
       {/* 收藏的模型价格变了就提示（DEV §3.37）；没有收藏时不渲染、不发请求 */}
-      <PriceAlertBanner client:idle locale={locale} pricesUrl={joinBase(base, ALERT_PRICES_PATH)} alertsHref={pageHref(base, locale, "alerts/")} />
+      <PriceAlertBanner locale={locale} pricesUrl={joinBase(base, ALERT_PRICES_PATH)} alertsHref={pageHref(base, locale, "alerts/")} />
       <slot />
     </main>
     <SiteFooter locale={locale} />

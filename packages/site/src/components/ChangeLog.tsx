@@ -1,22 +1,28 @@
 /**
  * 变动日志（DEV §3.10）：按日期分组，可按类型、厂商筛选（ChangeFilter）。
- * 首屏在构建时渲染全部记录，水合后启用筛选。
+ * 首屏 HTML 只内嵌第一页（PAGE_SIZE 条）；筛选或点「显示更多」时再从 data/changes.json 取全量，
+ * 避免把 90 天的全部记录都序列化进 HTML（性能项）。
  */
 import type { ChangeType } from "@aipb/shared";
-import { useId, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type { Locale } from "../lib/locale";
 import { createT, formatDate, shanghaiDate } from "../lib/i18n";
 import { EventItem, type EventView } from "./EventItem";
 import type { Option } from "../lib/views";
 
 export interface ChangeLogProps {
+  /** 第一页事件（构建时内嵌） */
   readonly events: readonly EventView[];
+  /** 最近 90 天的总条数（含未内嵌的） */
+  readonly total: number;
+  /** 全量事件 JSON（data/changes.json，含 base 和语言前缀）；缺省时只用内嵌的 events */
+  readonly dataUrl?: string;
   readonly vendors: readonly Option[];
   readonly locale: Locale;
   readonly base: string;
 }
 
-/** 首次运行时可能有几百条「新模型」事件，先显示 100 条 */
+/** 每次显示 100 条 */
 const PAGE_SIZE = 100;
 
 const TYPES: readonly ChangeType[] = [
@@ -36,18 +42,49 @@ export function ChangeLog(props: ChangeLogProps) {
   const typeId = useId();
   const vendorId = useId();
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [all, setAll] = useState<readonly EventView[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const pending = useRef(false);
+  /** 是否已经持有全部事件（内嵌的第一页就是全部时不用再取） */
+  const complete = all !== null || props.total <= props.events.length;
+  const source = all ?? props.events;
+
+  const loadAll = useCallback((): void => {
+    if (complete || !props.dataUrl || pending.current) return;
+    pending.current = true;
+    setLoading(true);
+    setFailed(false);
+    fetch(props.dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<{ events: EventView[] }>;
+      })
+      .then((data) => {
+        setAll(data.events);
+        setLoading(false);
+      })
+      .catch(() => {
+        pending.current = false;
+        setLoading(false);
+        setFailed(true);
+      });
+  }, [complete, props.dataUrl]);
+
   const filtered = useMemo(
     () =>
-      props.events.filter(
+      source.filter(
         (e) => (type === "all" || e.type === type) && (vendor === "all" || e.vendor === vendor),
       ),
-    [props.events, type, vendor],
+    [source, type, vendor],
   );
   const groups = useMemo(
     () => [...Map.groupBy(filtered.slice(0, visible), (e) => shanghaiDate(e.detectedAt)).entries()],
     [filtered, visible],
   );
-  const count = filtered.length;
+  const unfiltered = type === "all" && vendor === "all";
+  // 全量还没到、也没筛选时，用构建时算好的总数；筛选后的数量等全量到了再算
+  const count = complete || !unfiltered ? filtered.length : props.total;
 
   return (
     <div className="flex flex-col gap-6" data-testid="change-log">
@@ -61,8 +98,10 @@ export function ChangeLog(props: ChangeLogProps) {
             className="input-base"
             value={type}
             onChange={(e) => {
-              setType(e.target.value as ChangeType | "all");
+              const next = e.target.value as ChangeType | "all";
+              setType(next);
               setVisible(PAGE_SIZE);
+              if (next !== "all" || vendor !== "all") loadAll();
             }}
           >
             <option value="all">{t("changes.filter.allTypes")}</option>
@@ -82,8 +121,10 @@ export function ChangeLog(props: ChangeLogProps) {
             className="input-base"
             value={vendor}
             onChange={(e) => {
-              setVendor(e.target.value);
+              const next = e.target.value;
+              setVendor(next);
               setVisible(PAGE_SIZE);
+              if (type !== "all" || next !== "all") loadAll();
             }}
           >
             <option value="all">{t("changes.filter.allVendors")}</option>
@@ -95,8 +136,13 @@ export function ChangeLog(props: ChangeLogProps) {
           </select>
         </div>
         <span className="text-small text-text-muted" aria-live="polite">
-          {t("changes.count", { count })}
+          {loading && !complete ? t("changes.log.loading") : t("changes.count", { count })}
         </span>
+        {failed && (
+          <span role="alert" className="text-small text-down">
+            {t("changes.log.failed")}
+          </span>
+        )}
       </div>
       {groups.length === 0 && (
         <p className="rounded-lg border border-border p-8 text-center text-text-muted">
@@ -125,9 +171,13 @@ export function ChangeLog(props: ChangeLogProps) {
         <button
           type="button"
           className="btn self-center"
-          onClick={() => setVisible(visible + PAGE_SIZE)}
+          disabled={loading}
+          onClick={() => {
+            loadAll();
+            setVisible(visible + PAGE_SIZE);
+          }}
         >
-          {t("table.showMore", { count: count - visible })}
+          {loading ? t("changes.log.loading") : t("table.showMore", { count: count - visible })}
         </button>
       )}
     </div>

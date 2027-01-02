@@ -9,7 +9,7 @@ import { createT } from "../lib/i18n";
 import type { Locale } from "../lib/locale";
 import { localePath } from "../lib/url";
 import { $favorites, toggleFavorite } from "../stores/collections";
-import { loadAlertPrices } from "./PriceAlertBanner";
+import { loadAlertPrices } from "../lib/alert-client";
 import { useCollections } from "./CollectionButtons";
 
 export interface AlertsToolProps {

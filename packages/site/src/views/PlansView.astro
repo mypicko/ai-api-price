@@ -16,6 +16,8 @@ import { formatPrice } from "../lib/shared-client";
 import { getSiteModel } from "../lib/site-data";
 import { absoluteUrl, pageHref } from "../lib/url";
 import { fxNote } from "../lib/views";
+import { canonicalSite } from "../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/structured-data";
 
 interface Props {
   locale: Locale;
@@ -57,6 +59,15 @@ const faq = [1, 2, 3, 4].map((n) => ({
   q: t(locale, `plansPage.faq.q${n}` as MessageKey),
   a: t(locale, `plansPage.faq.a${n}` as MessageKey),
 }));
+const origin = canonicalSite(process.env, { origin: site, base });
+const abs = (path: string): string => absoluteUrl(origin.origin, pageHref(origin.base, locale, path));
+const jsonLd = [
+  faqJsonLd(faq),
+  breadcrumbJsonLd([
+    { name: t(locale, "nav.home"), url: abs("") },
+    { name: t(locale, "nav.plans"), url: abs(PATH) },
+  ]),
+].filter((x) => x !== null);
 ---
 
 <BaseLayout
@@ -64,6 +75,7 @@ const faq = [1, 2, 3, 4].map((n) => ({
   path={PATH}
   title={t(locale, "plansPage.title")}
   description={t(locale, "plansPage.description")}
+  jsonLd={jsonLd}
 >
   <div class="flex flex-col gap-8" data-testid="plans-page">
     <header class="flex flex-col gap-2">

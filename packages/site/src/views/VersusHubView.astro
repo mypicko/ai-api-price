@@ -18,6 +18,13 @@ const model = getSiteModel();
 const { pool, pairs } = siteVersus(model);
 const popular = popularPairs(pairs);
 const label = (p: VersusPair): string => `${p.a.info.displayName} vs ${p.b.info.displayName}`;
+// 「按模型查找」每个模型默认只放前几个链接，展开时再把其余对比从 <template> 克隆进来：
+// 首屏链接数从 1700+ 降到几百，DOM 更轻；完整入口仍保留在页面上
+const INITIAL_LINKS = 8;
+const byModel = pool.map((m) => {
+  const list = pairsFor(pairs, m.info.slug, pairs.length);
+  return { m, initial: list.slice(0, INITIAL_LINKS), rest: list.slice(INITIAL_LINKS) };
+});
 ---
 
 <BaseLayout locale={locale} path="vs/" title={t(locale, "vs.hubTitle")} description={t(locale, "vs.hubLead")}>
@@ -47,14 +54,14 @@ const label = (p: VersusPair): string => `${p.a.info.displayName} vs ${p.b.info.
       <h2 class="text-h2">{t(locale, "vs.byModel")}</h2>
       <div class="flex flex-col gap-2">
         {
-          pool.map((m) => (
-            <details class="rounded-md border border-border px-3 py-2">
+          byModel.map(({ m, initial, rest }) => (
+            <details class="rounded-md border border-border px-3 py-2" data-vs-model>
               <summary class="cursor-pointer font-medium">
                 {m.info.displayName}
                 <span class="text-small text-text-muted"> · {vendorName(model, m.info.vendor, locale)}</span>
               </summary>
               <ul class="mt-2 flex flex-wrap gap-2">
-                {pairsFor(pairs, m.info.slug, pairs.length).map((p) => (
+                {initial.map((p) => (
                   <li>
                     <a class="inline-block rounded-md border border-border px-2 py-1 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)}>
                       {label(p)}
@@ -62,6 +69,17 @@ const label = (p: VersusPair): string => `${p.a.info.displayName} vs ${p.b.info.
                   </li>
                 ))}
               </ul>
+              {rest.length > 0 && (
+                <template data-vs-rest>
+                  {rest.map((p) => (
+                    <li>
+                      <a class="inline-block rounded-md border border-border px-2 py-1 text-small hover:border-accent hover:text-accent" href={pageHref(base, locale, p.path)}>
+                        {label(p)}
+                      </a>
+                    </li>
+                  ))}
+                </template>
+              )}
             </details>
           ))
         }
@@ -69,3 +87,18 @@ const label = (p: VersusPair): string => `${p.a.info.displayName} vs ${p.b.info.
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  // 展开某个模型的「全部对比」时，把 <template> 里剩余的链接克隆到列表里（只做一次）
+  for (const details of document.querySelectorAll<HTMLDetailsElement>("details[data-vs-model]")) {
+    details.addEventListener("toggle", () => {
+      if (!details.open || details.dataset["vsLoaded"]) return;
+      const template = details.querySelector<HTMLTemplateElement>("template[data-vs-rest]");
+      const list = details.querySelector("ul");
+      if (template && list) {
+        list.append(template.content.cloneNode(true));
+        details.dataset["vsLoaded"] = "1";
+      }
+    });
+  }
+</script>

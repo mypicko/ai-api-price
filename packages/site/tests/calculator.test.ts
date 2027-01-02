@@ -24,6 +24,8 @@ const base: CalcOffering = {
   cacheRead: 0.5,
   cacheWrite: null,
   tiers: null,
+  general: true,
+  free: false,
 };
 
 const tiered: CalcOffering = {
