@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-v4.1-flash-1214-tee",
   "series": {
+    "modelslab:deepseek/deepseek-v4.1-flash-1214-tee": [
+      {
+        "input": 0.2625,
+        "output": 1.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:deepseek/deepseek-v4.1-flash-1214-tee": [
       {
         "input": 0.6,

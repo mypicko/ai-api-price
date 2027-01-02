@@ -103,6 +103,15 @@
         "effectiveDate": "2026-12-01"
       }
     ],
+    "modelslab:openai/gpt-oss-20b": [
+      {
+        "input": 0.0375,
+        "output": 0.1625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:openai/gpt-oss-20b": [
       {
         "input": 0.04,

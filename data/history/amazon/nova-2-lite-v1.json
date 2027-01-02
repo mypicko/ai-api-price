@@ -17,6 +17,15 @@
         "effectiveDate": "2026-12-05"
       }
     ],
+    "modelslab:amazon/nova-2-lite-v1": [
+      {
+        "input": 0.4125,
+        "output": 3.4375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:amazon/nova-2-lite-v1": [
       {
         "input": 0.3,

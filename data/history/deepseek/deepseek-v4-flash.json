@@ -201,6 +201,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "shinlinkai:deepseek/deepseek-v4-flash": [
+      {
+        "input": 2,
+        "output": 8,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "siliconflow-cn:deepseek/deepseek-v4-flash": [
       {
         "input": 0.14,

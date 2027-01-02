@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemma-2-27b-it",
   "series": {
+    "modelslab:google/gemma-2-27b-it": [
+      {
+        "input": 0.8125,
+        "output": 0.8125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:google/gemma-2-27b-it": [
       {
         "input": 0.65,

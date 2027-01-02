@@ -28,6 +28,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:google/gemini-2.5-flash": [
+      {
+        "input": 0.375,
+        "output": 3.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "oci:google/gemini-2.5-flash": [
       {
         "input": 0.15,

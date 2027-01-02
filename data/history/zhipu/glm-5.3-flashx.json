@@ -43,6 +43,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-11-03"
       }
+    ],
+    "shinlinkai:zhipu/glm-5.3-flashx": [
+      {
+        "input": 2,
+        "output": 7,
+        "cacheRead": 0.57,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

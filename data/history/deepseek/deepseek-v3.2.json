@@ -78,6 +78,15 @@
         "effectiveDate": "2026-11-21"
       }
     ],
+    "modelslab:deepseek/deepseek-v3.2": [
+      {
+        "input": 0.325,
+        "output": 0.475,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:deepseek/deepseek-v3.2": [
       {
         "input": 0.269,

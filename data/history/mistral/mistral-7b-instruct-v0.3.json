@@ -1,6 +1,15 @@
 {
   "modelSlug": "mistral/mistral-7b-instruct-v0.3",
   "series": {
+    "modelslab:mistral/mistral-7b-instruct-v0.3": [
+      {
+        "input": 0.25,
+        "output": 0.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "together:mistral/mistral-7b-instruct-v0.3": [
       {
         "input": 0.2,

@@ -611,6 +611,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "shinlinkai:zhipu/glm-5.3-flash": [
+      {
+        "input": 0.568,
+        "output": 1.988,
+        "cacheRead": 0.163,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "siliconflow-cn:zhipu/glm-5.3-flash": [
       {
         "input": 0.119948,

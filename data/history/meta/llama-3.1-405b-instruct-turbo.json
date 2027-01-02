@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/llama-3.1-405b-instruct-turbo",
+  "series": {
+    "modelslab:meta/llama-3.1-405b-instruct-turbo": [
+      {
+        "input": 4.375,
+        "output": 4.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

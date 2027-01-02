@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/llama-3.2-90b-vision-instruct-turbo",
+  "series": {
+    "modelslab:meta/llama-3.2-90b-vision-instruct-turbo": [
+      {
+        "input": 1.8,
+        "output": 1.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -19,6 +19,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:alibaba/qwen3-vl-235b-a22b-instruct": [
+      {
+        "input": 0.2625,
+        "output": 2.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:alibaba/qwen3-vl-235b-a22b-instruct": [
       {
         "input": 0.3,

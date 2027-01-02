@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-neon-latest",
+  "series": {
+    "modelslab:google/gemini-neon-latest": [
+      {
+        "input": 3.75,
+        "output": 18.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -1,6 +1,15 @@
 {
   "modelSlug": "mistral/ministral-8b-2512",
   "series": {
+    "modelslab:mistral/ministral-8b-2512": [
+      {
+        "input": 0.1875,
+        "output": 0.1875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:mistral/ministral-8b-2512": [
       {
         "input": 0.15,

@@ -89,6 +89,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "shinlinkai:alibaba/qwen4-max": [
+      {
+        "input": 7.1,
+        "output": 21.3,
+        "cacheRead": 0.355,
+        "cacheWrite": 8.875,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "together:alibaba/qwen4-max": [
       {
         "input": 1.425,

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-helium-latest",
+  "series": {
+    "modelslab:google/gemini-helium-latest": [
+      {
+        "input": 1.875,
+        "output": 9.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

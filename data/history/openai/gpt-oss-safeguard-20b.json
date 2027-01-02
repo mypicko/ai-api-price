@@ -35,6 +35,15 @@
         "effectiveDate": "2026-12-01"
       }
     ],
+    "modelslab:openai/gpt-oss-safeguard-20b": [
+      {
+        "input": 0.0875,
+        "output": 0.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:openai/gpt-oss-safeguard-20b": [
       {
         "input": 0.075,

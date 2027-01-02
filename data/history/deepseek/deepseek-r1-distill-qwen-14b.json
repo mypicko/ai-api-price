@@ -19,6 +19,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "modelslab:deepseek/deepseek-r1-distill-qwen-14b": [
+      {
+        "input": 2,
+        "output": 2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:deepseek/deepseek-r1-distill-qwen-14b": [
       {
         "input": 0.15,

@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "modelslab:meta/llama-3.1-8b-instruct-turbo": [
+      {
+        "input": 0.225,
+        "output": 0.225,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

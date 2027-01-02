@@ -19,6 +19,15 @@
         "effectiveDate": "2027-01-01"
       }
     ],
+    "modelslab:google/gemini-helium": [
+      {
+        "input": 1.875,
+        "output": 9.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:google/gemini-helium": [
       {
         "input": 1.5,

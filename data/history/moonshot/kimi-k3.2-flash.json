@@ -37,6 +37,15 @@
         "effectiveDate": "2026-12-31"
       }
     ],
+    "modelslab:moonshot/kimi-k3.2-flash": [
+      {
+        "input": 0.375,
+        "output": 1.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:moonshot/kimi-k3.2-flash": [
       {
         "input": 2,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemma-4-26b-a4b-it-tee",
   "series": {
+    "modelslab:google/gemma-4-26b-a4b-it-tee": [
+      {
+        "input": 0.04,
+        "output": 0.14625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:google/gemma-4-26b-a4b-it-tee": [
       {
         "input": 0.045,

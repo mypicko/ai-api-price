@@ -27,6 +27,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "shinlinkai:alibaba/qwen3-vl-plus": [
+      {
+        "input": 1.3,
+        "output": 13,
+        "cacheRead": 0.325,
+        "cacheWrite": 1.95,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

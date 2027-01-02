@@ -35,6 +35,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:zhipu/glm-4.7": [
+      {
+        "input": 0.5,
+        "output": 2.1875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:zhipu/glm-4.7": [
       {
         "input": 0.54,

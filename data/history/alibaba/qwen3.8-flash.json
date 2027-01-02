@@ -87,6 +87,15 @@
         "effectiveDate": "2026-12-12"
       }
     ],
+    "shinlinkai:alibaba/qwen3.8-flash": [
+      {
+        "input": 0.568,
+        "output": 1.917,
+        "cacheRead": 0.071,
+        "cacheWrite": 0.887,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "together:alibaba/qwen3.8-flash": [
       {
         "input": 0.15,

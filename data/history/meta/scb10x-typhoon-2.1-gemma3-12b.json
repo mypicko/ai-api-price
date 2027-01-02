@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/scb10x-typhoon-2.1-gemma3-12b",
+  "series": {
+    "modelslab:meta/scb10x-typhoon-2.1-gemma3-12b": [
+      {
+        "input": 0.3,
+        "output": 0.3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -34,6 +34,15 @@
         "cacheWrite": 4,
         "effectiveDate": "2026-10-31"
       }
+    ],
+    "shinlinkai:moonshot/kimi-k3.1-pro-highspeed": [
+      {
+        "input": 26,
+        "output": 136,
+        "cacheRead": 1.3,
+        "cacheWrite": 2.6,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

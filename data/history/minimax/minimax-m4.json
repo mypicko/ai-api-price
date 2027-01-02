@@ -19,6 +19,15 @@
         "effectiveDate": "2026-12-17"
       }
     ],
+    "modelslab:minimax/minimax-m4": [
+      {
+        "input": 1,
+        "output": 3.875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:minimax/minimax-m4": [
       {
         "input": 5,
@@ -44,6 +53,15 @@
         "cacheRead": 0.21,
         "cacheWrite": 3.5,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "shinlinkai:minimax/minimax-m4": [
+      {
+        "input": 3.4,
+        "output": 13.6,
+        "cacheRead": 0.204,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

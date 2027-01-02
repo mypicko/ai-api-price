@@ -351,6 +351,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "shinlinkai:moonshot/kimi-k3": [
+      {
+        "input": 15.5,
+        "output": 77.5,
+        "cacheRead": 1.55,
+        "cacheWrite": 15.5,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "siliconflow:moonshot/kimi-k3": [
       {
         "input": 2.7,

@@ -1560,6 +1560,45 @@
       "detectedAt": "2027-01-01T15:43:52Z"
     },
     {
+      "id": "2027-01-02-apinebula:openai/gpt-5.3-codex-spark-1",
+      "type": "new_model",
+      "offeringId": "apinebula:openai/gpt-5.3-codex-spark",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.3-codex-spark",
+      "displayName": "gpt-5.3-codex-spark",
+      "platform": "apinebula",
+      "currency": "CNY",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T10:13:20Z"
+    },
+    {
+      "id": "2027-01-02-apinebula:openai/gpt-5.4-openai-compact-1",
+      "type": "new_model",
+      "offeringId": "apinebula:openai/gpt-5.4-openai-compact",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.4-openai-compact",
+      "displayName": "gpt-5.4-openai-compact",
+      "platform": "apinebula",
+      "currency": "CNY",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T10:13:20Z"
+    },
+    {
+      "id": "2027-01-02-apinebula:openai/gpt-5.6-sol-1",
+      "type": "new_model",
+      "offeringId": "apinebula:openai/gpt-5.6-sol",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.6-sol",
+      "displayName": "GPT-5.6 Sol",
+      "platform": "apinebula",
+      "currency": "CNY",
+      "fields": [],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T10:13:20Z"
+    },
+    {
       "id": "2027-01-02-baseten:deepseek/deepseek-v4.1-flash-1017-1",
       "type": "price_up",
       "offeringId": "baseten:deepseek/deepseek-v4.1-flash-1017",
@@ -2128,6 +2167,38 @@
       ],
       "confirmedFromQuarantine": false,
       "detectedAt": "2027-01-02T03:32:01Z"
+    },
+    {
+      "id": "2027-01-02-openrouter:google/gemma-4-31b-it-3",
+      "type": "price_up",
+      "offeringId": "openrouter:google/gemma-4-31b-it",
+      "vendor": "google",
+      "modelSlug": "google/gemma-4-31b-it",
+      "displayName": "Gemma 4 31B",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.059,
+          "new": 0.083,
+          "pct": 0.4068
+        },
+        {
+          "field": "output",
+          "old": 0.098,
+          "new": 0.14,
+          "pct": 0.4286
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.029,
+          "new": 0.042,
+          "pct": 0.4483
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T10:13:20Z"
     },
     {
       "id": "2027-01-02-openrouter:meta/llama-3.1-8b-instruct-1",

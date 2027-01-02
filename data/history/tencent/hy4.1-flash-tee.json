@@ -1,6 +1,15 @@
 {
   "modelSlug": "tencent/hy4.1-flash-tee",
   "series": {
+    "modelslab:tencent/hy4.1-flash-tee": [
+      {
+        "input": 0.75,
+        "output": 3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:tencent/hy4.1-flash-tee": [
       {
         "input": 0.15,

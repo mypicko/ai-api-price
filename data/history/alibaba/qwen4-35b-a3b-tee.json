@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen4-35b-a3b-tee",
   "series": {
+    "modelslab:alibaba/qwen4-35b-a3b-tee": [
+      {
+        "input": 0.03625,
+        "output": 0.21875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:alibaba/qwen4-35b-a3b-tee": [
       {
         "input": 0.039,

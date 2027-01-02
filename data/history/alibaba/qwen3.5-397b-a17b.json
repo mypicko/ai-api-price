@@ -28,6 +28,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:alibaba/qwen3.5-397b-a17b": [
+      {
+        "input": 0.75,
+        "output": 4.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:alibaba/qwen3.5-397b-a17b": [
       {
         "input": 0.6,

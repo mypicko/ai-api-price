@@ -73,6 +73,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:anthropic/claude-sonnet-5.6": [
+      {
+        "input": 2.5,
+        "output": 12.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-sonnet-5.6": [
       {
         "input": 2,

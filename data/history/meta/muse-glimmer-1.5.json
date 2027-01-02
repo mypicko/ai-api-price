@@ -19,6 +19,15 @@
         "effectiveDate": "2026-12-20"
       }
     ],
+    "modelslab:meta/muse-glimmer-1.5": [
+      {
+        "input": 0.375,
+        "output": 1.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:meta/muse-glimmer-1.5": [
       {
         "input": 0.3,

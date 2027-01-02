@@ -53,6 +53,15 @@
         "effectiveDate": "2026-12-26"
       }
     ],
+    "shinlinkai:alibaba/qwen3.6-plus": [
+      {
+        "input": 2.4,
+        "output": 14.4,
+        "cacheRead": 0.24,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "together:alibaba/qwen3.6-plus": [
       {
         "input": 0.5,

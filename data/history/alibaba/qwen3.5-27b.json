@@ -49,6 +49,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "modelslab:alibaba/qwen3.5-27b": [
+      {
+        "input": 0.375,
+        "output": 3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:alibaba/qwen3.5-27b": [
       {
         "input": 0.3,

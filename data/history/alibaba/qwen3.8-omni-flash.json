@@ -27,6 +27,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "shinlinkai:alibaba/qwen3.8-omni-flash": [
+      {
+        "input": 0.8,
+        "output": 2.7,
+        "cacheRead": 0.1,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

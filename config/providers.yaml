@@ -740,3 +740,23 @@ platforms:
       matchers: [kuaipao],
       allowedSourceDomains: [kuaipao.ai],
     }
+  - {
+      id: shinlinkai,
+      nameZh: "玺芮算力",
+      nameEn: "ShinLinkAI",
+      website: "https://shinlinkai.com/",
+      pricingUrl: "https://shinlinkai.com/models/",
+      category: aggregator,
+      matchers: [shinlinkai],
+      allowedSourceDomains: [shinlinkai.com],
+    }
+  - {
+      id: modelslab,
+      nameZh: "ModelsLab",
+      nameEn: "ModelsLab",
+      website: "https://modelslab.com/",
+      pricingUrl: "https://modelslab.com/models?feature=llmaster",
+      category: aggregator,
+      matchers: [modelslab],
+      allowedSourceDomains: [modelslab.com],
+    }

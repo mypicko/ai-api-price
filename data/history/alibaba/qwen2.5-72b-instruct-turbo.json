@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen2.5-72b-instruct-turbo",
+  "series": {
+    "modelslab:alibaba/qwen2.5-72b-instruct-turbo": [
+      {
+        "input": 1.5,
+        "output": 1.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

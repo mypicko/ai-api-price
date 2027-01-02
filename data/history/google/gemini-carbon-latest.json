@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-carbon-latest",
+  "series": {
+    "modelslab:google/gemini-carbon-latest": [
+      {
+        "input": 5,
+        "output": 25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import { foytonSource } from "./foyton";
 import { hunyuanSource } from "./hunyuan";
 import { kuaiPaoSource } from "./kuaipao";
 import { litellmSource } from "./litellm";
+import { modelsLabSource } from "./modelslab";
 import { litellmResellersSource } from "./litellm-resellers";
 import { manualCnSource, manualSource } from "./manual";
 import { minimaxCnSource } from "./minimax-cn";
@@ -24,6 +25,7 @@ import { qingyuntopSource } from "./qingyuntop";
 import { qianfanSource } from "./qianfan";
 import { siliconflowSource } from "./siliconflow";
 import { siliconflowCnSource } from "./siliconflow-cn";
+import { shinLinkAISource } from "./shinlinkai";
 import { stepfunCnSource } from "./stepfun-cn";
 import type { Source } from "./types";
 import { volcengineSource } from "./volcengine";
@@ -42,6 +44,8 @@ export const ALL_SOURCES: readonly Source[] = [
   api59Source,
   apiNebulaSource,
   kuaiPaoSource,
+  modelsLabSource,
+  shinLinkAISource,
   deepinfraSource,
   novitaSource,
   api88Source,

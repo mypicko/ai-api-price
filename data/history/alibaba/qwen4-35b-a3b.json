@@ -63,6 +63,15 @@
         "effectiveDate": "2026-12-30"
       }
     ],
+    "modelslab:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.025,
+        "output": 0.1875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:alibaba/qwen4-35b-a3b": [
       {
         "input": 0.057,
@@ -125,6 +134,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "shinlinkai:alibaba/qwen4-35b-a3b": [
+      {
+        "input": 0.4,
+        "output": 2.4,
+        "cacheRead": 0.02,
+        "cacheWrite": 0.5,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "wandb:alibaba/qwen4-35b-a3b": [

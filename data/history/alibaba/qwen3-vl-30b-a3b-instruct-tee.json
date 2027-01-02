@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-vl-30b-a3b-instruct-tee",
   "series": {
+    "modelslab:alibaba/qwen3-vl-30b-a3b-instruct-tee": [
+      {
+        "input": 0.2125,
+        "output": 0.8125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:alibaba/qwen3-vl-30b-a3b-instruct-tee": [
       {
         "input": 0.17,

@@ -1,9 +1,9 @@
 {
   "run": {
-    "id": "local-20270102093338",
-    "startedAt": "2027-01-02T09:33:38Z",
-    "finishedAt": "2027-01-02T09:38:06Z",
-    "durationMs": 267902,
+    "id": "local-20270102101320",
+    "startedAt": "2027-01-02T10:13:20Z",
+    "finishedAt": "2027-01-02T10:17:58Z",
+    "durationMs": 277814,
     "result": "partial"
   },
   "sources": [
@@ -12,10 +12,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 24,
-      "durationMs": 5106,
+      "durationMs": 8435,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -24,10 +24,10 @@
       "status": "ok",
       "offeringCount": 47,
       "mediaOfferingCount": 24,
-      "durationMs": 6410,
+      "durationMs": 8174,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -35,10 +35,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 40,
-      "durationMs": 5364,
+      "durationMs": 8166,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -47,10 +47,10 @@
       "status": "ok",
       "offeringCount": 22,
       "mediaOfferingCount": 2,
-      "durationMs": 8088,
+      "durationMs": 8897,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -58,10 +58,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 65,
-      "durationMs": 7783,
+      "durationMs": 9739,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -69,21 +69,21 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 69,
-      "durationMs": 4912,
+      "durationMs": 8076,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
       "id": "apinebula",
       "kind": "api",
       "status": "ok",
-      "offeringCount": 34,
-      "durationMs": 6420,
+      "offeringCount": 36,
+      "durationMs": 5168,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -91,10 +91,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 260,
-      "durationMs": 8408,
+      "durationMs": 3383,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -102,10 +102,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 82,
-      "durationMs": 7802,
+      "durationMs": 9187,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -113,10 +113,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 2,
-      "durationMs": 3777,
+      "durationMs": 6184,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -124,10 +124,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 31,
-      "durationMs": 5769,
+      "durationMs": 10895,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -135,10 +135,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 5,
-      "durationMs": 6365,
+      "durationMs": 8894,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -146,10 +146,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 63,
-      "durationMs": 7189,
+      "durationMs": 6463,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -158,10 +158,10 @@
       "status": "ok",
       "offeringCount": 240,
       "mediaOfferingCount": 76,
-      "durationMs": 12427,
+      "durationMs": 17214,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -169,10 +169,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 1364,
-      "durationMs": 14831,
+      "durationMs": 23979,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -180,10 +180,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 0,
-      "durationMs": 113,
+      "durationMs": 73,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -191,10 +191,10 @@
       "kind": "manual",
       "status": "ok",
       "offeringCount": 28,
-      "durationMs": 117,
+      "durationMs": 77,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -202,10 +202,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 5,
-      "durationMs": 6832,
+      "durationMs": 9460,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -213,10 +213,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 16,
-      "durationMs": 15768,
+      "durationMs": 15718,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -224,10 +224,21 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 33,
-      "durationMs": 15769,
+      "durationMs": 15718,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
+      "consecutiveFailures": 0
+    },
+    {
+      "id": "modelslab",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 108,
+      "durationMs": 5548,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -235,10 +246,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 7,
-      "durationMs": 9460,
+      "durationMs": 11037,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -246,10 +257,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 7,
-      "durationMs": 6925,
+      "durationMs": 8499,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -257,10 +268,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 26,
-      "durationMs": 5083,
+      "durationMs": 8526,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -269,10 +280,10 @@
       "status": "ok",
       "offeringCount": 379,
       "mediaOfferingCount": 32,
-      "durationMs": 17397,
+      "durationMs": 15305,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -280,10 +291,10 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 350,
-      "durationMs": 251073,
+      "durationMs": 266625,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -291,10 +302,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 3,
-      "durationMs": 4513,
+      "durationMs": 7678,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -302,21 +313,32 @@
       "kind": "api",
       "status": "rejected",
       "offeringCount": 48,
-      "durationMs": 8673,
+      "durationMs": 12517,
       "errorCode": "E3004",
       "errorMessage": "模型数骤降，整个源被拒绝",
       "lastSuccessAt": "2026-12-31T03:44:59Z",
-      "consecutiveFailures": 5
+      "consecutiveFailures": 6
+    },
+    {
+      "id": "shinlinkai",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 25,
+      "durationMs": 4699,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
+      "consecutiveFailures": 0
     },
     {
       "id": "siliconflow",
       "kind": "html",
       "status": "ok",
       "offeringCount": 56,
-      "durationMs": 9456,
+      "durationMs": 15618,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -324,32 +346,32 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 25,
-      "durationMs": 6871,
+      "durationMs": 9626,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
       "id": "stepfun-cn",
       "kind": "html",
-      "status": "ok",
-      "offeringCount": 6,
-      "durationMs": 8862,
-      "errorCode": null,
-      "errorMessage": null,
+      "status": "failed",
+      "offeringCount": 0,
+      "durationMs": 45000,
+      "errorCode": "E1002",
+      "errorMessage": "[E1002] stepfun-cn 抓取超时（45000ms）",
       "lastSuccessAt": "2027-01-02T09:33:38Z",
-      "consecutiveFailures": 0
+      "consecutiveFailures": 1
     },
     {
       "id": "volcengine",
       "kind": "api",
       "status": "ok",
       "offeringCount": 8,
-      "durationMs": 10988,
+      "durationMs": 11945,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -357,10 +379,10 @@
       "kind": "html",
       "status": "ok",
       "offeringCount": 34,
-      "durationMs": 5377,
+      "durationMs": 7892,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     },
     {
@@ -368,20 +390,26 @@
       "kind": "api",
       "status": "ok",
       "offeringCount": 124,
-      "durationMs": 4276,
+      "durationMs": 2914,
       "errorCode": null,
       "errorMessage": null,
-      "lastSuccessAt": "2027-01-02T09:33:38Z",
+      "lastSuccessAt": "2027-01-02T10:13:20Z",
       "consecutiveFailures": 0
     }
   ],
   "quarantine": [],
   "warnings": [
     {
+      "code": "E1002",
+      "sourceId": "stepfun-cn",
+      "offeringId": null,
+      "message": "[E1002] stepfun-cn 抓取超时（45000ms）"
+    },
+    {
       "code": "E1005",
       "sourceId": "qingyuntop",
       "offeringId": null,
-      "message": "数据源连续失败 5 次（上次成功：2026-12-31T03:44:59Z）"
+      "message": "数据源连续失败 6 次（上次成功：2026-12-31T03:44:59Z）"
     },
     {
       "code": "E3004",
@@ -406,6 +434,12 @@
       "sourceId": "modelsdev-cn",
       "offeringId": null,
       "message": "厂商无法识别，已跳过：minimax 转售的 deepseek-flash, stepfun 转售的 deepseek-v4.1-flash"
+    },
+    {
+      "code": "W2003",
+      "sourceId": "modelslab",
+      "offeringId": null,
+      "message": "厂商无法识别，已跳过：nvidia 转售的 llama-3.1-nemotron-70b-instruct-hf"
     },
     {
       "code": "W2004",
@@ -648,12 +682,6 @@
       "message": "接口复核一致，突变价格已直接发布：Kimi-K3.1-Pro"
     },
     {
-      "code": "W3008",
-      "sourceId": "openrouter",
-      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
-      "message": "接口复核一致，突变价格已直接发布：DeepSeek V4.1 Flash"
-    },
-    {
       "code": "W3009",
       "sourceId": null,
       "offeringId": "openrouter:alibaba/qwen3.8-27b",
@@ -670,12 +698,6 @@
       "sourceId": null,
       "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
       "message": "OpenRouter 价比其它平台中位数低 3 倍以上：input，output"
-    },
-    {
-      "code": "W3009",
-      "sourceId": null,
-      "offeringId": "openrouter:google/gemma-4-31b-it",
-      "message": "OpenRouter 价比其它平台中位数低 3 倍以上：output"
     },
     {
       "code": "W3009",

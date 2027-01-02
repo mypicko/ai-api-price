@@ -1,0 +1,14 @@
+{
+  "modelSlug": "moonshot/kimi-pro-latest",
+  "series": {
+    "modelslab:moonshot/kimi-pro-latest": [
+      {
+        "input": 0.375,
+        "output": 10,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

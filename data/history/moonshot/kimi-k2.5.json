@@ -64,6 +64,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:moonshot/kimi-k2.5": [
+      {
+        "input": 0.75,
+        "output": 3.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:moonshot/kimi-k2.5": [
       {
         "input": 0.57,

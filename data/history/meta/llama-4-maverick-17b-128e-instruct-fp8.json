@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:meta/llama-4-maverick-17b-128e-instruct-fp8": [
+      {
+        "input": 0.3375,
+        "output": 1.0625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:meta/llama-4-maverick-17b-128e-instruct-fp8": [
       {
         "input": 0.27,

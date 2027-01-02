@@ -1,0 +1,14 @@
+{
+  "modelSlug": "moonshot/kimi-pro-latest-tee",
+  "series": {
+    "modelslab:moonshot/kimi-pro-latest-tee": [
+      {
+        "input": 3.375,
+        "output": 16.875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -28,6 +28,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:google/gemini-3.1-pro-preview": [
+      {
+        "input": 2.5,
+        "output": 15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:google/gemini-3.1-pro-preview": [
       {
         "input": 2,

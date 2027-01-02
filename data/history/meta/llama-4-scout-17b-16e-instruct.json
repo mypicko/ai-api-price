@@ -46,6 +46,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:meta/llama-4-scout-17b-16e-instruct": [
+      {
+        "input": 0.225,
+        "output": 0.7375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:meta/llama-4-scout-17b-16e-instruct": [
       {
         "input": 0.18,

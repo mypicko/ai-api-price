@@ -37,6 +37,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:google/gemini-3-flash-preview": [
+      {
+        "input": 0.625,
+        "output": 3.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:google/gemini-3-flash-preview": [
       {
         "input": 0.5,

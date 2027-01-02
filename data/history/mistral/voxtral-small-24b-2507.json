@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:mistral/voxtral-small-24b-2507": [
+      {
+        "input": 0.125,
+        "output": 0.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:mistral/voxtral-small-24b-2507": [
       {
         "input": 0.1,

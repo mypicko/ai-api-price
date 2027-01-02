@@ -10,6 +10,15 @@
         "effectiveDate": "2026-12-24"
       }
     ],
+    "modelslab:meta/muse-ember-1.1": [
+      {
+        "input": 0.0875,
+        "output": 0.4375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:meta/muse-ember-1.1": [
       {
         "input": 0.07,

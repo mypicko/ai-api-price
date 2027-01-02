@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemma-3n-e4b-it",
+  "series": {
+    "modelslab:google/gemma-3n-e4b-it": [
+      {
+        "input": 0.075,
+        "output": 0.15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

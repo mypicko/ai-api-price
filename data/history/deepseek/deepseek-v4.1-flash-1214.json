@@ -252,6 +252,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "modelslab:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 0.0375,
+        "output": 0.2375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:deepseek/deepseek-v4.1-flash-1214": [
       {
         "input": 0.3,
@@ -386,6 +395,15 @@
         "cacheRead": 0.028,
         "cacheWrite": null,
         "effectiveDate": "2026-12-30"
+      }
+    ],
+    "shinlinkai:deepseek/deepseek-v4.1-flash-1214": [
+      {
+        "input": 1,
+        "output": 4,
+        "cacheRead": 0.02,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "siliconflow:deepseek/deepseek-v4.1-flash-1214": [

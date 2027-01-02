@@ -19,6 +19,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:google/gemini-2.5-pro": [
+      {
+        "input": 1.5625,
+        "output": 12.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "oci:google/gemini-2.5-pro": [
       {
         "input": 1.25,

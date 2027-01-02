@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-flash-latest-tee",
+  "series": {
+    "modelslab:zhipu/glm-flash-latest-tee": [
+      {
+        "input": 0.1,
+        "output": 0.625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

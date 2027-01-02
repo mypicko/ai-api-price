@@ -1,6 +1,15 @@
 {
   "modelSlug": "zhipu/glm-4.6v",
   "series": {
+    "modelslab:zhipu/glm-4.6v": [
+      {
+        "input": 0.375,
+        "output": 1.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:zhipu/glm-4.6v": [
       {
         "input": 0.3,

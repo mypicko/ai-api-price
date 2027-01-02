@@ -46,6 +46,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:anthropic/claude-opus-4.5": [
+      {
+        "input": 6.25,
+        "output": 31.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-opus-4.5": [
       {
         "input": 5,

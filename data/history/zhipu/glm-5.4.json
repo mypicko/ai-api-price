@@ -89,6 +89,15 @@
         "effectiveDate": "2026-12-25"
       }
     ],
+    "modelslab:zhipu/glm-5.4": [
+      {
+        "input": 1.75,
+        "output": 5.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:zhipu/glm-5.4": [
       {
         "input": 1.4,
@@ -141,6 +150,15 @@
         "cacheRead": 0.72,
         "cacheWrite": 2.88,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "shinlinkai:zhipu/glm-5.4": [
+      {
+        "input": 5.68,
+        "output": 19.88,
+        "cacheRead": 1.42,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

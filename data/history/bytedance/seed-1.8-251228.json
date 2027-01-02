@@ -1,0 +1,14 @@
+{
+  "modelSlug": "bytedance/seed-1.8-251228",
+  "series": {
+    "modelslab:bytedance/seed-1.8-251228": [
+      {
+        "input": 3.75,
+        "output": 3.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

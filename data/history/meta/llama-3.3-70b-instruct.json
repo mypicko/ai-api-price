@@ -100,6 +100,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:meta/llama-3.3-70b-instruct": [
+      {
+        "input": 0.7375,
+        "output": 0.9875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:meta/llama-3.3-70b-instruct": [
       {
         "input": 0.13,

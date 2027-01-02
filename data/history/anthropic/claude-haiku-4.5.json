@@ -64,6 +64,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:anthropic/claude-haiku-4.5": [
+      {
+        "input": 1.25,
+        "output": 6.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-haiku-4.5": [
       {
         "input": 1,

@@ -91,6 +91,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "modelslab:openai/gpt-6.3-astra": [
+      {
+        "input": 10,
+        "output": 50,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/gpt-6.3-astra": [
       {
         "input": 8,

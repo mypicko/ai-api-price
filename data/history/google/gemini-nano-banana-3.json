@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-nano-banana-3",
   "series": {
+    "modelslab:google/gemini-nano-banana-3": [
+      {
+        "input": 1.875,
+        "output": 9.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:google/gemini-nano-banana-3": [
       {
         "input": 1.5,

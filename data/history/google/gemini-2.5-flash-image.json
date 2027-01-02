@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-2.5-flash-image",
   "series": {
+    "modelslab:google/gemini-2.5-flash-image": [
+      {
+        "input": 0.375,
+        "output": 3.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:google/gemini-2.5-flash-image": [
       {
         "input": 0.3,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k3.1-pro-tee",
   "series": {
+    "modelslab:moonshot/kimi-k3.1-pro-tee": [
+      {
+        "input": 3.375,
+        "output": 16.875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:moonshot/kimi-k3.1-pro-tee": [
       {
         "input": 4,

@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:alibaba/qwen2-vl-72b-instruct": [
+      {
+        "input": 1.5,
+        "output": 1.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:alibaba/qwen2-vl-72b-instruct": [
       {
         "input": 0.13,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-v3.2-tee",
   "series": {
+    "modelslab:deepseek/deepseek-v3.2-tee": [
+      {
+        "input": 1.775,
+        "output": 5.875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:deepseek/deepseek-v3.2-tee": [
       {
         "input": 0.26,

@@ -28,6 +28,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "modelslab:anthropic/claude-opus-4.1": [
+      {
+        "input": 18.75,
+        "output": 93.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:anthropic/claude-opus-4.1": [
       {
         "input": 15,

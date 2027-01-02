@@ -234,6 +234,15 @@
         "effectiveDate": "2026-12-01"
       }
     ],
+    "modelslab:openai/gpt-oss-120b": [
+      {
+        "input": 0.1125,
+        "output": 0.45,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:openai/gpt-oss-120b": [
       {
         "input": 0.15,

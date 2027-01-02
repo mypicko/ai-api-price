@@ -180,9 +180,9 @@
         "effectiveDate": "2027-01-01"
       },
       {
-        "input": 0.059,
-        "output": 0.098,
-        "cacheRead": 0.029,
+        "input": 0.083,
+        "output": 0.14,
+        "cacheRead": 0.042,
         "cacheWrite": null,
         "effectiveDate": "2027-01-02"
       }

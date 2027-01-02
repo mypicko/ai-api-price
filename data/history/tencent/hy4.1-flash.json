@@ -26,6 +26,15 @@
         "effectiveDate": "2026-12-25"
       }
     ],
+    "modelslab:tencent/hy4.1-flash": [
+      {
+        "input": 0.04375,
+        "output": 0.175625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "openrouter:tencent/hy4.1-flash": [
       {
         "input": 0.035,

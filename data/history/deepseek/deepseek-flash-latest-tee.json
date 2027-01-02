@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-flash-latest-tee",
+  "series": {
+    "modelslab:deepseek/deepseek-flash-latest-tee": [
+      {
+        "input": 0.2625,
+        "output": 1.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}
