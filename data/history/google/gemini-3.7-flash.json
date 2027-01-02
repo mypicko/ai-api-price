@@ -49,6 +49,13 @@
         "cacheRead": 0.075,
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
+      },
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "openrouter:google/gemini-3.7-flash": [

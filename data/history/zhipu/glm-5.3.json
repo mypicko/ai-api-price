@@ -103,9 +103,9 @@
         "effectiveDate": "2027-01-01"
       },
       {
-        "input": 1.078,
-        "output": 3.388,
-        "cacheRead": 0.1078,
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.14,
         "cacheWrite": null,
         "effectiveDate": "2027-01-02"
       }
@@ -154,6 +154,13 @@
         "cacheRead": 0,
         "cacheWrite": null,
         "effectiveDate": "2026-12-24"
+      },
+      {
+        "input": 0.75,
+        "output": 1.2,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "coreweave:zhipu/glm-5.3": [

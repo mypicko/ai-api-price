@@ -204,6 +204,13 @@
         "cacheRead": 0.312,
         "cacheWrite": null,
         "effectiveDate": "2026-12-28"
+      },
+      {
+        "input": 1.19,
+        "output": 3.74,
+        "cacheRead": 0.6,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "qingyuntop:zhipu/glm-5.1": [

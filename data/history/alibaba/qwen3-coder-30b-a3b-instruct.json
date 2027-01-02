@@ -63,6 +63,13 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      },
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "siliconflow-cn:alibaba/qwen3-coder-30b-a3b-instruct": [
