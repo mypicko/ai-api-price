@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3.8-max",
   "series": {
+    "59api:alibaba/qwen3.8-max": [
+      {
+        "input": 5,
+        "output": 15,
+        "cacheRead": 0.6,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:alibaba/qwen3.8-max": [
       {
         "input": 1.65,
@@ -26,6 +35,15 @@
         "cacheRead": 0.25,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      }
+    ],
+    "kuaipao:alibaba/qwen3.8-max": [
+      {
+        "input": 4.8,
+        "output": 14.4,
+        "cacheRead": 0.48,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "novita:alibaba/qwen3.8-max": [

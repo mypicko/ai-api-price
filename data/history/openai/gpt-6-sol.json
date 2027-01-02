@@ -19,6 +19,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "apinebula:openai/gpt-6-sol": [
+      {
+        "input": 0.78,
+        "output": 3.9,
+        "cacheRead": 0.078,
+        "cacheWrite": 0.975,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "azure:openai/gpt-6-sol": [
       {
         "input": 2,
@@ -78,6 +87,15 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      }
+    ],
+    "kuaipao:openai/gpt-6-sol": [
+      {
+        "input": 0.08,
+        "output": 0.4,
+        "cacheRead": 0.008,
+        "cacheWrite": 0.1,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:openai/gpt-6-sol": [

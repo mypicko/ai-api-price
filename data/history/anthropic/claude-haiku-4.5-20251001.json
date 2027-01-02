@@ -1,12 +1,30 @@
 {
   "modelSlug": "anthropic/claude-haiku-4.5-20251001",
   "series": {
+    "59api:anthropic/claude-haiku-4.5-20251001": [
+      {
+        "input": 2.5,
+        "output": 12,
+        "cacheRead": 0.2,
+        "cacheWrite": 3,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "aicodewith:anthropic/claude-haiku-4.5-20251001": [
       {
         "input": 7.2,
         "output": 36,
         "cacheRead": null,
         "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "apinebula:anthropic/claude-haiku-4.5-20251001": [
+      {
+        "input": 0.5,
+        "output": 2.5,
+        "cacheRead": 0.05,
+        "cacheWrite": 0.625,
         "effectiveDate": "2027-01-02"
       }
     ],

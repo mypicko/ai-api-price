@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3.7-max-preview",
   "series": {
+    "kuaipao:alibaba/qwen3.7-max-preview": [
+      {
+        "input": 8.64,
+        "output": 25.92,
+        "cacheRead": 0.864,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:alibaba/qwen3.7-max-preview": [
       {
         "input": 12,

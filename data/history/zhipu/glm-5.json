@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:zhipu/glm-5": [
+      {
+        "input": 2.88,
+        "output": 12.96,
+        "cacheRead": 0.288,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:zhipu/glm-5": [
       {
         "input": 1,

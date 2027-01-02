@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-4-argon-low",
+  "series": {
+    "kuaipao:google/gemini-4-argon-low": [
+      {
+        "input": 60,
+        "output": 240,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

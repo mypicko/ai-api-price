@@ -317,6 +317,15 @@
         "effectiveDate": "2026-12-23"
       }
     ],
+    "kuaipao:zhipu/glm-5.3-flash": [
+      {
+        "input": 0.32,
+        "output": 1.12,
+        "cacheRead": 0.092,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:zhipu/glm-5.3-flash": [
       {
         "input": 0.15,

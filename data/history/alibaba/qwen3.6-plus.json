@@ -10,6 +10,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "kuaipao:alibaba/qwen3.6-plus": [
+      {
+        "input": 1.44,
+        "output": 8.64,
+        "cacheRead": 0.144,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:alibaba/qwen3.6-plus": [
       {
         "input": 2,

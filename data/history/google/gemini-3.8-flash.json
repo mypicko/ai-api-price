@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3.8-flash",
   "series": {
+    "59api:google/gemini-3.8-flash": [
+      {
+        "input": 8,
+        "output": 36,
+        "cacheRead": 0.8,
+        "cacheWrite": 8,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:google/gemini-3.8-flash": [
       {
         "input": 3.15,
@@ -51,6 +60,15 @@
         "cacheRead": 0.075,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      }
+    ],
+    "kuaipao:google/gemini-3.8-flash": [
+      {
+        "input": 1.2,
+        "output": 6,
+        "cacheRead": 0.12,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:google/gemini-3.8-flash": [

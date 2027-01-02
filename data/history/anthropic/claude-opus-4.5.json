@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:anthropic/claude-opus-4.5": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-opus-4.5": [
       {
         "input": 5,

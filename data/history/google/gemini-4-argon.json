@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-4-argon",
   "series": {
+    "59api:google/gemini-4-argon": [
+      {
+        "input": 10,
+        "output": 48,
+        "cacheRead": 0.5,
+        "cacheWrite": 10,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chipperai:google/gemini-4-argon": [
       {
         "input": 6.7,
@@ -42,6 +51,15 @@
         "cacheRead": 0.1,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      }
+    ],
+    "kuaipao:google/gemini-4-argon": [
+      {
+        "input": 7.2,
+        "output": 36,
+        "cacheRead": 0.36,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:google/gemini-4-argon": [

@@ -1,11 +1,11 @@
 {
   "modelSlug": "moonshot/kimi-k3",
   "series": {
-    "aicodewith:moonshot/kimi-k3": [
+    "59api:moonshot/kimi-k3": [
       {
-        "input": 20,
-        "output": 100,
-        "cacheRead": null,
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.8,
         "cacheWrite": null,
         "effectiveDate": "2027-01-02"
       }
@@ -17,6 +17,15 @@
         "cacheRead": 1,
         "cacheWrite": 10,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:moonshot/kimi-k3": [
+      {
+        "input": 20,
+        "output": 100,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "baseten:moonshot/kimi-k3": [
@@ -149,6 +158,15 @@
         "cacheRead": 0.3,
         "cacheWrite": null,
         "effectiveDate": "2026-12-09"
+      }
+    ],
+    "kuaipao:moonshot/kimi-k3": [
+      {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.8,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "nebius:moonshot/kimi-k3": [

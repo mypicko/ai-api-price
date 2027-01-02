@@ -1,11 +1,11 @@
 {
   "modelSlug": "zhipu/glm-5.3",
   "series": {
-    "aicodewith:zhipu/glm-5.3": [
+    "59api:zhipu/glm-5.3": [
       {
-        "input": 8,
-        "output": 28,
-        "cacheRead": null,
+        "input": 4,
+        "output": 12,
+        "cacheRead": 1,
         "cacheWrite": null,
         "effectiveDate": "2027-01-02"
       }
@@ -17,6 +17,24 @@
         "cacheRead": 1,
         "cacheWrite": null,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:zhipu/glm-5.3": [
+      {
+        "input": 8,
+        "output": 28,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "apinebula:zhipu/glm-5.3": [
+      {
+        "input": 6.8,
+        "output": 23.8,
+        "cacheRead": 1.7,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "baseten:zhipu/glm-5.3": [
@@ -300,6 +318,15 @@
         "cacheRead": 0.26,
         "cacheWrite": null,
         "effectiveDate": "2026-12-09"
+      }
+    ],
+    "kuaipao:zhipu/glm-5.3": [
+      {
+        "input": 3.2,
+        "output": 11.2,
+        "cacheRead": 0.8,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "nebius:zhipu/glm-5.3": [

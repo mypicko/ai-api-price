@@ -710,3 +710,33 @@ platforms:
       matchers: [airoute-image],
       allowedSourceDomains: [airoute.pro],
     }
+  - {
+      id: 59api,
+      nameZh: "59API",
+      nameEn: "59API",
+      website: "https://59api.com/",
+      pricingUrl: "https://59api.com/pricing?lang=zh",
+      category: aggregator,
+      matchers: [59api],
+      allowedSourceDomains: [59api.com],
+    }
+  - {
+      id: apinebula,
+      nameZh: "APINebula",
+      nameEn: "APINebula",
+      website: "https://apinebula.com/",
+      pricingUrl: "https://apinebula.com/zh/pricing",
+      category: aggregator,
+      matchers: [apinebula],
+      allowedSourceDomains: [apinebula.com],
+    }
+  - {
+      id: kuaipao,
+      nameZh: "快跑API",
+      nameEn: "Kuaipao API",
+      website: "https://kuaipao.ai/",
+      pricingUrl: "https://kuaipao.ai/pricing",
+      category: aggregator,
+      matchers: [kuaipao],
+      allowedSourceDomains: [kuaipao.ai],
+    }

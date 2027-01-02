@@ -19,6 +19,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "apinebula:x-ai/grok-4.5": [
+      {
+        "input": 1,
+        "output": 3,
+        "cacheRead": 0.25,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chipperai:x-ai/grok-4.5": [
       {
         "input": 3.35,
@@ -35,6 +44,15 @@
         "cacheRead": 0.5,
         "cacheWrite": null,
         "effectiveDate": "2026-11-05"
+      }
+    ],
+    "kuaipao:x-ai/grok-4.5": [
+      {
+        "input": 0.4,
+        "output": 1.2,
+        "cacheRead": 0.02,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:x-ai/grok-4.5": [

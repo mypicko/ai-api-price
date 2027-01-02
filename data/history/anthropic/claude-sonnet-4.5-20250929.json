@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-sonnet-4.5-20250929",
   "series": {
+    "apinebula:anthropic/claude-sonnet-4.5-20250929": [
+      {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.15,
+        "cacheWrite": 1.875,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "bedrock:anthropic/claude-sonnet-4.5-20250929": [
       {
         "input": 3,

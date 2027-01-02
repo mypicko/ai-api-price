@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3.7-flash",
   "series": {
+    "kuaipao:alibaba/qwen3.7-flash": [
+      {
+        "input": 0.864,
+        "output": 5.184,
+        "cacheRead": 0.0864,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:alibaba/qwen3.7-flash": [
       {
         "input": 0.2,

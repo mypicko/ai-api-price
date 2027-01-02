@@ -58,6 +58,15 @@
         "effectiveDate": "2026-10-29"
       }
     ],
+    "kuaipao:openai/gpt-6.1-terra": [
+      {
+        "input": 0.08,
+        "output": 0.4,
+        "cacheRead": 0.004,
+        "cacheWrite": 0.1,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/gpt-6.1-terra": [
       {
         "input": 1,

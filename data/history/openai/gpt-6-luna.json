@@ -53,6 +53,15 @@
         "effectiveDate": "2026-11-05"
       }
     ],
+    "kuaipao:openai/gpt-6-luna": [
+      {
+        "input": 0.02,
+        "output": 0.1,
+        "cacheRead": 0.002,
+        "cacheWrite": 0.025,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/gpt-6-luna": [
       {
         "input": 0.1,

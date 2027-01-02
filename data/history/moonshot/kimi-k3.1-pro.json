@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k3.1-pro",
   "series": {
+    "88api:moonshot/kimi-k3.1-pro": [
+      {
+        "input": 6.5,
+        "output": 34,
+        "cacheRead": 0.65,
+        "cacheWrite": 6.5,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "aicodewith:moonshot/kimi-k3.1-pro": [
       {
         "input": 13,
@@ -10,13 +19,13 @@
         "effectiveDate": "2027-01-02"
       }
     ],
-    "88api:moonshot/kimi-k3.1-pro": [
+    "apinebula:moonshot/kimi-k3.1-pro": [
       {
-        "input": 6.5,
-        "output": 34,
-        "cacheRead": 0.65,
-        "cacheWrite": 6.5,
-        "effectiveDate": "2027-01-01"
+        "input": 11.05,
+        "output": 57.8,
+        "cacheRead": 1.105,
+        "cacheWrite": 11.05,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:moonshot/kimi-k3.1-pro": [

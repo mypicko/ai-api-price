@@ -19,6 +19,15 @@
         "effectiveDate": "2026-11-22"
       }
     ],
+    "kuaipao:alibaba/qwen3.8-2.4t-a95b": [
+      {
+        "input": 8.64,
+        "output": 25.92,
+        "cacheRead": 0.864,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "novita:alibaba/qwen3.8-2.4t-a95b": [
       {
         "input": 2,

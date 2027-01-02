@@ -1,4 +1,6 @@
+import { api59Source } from "./59api";
 import { api88Source } from "./88api";
+import { apiNebulaSource } from "./apinebula";
 import { aicodewithSource } from "./aicodewith";
 import { airouteSource } from "./airoute";
 import { aliyunCnSource, aliyunSource } from "./aliyun";
@@ -8,6 +10,7 @@ import { deepinfraSource } from "./deepinfra";
 import { deepseekSource } from "./deepseek";
 import { foytonSource } from "./foyton";
 import { hunyuanSource } from "./hunyuan";
+import { kuaiPaoSource } from "./kuaipao";
 import { litellmSource } from "./litellm";
 import { litellmResellersSource } from "./litellm-resellers";
 import { manualCnSource, manualSource } from "./manual";
@@ -36,6 +39,9 @@ export const ALL_SOURCES: readonly Source[] = [
   openrouterEndpointsSource,
   chipperaiSource,
   zhizengzengSource,
+  api59Source,
+  apiNebulaSource,
+  kuaiPaoSource,
   deepinfraSource,
   novitaSource,
   api88Source,

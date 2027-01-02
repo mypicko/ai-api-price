@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-5.5",
   "series": {
+    "59api:anthropic/claude-opus-5.5": [
+      {
+        "input": 11,
+        "output": 52,
+        "cacheRead": 0.5,
+        "cacheWrite": 13,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:anthropic/claude-opus-5.5": [
       {
         "input": 2.8,
@@ -35,6 +44,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "apinebula:anthropic/claude-opus-5.5": [
+      {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:anthropic/claude-opus-5.5": [
@@ -89,6 +107,15 @@
         "cacheRead": 0.096,
         "cacheWrite": 2.4,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "kuaipao:anthropic/claude-opus-5.5": [
+      {
+        "input": 1.2,
+        "output": 6,
+        "cacheRead": 0.06,
+        "cacheWrite": 1.5,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:anthropic/claude-opus-5.5": [

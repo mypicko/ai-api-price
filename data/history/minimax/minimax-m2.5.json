@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:minimax/minimax-m2.5": [
+      {
+        "input": 1.512,
+        "output": 6.048,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:minimax/minimax-m2.5": [
       {
         "input": 0.3,

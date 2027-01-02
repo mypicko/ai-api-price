@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-vl-plus",
   "series": {
+    "kuaipao:alibaba/qwen3-vl-plus": [
+      {
+        "input": 2.16,
+        "output": 21.6,
+        "cacheRead": 0.432,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official-cn:alibaba/qwen3-vl-plus": [
       {
         "input": 1,

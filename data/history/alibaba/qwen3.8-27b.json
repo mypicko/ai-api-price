@@ -129,6 +129,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:alibaba/qwen3.8-27b": [
+      {
+        "input": 2.16,
+        "output": 8.64,
+        "cacheRead": 0.216,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:alibaba/qwen3.8-27b": [
       {
         "input": 0.45,

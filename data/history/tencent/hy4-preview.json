@@ -1,6 +1,15 @@
 {
   "modelSlug": "tencent/hy4-preview",
   "series": {
+    "59api:tencent/hy4-preview": [
+      {
+        "input": 2.5,
+        "output": 8,
+        "cacheRead": 0.12,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:tencent/hy4-preview": [
       {
         "input": 0.834,

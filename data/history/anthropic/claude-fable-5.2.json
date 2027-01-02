@@ -28,6 +28,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "apinebula:anthropic/claude-fable-5.2": [
+      {
+        "input": 12,
+        "output": 60,
+        "cacheRead": 0.3,
+        "cacheWrite": 15,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "azure:anthropic/claude-fable-5.2": [
       {
         "input": 8,
@@ -69,6 +78,15 @@
         "cacheRead": 0.12,
         "cacheWrite": 6,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "kuaipao:anthropic/claude-fable-5.2": [
+      {
+        "input": 9.6,
+        "output": 48,
+        "cacheRead": 0.24,
+        "cacheWrite": 12,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:anthropic/claude-fable-5.2": [

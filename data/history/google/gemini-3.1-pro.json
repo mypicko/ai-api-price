@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3.1-pro",
   "series": {
+    "59api:google/gemini-3.1-pro": [
+      {
+        "input": 10,
+        "output": 58,
+        "cacheRead": 1,
+        "cacheWrite": 10,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:google/gemini-3.1-pro": [
       {
         "input": 2.49998,

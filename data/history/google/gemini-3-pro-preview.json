@@ -10,6 +10,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "kuaipao:google/gemini-3-pro-preview": [
+      {
+        "input": 2.052,
+        "output": 12.348,
+        "cacheRead": 0.2052,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "vertex:google/gemini-3-pro-preview": [
       {
         "input": 2,

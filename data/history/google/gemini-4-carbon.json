@@ -37,6 +37,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "apinebula:google/gemini-4-carbon": [
+      {
+        "input": 2.4,
+        "output": 12,
+        "cacheRead": 0.12,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chipperai:google/gemini-4-carbon": [
       {
         "input": 6.7,
@@ -85,6 +94,15 @@
         "cacheRead": 0.1,
         "cacheWrite": null,
         "effectiveDate": "2026-11-13"
+      }
+    ],
+    "kuaipao:google/gemini-4-carbon": [
+      {
+        "input": 3.2,
+        "output": 16,
+        "cacheRead": 0.16,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:google/gemini-4-carbon": [

@@ -28,6 +28,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "apinebula:google/gemini-4-hydrogen": [
+      {
+        "input": 1.8,
+        "output": 9,
+        "cacheRead": 0.09,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chipperai:google/gemini-4-hydrogen": [
       {
         "input": 2.5125,
@@ -53,6 +62,15 @@
         "cacheRead": 0.075,
         "cacheWrite": 1.875,
         "effectiveDate": "2026-11-20"
+      }
+    ],
+    "kuaipao:google/gemini-4-hydrogen": [
+      {
+        "input": 1.2,
+        "output": 6,
+        "cacheRead": 0.06,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:google/gemini-4-hydrogen": [

@@ -121,6 +121,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:zhipu/glm-5.2": [
+      {
+        "input": 3.2,
+        "output": 11.2,
+        "cacheRead": 0.8,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "nebius:zhipu/glm-5.2": [
       {
         "input": 1.4,

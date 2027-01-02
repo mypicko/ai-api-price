@@ -37,6 +37,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:anthropic/claude-sonnet-4.5": [
+      {
+        "input": 3.6,
+        "output": 18,
+        "cacheRead": 0.36,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-sonnet-4.5": [
       {
         "input": 3,

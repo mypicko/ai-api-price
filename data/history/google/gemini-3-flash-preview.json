@@ -28,6 +28,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "kuaipao:google/gemini-3-flash-preview": [
+      {
+        "input": 0.252,
+        "output": 1.548,
+        "cacheRead": 0.0252,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:google/gemini-3-flash-preview": [
       {
         "input": 0.5,

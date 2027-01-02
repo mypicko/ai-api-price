@@ -1,15 +1,6 @@
 {
   "modelSlug": "moonshot/kimi-k2.7-code",
   "series": {
-    "aicodewith:moonshot/kimi-k2.7-code": [
-      {
-        "input": 6.5,
-        "output": 27,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:moonshot/kimi-k2.7-code": [
       {
         "input": 5.85,
@@ -17,6 +8,15 @@
         "cacheRead": 1.17,
         "cacheWrite": null,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:moonshot/kimi-k2.7-code": [
+      {
+        "input": 6.5,
+        "output": 27,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:moonshot/kimi-k2.7-code": [
@@ -78,6 +78,15 @@
         "cacheRead": 0.19,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "kuaipao:moonshot/kimi-k2.7-code": [
+      {
+        "input": 4.68,
+        "output": 19.44,
+        "cacheRead": 0.468,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "nebius:moonshot/kimi-k2.7-code": [

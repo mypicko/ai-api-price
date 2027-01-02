@@ -46,6 +46,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "apinebula:openai/gpt-6.2-astra": [
+      {
+        "input": 3.12,
+        "output": 15.6,
+        "cacheRead": 0.156,
+        "cacheWrite": 7.8,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "azure:openai/gpt-6.2-astra": [
       {
         "input": 8,
@@ -71,6 +80,15 @@
         "cacheRead": 0.08,
         "cacheWrite": 0.08,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "kuaipao:openai/gpt-6.2-astra": [
+      {
+        "input": 0.32,
+        "output": 1.6,
+        "cacheRead": 0.016,
+        "cacheWrite": 0.4,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:openai/gpt-6.2-astra": [

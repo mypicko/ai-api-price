@@ -81,3 +81,13 @@ affiliates:
   - key: p-zhizengzeng
     url: "https://gpt.zhizengzeng.com/#/login?aff=113DEF"
     program: 智增增推广赚钱计划
+  - key: p-59api
+    url: "https://59api.com/register?ref=SZFHFNBA"
+    program: 59API 邀请返利
+  - key: p-apinebula
+    url: "https://api.yhlxj.ai/dnCTjg"
+    program: APINebula 分销返利
+    hosts: [api.yhlxj.ai]
+  - key: p-kuaipao
+    url: "https://kuaipao.ai/register?aff=ZYSP"
+    program: 快跑API 邀请返现

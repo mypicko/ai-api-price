@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-helium",
   "series": {
+    "apinebula:google/gemini-helium": [
+      {
+        "input": 1.8,
+        "output": 9,
+        "cacheRead": 0.09,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "foyton:google/gemini-helium": [
       {
         "input": 0.75,

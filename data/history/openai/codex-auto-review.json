@@ -10,6 +10,24 @@
         "effectiveDate": "2027-01-01"
       }
     ],
+    "apinebula:openai/codex-auto-review": [
+      {
+        "input": 0.6825,
+        "output": 5.46,
+        "cacheRead": 0.06825,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "kuaipao:openai/codex-auto-review": [
+      {
+        "input": 0.4,
+        "output": 2.4,
+        "cacheRead": 0.04,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:openai/codex-auto-review": [
       {
         "input": 0.072,

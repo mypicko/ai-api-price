@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-sonnet-5",
   "series": {
+    "59api:anthropic/claude-sonnet-5": [
+      {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.7,
+        "cacheWrite": 10,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:anthropic/claude-sonnet-5": [
       {
         "input": 1.4,
@@ -16,6 +25,15 @@
         "output": 72,
         "cacheRead": null,
         "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "apinebula:anthropic/claude-sonnet-5": [
+      {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
         "effectiveDate": "2027-01-02"
       }
     ],
@@ -76,6 +94,15 @@
         "cacheRead": 0.2,
         "cacheWrite": 2.5,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "kuaipao:anthropic/claude-sonnet-5": [
+      {
+        "input": 0.6,
+        "output": 3,
+        "cacheRead": 0.06,
+        "cacheWrite": 0.75,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "official:anthropic/claude-sonnet-5": [

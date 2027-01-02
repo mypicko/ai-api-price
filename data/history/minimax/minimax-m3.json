@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m3",
   "series": {
+    "59api:minimax/minimax-m3": [
+      {
+        "input": 1,
+        "output": 4,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:minimax/minimax-m3": [
       {
         "input": 1.05,
@@ -60,6 +69,15 @@
         "cacheRead": 0.06,
         "cacheWrite": null,
         "effectiveDate": "2026-12-09"
+      }
+    ],
+    "kuaipao:minimax/minimax-m3": [
+      {
+        "input": 3.024,
+        "output": 12.096,
+        "cacheRead": 0.3024,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "nebius:minimax/minimax-m3": [

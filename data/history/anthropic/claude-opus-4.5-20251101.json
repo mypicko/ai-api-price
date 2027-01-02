@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-4.5-20251101",
   "series": {
+    "apinebula:anthropic/claude-opus-4.5-20251101": [
+      {
+        "input": 24.5,
+        "output": 122.5,
+        "cacheRead": 2.45,
+        "cacheWrite": 30.625,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "bedrock:anthropic/claude-opus-4.5-20251101": [
       {
         "input": 5,
