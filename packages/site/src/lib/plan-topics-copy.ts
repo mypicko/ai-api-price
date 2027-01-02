@@ -24,9 +24,9 @@ export const TOPIC_BREAK_EVEN_NOTE = `回本次数 = 月费 ÷ 按量付费一�
 
 export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
   "under-50": {
-    title: "50 元以内的 AI 编程套餐",
+    title: "50 元以内的 AI Coding Plan",
     short: "50 元以内",
-    description: "列出月费 50 元以内的 AI 编程套餐，对比额度、回本次数和退订规则。",
+    description: "列出月费 50 元以内的 AI Coding Plan，对比额度、回本次数和退订规则。",
     faq: [
       {
         q: "便宜的套餐够用吗？",
@@ -39,9 +39,9 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
     ],
   },
   "under-140": {
-    title: "20 美元能买什么 AI 编程套餐",
+    title: "20 美元能买什么 AI Coding Plan",
     short: "20 美元预算",
-    description: "国内 140 元以内、国际 20 美元以内的 AI 编程套餐，放在一起对比月费和额度。",
+    description: "国内 140 元以内、国际 20 美元以内的 AI Coding Plan，放在一起对比月费和额度。",
     faq: [
       {
         q: "国际套餐在国内能用吗？",
@@ -54,9 +54,9 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
     ],
   },
   china: {
-    title: "国内 AI 编程套餐买谁家",
+    title: "国内 AI Coding Plan 买谁家",
     short: "国内买谁家",
-    description: "国内各家 AI 编程套餐最低档的月费、额度和退订规则对比。",
+    description: "国内各家 AI Coding Plan 最低档的月费、额度和退订规则对比。",
     faq: [
       {
         q: "为什么每种套餐只列最低档？",
@@ -69,9 +69,9 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
     ],
   },
   "claude-code": {
-    title: "Claude Code 能接哪些国产套餐",
+    title: "Claude Code 能接哪些国产 Coding Plan",
     short: "接 Claude Code",
-    description: "官方文档写明支持 Claude Code 的国产编程套餐，附接入文档和月费。",
+    description: "官方文档写明支持 Claude Code 的国产 Coding Plan，附接入文档和月费。",
     faq: [
       {
         q: "接上以后用的是 Claude 模型吗？",
@@ -86,7 +86,7 @@ export const TOPIC_COPY: Readonly<Record<PlanTopicId, TopicCopy>> = {
   "plan-or-api": {
     title: "AI 编程：买套餐还是按量付费",
     short: "套餐还是按量",
-    description: "每月用到多少次，编程套餐才比按量付费划算？按各家官方价计算。",
+    description: "每月用到多少次，Coding Plan 才比按量付费划算？按各家官方价计算。",
     faq: [
       {
         q: "回本次数怎么算？",

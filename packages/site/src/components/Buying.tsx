@@ -213,7 +213,7 @@ export function PlanAdvisor({ rows, locale }: { rows: readonly PlanRow[]; locale
       };
   return (
     <details className="buyer" data-entry="plans">
-      <summary className="text-h2">{zh ? "帮我选编程套餐" : "Find a coding plan"}</summary>
+      <summary className="text-h2">{zh ? "帮我选 Coding Plan" : "Find a coding plan"}</summary>
       <div className="buyer-fields">
         <label>
           {zh ? "月预算（元）" : "Monthly budget ($)"}

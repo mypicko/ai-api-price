@@ -19,7 +19,7 @@ export const guides = [
   },
   {
     slug: "coding-100",
-    title: "每月 100 元能买哪些编程套餐？",
+    title: "每月 100 元能买哪些 Coding Plan？",
     desc: "按月付价格筛选，外币按本站汇率换算。比较额度刷新周期与支持的工具，年付折算价不计入预算。",
   },
   {

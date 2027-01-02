@@ -294,7 +294,7 @@ test.describe("其他页面", () => {
     // 旧链接里的单次用量参数会被忽略并清掉
     await gotoHydrated(page, "/?kind=plans&in=5000&cache=10");
     const tabs = page.getByTestId("board-tabs");
-    await expect(tabs.getByRole("tab", { name: /^编程套餐/ })).toHaveAttribute(
+    await expect(tabs.getByRole("tab", { name: /^Coding Plan/ })).toHaveAttribute(
       "aria-selected",
       "true",
     );
@@ -376,7 +376,7 @@ test.describe("其他页面", () => {
     await gotoHydrated(page, "/?kind=plans");
     await page.getByTestId("plans-full-page").click();
     await expect(page).toHaveURL(/\/plans\/$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI 编程套餐（Coding Plan）价格对比");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Coding Plan 价格对比");
     const summary = page.getByTestId("plans-summary");
     await expect(summary).toContainText("2 家 · 4 个");
     await expect(summary).toContainText("智谱 GLM Coding Plan Lite");
@@ -708,10 +708,10 @@ test.describe("其他页面", () => {
 });
 
 const TOPIC_PAGES = [
-  ["under-50", "50 元以内的 AI 编程套餐"],
-  ["under-140", "20 美元能买什么 AI 编程套餐"],
-  ["china", "国内 AI 编程套餐买谁家"],
-  ["claude-code", "Claude Code 能接哪些国产套餐"],
+  ["under-50", "50 元以内的 AI Coding Plan"],
+  ["under-140", "20 美元能买什么 AI Coding Plan"],
+  ["china", "国内 AI Coding Plan 买谁家"],
+  ["claude-code", "Claude Code 能接哪些国产 Coding Plan"],
   ["plan-or-api", "AI 编程：买套餐还是按量付费"],
 ] as const;
 
@@ -883,7 +883,7 @@ for (const device of ["桌面", "手机 @mobile"]) {
     const plans = links.nth(1);
     await expect(links.first()).toHaveText("价格榜");
     await expect(links.first()).toHaveAttribute("aria-current", "page");
-    await expect(plans).toHaveText("编程套餐");
+    await expect(plans).toHaveText("Coding Plan");
     await expect(plans).toBeInViewport({ ratio: 1 });
     for (const theme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme: theme });
