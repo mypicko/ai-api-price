@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k3",
   "series": {
+    "aicodewith:moonshot/kimi-k3": [
+      {
+        "input": 20,
+        "output": 100,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:moonshot/kimi-k3": [
       {
         "input": 10,

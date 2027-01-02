@@ -20,6 +20,17 @@
       "consecutiveFailures": 0
     },
     {
+      "id": "aicodewith",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 40,
+      "durationMs": 2803,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2027-01-02T06:43:49Z",
+      "consecutiveFailures": 0
+    },
+    {
       "id": "airoute",
       "kind": "api",
       "status": "ok",

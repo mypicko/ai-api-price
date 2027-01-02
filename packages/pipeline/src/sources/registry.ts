@@ -1,4 +1,5 @@
 import { api88Source } from "./88api";
+import { aicodewithSource } from "./aicodewith";
 import { airouteSource } from "./airoute";
 import { aliyunCnSource, aliyunSource } from "./aliyun";
 import { deepinfraSource } from "./deepinfra";
@@ -34,6 +35,7 @@ export const ALL_SOURCES: readonly Source[] = [
   deepinfraSource,
   novitaSource,
   api88Source,
+  aicodewithSource,
   foytonSource,
   airouteSource,
   qingyuntopSource,

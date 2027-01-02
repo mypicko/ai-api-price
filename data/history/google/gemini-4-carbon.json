@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-4-carbon",
   "series": {
+    "aicodewith:google/gemini-4-carbon": [
+      {
+        "input": 14.4,
+        "output": 72,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:google/gemini-4-carbon": [
       {
         "input": 8.4,

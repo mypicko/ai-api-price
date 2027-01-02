@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3-flash-preview",
   "series": {
+    "aicodewith:google/gemini-3-flash-preview": [
+      {
+        "input": 3.6,
+        "output": 21.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "gmi:google/gemini-3-flash-preview": [
       {
         "input": 0.5,

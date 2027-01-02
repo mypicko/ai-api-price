@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-fable-5.2",
   "series": {
+    "aicodewith:anthropic/claude-fable-5.2": [
+      {
+        "input": 57.6,
+        "output": 288,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:anthropic/claude-fable-5.2": [
       {
         "input": 11.2,

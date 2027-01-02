@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3.8-flash",
   "series": {
+    "aicodewith:google/gemini-3.8-flash": [
+      {
+        "input": 5.4,
+        "output": 27,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:google/gemini-3.8-flash": [
       {
         "input": 3.15,

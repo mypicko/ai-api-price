@@ -1,6 +1,15 @@
 {
   "modelSlug": "openai/gpt-6.1-sol",
   "series": {
+    "aicodewith:openai/gpt-6.1-sol": [
+      {
+        "input": 14.4,
+        "output": 72,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:openai/gpt-6.1-sol": [
       {
         "input": 0.7,

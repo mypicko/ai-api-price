@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-v4-flash",
   "series": {
+    "aicodewith:deepseek/deepseek-v4-flash": [
+      {
+        "input": 3,
+        "output": 9,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "azure:deepseek/deepseek-v4-flash": [
       {
         "input": 0.21,

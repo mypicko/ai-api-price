@@ -631,6 +631,16 @@ platforms:
       allowedSourceDomains: [88api.net],
     }
   - {
+      id: aicodewith,
+      nameZh: "AI Code With",
+      nameEn: "AI Code With",
+      website: "https://aicodewith.ai/",
+      pricingUrl: "https://aicodewith.ai/zh/pricing",
+      category: aggregator,
+      matchers: [aicodewith],
+      allowedSourceDomains: [aicodewith.ai],
+    }
+  - {
       id: foyton,
       nameZh: "Foyton API",
       nameEn: "Foyton API",

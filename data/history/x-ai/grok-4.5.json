@@ -1,6 +1,15 @@
 {
   "modelSlug": "x-ai/grok-4.5",
   "series": {
+    "aicodewith:x-ai/grok-4.5": [
+      {
+        "input": 14.4,
+        "output": 43.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:x-ai/grok-4.5": [
       {
         "input": 2.8,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-5.5",
   "series": {
+    "aicodewith:anthropic/claude-opus-5.5": [
+      {
+        "input": 28.8,
+        "output": 144,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:anthropic/claude-opus-5.5": [
       {
         "input": 2.8,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "minimax/minimax-m3.1-flash",
   "series": {
+    "aicodewith:minimax/minimax-m3.1-flash": [
+      {
+        "input": 1,
+        "output": 4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "digitalocean:minimax/minimax-m3.1-flash": [
       {
         "input": 0.15,

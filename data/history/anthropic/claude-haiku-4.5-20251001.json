@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-haiku-4.5-20251001",
   "series": {
+    "aicodewith:anthropic/claude-haiku-4.5-20251001": [
+      {
+        "input": 7.2,
+        "output": 36,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "bedrock:anthropic/claude-haiku-4.5-20251001": [
       {
         "input": 1,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "zhipu/glm-5.2",
   "series": {
+    "aicodewith:zhipu/glm-5.2": [
+      {
+        "input": 8,
+        "output": 28,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "88api:zhipu/glm-5.2": [
       {
         "input": 4,

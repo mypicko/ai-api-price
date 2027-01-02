@@ -1,0 +1,14 @@
+{
+  "modelSlug": "x-ai/grok-4.7-build-fast",
+  "series": {
+    "aicodewith:x-ai/grok-4.7-build-fast": [
+      {
+        "input": 28.8,
+        "output": 86.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}
