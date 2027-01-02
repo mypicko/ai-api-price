@@ -32,6 +32,7 @@ const modelSchema = z.object({
   create_cache_ratio: z.number().nonnegative().optional(),
   billing_mode: z.string().optional(),
   billing_expr: z.string().optional(),
+  // 2027-01 起接口不再返回该字段（缺省视为普通计价）；仅显式 false 时拒绝
   ordinary_pricing: z.boolean().optional(),
 });
 
@@ -40,7 +41,7 @@ const flatTier =
   /^tier\("[\w-]+", p \* (\d+(?:\.\d+)?) \+ c \* (\d+(?:\.\d+)?)(?: \+ cr \* (\d+(?:\.\d+)?))?(?: \+ cc \* (\d+(?:\.\d+)?))?(?: \+ cc1h \* \d+(?:\.\d+)?)?\)$/;
 function rates(m: z.infer<typeof modelSchema>) {
   if (m.billing_mode || m.billing_expr) {
-    if (m.billing_mode !== "tiered_expr" || !m.ordinary_pricing) return null;
+    if (m.billing_mode !== "tiered_expr" || m.ordinary_pricing === false) return null;
     const match = flatTier.exec(m.billing_expr ?? "");
     if (!match) return null;
     return {

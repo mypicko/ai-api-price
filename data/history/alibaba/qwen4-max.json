@@ -87,6 +87,13 @@
         "cacheRead": 0.35,
         "cacheWrite": 8.4,
         "effectiveDate": "2026-12-29"
+      },
+      {
+        "input": 3.6,
+        "output": 10.8,
+        "cacheRead": 0.18,
+        "cacheWrite": 4.32,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "together:alibaba/qwen4-max": [

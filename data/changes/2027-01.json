@@ -2002,6 +2002,38 @@
       "detectedAt": "2027-01-02T03:32:01Z"
     },
     {
+      "id": "2027-01-02-openrouter:deepseek/deepseek-v4.1-flash-2",
+      "type": "price_up",
+      "offeringId": "openrouter:deepseek/deepseek-v4.1-flash",
+      "vendor": "deepseek",
+      "modelSlug": "deepseek/deepseek-v4.1-flash",
+      "displayName": "DeepSeek V4.1 Flash",
+      "platform": "openrouter",
+      "currency": "USD",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.05,
+          "new": 0.13,
+          "pct": 1.6
+        },
+        {
+          "field": "output",
+          "old": 0.24,
+          "new": 0.59,
+          "pct": 1.458
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.024,
+          "new": 0.002,
+          "pct": -0.9167
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-02T07:49:17Z"
+    },
+    {
       "id": "2027-01-02-openrouter:google/gemma-4-26b-a4b-it-1",
       "type": "price_down",
       "offeringId": "openrouter:google/gemma-4-26b-a4b-it",
@@ -2224,6 +2256,184 @@
       ],
       "confirmedFromQuarantine": true,
       "detectedAt": "2027-01-02T03:32:01Z"
+    },
+    {
+      "id": "2027-01-02-qingyuntop:alibaba/qwen4-max-1",
+      "type": "price_down",
+      "offeringId": "qingyuntop:alibaba/qwen4-max",
+      "vendor": "alibaba",
+      "modelSlug": "alibaba/qwen4-max",
+      "displayName": "Qwen4 Max",
+      "platform": "qingyuntop",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 7,
+          "new": 3.6,
+          "pct": -0.4857
+        },
+        {
+          "field": "output",
+          "old": 21,
+          "new": 10.8,
+          "pct": -0.4857
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.35,
+          "new": 0.18,
+          "pct": -0.4857
+        },
+        {
+          "field": "cacheWrite",
+          "old": 8.4,
+          "new": 4.32,
+          "pct": -0.4857
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T07:47:05Z"
+    },
+    {
+      "id": "2027-01-02-qingyuntop:google/gemini-3.1-flash-lite-1",
+      "type": "price_up",
+      "offeringId": "qingyuntop:google/gemini-3.1-flash-lite",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.1-flash-lite",
+      "displayName": "Gemini 3.1 Flash Lite",
+      "platform": "qingyuntop",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.09,
+          "new": 0.325,
+          "pct": 2.611
+        },
+        {
+          "field": "output",
+          "old": 0.54,
+          "new": 1.95,
+          "pct": 2.611
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.009,
+          "new": 0.0325,
+          "pct": 2.611
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-02T07:47:05Z"
+    },
+    {
+      "id": "2027-01-02-qingyuntop:google/gemini-3.7-flash-1",
+      "type": "price_up",
+      "offeringId": "qingyuntop:google/gemini-3.7-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "platform": "qingyuntop",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 3.75,
+          "new": 7.5,
+          "pct": 1
+        },
+        {
+          "field": "output",
+          "old": 18.75,
+          "new": 37.5,
+          "pct": 1
+        },
+        {
+          "field": "cacheRead",
+          "old": null,
+          "new": 0.75,
+          "pct": null
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.375,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-02T07:47:05Z"
+    },
+    {
+      "id": "2027-01-02-qingyuntop:google/gemini-3.8-flash-1",
+      "type": "price_up",
+      "offeringId": "qingyuntop:google/gemini-3.8-flash",
+      "vendor": "google",
+      "modelSlug": "google/gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "platform": "qingyuntop",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 0.975,
+          "new": 7.5,
+          "pct": 6.692
+        },
+        {
+          "field": "output",
+          "old": 4.875,
+          "new": 37.5,
+          "pct": 6.692
+        },
+        {
+          "field": "cacheRead",
+          "old": null,
+          "new": 0.75,
+          "pct": null
+        },
+        {
+          "field": "cacheWrite",
+          "old": 0.0975,
+          "new": null,
+          "pct": null
+        }
+      ],
+      "confirmedFromQuarantine": true,
+      "detectedAt": "2027-01-02T07:47:05Z"
+    },
+    {
+      "id": "2027-01-02-qingyuntop:openai/gpt-5.6-1",
+      "type": "price_down",
+      "offeringId": "qingyuntop:openai/gpt-5.6",
+      "vendor": "openai",
+      "modelSlug": "openai/gpt-5.6",
+      "displayName": "gpt-5.6",
+      "platform": "qingyuntop",
+      "currency": "CNY",
+      "fields": [
+        {
+          "field": "input",
+          "old": 2.8,
+          "new": 1.8,
+          "pct": -0.3571
+        },
+        {
+          "field": "output",
+          "old": 16.8,
+          "new": 10.8,
+          "pct": -0.3571
+        },
+        {
+          "field": "cacheRead",
+          "old": 0.28,
+          "new": 0.18,
+          "pct": -0.3571
+        }
+      ],
+      "confirmedFromQuarantine": false,
+      "detectedAt": "2027-01-02T07:47:05Z"
     }
   ]
 }

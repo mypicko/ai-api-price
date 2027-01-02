@@ -1,13 +1,14 @@
 # 月之暗面 Kimi 国内站人民币价格，人工核对。
 # 来源：platform.moonshot.cn/docs/pricing/chat（已跳转到 platform.kimi.com）
-# 官方公告：K2 系列 2026-10-31 起不再向新用户开放，计划 12 月底下线（下线后删掉 K2 条目）
+# 官方公告：K2 系列 2026-10-31 起不再向新用户开放，原计划 12 月底下线；
+# 2027-01-02 核对时官网价格页仍列出 K2.7 Code / K2.6 价格，暂保留条目，后续下线即删。
 source: manual-kimi
 platform: official-cn
 vendor: moonshot
 currency: CNY
 unit: per_1m
 sourceUrl: https://platform.kimi.com/docs/pricing/chat
-verifiedAt: 2026-11-20
+verifiedAt: 2027-01-02
 models:
   - model: kimi-k3.1-pro
     displayName: Kimi K3.1 Pro

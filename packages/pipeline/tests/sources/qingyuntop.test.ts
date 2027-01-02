@@ -50,6 +50,33 @@ describe("青云 TOP API 国际站", () => {
       cacheRead: 1.4,
     });
   });
+  it("接口未返回 ordinary_pricing 字段时仍按单档表达式解析", () => {
+    const glm = {
+      ...base,
+      model_name: "glm-5.2",
+      enable_groups: ["国内模型"],
+      billing_mode: "tiered_expr",
+      billing_expr: 'tier("standard", p * 8 + c * 28 + cr * 2)',
+    };
+    expect(parseQingyuntop(prices(glm), status)[0]).toMatchObject({
+      input: 5.6,
+      output: 19.6,
+      cacheRead: 1.4,
+    });
+  });
+  it("显式标记 ordinary_pricing 为 false 的模型被跳过", () => {
+    const rejected = {
+      ...base,
+      model_name: "glm-5.3",
+      enable_groups: ["国内模型"],
+      billing_mode: "tiered_expr",
+      ordinary_pricing: false,
+      billing_expr: 'tier("standard", p * 8 + c * 28)',
+    };
+    const rows = parseQingyuntop(prices(base, rejected), status);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.modelName).toBe("gpt-5.5");
+  });
   it("不混入按次、未知分组、媒体、无法解析的分段报价及待核实模型", () => {
     const rows = [
       { quota_type: 1 },

@@ -44,6 +44,13 @@
         "cacheRead": 0.009,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      },
+      {
+        "input": 0.325,
+        "output": 1.95,
+        "cacheRead": 0.0325,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "vertex:google/gemini-3.1-flash-lite": [
