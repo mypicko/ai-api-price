@@ -12,6 +12,10 @@ on:
     - cron: "17 23 * * *"
   workflow_dispatch:
     inputs:
+      site_only:
+        description: "仅发布网站（使用已提交数据，跳过抓取、草稿、收录和通知）"
+        type: boolean
+        default: false
       only:
         description: "只运行这些源（逗号分隔，留空 = 全部）"
         required: false
@@ -78,6 +82,7 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: 运行价格管线
+        if: ${{ !inputs.site_only }}
         id: pipeline
         env:
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
@@ -111,9 +116,11 @@ jobs:
 
       # 记下这次会生成的模型对比页，掉出热门池后继续保留，已收录的网址不变成 404（DEV §3.34）
       - name: 记录对比页
+        if: ${{ !inputs.site_only }}
         run: pnpm versus:record
 
       - name: 提交数据
+        if: ${{ !inputs.site_only }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -161,7 +168,7 @@ jobs:
   # 失败不影响网站：网站在 update / deploy 里已经更新。
   wechat:
     needs: update
-    if: ${{ vars.WECHAT_ENABLED == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !inputs.site_only && vars.WECHAT_ENABLED == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: [self-hosted, tencent]
     timeout-minutes: 15
     permissions:
@@ -318,6 +325,7 @@ jobs:
   # 国内站发布后，把网址推送给百度普通收录（DEV_DOCUMENT §3.29）。没有配置密钥 BAIDU_PUSH_TOKEN 时命令自动跳过。
   # 跑在 GitHub 托管运行器上（能直连百度接口），令牌不进腾讯云服务器；失败不影响网站。
   baidu-push:
+    if: ${{ !inputs.site_only }}
     needs: deploy-cn
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -353,7 +361,7 @@ jobs:
   # 草稿标题等经环境变量传入，不直接拼进脚本（防注入）。
   summary:
     needs: [update, deploy, deploy-cn, wechat, baidu-push]
-    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ always() && !inputs.site_only && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
