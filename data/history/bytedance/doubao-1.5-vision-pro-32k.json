@@ -1,0 +1,14 @@
+{
+  "modelSlug": "bytedance/doubao-1.5-vision-pro-32k",
+  "series": {
+    "chipperai:bytedance/doubao-1.5-vision-pro-32k": [
+      {
+        "input": 5.025,
+        "output": 15.075,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

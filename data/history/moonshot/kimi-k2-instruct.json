@@ -1,6 +1,15 @@
 {
   "modelSlug": "moonshot/kimi-k2-instruct",
   "series": {
+    "chipperai:moonshot/kimi-k2-instruct": [
+      {
+        "input": 6.7,
+        "output": 26.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:moonshot/kimi-k2-instruct": [
       {
         "input": 0.5,

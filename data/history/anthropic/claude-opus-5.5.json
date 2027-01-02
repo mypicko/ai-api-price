@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-opus-5.5",
   "series": {
-    "aicodewith:anthropic/claude-opus-5.5": [
-      {
-        "input": 28.8,
-        "output": 144,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-opus-5.5": [
       {
         "input": 2.8,
@@ -17,6 +8,15 @@
         "cacheRead": 0.14,
         "cacheWrite": 3.5,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-opus-5.5": [
+      {
+        "input": 28.8,
+        "output": 144,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "airoute-core:anthropic/claude-opus-5.5": [
@@ -53,6 +53,15 @@
         "cacheRead": 0.2,
         "cacheWrite": 5,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "chipperai:anthropic/claude-opus-5.5": [
+      {
+        "input": 6.7,
+        "output": 33.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "databricks:anthropic/claude-opus-5.5": [
@@ -116,6 +125,15 @@
         "cacheRead": 0.2,
         "cacheWrite": 5,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-opus-5.5": [
+      {
+        "input": 30.24,
+        "output": 151.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

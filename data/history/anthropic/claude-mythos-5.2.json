@@ -45,6 +45,15 @@
         "cacheWrite": 10,
         "effectiveDate": "2026-11-11"
       }
+    ],
+    "zhizengzeng:anthropic/claude-mythos-5.2": [
+      {
+        "input": 60.48,
+        "output": 302.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

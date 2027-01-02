@@ -1,0 +1,23 @@
+{
+  "modelSlug": "anthropic/claude-sonnet-4-20250514",
+  "series": {
+    "chipperai:anthropic/claude-sonnet-4-20250514": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-sonnet-4-20250514": [
+      {
+        "input": 22.68,
+        "output": 113.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

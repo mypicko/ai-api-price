@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/chatgpt-4o-latest",
+  "series": {
+    "chipperai:openai/chatgpt-4o-latest": [
+      {
+        "input": 8.375,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

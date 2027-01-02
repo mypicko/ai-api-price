@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-30b-a3b",
   "series": {
+    "chipperai:alibaba/qwen3-30b-a3b": [
+      {
+        "input": 2.5125,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:alibaba/qwen3-30b-a3b": [
       {
         "input": 0.12,

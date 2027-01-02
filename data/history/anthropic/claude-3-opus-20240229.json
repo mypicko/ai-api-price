@@ -9,6 +9,15 @@
         "cacheWrite": 18.75,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "chipperai:anthropic/claude-3-opus-20240229": [
+      {
+        "input": 25.125,
+        "output": 125.625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

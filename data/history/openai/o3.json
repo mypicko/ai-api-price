@@ -36,6 +36,15 @@
         "cacheWrite": 0,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "zhizengzeng:openai/o3": [
+      {
+        "input": 15.12,
+        "output": 60.48,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

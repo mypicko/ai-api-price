@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/llama-3.2-11b-vision-instruct",
   "series": {
+    "chipperai:meta/llama-3.2-11b-vision-instruct": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "cloudflare:meta/llama-3.2-11b-vision-instruct": [
       {
         "input": 0.0485,
@@ -19,6 +28,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "fireworks:meta/llama-3.2-11b-vision-instruct": [
+      {
+        "input": 0.2,
+        "output": 0.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
+      }
+    ],
     "lambda:meta/llama-3.2-11b-vision-instruct": [
       {
         "input": 0.015,
@@ -32,15 +50,6 @@
       {
         "input": 2,
         "output": 2,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
-      }
-    ],
-    "fireworks:meta/llama-3.2-11b-vision-instruct": [
-      {
-        "input": 0.2,
-        "output": 0.2,
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"

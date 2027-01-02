@@ -1,0 +1,14 @@
+{
+  "modelSlug": "bytedance/doubao-1.5-lite-32k",
+  "series": {
+    "chipperai:bytedance/doubao-1.5-lite-32k": [
+      {
+        "input": 0.5025,
+        "output": 1.005,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

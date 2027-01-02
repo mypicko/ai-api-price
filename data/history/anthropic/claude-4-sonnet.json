@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-4-sonnet",
   "series": {
+    "chipperai:anthropic/claude-4-sonnet": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:anthropic/claude-4-sonnet": [
       {
         "input": 3.3,

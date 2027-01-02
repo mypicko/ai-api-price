@@ -1,0 +1,14 @@
+{
+  "modelSlug": "meta/llama4-maverick-instruct-basic",
+  "series": {
+    "chipperai:meta/llama4-maverick-instruct-basic": [
+      {
+        "input": 10.05,
+        "output": 10.05,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

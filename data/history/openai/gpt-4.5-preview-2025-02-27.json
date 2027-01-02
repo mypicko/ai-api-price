@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-4.5-preview-2025-02-27",
+  "series": {
+    "chipperai:openai/gpt-4.5-preview-2025-02-27": [
+      {
+        "input": 1005,
+        "output": 2010,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

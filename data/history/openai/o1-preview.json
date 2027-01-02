@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/o1-preview",
+  "series": {
+    "zhizengzeng:openai/o1-preview": [
+      {
+        "input": 113.4,
+        "output": 453.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

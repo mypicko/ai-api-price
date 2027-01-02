@@ -35,6 +35,15 @@
         "effectiveDate": "2026-12-10"
       }
     ],
+    "chipperai:zhipu/glm-5.4": [
+      {
+        "input": 13.4,
+        "output": 46.9,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chutes:zhipu/glm-5.4": [
       {
         "input": 1.4,

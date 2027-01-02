@@ -65,6 +65,17 @@
       "consecutiveFailures": 0
     },
     {
+      "id": "chipperai",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 260,
+      "durationMs": 1970,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2027-01-02T08:11:59Z",
+      "consecutiveFailures": 0
+    },
+    {
       "id": "deepinfra",
       "kind": "api",
       "status": "ok",
@@ -317,6 +328,17 @@
       "errorCode": null,
       "errorMessage": null,
       "lastSuccessAt": "2027-01-02T03:32:01Z",
+      "consecutiveFailures": 0
+    },
+    {
+      "id": "zhizengzeng",
+      "kind": "api",
+      "status": "ok",
+      "offeringCount": 124,
+      "durationMs": 3472,
+      "errorCode": null,
+      "errorMessage": null,
+      "lastSuccessAt": "2027-01-02T08:11:59Z",
       "consecutiveFailures": 0
     }
   ],

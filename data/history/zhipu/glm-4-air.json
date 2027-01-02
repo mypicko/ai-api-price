@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-4-air",
+  "series": {
+    "chipperai:zhipu/glm-4-air": [
+      {
+        "input": 0.5025,
+        "output": 0.5025,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

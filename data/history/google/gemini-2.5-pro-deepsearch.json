@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-2.5-pro-deepsearch",
+  "series": {
+    "chipperai:google/gemini-2.5-pro-deepsearch": [
+      {
+        "input": 16.75,
+        "output": 134,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -9,6 +9,15 @@
         "cacheWrite": null,
         "effectiveDate": "2027-01-01"
       }
+    ],
+    "zhizengzeng:x-ai/grok-5-beta": [
+      {
+        "input": 7.56,
+        "output": 22.68,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

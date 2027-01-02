@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-235b-a22b",
   "series": {
+    "chipperai:alibaba/qwen3-235b-a22b": [
+      {
+        "input": 6.7,
+        "output": 67,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:alibaba/qwen3-235b-a22b": [
       {
         "input": 0.18,

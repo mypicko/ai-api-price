@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/gpt-4.1": [
+      {
+        "input": 3.35,
+        "output": 13.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/gpt-4.1": [
       {
         "input": 2,
@@ -44,6 +53,15 @@
         "cacheRead": 0.5,
         "cacheWrite": 0,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:openai/gpt-4.1": [
+      {
+        "input": 15.12,
+        "output": 60.48,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

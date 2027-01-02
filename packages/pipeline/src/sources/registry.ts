@@ -2,6 +2,8 @@ import { api88Source } from "./88api";
 import { aicodewithSource } from "./aicodewith";
 import { airouteSource } from "./airoute";
 import { aliyunCnSource, aliyunSource } from "./aliyun";
+import { chipperaiSource } from "./chipperai";
+import { zhizengzengSource } from "./zhizengzeng";
 import { deepinfraSource } from "./deepinfra";
 import { deepseekSource } from "./deepseek";
 import { foytonSource } from "./foyton";
@@ -32,6 +34,8 @@ export const ALL_SOURCES: readonly Source[] = [
   litellmResellersSource,
   openrouterSource,
   openrouterEndpointsSource,
+  chipperaiSource,
+  zhizengzengSource,
   deepinfraSource,
   novitaSource,
   api88Source,

@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-haiku-4.5-20251001-thinking",
   "series": {
+    "chipperai:anthropic/claude-haiku-4.5-20251001-thinking": [
+      {
+        "input": 1.675,
+        "output": 8.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:anthropic/claude-haiku-4.5-20251001-thinking": [
       {
         "input": 0.36,

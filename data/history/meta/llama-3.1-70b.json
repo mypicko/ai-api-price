@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:meta/llama-3.1-70b": [
+      {
+        "input": 6.7,
+        "output": 6.7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:meta/llama-3.1-70b": [
       {
         "input": 2.8,

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-v3-all",
+  "series": {
+    "chipperai:deepseek/deepseek-v3-all": [
+      {
+        "input": 1.35675,
+        "output": 5.427,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

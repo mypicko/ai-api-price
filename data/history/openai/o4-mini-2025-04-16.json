@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/o4-mini-2025-04-16": [
+      {
+        "input": 1.8425,
+        "output": 7.37,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/o4-mini-2025-04-16": [
       {
         "input": 1.1,

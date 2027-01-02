@@ -19,6 +19,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:deepseek/deepseek-v4-flash": [
+      {
+        "input": 1.675,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "cloudflare:deepseek/deepseek-v4-flash": [
       {
         "input": 0.44,

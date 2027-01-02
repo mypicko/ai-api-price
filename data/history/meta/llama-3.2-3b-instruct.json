@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/llama-3.2-3b-instruct",
   "series": {
+    "chipperai:meta/llama-3.2-3b-instruct": [
+      {
+        "input": 1.675,
+        "output": 1.675,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "cloudflare:meta/llama-3.2-3b-instruct": [
       {
         "input": 0.0509,

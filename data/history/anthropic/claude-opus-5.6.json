@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-opus-5.6",
   "series": {
-    "aicodewith:anthropic/claude-opus-5.6": [
-      {
-        "input": 28.8,
-        "output": 144,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-opus-5.6": [
       {
         "input": 5.6,
@@ -17,6 +8,15 @@
         "cacheRead": 0.28,
         "cacheWrite": 7,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-opus-5.6": [
+      {
+        "input": 28.8,
+        "output": 144,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "airoute-core:anthropic/claude-opus-5.6": [
@@ -80,6 +80,15 @@
         "cacheRead": 0.2,
         "cacheWrite": 5,
         "effectiveDate": "2026-12-23"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-opus-5.6": [
+      {
+        "input": 30.24,
+        "output": 151.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

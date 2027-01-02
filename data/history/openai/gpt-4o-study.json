@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-4o-study",
+  "series": {
+    "chipperai:openai/gpt-4o-study": [
+      {
+        "input": 4.1875,
+        "output": 16.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "x-ai/grok-2-1212",
+  "series": {
+    "chipperai:x-ai/grok-2-1212": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

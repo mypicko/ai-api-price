@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "zhizengzeng:x-ai/grok-3-fast": [
+      {
+        "input": 37.8,
+        "output": 189,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

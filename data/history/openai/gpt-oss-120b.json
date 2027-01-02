@@ -114,6 +114,15 @@
         "effectiveDate": "2026-12-17"
       }
     ],
+    "chipperai:openai/gpt-oss-120b": [
+      {
+        "input": 1.8425,
+        "output": 7.37,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chutes:openai/gpt-oss-120b": [
       {
         "input": 0.09,
@@ -390,6 +399,15 @@
         "cacheRead": 0.03,
         "cacheWrite": null,
         "effectiveDate": "2026-12-24"
+      }
+    ],
+    "zhizengzeng:openai/gpt-oss-120b": [
+      {
+        "input": 0.8316,
+        "output": 2.646,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

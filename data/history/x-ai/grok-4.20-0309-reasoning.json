@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "zhizengzeng:x-ai/grok-4.20-0309-reasoning": [
+      {
+        "input": 15.12,
+        "output": 45.36,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

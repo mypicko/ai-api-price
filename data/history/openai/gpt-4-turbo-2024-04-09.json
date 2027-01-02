@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/gpt-4-turbo-2024-04-09": [
+      {
+        "input": 16.75,
+        "output": 50.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/gpt-4-turbo-2024-04-09": [
       {
         "input": 10,

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-4.5-flash",
+  "series": {
+    "chipperai:zhipu/glm-4.5-flash": [
+      {
+        "input": 0.0335,
+        "output": 0.134,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

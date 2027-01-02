@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-1.5-flash",
+  "series": {
+    "chipperai:google/gemini-1.5-flash": [
+      {
+        "input": 1.1725,
+        "output": 3.5175,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

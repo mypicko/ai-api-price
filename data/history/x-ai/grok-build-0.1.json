@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "zhizengzeng:x-ai/grok-build-0.1": [
+      {
+        "input": 7.56,
+        "output": 15.12,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

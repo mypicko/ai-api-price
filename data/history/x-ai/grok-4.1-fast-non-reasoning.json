@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "zhizengzeng:x-ai/grok-4.1-fast-non-reasoning": [
+      {
+        "input": 1.512,
+        "output": 3.78,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

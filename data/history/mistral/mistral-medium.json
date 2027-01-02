@@ -1,6 +1,15 @@
 {
   "modelSlug": "mistral/mistral-medium",
   "series": {
+    "chipperai:mistral/mistral-medium": [
+      {
+        "input": 3.35,
+        "output": 10.05,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:mistral/mistral-medium": [
       {
         "input": 1.5,

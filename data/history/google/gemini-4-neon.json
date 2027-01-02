@@ -28,6 +28,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "chipperai:google/gemini-4-neon": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "foyton:google/gemini-4-neon": [
       {
         "input": 1.5,
@@ -78,6 +87,15 @@
         "cacheRead": 0.15,
         "cacheWrite": null,
         "effectiveDate": "2026-11-19"
+      }
+    ],
+    "zhizengzeng:google/gemini-4-neon": [
+      {
+        "input": 22.68,
+        "output": 113.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

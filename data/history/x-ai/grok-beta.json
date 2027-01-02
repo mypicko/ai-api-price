@@ -1,0 +1,14 @@
+{
+  "modelSlug": "x-ai/grok-beta",
+  "series": {
+    "chipperai:x-ai/grok-beta": [
+      {
+        "input": 3.35,
+        "output": 10.05,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

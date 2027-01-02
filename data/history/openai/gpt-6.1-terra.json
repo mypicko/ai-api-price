@@ -75,6 +75,15 @@
         "cacheWrite": 1.25,
         "effectiveDate": "2026-10-27"
       }
+    ],
+    "zhizengzeng:openai/gpt-6.1-terra": [
+      {
+        "input": 7.56,
+        "output": 37.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

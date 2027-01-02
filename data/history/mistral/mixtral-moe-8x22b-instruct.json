@@ -1,0 +1,14 @@
+{
+  "modelSlug": "mistral/mixtral-moe-8x22b-instruct",
+  "series": {
+    "chipperai:mistral/mixtral-moe-8x22b-instruct": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

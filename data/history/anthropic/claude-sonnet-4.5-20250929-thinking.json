@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-sonnet-4.5-20250929-thinking",
+  "series": {
+    "chipperai:anthropic/claude-sonnet-4.5-20250929-thinking": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:deepseek/deepseek-v3.1": [
+      {
+        "input": 1.35675,
+        "output": 5.427,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "coreweave:deepseek/deepseek-v3.1": [
       {
         "input": 0.5,

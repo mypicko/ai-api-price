@@ -9,6 +9,15 @@
         "cacheWrite": 1,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "chipperai:anthropic/claude-3.5-haiku-20241022": [
+      {
+        "input": 1.675,
+        "output": 8.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

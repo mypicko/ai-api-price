@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-3.7-flash-thinking",
+  "series": {
+    "chipperai:google/gemini-3.7-flash-thinking": [
+      {
+        "input": 1.25625,
+        "output": 6.28125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3.5-flash",
   "series": {
+    "chipperai:google/gemini-3.5-flash": [
+      {
+        "input": 2.5125,
+        "output": 15.075,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:google/gemini-3.5-flash": [
       {
         "input": 1.87502,
@@ -62,6 +71,15 @@
         "cacheRead": 0.15,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:google/gemini-3.5-flash": [
+      {
+        "input": 11.34,
+        "output": 68.04,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

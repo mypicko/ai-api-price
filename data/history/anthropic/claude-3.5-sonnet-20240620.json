@@ -16,6 +16,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-11-14"
       }
+    ],
+    "chipperai:anthropic/claude-3.5-sonnet-20240620": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

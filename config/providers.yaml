@@ -631,6 +631,26 @@ platforms:
       allowedSourceDomains: [88api.net],
     }
   - {
+      id: chipperai,
+      nameZh: "ChipperAI",
+      nameEn: "ChipperAI",
+      website: "https://chipperai.com/",
+      pricingUrl: "https://chipperai.com/zh/models/",
+      category: aggregator,
+      matchers: [chipperai],
+      allowedSourceDomains: [chipperai.com],
+    }
+  - {
+      id: zhizengzeng,
+      nameZh: "智增增",
+      nameEn: "Zhizengzeng",
+      website: "https://gpt.zhizengzeng.com/",
+      pricingUrl: "https://doc.zhizengzeng.com/doc-3979947",
+      category: aggregator,
+      matchers: [zhizengzeng],
+      allowedSourceDomains: [doc.zhizengzeng.com],
+    }
+  - {
       id: aicodewith,
       nameZh: "AI Code With",
       nameEn: "AI Code With",

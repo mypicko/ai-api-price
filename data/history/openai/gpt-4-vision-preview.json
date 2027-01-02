@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-4-vision-preview",
+  "series": {
+    "chipperai:openai/gpt-4-vision-preview": [
+      {
+        "input": 16.75,
+        "output": 50.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

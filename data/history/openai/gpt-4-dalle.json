@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-4-dalle",
+  "series": {
+    "chipperai:openai/gpt-4-dalle": [
+      {
+        "input": 50.25,
+        "output": 100.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

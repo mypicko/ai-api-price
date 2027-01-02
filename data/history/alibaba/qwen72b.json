@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen72b",
+  "series": {
+    "chipperai:alibaba/qwen72b": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

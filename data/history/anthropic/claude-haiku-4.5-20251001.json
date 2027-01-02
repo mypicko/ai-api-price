@@ -19,6 +19,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:anthropic/claude-haiku-4.5-20251001": [
+      {
+        "input": 1.675,
+        "output": 8.375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-haiku-4.5-20251001": [
       {
         "input": 1,
@@ -44,6 +53,15 @@
         "cacheRead": 0.1,
         "cacheWrite": 1.25,
         "effectiveDate": "2026-12-01"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-haiku-4.5-20251001": [
+      {
+        "input": 7.56,
+        "output": 37.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

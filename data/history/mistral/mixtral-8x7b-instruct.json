@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:mistral/mixtral-8x7b-instruct": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "fireworks:mistral/mixtral-8x7b-instruct": [
       {
         "input": 0.5,

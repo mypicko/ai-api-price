@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-2.5-flash-deepsearch-async",
+  "series": {
+    "chipperai:google/gemini-2.5-flash-deepsearch-async": [
+      {
+        "input": 10.05,
+        "output": 80.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

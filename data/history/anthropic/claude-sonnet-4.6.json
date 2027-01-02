@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-sonnet-4.6",
   "series": {
-    "aicodewith:anthropic/claude-sonnet-4.6": [
-      {
-        "input": 21.6,
-        "output": 108,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-sonnet-4.6": [
       {
         "input": 2.1,
@@ -17,6 +8,15 @@
         "cacheRead": 0.21,
         "cacheWrite": 2.625,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-sonnet-4.6": [
+      {
+        "input": 21.6,
+        "output": 108,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:anthropic/claude-sonnet-4.6": [
@@ -35,6 +35,15 @@
         "cacheRead": 0.3,
         "cacheWrite": 3.75,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "chipperai:anthropic/claude-sonnet-4.6": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "databricks:anthropic/claude-sonnet-4.6": [
@@ -89,6 +98,15 @@
         "cacheRead": 0.3,
         "cacheWrite": 3.75,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-sonnet-4.6": [
+      {
+        "input": 22.68,
+        "output": 113.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

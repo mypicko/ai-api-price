@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/o3-mini-all",
+  "series": {
+    "chipperai:openai/o3-mini-all": [
+      {
+        "input": 1.8425,
+        "output": 7.37,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

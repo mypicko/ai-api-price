@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3-flash-preview-thinking",
   "series": {
+    "chipperai:google/gemini-3-flash-preview-thinking": [
+      {
+        "input": 0.8375,
+        "output": 5.025,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:google/gemini-3-flash-preview-thinking": [
       {
         "input": 2.5,

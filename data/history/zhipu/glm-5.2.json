@@ -1,15 +1,6 @@
 {
   "modelSlug": "zhipu/glm-5.2",
   "series": {
-    "aicodewith:zhipu/glm-5.2": [
-      {
-        "input": 8,
-        "output": 28,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:zhipu/glm-5.2": [
       {
         "input": 4,
@@ -19,6 +10,15 @@
         "effectiveDate": "2027-01-01"
       }
     ],
+    "aicodewith:zhipu/glm-5.2": [
+      {
+        "input": 8,
+        "output": 28,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "baseten:zhipu/glm-5.2": [
       {
         "input": 1.4,
@@ -26,6 +26,15 @@
         "cacheRead": 0.14,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "chipperai:zhipu/glm-5.2": [
+      {
+        "input": 13.4,
+        "output": 46.9,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "chutes:zhipu/glm-5.2": [

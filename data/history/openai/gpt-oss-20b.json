@@ -17,6 +17,15 @@
         "effectiveDate": "2026-12-05"
       }
     ],
+    "chipperai:openai/gpt-oss-20b": [
+      {
+        "input": 0.335,
+        "output": 1.34,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "cloudflare:openai/gpt-oss-20b": [
       {
         "input": 0.2,
@@ -239,6 +248,15 @@
         "cacheRead": 0.03,
         "cacheWrite": null,
         "effectiveDate": "2026-12-24"
+      }
+    ],
+    "zhizengzeng:openai/gpt-oss-20b": [
+      {
+        "input": 0.378,
+        "output": 1.2852,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

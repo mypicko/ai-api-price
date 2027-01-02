@@ -1,6 +1,15 @@
 {
   "modelSlug": "meta/llama-3.1-405b",
   "series": {
+    "chipperai:meta/llama-3.1-405b": [
+      {
+        "input": 10.05,
+        "output": 10.05,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:meta/llama-3.1-405b": [
       {
         "input": 4.2,

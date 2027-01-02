@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-1.5-pro-exp-0801",
+  "series": {
+    "chipperai:google/gemini-1.5-pro-exp-0801": [
+      {
+        "input": 5.8625,
+        "output": 17.5875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

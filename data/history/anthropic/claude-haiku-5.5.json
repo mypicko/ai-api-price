@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-haiku-5.5",
   "series": {
-    "aicodewith:anthropic/claude-haiku-5.5": [
-      {
-        "input": 0.72,
-        "output": 3.6,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-haiku-5.5": [
       {
         "input": 0.14,
@@ -17,6 +8,15 @@
         "cacheRead": 0.014,
         "cacheWrite": 0.175,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-haiku-5.5": [
+      {
+        "input": 0.72,
+        "output": 3.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:anthropic/claude-haiku-5.5": [
@@ -80,6 +80,15 @@
         "cacheRead": 0.01,
         "cacheWrite": 0.125,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-haiku-5.5": [
+      {
+        "input": 0.756,
+        "output": 3.78,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

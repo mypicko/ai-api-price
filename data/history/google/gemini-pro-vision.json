@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-pro-vision",
+  "series": {
+    "chipperai:google/gemini-pro-vision": [
+      {
+        "input": 6.7,
+        "output": 20.1,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

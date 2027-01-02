@@ -1,0 +1,14 @@
+{
+  "modelSlug": "alibaba/qwen3-coder-plus-2025-07-22",
+  "series": {
+    "chipperai:alibaba/qwen3-coder-plus-2025-07-22": [
+      {
+        "input": 33.5,
+        "output": 335,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

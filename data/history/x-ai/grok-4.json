@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:x-ai/grok-4": [
+      {
+        "input": 3.35,
+        "output": 16.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "oci:x-ai/grok-4": [
       {
         "input": 3,
@@ -35,6 +44,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:x-ai/grok-4": [
+      {
+        "input": 22.68,
+        "output": 113.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

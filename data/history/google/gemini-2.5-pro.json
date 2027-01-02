@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-2.5-pro",
   "series": {
+    "chipperai:google/gemini-2.5-pro": [
+      {
+        "input": 4.1875,
+        "output": 33.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:google/gemini-2.5-pro": [
       {
         "input": 1.25,

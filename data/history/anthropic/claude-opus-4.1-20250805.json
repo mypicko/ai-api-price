@@ -9,6 +9,24 @@
         "cacheWrite": 18.75,
         "effectiveDate": "2026-10-19"
       }
+    ],
+    "chipperai:anthropic/claude-opus-4.1-20250805": [
+      {
+        "input": 25.125,
+        "output": 125.625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-opus-4.1-20250805": [
+      {
+        "input": 113.4,
+        "output": 567,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-3-haiku-20240307",
+  "series": {
+    "chipperai:anthropic/claude-3-haiku-20240307": [
+      {
+        "input": 0.41875,
+        "output": 2.09375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

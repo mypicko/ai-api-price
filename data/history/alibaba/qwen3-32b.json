@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-32b",
   "series": {
+    "bedrock:alibaba/qwen3-32b": [
+      {
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
+      }
+    ],
     "cerebras:alibaba/qwen3-32b": [
       {
         "input": 0.4,
@@ -10,22 +19,13 @@
         "effectiveDate": "2026-10-19"
       }
     ],
-    "vercel:alibaba/qwen3-32b": [
+    "chipperai:alibaba/qwen3-32b": [
       {
-        "input": 0.1,
-        "output": 0.3,
+        "input": 3.35,
+        "output": 33.5,
         "cacheRead": null,
         "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
-      }
-    ],
-    "bedrock:alibaba/qwen3-32b": [
-      {
-        "input": 0.15,
-        "output": 0.6,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
+        "effectiveDate": "2027-01-02"
       }
     ],
     "deepinfra:alibaba/qwen3-32b": [
@@ -87,6 +87,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
+      }
+    ],
+    "vercel:alibaba/qwen3-32b": [
+      {
+        "input": 0.1,
+        "output": 0.3,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
       }
     ]
   }

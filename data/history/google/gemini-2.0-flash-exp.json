@@ -1,0 +1,14 @@
+{
+  "modelSlug": "google/gemini-2.0-flash-exp",
+  "series": {
+    "chipperai:google/gemini-2.0-flash-exp": [
+      {
+        "input": 2.01,
+        "output": 8.04,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

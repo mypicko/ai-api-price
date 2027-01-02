@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:anthropic/claude-3.5-sonnet-20241022": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "vercel:anthropic/claude-3.5-sonnet-20241022": [
       {
         "input": 3,

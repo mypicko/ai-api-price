@@ -28,6 +28,15 @@
         "effectiveDate": "2026-12-29"
       }
     ],
+    "chipperai:google/gemini-4-hydrogen": [
+      {
+        "input": 2.5125,
+        "output": 12.5625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "foyton:google/gemini-4-hydrogen": [
       {
         "input": 0.75,
@@ -87,6 +96,15 @@
         "cacheRead": 0.075,
         "cacheWrite": null,
         "effectiveDate": "2026-11-13"
+      }
+    ],
+    "zhizengzeng:google/gemini-4-hydrogen": [
+      {
+        "input": 11.34,
+        "output": 56.7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

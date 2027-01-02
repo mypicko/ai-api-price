@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-fable-5",
   "series": {
-    "aicodewith:anthropic/claude-fable-5": [
-      {
-        "input": 72,
-        "output": 360,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-fable-5": [
       {
         "input": 14,
@@ -17,6 +8,15 @@
         "cacheRead": 1.4,
         "cacheWrite": 17.5,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-fable-5": [
+      {
+        "input": 72,
+        "output": 360,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:anthropic/claude-fable-5": [
@@ -98,6 +98,15 @@
         "cacheRead": 1,
         "cacheWrite": 12.5,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-fable-5": [
+      {
+        "input": 75.6,
+        "output": 378,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

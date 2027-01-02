@@ -10,6 +10,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "chipperai:google/gemini-3-flash-preview": [
+      {
+        "input": 0.8375,
+        "output": 5.025,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "gmi:google/gemini-3-flash-preview": [
       {
         "input": 0.5,
@@ -53,6 +62,15 @@
         "cacheRead": 0.05,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:google/gemini-3-flash-preview": [
+      {
+        "input": 3.78,
+        "output": 22.68,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

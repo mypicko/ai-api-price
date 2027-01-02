@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/gpt-5.4-mini": [
+      {
+        "input": 1.25625,
+        "output": 7.5375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:openai/gpt-5.4-mini": [
       {
         "input": 0.74998,
@@ -53,6 +62,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "zhizengzeng:openai/gpt-5.4-mini": [
+      {
+        "input": 5.67,
+        "output": 34.02,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

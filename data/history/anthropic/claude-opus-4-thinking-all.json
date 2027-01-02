@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-opus-4-thinking-all",
+  "series": {
+    "chipperai:anthropic/claude-opus-4-thinking-all": [
+      {
+        "input": 25.125,
+        "output": 125.625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

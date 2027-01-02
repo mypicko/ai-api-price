@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemma-2b-it",
   "series": {
+    "chipperai:google/gemma-2b-it": [
+      {
+        "input": 3.35,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "fireworks:google/gemma-2b-it": [
       {
         "input": 0.1,

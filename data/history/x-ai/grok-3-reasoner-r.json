@@ -1,0 +1,14 @@
+{
+  "modelSlug": "x-ai/grok-3-reasoner-r",
+  "series": {
+    "chipperai:x-ai/grok-3-reasoner-r": [
+      {
+        "input": 3.35,
+        "output": 16.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

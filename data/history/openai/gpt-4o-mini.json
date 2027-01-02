@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/gpt-4o-mini": [
+      {
+        "input": 0.25125,
+        "output": 1.005,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "gmi:openai/gpt-4o-mini": [
       {
         "input": 0.15,
@@ -53,6 +62,15 @@
         "cacheRead": 0.075,
         "cacheWrite": 0,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:openai/gpt-4o-mini": [
+      {
+        "input": 1.134,
+        "output": 4.536,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

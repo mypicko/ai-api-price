@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:openai/o4-mini": [
+      {
+        "input": 1.8425,
+        "output": 7.37,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:openai/o4-mini": [
       {
         "input": 1.1,
@@ -35,6 +44,15 @@
         "cacheRead": 0.275,
         "cacheWrite": 0,
         "effectiveDate": "2026-10-19"
+      }
+    ],
+    "zhizengzeng:openai/o4-mini": [
+      {
+        "input": 8.316,
+        "output": 33.264,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

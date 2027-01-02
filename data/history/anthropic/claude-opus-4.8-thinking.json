@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-4.8-thinking",
   "series": {
+    "chipperai:anthropic/claude-opus-4.8-thinking": [
+      {
+        "input": 8.375,
+        "output": 41.875,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "qingyuntop:anthropic/claude-opus-4.8-thinking": [
       {
         "input": 1.8,

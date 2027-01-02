@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-coder-480b-a35b-instruct",
   "series": {
+    "chipperai:alibaba/qwen3-coder-480b-a35b-instruct": [
+      {
+        "input": 33.5,
+        "output": 335,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:alibaba/qwen3-coder-480b-a35b-instruct": [
       {
         "input": 0.4,

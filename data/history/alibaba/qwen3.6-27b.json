@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3.6-27b",
   "series": {
+    "chipperai:alibaba/qwen3.6-27b": [
+      {
+        "input": 5.025,
+        "output": 30.15,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chutes:alibaba/qwen3.6-27b": [
       {
         "input": 0.25,

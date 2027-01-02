@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-coder",
   "series": {
+    "chipperai:deepseek/deepseek-coder": [
+      {
+        "input": 1.675,
+        "output": 6.7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:deepseek/deepseek-coder": [
       {
         "input": 0.14,

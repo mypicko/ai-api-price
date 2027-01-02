@@ -1,0 +1,14 @@
+{
+  "modelSlug": "deepseek/deepseek-reasoner-all",
+  "series": {
+    "chipperai:deepseek/deepseek-reasoner-all": [
+      {
+        "input": 2.76375,
+        "output": 11.055,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

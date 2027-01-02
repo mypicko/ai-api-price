@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
       }
+    ],
+    "zhizengzeng:openai/gpt-4o-mini-search-preview": [
+      {
+        "input": 1.134,
+        "output": 4.536,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

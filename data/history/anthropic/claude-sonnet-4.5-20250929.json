@@ -10,6 +10,15 @@
         "effectiveDate": "2026-10-19"
       }
     ],
+    "chipperai:anthropic/claude-sonnet-4.5-20250929": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:anthropic/claude-sonnet-4.5-20250929": [
       {
         "input": 3,
@@ -26,6 +35,15 @@
         "cacheRead": 0.108,
         "cacheWrite": 1.35,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-sonnet-4.5-20250929": [
+      {
+        "input": 22.68,
+        "output": 113.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

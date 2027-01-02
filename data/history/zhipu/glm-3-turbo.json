@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-3-turbo",
+  "series": {
+    "chipperai:zhipu/glm-3-turbo": [
+      {
+        "input": 2.5125,
+        "output": 2.5125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

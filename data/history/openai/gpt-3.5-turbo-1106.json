@@ -1,0 +1,23 @@
+{
+  "modelSlug": "openai/gpt-3.5-turbo-1106",
+  "series": {
+    "chipperai:openai/gpt-3.5-turbo-1106": [
+      {
+        "input": 1.675,
+        "output": 3.35,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "zhizengzeng:openai/gpt-3.5-turbo-1106": [
+      {
+        "input": 7.56,
+        "output": 15.12,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

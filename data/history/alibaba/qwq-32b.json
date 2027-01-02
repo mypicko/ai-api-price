@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwq-32b",
   "series": {
+    "chipperai:alibaba/qwq-32b": [
+      {
+        "input": 2.44081,
+        "output": 2.44081,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "cloudflare:alibaba/qwq-32b": [
       {
         "input": 0.66,

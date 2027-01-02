@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-opus-4",
   "series": {
+    "chipperai:anthropic/claude-opus-4": [
+      {
+        "input": 25.125,
+        "output": 125.625,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:anthropic/claude-opus-4": [
       {
         "input": 15,

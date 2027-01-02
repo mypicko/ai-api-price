@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-3-pro",
   "series": {
+    "chipperai:google/gemini-3-pro": [
+      {
+        "input": 3.35,
+        "output": 20.1,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:google/gemini-3-pro": [
       {
         "input": 2.49998,

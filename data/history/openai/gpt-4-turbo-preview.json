@@ -1,0 +1,23 @@
+{
+  "modelSlug": "openai/gpt-4-turbo-preview",
+  "series": {
+    "chipperai:openai/gpt-4-turbo-preview": [
+      {
+        "input": 16.75,
+        "output": 50.25,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
+    "zhizengzeng:openai/gpt-4-turbo-preview": [
+      {
+        "input": 75.6,
+        "output": 226.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

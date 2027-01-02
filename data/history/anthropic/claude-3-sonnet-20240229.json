@@ -1,6 +1,15 @@
 {
   "modelSlug": "anthropic/claude-3-sonnet-20240229",
   "series": {
+    "chipperai:anthropic/claude-3-sonnet-20240229": [
+      {
+        "input": 5.025,
+        "output": 25.125,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "vertex:anthropic/claude-3-sonnet-20240229": [
       {
         "input": 3,

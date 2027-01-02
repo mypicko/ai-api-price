@@ -26,6 +26,15 @@
         "effectiveDate": "2026-11-03"
       }
     ],
+    "chipperai:openai/gpt-6-luna": [
+      {
+        "input": 0.1675,
+        "output": 0.8375,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:openai/gpt-6-luna": [
       {
         "input": 0.10003,
@@ -60,6 +69,15 @@
         "cacheRead": 0.01,
         "cacheWrite": 0.125,
         "effectiveDate": "2026-10-18"
+      }
+    ],
+    "zhizengzeng:openai/gpt-6-luna": [
+      {
+        "input": 0.756,
+        "output": 3.78,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

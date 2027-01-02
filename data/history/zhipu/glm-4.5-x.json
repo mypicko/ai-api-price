@@ -1,0 +1,14 @@
+{
+  "modelSlug": "zhipu/glm-4.5-x",
+  "series": {
+    "chipperai:zhipu/glm-4.5-x": [
+      {
+        "input": 13.4,
+        "output": 53.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

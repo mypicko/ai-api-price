@@ -1,6 +1,15 @@
 {
   "modelSlug": "x-ai/grok-4.5",
   "series": {
+    "88api:x-ai/grok-4.5": [
+      {
+        "input": 2.8,
+        "output": 8.4,
+        "cacheRead": 0.42,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-01"
+      }
+    ],
     "aicodewith:x-ai/grok-4.5": [
       {
         "input": 14.4,
@@ -10,13 +19,13 @@
         "effectiveDate": "2027-01-02"
       }
     ],
-    "88api:x-ai/grok-4.5": [
+    "chipperai:x-ai/grok-4.5": [
       {
-        "input": 2.8,
-        "output": 8.4,
-        "cacheRead": 0.42,
+        "input": 3.35,
+        "output": 10.05,
+        "cacheRead": null,
         "cacheWrite": null,
-        "effectiveDate": "2027-01-01"
+        "effectiveDate": "2027-01-02"
       }
     ],
     "gmi:x-ai/grok-4.5": [
@@ -44,6 +53,15 @@
         "cacheRead": 0.3,
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
+      }
+    ],
+    "zhizengzeng:x-ai/grok-4.5": [
+      {
+        "input": 15.12,
+        "output": 45.36,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

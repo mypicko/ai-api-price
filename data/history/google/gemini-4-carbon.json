@@ -1,15 +1,6 @@
 {
   "modelSlug": "google/gemini-4-carbon",
   "series": {
-    "aicodewith:google/gemini-4-carbon": [
-      {
-        "input": 14.4,
-        "output": 72,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:google/gemini-4-carbon": [
       {
         "input": 8.4,
@@ -17,6 +8,15 @@
         "cacheRead": 0.42,
         "cacheWrite": null,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:google/gemini-4-carbon": [
+      {
+        "input": 14.4,
+        "output": 72,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "airoute-core:google/gemini-4-carbon": [
@@ -35,6 +35,15 @@
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-12-29"
+      }
+    ],
+    "chipperai:google/gemini-4-carbon": [
+      {
+        "input": 6.7,
+        "output": 33.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "databricks:google/gemini-4-carbon": [
@@ -140,6 +149,15 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-12-01"
+      }
+    ],
+    "zhizengzeng:google/gemini-4-carbon": [
+      {
+        "input": 30.24,
+        "output": 151.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

@@ -18,6 +18,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-10-18"
       }
+    ],
+    "zhizengzeng:openai/o1-pro": [
+      {
+        "input": 1134,
+        "output": 4536,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

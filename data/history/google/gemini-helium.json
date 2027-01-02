@@ -36,6 +36,15 @@
         "cacheWrite": null,
         "effectiveDate": "2026-12-19"
       }
+    ],
+    "zhizengzeng:google/gemini-helium": [
+      {
+        "input": 11.34,
+        "output": 56.7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
     ]
   }
 }

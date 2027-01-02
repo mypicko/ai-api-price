@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-exp-1206",
   "series": {
+    "chipperai:google/gemini-exp-1206": [
+      {
+        "input": 6.7,
+        "output": 26.8,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "official:google/gemini-exp-1206": [
       {
         "input": 0,

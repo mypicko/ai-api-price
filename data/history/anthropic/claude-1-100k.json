@@ -1,0 +1,14 @@
+{
+  "modelSlug": "anthropic/claude-1-100k",
+  "series": {
+    "chipperai:anthropic/claude-1-100k": [
+      {
+        "input": 2.73025,
+        "output": 8.19075,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

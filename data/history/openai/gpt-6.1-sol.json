@@ -1,15 +1,6 @@
 {
   "modelSlug": "openai/gpt-6.1-sol",
   "series": {
-    "aicodewith:openai/gpt-6.1-sol": [
-      {
-        "input": 14.4,
-        "output": 72,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:openai/gpt-6.1-sol": [
       {
         "input": 0.7,
@@ -17,6 +8,15 @@
         "cacheRead": 0.035,
         "cacheWrite": 0.875,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:openai/gpt-6.1-sol": [
+      {
+        "input": 14.4,
+        "output": 72,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "azure:openai/gpt-6.1-sol": [
@@ -42,6 +42,15 @@
         "cacheRead": 0.1,
         "cacheWrite": 2.5,
         "effectiveDate": "2026-10-30"
+      }
+    ],
+    "chipperai:openai/gpt-6.1-sol": [
+      {
+        "input": 3.35,
+        "output": 16.75,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "databricks:openai/gpt-6.1-sol": [
@@ -87,6 +96,15 @@
         "cacheRead": 0.1,
         "cacheWrite": 2.5,
         "effectiveDate": "2026-10-18"
+      }
+    ],
+    "zhizengzeng:openai/gpt-6.1-sol": [
+      {
+        "input": 15.12,
+        "output": 75.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

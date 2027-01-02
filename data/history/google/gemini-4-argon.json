@@ -1,6 +1,15 @@
 {
   "modelSlug": "google/gemini-4-argon",
   "series": {
+    "chipperai:google/gemini-4-argon": [
+      {
+        "input": 6.7,
+        "output": 33.5,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "databricks:google/gemini-4-argon": [
       {
         "input": 2.49998,
@@ -88,6 +97,15 @@
         "cacheRead": 0.2,
         "cacheWrite": null,
         "effectiveDate": "2026-12-01"
+      }
+    ],
+    "zhizengzeng:google/gemini-4-argon": [
+      {
+        "input": 30.24,
+        "output": 151.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

@@ -1,6 +1,15 @@
 {
   "modelSlug": "deepseek/deepseek-chat",
   "series": {
+    "chipperai:deepseek/deepseek-chat": [
+      {
+        "input": 1.675,
+        "output": 6.7,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:deepseek/deepseek-chat": [
       {
         "input": 0.256,

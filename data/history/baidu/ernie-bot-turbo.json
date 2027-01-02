@@ -1,0 +1,14 @@
+{
+  "modelSlug": "baidu/ernie-bot-turbo",
+  "series": {
+    "chipperai:baidu/ernie-bot-turbo": [
+      {
+        "input": 1.91453,
+        "output": 1.91453,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

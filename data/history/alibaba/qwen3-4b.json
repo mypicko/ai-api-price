@@ -1,6 +1,15 @@
 {
   "modelSlug": "alibaba/qwen3-4b",
   "series": {
+    "chipperai:alibaba/qwen3-4b": [
+      {
+        "input": 0.5025,
+        "output": 5.025,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "fireworks:alibaba/qwen3-4b": [
       {
         "input": 0.2,

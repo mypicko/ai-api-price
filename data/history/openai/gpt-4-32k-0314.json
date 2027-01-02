@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/gpt-4-32k-0314",
+  "series": {
+    "chipperai:openai/gpt-4-32k-0314": [
+      {
+        "input": 100.5,
+        "output": 201,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

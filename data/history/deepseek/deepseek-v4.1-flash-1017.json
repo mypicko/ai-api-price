@@ -117,6 +117,15 @@
         "effectiveDate": "2027-01-02"
       }
     ],
+    "chipperai:deepseek/deepseek-v4.1-flash-1017": [
+      {
+        "input": 5.025,
+        "output": 20.1,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "chutes:deepseek/deepseek-v4.1-flash-1017": [
       {
         "input": 0.25,

@@ -1,10 +1,28 @@
 {
   "modelSlug": "zhipu/glm-4.5",
   "series": {
+    "chipperai:zhipu/glm-4.5": [
+      {
+        "input": 3.35,
+        "output": 13.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ],
     "deepinfra:zhipu/glm-4.5": [
       {
         "input": 0.4,
         "output": 1.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2026-10-19"
+      }
+    ],
+    "fireworks:zhipu/glm-4.5": [
+      {
+        "input": 0.55,
+        "output": 2.19,
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"
@@ -32,15 +50,6 @@
       {
         "input": 0.6,
         "output": 2.2,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2026-10-19"
-      }
-    ],
-    "fireworks:zhipu/glm-4.5": [
-      {
-        "input": 0.55,
-        "output": 2.19,
         "cacheRead": null,
         "cacheWrite": null,
         "effectiveDate": "2026-10-19"

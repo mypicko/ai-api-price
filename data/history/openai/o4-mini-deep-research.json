@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/o4-mini-deep-research",
+  "series": {
+    "zhizengzeng:openai/o4-mini-deep-research": [
+      {
+        "input": 15.12,
+        "output": 60.48,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

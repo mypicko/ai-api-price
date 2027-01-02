@@ -1,15 +1,6 @@
 {
   "modelSlug": "openai/gpt-6.3-astra",
   "series": {
-    "aicodewith:openai/gpt-6.3-astra": [
-      {
-        "input": 57.6,
-        "output": 288,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:openai/gpt-6.3-astra": [
       {
         "input": 2.8,
@@ -17,6 +8,15 @@
         "cacheRead": 0.14,
         "cacheWrite": 3.5,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:openai/gpt-6.3-astra": [
+      {
+        "input": 57.6,
+        "output": 288,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "airoute-core:openai/gpt-6.3-astra": [
@@ -89,6 +89,15 @@
         "cacheRead": 0.4,
         "cacheWrite": 10,
         "effectiveDate": "2026-12-12"
+      }
+    ],
+    "zhizengzeng:openai/gpt-6.3-astra": [
+      {
+        "input": 60.48,
+        "output": 302.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

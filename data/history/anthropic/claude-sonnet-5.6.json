@@ -1,15 +1,6 @@
 {
   "modelSlug": "anthropic/claude-sonnet-5.6",
   "series": {
-    "aicodewith:anthropic/claude-sonnet-5.6": [
-      {
-        "input": 14.4,
-        "output": 72,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "effectiveDate": "2027-01-02"
-      }
-    ],
     "88api:anthropic/claude-sonnet-5.6": [
       {
         "input": 2.8,
@@ -17,6 +8,15 @@
         "cacheRead": 0.14,
         "cacheWrite": 3.5,
         "effectiveDate": "2027-01-01"
+      }
+    ],
+    "aicodewith:anthropic/claude-sonnet-5.6": [
+      {
+        "input": 14.4,
+        "output": 72,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ],
     "airoute-core:anthropic/claude-sonnet-5.6": [
@@ -80,6 +80,15 @@
         "cacheRead": 0.1,
         "cacheWrite": 2.5,
         "effectiveDate": "2026-12-23"
+      }
+    ],
+    "zhizengzeng:anthropic/claude-sonnet-5.6": [
+      {
+        "input": 15.12,
+        "output": 75.6,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
       }
     ]
   }

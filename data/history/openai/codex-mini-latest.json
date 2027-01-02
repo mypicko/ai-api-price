@@ -1,0 +1,14 @@
+{
+  "modelSlug": "openai/codex-mini-latest",
+  "series": {
+    "zhizengzeng:openai/codex-mini-latest": [
+      {
+        "input": 11.34,
+        "output": 45.36,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}

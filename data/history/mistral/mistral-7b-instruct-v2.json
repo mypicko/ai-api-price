@@ -1,0 +1,14 @@
+{
+  "modelSlug": "mistral/mistral-7b-instruct-v2",
+  "series": {
+    "chipperai:mistral/mistral-7b-instruct-v2": [
+      {
+        "input": 3.35,
+        "output": 13.4,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "effectiveDate": "2027-01-02"
+      }
+    ]
+  }
+}
